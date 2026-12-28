@@ -183,7 +183,7 @@ def main():
                 '<meta http-equiv="refresh" content="0; url=/%s/all/">'
                 "<script>location.replace('/%s/all/')</script>"
                 '</head><body><p><a href="/%s/all/">كل الصفحات</a></p></body></html>'
-                % (sec, fin_host, sec, sec, sec, sec))
+                % (html.escape(sec_head), fin_host, sec, sec, sec, sec))
             made += 1
             continue
         open(os.path.join(d, 'all.html'), 'w', encoding='utf-8').write(
