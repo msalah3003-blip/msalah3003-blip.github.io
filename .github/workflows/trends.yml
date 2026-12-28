@@ -258,7 +258,14 @@ jobs:
   run:
     needs: [gate]
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # 2026-12-28 19:17 (main's hypothesis checked, and it was half right): cancel-in-progress is
+    # already false here and in both concurrency groups, so nothing cancels a running build by hand.
+    # What kills it is this timeout. Run 52320110169 started 14:55:24Z and ended 15:40:48Z - 45
+    # minutes and 24 seconds, then "The operation was canceled" - and no feed was published, which
+    # is the 75-minute hole in the history. A cycle that runs long is killed at the worst moment:
+    # after paying the queue and the engine, before the commit. 60 gives the slow ones room to
+    # finish while still refusing a run that is genuinely hung.
+    timeout-minutes: 60
     # both jobs push to main, and a manual dispatch fires both. One shared group serialises them, so the
     # hourly job's reset to origin/main can never discard a desk-list commit that landed a moment earlier.
     concurrency:
