@@ -168,6 +168,37 @@ def main():
 
     # only the paths main approved leave the map as aliases; the rest stay and stay visible
     dead = sorted(set(dead) | {a for a in keep_alias if a in REVIEWED_ALIASES})
+    # 2026-12-28 19:35 (A-03, main): القائمة كانت بتتكتب ومحدش بيراجعها. الصفحة اللي بتترجع ٢٠٠
+    # من غير noindex كانت تفضل محرومة من الخريطة للأبد — قِيس ١٩:٣٤: ١٢ من ١٥ مدخل بيرجعوا ٢٠٠
+    # ومفيهمش noindex، وواحد منهم بس كان ميت فعلًا. بنعيد فحص كل مدخل قديم في كل تشغيل:
+    #   · رجع حيّ ومش alias   → يتشال من القائمة ويرجع للخريطة
+    #   · رجع حيّ بس canonical على صفحة تانية → يفضل بره (ده تكرار، والصح واحدة تفضل)
+    #   · لسه ميت أو مش عارفين → يفضل زي ما هو (الشك مش سبب حذف)
+    try:
+        _old = [l.strip() for l in OUT.read_text(encoding='utf-8').splitlines()
+                if l.strip() and not l.startswith('#')]
+    except OSError:
+        _old = []
+    _revived, _alias_kept = [], []
+    if _old:
+        with cf.ThreadPoolExecutor(max_workers=workers) as ex:
+            _verdicts = dict(zip(_old, ex.map(
+                lambda _p: check('https://msalah3003-blip.github.io' + _p), _old)))
+        for _p in _old:
+            _v, _w, _c = _verdicts.get(_p, ('unknown', '', None))
+            if _v != 'ok':
+                continue
+            if _c and fin.normalize(_c) != fin.normalize('https://msalah3003-blip.github.io' + _p):
+                _alias_kept.append(_p)
+            else:
+                _revived.append(_p)
+    dead = sorted((set(dead) | {p for p in _old if p not in _revived}) - set(_revived))
+    if _revived:
+        print('dead list: %d صفحة رجعت حيّة وخرجت من القائمة: %s'
+              % (len(_revived), ', '.join(_revived[:5])))
+    if _alias_kept:
+        print('dead list: %d صفحة حيّة بس canonical على صفحة تانية — فضلت بره: %s'
+              % (len(_alias_kept), ', '.join(_alias_kept[:5])))
     keep_alias = [a for a in keep_alias if a not in REVIEWED_ALIASES]
     OUT.write_text('# written by .github/sitemap_audit.py - urls that are gone, noindex or a redirect\n'
                    '# %d locs, %d could-not-tell (kept), reasons %s\n' % (len(locs), unknown, reasons)
