@@ -16,6 +16,10 @@ on:
   schedule:
     - cron: '17 * * * *'
   workflow_dispatch:
+    inputs:
+      force_age_minutes:
+        description: 'Use this age instead of the real one, to exercise the stale branch'
+        required: false
 permissions:
   actions: write
   contents: read
@@ -27,6 +31,7 @@ jobs:
       - name: how old is the map
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FORCE_AGE: ${{ github.event.inputs.force_age_minutes }}
         run: |
           python3 - <<'PY'
           import json, os, subprocess, sys, datetime
@@ -41,6 +46,10 @@ jobs:
           stamp = data[0]['commit']['committer']['date']
           when = datetime.datetime.fromisoformat(stamp.replace('Z', '+00:00'))
           age = (datetime.datetime.now(datetime.timezone.utc) - when).total_seconds() / 60
+          forced = (os.environ.get('FORCE_AGE') or '').strip()
+          if forced:
+              print('TEST RUN: using a forced age of %s minutes instead of %.0f' % (forced, age))
+              age = float(forced)
           print('map last changed %s (%.0f minutes ago)' % (stamp, age))
           if age < 60:
               print('fresh, nothing to do')
