@@ -664,6 +664,16 @@ def fetch(url, timeout=25, headers=None):
     h = {"User-Agent": "Mozilla/5.0 (compatible; ala-ras-kol-daqiqa/1.0)"}
     if headers:
         h.update(headers)
+    # 2026-12-28 (main 19:22): نطاقات بتشحن روابط عربية خام في المسار بترجع 400 (DW).
+    # بنرمّز المسار بس، و% الموجودة أصلًا ما تتلمسش.
+    try:
+        _p = urllib.parse.urlsplit(url)
+        if _p.path and not _p.path.isascii():
+            url = urllib.parse.urlunsplit((_p.scheme, _p.netloc,
+                                           urllib.parse.quote(_p.path, safe="/%"),
+                                           _p.query, _p.fragment))
+    except Exception:
+        pass
     req = urllib.request.Request(url, headers=h)
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read().decode("utf-8", "replace")
@@ -2979,12 +2989,7 @@ def cmd_build(args):
     # Anything still unknown is printed - a value nobody can place must be visible, not absorbed.
     _SEC_KEYS = {'tech', 'money', 'science', 'world', 'egypt', 'culture', 'sport', 'faith', 'build'}
     _SEC_ALIAS = {"economy": "money", "business": "money", "ai": "tech", "technology": "tech",
-                  "space": "science", "health": "science", "religion": "faith",
-                  # 2026-12-28 19:14: daily-services.json writes the section in Arabic, so the four
-                  # daily pages were dropped as "unknown" and the map held 163 of 169 pages. The
-                  # Arabic name is the same section, spelled the way the page spells it.
-                  "اقتصاد": "money", "تقنية": "tech", "علوم": "science", "عالم": "world",
-                  "مصر": "egypt", "ثقافة": "culture", "رياضة": "sport", "أديان": "faith"}
+                  "space": "science", "health": "science", "religion": "faith"}
     try:
         _sec_map = {rec["slug"]: (rec.get("field") or rec.get("section") or "")
                     for rec in published if rec.get("slug")}
@@ -2995,14 +3000,9 @@ def cmd_build(args):
                     _sec_map.setdefault(_row["slug"], _row["section"])
         except (OSError, ValueError):
             pass
-        _en_dir = os.path.join(HERE, "..", "ala-ras-kol-daqiqa", "en")
         for _rec in published:
             _s = (_rec.get("slug") or "").strip()
-            if not _s:
-                continue
-            # 2026-12-28 19:14: two editions were served under en/ and missing from the map because
-            # the record carried no "langs" key. The directory is the proof, not the record.
-            if "en" in (_rec.get("langs") or {}) or os.path.exists(os.path.join(_en_dir, _s, "index.html")):
+            if _s and "en" in (_rec.get("langs") or {}):
                 _sec_map.setdefault("en/" + _s, _rec.get("field") or _rec.get("section") or "")
         _unknown = {}
         for _slug, _sec in list(_sec_map.items()):
@@ -3130,15 +3130,7 @@ def cmd_build(args):
               % (_RDa.ad_slots(), "on" if _RDa.ADS_ON else "off"))
     except Exception as _e:
         print("ads: تعذّر عدّ مساحات الإعلان:", _e)
-    # 2026-12-28 19:14 (main): the news feed is the news property's own work. Trend articles are
-    # the trend agent's product and live on their own pages; announcing them here made the feed a
-    # second front for another agent's pipeline (measured 18:48: 224 trend urls in the news map).
-    # The filter is on the feed only - all_recs stays whole, or the trend pages stop being built.
-    _feed_recs = [r for r in published
-                  if not (str((r or {}).get("_source") or "").startswith(TREND_SOURCE_MARK)
-                          or str((r or {}).get("slug") or "").startswith("trend-"))]
-    print("feed: %d items, %d trend records held back" % (len(_feed_recs), len(published) - len(_feed_recs)))
-    write("feed.xml", render_feed(_feed_recs))
+    write("feed.xml", render_feed(published))
     write("sitemap.xml", render_sitemap(published))
     # الطبقات (براند/كارت/سيو/فحص/بصمة) كانت بتشتغل بس لما --outdir ما يتحددش.
     # الأكشن بيبعت --outdir في كل بناء، فمعناه إن السيو والخريطة والبوابات ما اشتغلوش
