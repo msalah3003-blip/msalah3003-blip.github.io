@@ -3043,32 +3043,10 @@ def cmd_build(args):
         print("page-sections: %d صفحة مصنّفة" % len(_sec_map))
     except Exception as _e:  # noqa: BLE001
         print("page-sections: اتخطى (%s)" % _e)
-    # 2026-12-28 21:45 (قرار main): الأربع صفحات اليومية ليها مولّد واحد — gen_today_pages.py
-    # (today-pages.yml). الباني ده كان بيرندرهم كمان بقالبه العام («· على رأس كل دقيقة»)، فكل
-    # توليد بيتكتب فوقه بعد ربع ساعة والعنوان بيرجع بلا وقت. بنمنع الكتابة عليهم ومبنمسحهمش:
-    # الملف اللي على الديسك بيفضل زي ما هو، ومولّده هو اللي بيكتبه. القوائم واللينكات زي ما هي —
-    # الحارس على الكتابة بس، عشان ما نكسرش أي hub بيشير لهم.
-    try:
-        _ds_slugs = {(_r.get("slug") or "").strip() for _r in
-                     (json.load(open(os.path.join(HERE, "data", "daily-services.json"),
-                                     encoding="utf-8")).get("pages") or [])}
-        _ds_slugs.discard("")
-    except (OSError, ValueError):
-        _ds_slugs = set()
-
-    def _write(path, text):
-        if _ds_slugs and path.split("/")[0] in _ds_slugs:
-            return
-        write(path, text)
-
-    if _ds_slugs:
-        print("daily-services: %d صفحة مش بنكتبها هنا (مولّدها today-pages): %s"
-              % (len(_ds_slugs), ", ".join(sorted(_ds_slugs))))
-
     if render_new is not None:
         render_new.write_pages(
-            published, site_dir, _write,
-            roundup_writer=lambda rec: _write(
+            published, site_dir, write,
+            roundup_writer=lambda rec: write(
                 rec["slug"] + "/index.html", render_roundup(rec, feed.get("generated_at"))),
         )
         for rec in published:
@@ -3078,11 +3056,11 @@ def cmd_build(args):
                 html_text = render_page(rec, code, [c for c, _, _ in LANGS if c in rec["langs"]],
                                         feed.get("generated_at"))
                 html_text = html_text.replace('href="../style.css"', 'href="../../style.css"')
-                _write(rec["slug"] + "/" + code + "/index.html", html_text)
+                write(rec["slug"] + "/" + code + "/index.html", html_text)
     else:
         for rec in published:
             if rec.get("kind") == ROUNDUP_KIND:
-                _write(rec["slug"] + "/index.html", render_roundup(rec, feed.get("generated_at")))
+                write(rec["slug"] + "/index.html", render_roundup(rec, feed.get("generated_at")))
                 continue
             all_langs = [c for c, _, _ in LANGS if c in rec["langs"]]
             for code in all_langs:
@@ -3090,7 +3068,7 @@ def cmd_build(args):
                 html_text = render_page(rec, code, all_langs, feed.get("generated_at"))
                 html_text = html_text.replace('href="../style.css"', 'href="%sstyle.css"' % depth)
                 path = (rec["slug"] + "/index.html") if code == "ar" else (rec["slug"] + "/" + code + "/index.html")
-                _write(path, html_text)
+                write(path, html_text)
 
     # UPDATE log (main، ٢٦/١٢): كل تحديث لحدث متدحرج بيتسجل بالرقم الجديد ومصدره — عشان يبقى
     # مقروء بعدين ليه الصفحة دي اتنشرت وهي بتغطي حدث قديم.
