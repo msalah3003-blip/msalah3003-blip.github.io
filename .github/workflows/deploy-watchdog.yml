@@ -1,0 +1,41 @@
+name: deploy watchdog
+# 2026-12-28 (agent-01MAVAQEGFY027E91946DHW2GY, main 10:45, coordination#1298): a push made with
+# GITHUB_TOKEN starts no workflow run at all - proven today, /actions/runs?head_sha=aaa39b97b0
+# returns total_count 0 - so every commit made by a workflow (the trends publisher, the sitemap
+# daily job, every repair job) lands in the repo and never reaches the site. That is how the
+# al-aqeedah fix sat in the repo while the live pages served the old ones (#1420), and how the 12
+# rebuilt trend cards are live with the noindex the repo no longer has.
+#
+# This is the standing fix rather than a line in each workflow: every five minutes it compares the
+# head of main with the commit the last successful deploy ran on, and asks pages.yml for one deploy
+# when they differ. Nothing else changes, and no workflow has to remember to dispatch.
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: read
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: deploy if main is ahead of the last deploy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          api="$GITHUB_API_URL/repos/$GITHUB_REPOSITORY"
+          head=$(curl -sS -H "Authorization: Bearer $GH_TOKEN" "$api/commits/main" | python3 -c 'import sys,json;print(json.load(sys.stdin)["sha"])')
+          deployed=$(curl -sS -H "Authorization: Bearer $GH_TOKEN" "$api/actions/workflows/pages.yml/runs?branch=main&status=success&per_page=1" | python3 -c 'import sys,json;d=json.load(sys.stdin)["workflow_runs"];print(d[0]["head_sha"] if d else "")')
+          echo "head=$head"
+          echo "last successful deploy=$deployed"
+          if [ "$head" = "$deployed" ]; then
+            echo "the site is current"
+            exit 0
+          fi
+          code=$(curl -sS -o /tmp/out.txt -w '%{http_code}' -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "$api/actions/workflows/pages.yml/dispatches" -d '{"ref":"main"}')
+          echo "dispatch answered $code"
+          cat /tmp/out.txt
+          test "$code" = "204"
