@@ -94,6 +94,10 @@ jobs:
       - name: Article audio for this cycle (fail-soft, never blocks the publish)
         run: |
           set -u
+          # main, 2026-12-28 16:17: ffmpeg مش موجود على الرانر. من غيره التطبيع (loudnorm) مش بيحصل
+          # خالص، وpiper بيطلع WAV باسم mp3 (٢٦ ميجا لملف واحد). `|| true` عشان فشل apt ما يوقفش
+          # النشر — الأوديو بيكمل من غير تطبيع بدل ما الدورة تقع.
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg || true
           python3 -m pip install --quiet --disable-pip-version-check gTTS edge-tts piper-tts mutagen || true
           mkdir -p "$HOME/piper"
           if [ ! -s "$HOME/piper/ar_JO-kareem-medium.onnx" ]; then
