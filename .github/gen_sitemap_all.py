@@ -7,6 +7,7 @@ section shows up on the next deploy with no edit.
 import datetime
 import json
 import os
+import posixpath
 import re
 import subprocess
 import sys
@@ -159,6 +160,7 @@ def main():
     # the tree dropped those, so drop them here too - a noindex url in the map is a
     # contradictory signal to the crawler.
     noindex_paths = set()
+    dup_canonical = set()
     for f in subprocess.run(['git', '-c', 'core.quotePath=false', 'ls-files', '-z', '*.html'],
                             capture_output=True, text=True).stdout.split('\0'):
         try:
@@ -172,6 +174,32 @@ def main():
             # matched and a noindex page stayed in the sitemap. Add both spellings.
             if f.endswith('/index.html'):
                 noindex_paths.add('/' + f[:-len('index.html')])
+        # 2026-12-28 21:03 (main): the canonical filter lived only in gen_sitemap.py, which
+        # writes a file that gen_sitemap_all.py then overwrites - so the served map had no
+        # canonical filter at all. A page whose canonical points at a different URL is a
+        # duplicate of that page: listing both spends crawl budget on a URL the site itself
+        # says is not the one. Same rule as gen_sitemap.py, same normalisation.
+        _cm = re.search(r'<link[^>]+rel=["\']canonical["\'][^>]*href=["\']([^"\']+)', head, re.I)
+        if _cm:
+            _own = '/' + (f[:-len('index.html')] if f.endswith('/index.html') else f)
+            _t = _cm.group(1).strip()
+            if _t.startswith('http'):
+                _target = _t
+            elif _t.startswith('/'):
+                _target = 'https://msalah3003-blip.github.io' + _t
+            else:
+                _target = 'https://msalah3003-blip.github.io' + posixpath.normpath(
+                    posixpath.join(posixpath.dirname(_own) or '/', _t))
+            def _cn(u):
+                u = u.split('#')[0].split('?')[0].rstrip('/')
+                if u.endswith('/index.html'):
+                    u = u[: -len('/index.html')]
+                return u
+            if (_target.startswith('https://msalah3003-blip.github.io')
+                    and _cn(_target) != _cn('https://msalah3003-blip.github.io' + _own)):
+                dup_canonical.add(_own)
+                if f.endswith('/index.html'):
+                    dup_canonical.add('/' + f)
 
     # 2026-12-27 04:41: some section sitemaps in other repos carry raw Arabic locs (the trends
     # pages). A raw loc is not a valid sitemap entry; the served page is the percent-encoded
@@ -240,7 +268,8 @@ def main():
         last = path.rstrip('/').rsplit('/', 1)[-1]
         if '.' in last and not last.lower().endswith(('.html', '.htm')):
             return False
-        return path not in noindex_paths and u not in NOINDEX_EXTRA and path not in EXCEPTIONS
+        return (path not in noindex_paths and path not in dup_canonical
+                and u not in NOINDEX_EXTRA and path not in EXCEPTIONS)
 
     # 2026-12-27 (main): ØµÙØ­Ø© Ø­ÙÙÙÙØ© Ø§ÙØ¬ÙÙÙØ±ÙØªÙØ± ÙÙØ§ÙØ´ Ø¨ÙØ¬ÙØ¨ÙØ§Ø ÙØ£Ù Ø¥Ø¹Ø§Ø¯Ø© Ø¨ÙØ§Ø¡ ÙØ§ÙØª Ø¨ØªØ´ÙÙÙØ§
     # ÙÙ Ø§ÙØ®Ø±ÙØ·Ø© ÙÙ ØºÙØ± ÙØ§ Ø­Ø¯ ÙØ§Ø®Ø¯ Ø¨Ø§ÙÙ. ÙØ«Ø¨ÙØªØ© ÙÙØ§.
