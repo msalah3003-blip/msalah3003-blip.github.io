@@ -62,10 +62,20 @@ jobs:
           git add .github/workflows/pages.yml
           if git diff --cached --quiet; then
             echo "already patched"
-          else
-            git commit -F /tmp/commit_msg.txt
-            git push
+            exit 0
           fi
+          git commit -F /tmp/commit_msg.txt
+          # the repo takes commits every few seconds, so a bare push loses the race
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            if git push origin HEAD:main; then
+              echo "pushed on attempt $attempt"
+              exit 0
+            fi
+            sleep 6
+          done
+          echo "::error::could not push the pages.yml patch"
+          exit 1
       - name: ask for one deploy so the change is live
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
