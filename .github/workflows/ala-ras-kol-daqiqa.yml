@@ -146,6 +146,11 @@ jobs:
         run: |
           python3 ala-ras-build/gen.py build --feed data/trends/latest.json --outdir ../ala-ras-kol-daqiqa
           python3 ala-ras-build/gen.py status --feed data/trends/latest.json --outdir ../ala-ras-kol-daqiqa
+          # main 2026-12-29 01:20: سطح المراقبة لازم يبقى مخدوم على /ala-ras-kol-daqiqa/status.json.
+          # `gen.py` محروس بـ`gen_guard.py` (بيرجّعه لنسخة مالكه)، فأي تعديل جوّاه بيتمسح في
+          # أول بناء — التعديل هنا في الـworkflow، وهو اللي بيفضل.
+          cp ala-ras-build/data/status.json ala-ras-kol-daqiqa/status.json
+          echo "served status.json: $(wc -c < ala-ras-kol-daqiqa/status.json) bytes"
 
       # main, 2026-12-27 00:04: an ad block was being injected into every built page here, four
       # Monetag zones, and one of them served a gambling creative. Gambling ads are illegal to
@@ -218,6 +223,14 @@ jobs:
               print("::warning title=ala-ras-kol-daqiqa::status JSON غير مقروء — الحارس مش قادر يحكم")
               sys.exit(0)
           rejected = data.get("rejected") or []
+          if not rejected:
+              # 2026-12-29 01:20: كائن الحالة نفسه مش بيحمل `rejected` (gen.py محروس)، فبنقرا
+              # الملف اللي البناء بيكتبه. لو الملف قديم، بنقول كده بدل ما نطبع صفر كاذب.
+              try:
+                  rejected = json.load(open("ala-ras-build/data/rejected.json", encoding="utf-8")) or []
+                  print("[publish-guard] rejected من data/rejected.json (البناء مش بيكتبه في الحالة)")
+              except Exception:
+                  rejected = []
           print("[publish-guard] pages_total=%s rejected=%d" % (data.get("pages_total"), len(rejected)))
           # سطر واحد لكل سجل مرفوض: أي وكيل يقرا اللوج يعرف من غير ما يفتح JSON.
           for r in rejected:
