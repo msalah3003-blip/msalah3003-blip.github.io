@@ -489,6 +489,19 @@ jobs:
           if [ "$rc" = "78" ]; then echo "nothing published this run"; exit 0; fi
           exit "$rc"
 
+      # 2026-12-29 00:33 (main): the brief was material and nothing turned it into work. from_brief.py
+      # has existed since 26 Dec and no workflow called it - grep found zero callers - so the 25 briefs
+      # a cycle produced stayed in the feed and editorial/ never received a record from them. It runs
+      # here, after the feed exists and before the commit, and writes a record whose body is still owed:
+      # `_needs` names what the writer must supply (body, dek, a named speaker, a second domain). A
+      # record below the depth floor is not published - gen.py lists it as below_depth_floor - so a
+      # record waiting for a writer cannot reach the site by accident.
+      - name: Turn the cycle's briefs into editorial records
+        continue-on-error: true
+        run: |
+          cd ala-ras-build
+          python3 tools/from_brief.py --feed ../data/trends/latest.json --write
+
       # 26 Dec, main 17:34: the target is visitors, and a feed nobody can land on is not distribution.
       # Measured baseline: 1 page for 44 rows. One page per eligible row, written AFTER the feed exists
       # (it reads data/trends/latest.json, which the publish step above writes) and before the commit,
