@@ -443,6 +443,22 @@ jobs:
           cd .engine
           python3 arabic_run.py
 
+      # 2026-12-28 21:55: the attempt record is what a dead pass knows: the stage it was in, the ceiling
+      # that stopped it, and - since the engine measures them - the time each source cost. It is written
+      # into the workspace when the ceiling fires, and until now it died with the runner because the
+      # commit step below is skipped once the engine fails. Uploaded always, so the next failure says
+      # which source ate the pass instead of costing another cycle to find out (#1558).
+      - name: Keep the engine's attempt record even when the pass dies
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trend-attempt
+          path: |
+            data/trends/last-attempt.json
+            .engine/data/last-attempt.json
+          if-no-files-found: ignore
+          retention-days: 7
+
       # 2026-12-26: the duplicate gate is the only thing between the feed and publishing the same story
       # twice. A revert of the publisher would restore the old behaviour silently - a second session on
       # this repository already deleted board rules three times tonight - so the test runs here, before
