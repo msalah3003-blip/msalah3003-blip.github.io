@@ -2767,8 +2767,15 @@ def cmd_build(args):
     qp = os.path.join(HERE, "data", "queue.json")
     if os.path.exists(qp):
         queue = json.load(open(qp, encoding="utf-8"))
+    # main, 28 Dec 18:31: trend articles leave the news feed and the home page, and the pages stay
+    # live. The engine keeps writing data/trends/articles.json and the merge keeps the editorial
+    # records in sync, but nothing sourced from trends.articles enters the build's record list:
+    # not published, not on the home page, not in the sitemap. The pages already on disk stay -
+    # prune_stale never removes a known or unrejected folder - so there is no deletion.
     merge_trend_editorial(getattr(args, "feed", ""))
-    all_recs = load_editorial()
+    all_recs = [r for r in load_editorial()
+                if not (str(r.get("_source") or "").startswith(TREND_SOURCE_MARK)
+                        or str(r.get("slug") or "").startswith("trend-"))]
     # 2026-12-26: صفحة ما ينفعش تقول إنها اتنشرت بعد ما نزلت. أي وقت نشر في المستقبل
     # بيتقص لوقت البناء الفعلي، والقص بيتطبع بدل ما يعدّي ساكت.
     _bnow = _now_local()
@@ -3098,6 +3105,21 @@ def cmd_build(args):
             print("page_exists: صحّح %d صف في data/trends/latest.json" % _fixed)
     except Exception as _e:  # noqa: BLE001
         print("page_exists: اتخطى (%s)" % _e)
+    # قسم كل صفحة، من الباني نفسه لا من الـnav. 2026-12-28: العدّاد كان بيستنتج القسم من
+    # aria-current، فطلع الجدول 138 والقياس المستقل 143 والإجمالي 142 — تلات أرقام لحاجة واحدة.
+    # الباني عارف القسم وهو بيكتب، فالخريطة دي هي الحقيقة.
+    try:
+        _sec_map = {rec["slug"]: (rec.get("section") or "")
+                    for rec in published if rec.get("slug")}
+        _p = os.path.join(HERE, "data", "page-sections.json")
+        os.makedirs(os.path.dirname(_p), exist_ok=True)
+        with open(_p, "w", encoding="utf-8") as _fh:
+            json.dump({"updated_at": dt.datetime.now().isoformat(timespec="seconds"),
+                       "count": len(_sec_map), "sections": _sec_map},
+                      _fh, ensure_ascii=False, indent=1, sort_keys=True)
+        print("page-sections: %d صفحة مصنّفة" % len(_sec_map))
+    except Exception as _e:  # noqa: BLE001
+        print("page-sections: اتخطى (%s)" % _e)
     write("feed.xml", render_feed(published))
     write("sitemap.xml", render_sitemap(published))
     # الطبقات (براند/كارت/سيو/فحص/بصمة) كانت بتشتغل بس لما --outdir ما يتحددش.

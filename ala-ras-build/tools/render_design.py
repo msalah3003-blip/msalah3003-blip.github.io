@@ -290,37 +290,36 @@ _LIVE_SEC = {}
 
 
 def live_section_counts(site):
-    """عدد الصفحات المخدومة في كل قسم، من الشجرة نفسها.
+    """عدد الصفحات المخدومة في كل قسم، من خريطة الباني.
 
-    العدّاد القديم كان بيعدّ السجلات، فقسم أديان طلع ٣ ومفيش فيه ولا صفحة مخدومة،
-    وتقنية طلعت ٢١ وفيها ٢٧. القسم هو اللي الصفحة نفسها بتعلنه في الـnav بـaria-current.
+    2026-12-28: الاستنتاج من تعليم القسم في الـnav طلّع تلات أرقام لحاجة واحدة (138 في الجدول، 143 في
+    قياس مستقل، 142 الإجمالي). الباني عارف قسم كل سجل وهو بيكتب، فـdata/page-sections.json
+    هو الحقيقة، والدالة دي بتقرا منه. trend- مستثنى صريحًا، وnoindex مستثنى عشان يطابق live_pages.
     """
     key_site = site or '.'
     if key_site in _LIVE_SEC:
         return _LIVE_SEC[key_site]
     counts = {k: 0 for _, k in SECTIONS}
+    key_by_name = {n: k for n, k in SECTIONS}
     try:
-        for name in os.listdir(key_site):
-            full = os.path.join(key_site, name)
-            if (not os.path.isdir(full) or name.startswith(('.', '_'))
-                    or name.startswith('trend-')):
-                continue
-            idx = os.path.join(full, 'index.html')
-            if not os.path.exists(idx):
-                continue
-            try:
-                html = open(idx, encoding='utf-8', errors='ignore').read()
-            except OSError:
-                continue
-            if 'noindex' in html[:4000]:
-                continue
-            m2 = re.search(r'class="crumbs">.{0,400}?qism/([a-z-]+)/index\.html', html, re.S)
-            if not m2:
-                m2 = re.search(r'class="kick">([^<]+)<', html) and None
-            if m2 and m2.group(1) in counts:
-                counts[m2.group(1)] += 1
-    except OSError:
-        pass
+        d = json.load(open(os.path.join(os.path.dirname(HERE), 'data', 'page-sections.json'),
+                           encoding='utf-8'))
+    except (OSError, ValueError):
+        d = {}
+    for slug, sec in (d.get('sections') or {}).items():
+        k = key_by_name.get(sec)
+        if not k or not slug or slug.startswith('trend-'):
+            continue
+        idx = os.path.join(key_site, slug, 'index.html')
+        if not os.path.exists(idx):
+            continue
+        try:
+            head = open(idx, encoding='utf-8', errors='ignore').read(4000)
+        except OSError:
+            head = ''
+        if 'noindex' in head:
+            continue
+        counts[k] += 1
     _LIVE_SEC[key_site] = counts
     return counts
 
