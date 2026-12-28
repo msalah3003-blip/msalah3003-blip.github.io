@@ -469,6 +469,7 @@ def main():
         print("trends-pages: %d صفحة رقيقة على الديسك — من غير تعديل" % _marked)
     rows, made, skipped, queued = [], 0, 0, 0
     skipped_thin = 0
+    noquote = 0
     for it in feed.get("items") or []:
         fr = it.get("freshness")
         if it.get("why_not") != "ready" or fr not in ("new", "followup"):
@@ -524,9 +525,17 @@ def main():
                 except Exception as e:
                     print("trends-pages: card failed for %s (%s)" % (slug, e))
             continue
+        # main 28 Dec 10:46: a page with no quote and no brief has no body, and a page with no body
+        # is a headline with a URL. It does not get published at all - the rule is applied when the
+        # page would be born, so the section never fills with cards that have to be un-indexed later.
+        _brief = briefs.get(str(it.get("topic_id")))
+        if not ((_brief or {}).get("paragraphs") or (it.get("quote") or "").strip()):
+            noquote += 1
+            print("trends-pages: من غير اقتباس — مش هتتنشر %s" % slug)
+            continue
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
-            f.write(page_html(it, briefs.get(str(it.get("topic_id"))), rows))
+            f.write(page_html(it, _brief, rows))
         # A listing gets its page and leaves the index; it is not dropped, because a 404 is a broken
         # link and a 200 with noindex is a correction.
         if is_deal(it.get("title_ar")):
@@ -560,8 +569,8 @@ def main():
                     _rich += 1
             except Exception:
                 pass
-    print("trends-pages: على الديسك %d غنية · %d رقيقة · تخطّي النسخة الأرقّ في التشغيل ده: %d"
-          % (_rich, _thin_n, skipped_thin))
+    print("trends-pages: على الديسك %d غنية · %d رقيقة · تخطّي النسخة الأرقّ في التشغيل ده: %d · "
+          "من غير اقتباس ومتنشرتش: %d" % (_rich, _thin_n, skipped_thin, noquote))
     print("trends-pages: %d eligible rows, %d pages written, %d already there, "
           "%d single-source queued, cards %s -> %s"
           % (len(rows), made, skipped, queued, "on" if draw_card else "OFF (no pillow)",
