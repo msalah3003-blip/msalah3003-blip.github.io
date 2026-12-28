@@ -1349,16 +1349,35 @@ def enrich(payload):
         it["route_source"] = "site:top5-by-score"
         site_taken.append({"title_ar": (it.get("title_ar") or "")[:60], "score": it.get("score"),
                            "was_routed_to": was})
-    # A story with no matching property is the site's, whatever its field: the map above parks travel and
-    # education because a stretch of the field is worse than a park, but a story with nowhere to go is
-    # not a stretch - it is the site's material. A field with no section keeps no section rather than
-    # being forced into one.
+    # A story with no matching property can be the site's, but the site is not a floor for leftovers:
+    # main, 2026-12-29 01:09 - a rule that routes every unmatched row to the site is a rule that fills
+    # the site with what nobody else wanted. An unmatched row passes the same gates the site asks of any
+    # row - a score at or above the floor, two independent outlets, and a number in its own headline -
+    # and a row that fails is counted with its reasons instead of being routed. The floor is measured:
+    # the ready rows of the 21:59Z feed scored 27.9 to 50.0 with a median of 41.4, so 40 sits at the
+    # median rather than at a round number picked by eye.
+    SITE_MIN_SCORE = float(os.environ.get("FEED_SITE_MIN_SCORE") or 40)
+    site_unmatched_rejected = []
     for it in items:
         if (it.get("route_to") or "").strip().lower() not in NO_PROPERTY:
             continue
+        _t = it.get("title_ar") or ""
+        _why = []
+        if float(it.get("score") or 0) < SITE_MIN_SCORE:
+            _why.append("score %s < %s" % (it.get("score"), SITE_MIN_SCORE))
+        if int(it.get("outlet_count") or 0) < 2:
+            _why.append("outlet_count %s < 2" % it.get("outlet_count"))
+        if not re.search(r"[0-9\u0660-\u0669]", _t):
+            _why.append("no number in the headline")
+        if _why:
+            site_unmatched_rejected.append({"title_ar": _t[:60], "score": it.get("score"),
+                                            "outlet_count": it.get("outlet_count"),
+                                            "why": _why})
+            it["site_unmatched_rejected"] = _why
+            continue
         it["route_to"] = ROUTE_SITE
         it["route_section"] = ROUTE_SITE_FIELDS.get((it.get("field") or "").strip().lower())
-        it["route_source"] = "site:no-property-any-field"
+        it["route_source"] = "site:no-property-gated"
         it["needs_new_site"] = False
         routed_to_site += 1
 
@@ -2062,6 +2081,13 @@ def enrich(payload):
                       # question, it is a routing skew, and it should be visible as a number.
                       "site_top_n": SITE_TOP_N,
                       "site_taken": site_taken,
+                      # What the move cost each property, so the trade is a number and not a claim.
+                      "site_taken_by_property": {k: sum(1 for r in site_taken if r.get("was_routed_to") == k)
+                                                 for k in sorted({r.get("was_routed_to") for r in site_taken
+                                                                  if r.get("was_routed_to")})},
+                      "site_min_score": SITE_MIN_SCORE,
+                      "site_unmatched_rejected": len(site_unmatched_rejected),
+                      "site_unmatched_rejected_sample": site_unmatched_rejected[:5],
                       "by_property": {k: sum(1 for r in shortlist if r.get("property") == k)
                                       for k in sorted({r.get("property") for r in shortlist if r.get("property")})},
                       "bar": ("ready, under %.0f hours old and carrying an Arabic title: not a duplicate "
