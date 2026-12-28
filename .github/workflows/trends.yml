@@ -419,7 +419,10 @@ jobs:
           # 10:37:31Z feed all came from desk feeds.
           FEED_TTL_MIN: "60"
           # CPU seconds. A healthy pass spends 90-150; this is a ceiling, not a target.
-          TREND_PASS_DEADLINE: "900"
+          # 2026-12-28 21:10: temporarily 300 so a pass that hangs gives up in minutes and prints
+          # where it was, instead of burning the wall ceiling with 21 seconds of CPU (see #1558).
+          # Restored to 900 once the hanging request is named.
+          TREND_PASS_DEADLINE: "300"
         run: |
           cd .engine
           python3 arabic_run.py
