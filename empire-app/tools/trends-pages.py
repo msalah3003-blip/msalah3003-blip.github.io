@@ -121,11 +121,11 @@ def page_html(it, brief, index_rows):
     # guess, not a story. Measured on the live section: 43 cards carried no summary and no source.
     # The flag is taken here, before the fallback puts the title in the body, so the rule reads the
     # real content rather than the page it becomes.
-    # 2026-12-28 23:12 (main): ١٩٦ كارت بلا برييف = مش مقال. ميديان متنهم ٢٤٢ حرف مقابل
-    # ٢١٨–٢٧٢ كلمة عند اليوم السابع/الشروق/مصراوي. الحكم على وجود البرييف، مش على الطول
-    # ولا على وجود لينك مصدر: كارت بلا برييف يفضل ٢٠٠ وبره الفهرس، والقارئ يوصله من
-    # الكتالوج. أول ما يجيله برييف بيرجع index في نفس التشغيل.
-    thin_card = not body or not (brief and brief.get("paragraphs"))
+    # 2026-12-28 23:17 (main): القرار (ج). الاقتباس المنسوب محتوى: كارت فيه اقتباس منسوب
+    # ومصدر وجدول زمني هو خبر قصير حقيقي، زي ٧٥–١٥٠ كلمة عند المنافسين. اللي يبقى noindex هو
+    # الكارت اللي مالهوش لا برييف ولا اقتباس منسوب - يعني عنوان وخلاص. القاعدة على الكروت
+    # اللي بتتولد من دلوقتي؛ الـ٢٢٦ القديمة تتصلح لما يجيلها برييف، مش بسويت.
+    thin_card = not (brief and brief.get("paragraphs")) and not (quote or "").strip()
     if not body:
         body.append("<p>%s</p>" % esc(title))
 
