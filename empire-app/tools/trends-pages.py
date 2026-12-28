@@ -20,6 +20,7 @@ import html as html_mod
 import json
 import os
 import re
+import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -246,10 +247,11 @@ def backfill():
     the only facts available are the ones the page itself already states: the headline, the outlet
     count, the publication date. That is enough for the card and it is still the page's own data.
     """
-    if not draw_card:
-        print("trends-pages: no pillow, cannot backfill cards")
-        return 0
     if not os.path.isdir(OUTDIR):
+        return 0
+    if not draw_card:
+        print("trends-pages: no pillow, cannot backfill cards - the map is still written")
+        write_sitemap()
         return 0
     done = skipped = 0
     for name in sorted(os.listdir(OUTDIR)):
@@ -303,6 +305,9 @@ def backfill():
             f.write(html)
         done += 1
     print("trends-pages: backfilled %d cards, %d already had one" % (done, skipped))
+    # main, 28 Dec: the fix that lives only in main() is undone by the next run's first step, so the
+    # map is written here as well - backfill is the step that already walks every page folder.
+    write_sitemap()
     return 0
 
 
@@ -326,6 +331,72 @@ def _noindex_page(path):
         return False
     open(path, "w", encoding="utf-8").write(new)
     return True
+
+
+def _git_date(slug):
+    """The page's own commit date, not the checkout's.
+
+    A shallow clone answers `git log -1 -- <path>` with the HEAD commit for every path, which is the
+    checkout date wearing a different hat - so trends.yml now checks out with full history. When this
+    still knows nothing, the row gets no lastmod at all: a map with no lastmod is cleaner than a map
+    that lies about one (main, 28 Dec 10:00).
+    """
+    path = os.path.join("ala-ras-kol-daqiqa", "trends", slug, "index.html")
+    try:
+        r = subprocess.run(["git", "-C", ROOT, "log", "-1", "--format=%cs", "--", path],
+                           capture_output=True, text=True, timeout=30)
+        v = r.stdout.strip()
+        return v if re.fullmatch(r"\d{4}-\d{2}-\d{2}", v or "") else ""
+    except Exception:
+        return ""
+
+
+def write_sitemap(rows=None):
+    """One writer, and it lists the pages that exist rather than the rows of this run.
+
+    Measured 28 Dec: a map built from the current feed carried 3 of the 167 pages on disk - an
+    announcement of 2% of the site, and it moved every time the feed did. lastmod comes from the feed
+    while the story is still in it, from the page's own commit when it is not, and is left out when
+    neither knows. --backfill calls this too, so the next run cannot put the count back (main, 28 Dec).
+    """
+    if not os.path.isdir(OUTDIR):
+        return 0
+    feed_when = {}
+    if rows is None:
+        try:
+            with open(FEED, encoding="utf-8") as f:
+                feed = json.load(f)
+            rows = feed.get("items") or feed.get("rows") or []
+        except Exception:
+            rows = []
+    for r in rows or []:
+        w = r.get("when") or when(r.get("published_at") or "")
+        if r.get("slug") and w:
+            feed_when[r["slug"]] = w
+    urls = []
+    for slug in sorted(os.listdir(OUTDIR)):
+        d = os.path.join(OUTDIR, slug)
+        idx = os.path.join(d, "index.html")
+        if not os.path.isdir(d) or not os.path.exists(idx):
+            continue
+        # _noindex_page's rule, applied here too: a page taken out of the index leaves the map.
+        try:
+            with open(idx, encoding="utf-8") as _f:
+                if 'content="noindex' in _f.read(4000):
+                    continue
+        except Exception:
+            pass
+        stamp = feed_when.get(slug) or _git_date(slug)
+        urls.append("<url><loc>%s</loc>%s</url>"
+                    % (encode_url(SITE + slug + "/"),
+                       ("<lastmod>%s</lastmod>" % esc(stamp)) if stamp else ""))
+    with open(os.path.join(OUTDIR, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
+                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                '<url><loc>%s</loc></url>%s</urlset>\n' % (encode_url(SITE), "".join(urls)))
+    print("trends-pages: sitemap lists %d pages, %d with lastmod"
+          % (len(urls), sum(1 for u in urls if "<lastmod>" in u)))
+    return len(urls)
 
 
 def main():
@@ -444,18 +515,8 @@ def main():
         with open(os.path.join(OUTDIR, "index.html"), "w", encoding="utf-8") as f:
             f.write(index_html(rows))
         # The pages are worth nothing if nothing points at them: the site's own sitemap is contested
-        # (#871) and 34 of 3093 pages are indexed. This one is small, generated from the same list the
-        # pages are, and carries only addresses that exist right now.
-        def _has_article(r):
-            return os.path.exists(os.path.join(ROOT, "ala-ras-kol-daqiqa",
-                                               "trend-" + slugify(r), "index.html"))
-        urls = "".join("<url><loc>%s</loc><lastmod>%s</lastmod></url>"
-                       % (encode_url(SITE + r["slug"] + "/"), esc(r["when"] or ""))
-                       for r in rows if _has_article(r))
-        with open(os.path.join(OUTDIR, "sitemap.xml"), "w", encoding="utf-8") as f:
-            f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
-                    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-                    '<url><loc>%s</loc></url>%s</urlset>\n' % (encode_url(SITE), urls))
+        # (#871) and 34 of 3093 pages are indexed.
+        write_sitemap(rows)
     print("trends-pages: %d eligible rows, %d pages written, %d already there, "
           "%d single-source queued, cards %s -> %s"
           % (len(rows), made, skipped, queued, "on" if draw_card else "OFF (no pillow)",
