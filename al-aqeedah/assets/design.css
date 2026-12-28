@@ -452,20 +452,3 @@ table.ev th:nth-child(3),table.ev td:nth-child(3){width:46%}
 .vcard .vpage{display:block;padding:0 15px 14px;font-size:13.5px;color:var(--gold-2);text-decoration:none}
 .vcard .vpage:hover{text-decoration:underline}
 .vgroups .vgrid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
-
-/* ---------- عمود المرجع (٢٨/١٢/٢٠٢٦) ---------- */
-/* الجدول بقى فيه عمود «المرجع» مستقل: سورة:آية للآية، والكتاب والرقم والدرجة للحديث.
-   عرض الأعمدة هنا مربوط بعددها، والمرجع بيفضل صغير وهادي عشان نص الدليل يفضل هو البطل. */
-table.ev.ev4{table-layout:fixed}
-table.ev.ev4 th:nth-child(1),table.ev.ev4 td:nth-child(1){width:13%}
-table.ev.ev4 th:nth-child(2),table.ev.ev4 td:nth-child(2){width:30%}
-table.ev.ev4 th:nth-child(3),table.ev.ev4 td:nth-child(3){width:34%}
-table.ev.ev4 th:nth-child(4),table.ev.ev4 td:nth-child(4){width:23%}
-table.ev.ev3r th:nth-child(1),table.ev.ev3r td:nth-child(1){width:18%}
-table.ev.ev3r th:nth-child(2),table.ev.ev3r td:nth-child(2){width:52%}
-table.ev.ev3r th:nth-child(3),table.ev.ev3r td:nth-child(3){width:30%}
-table.ev td.ref{font-family:var(--f-body);font-size:13.4px;line-height:1.8;color:var(--txt-dim)}
-@media (max-width:760px){
-  table.ev td.ref{font-size:12.4px}
-  table.ev.ev4,table.ev.ev3r{min-width:540px}
-}
