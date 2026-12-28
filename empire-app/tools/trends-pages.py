@@ -549,10 +549,28 @@ def main():
             except Exception as e:
                 print("trends-pages: card failed for %s (%s)" % (slug, e))
         made += 1
-    if rows:
+    # 2026-12-28 (main 10:46): the section index is generated from the pages on disk, not
+    # from the rows of this run. A feed row goes stale in twenty minutes and the index
+    # shrank with it - down to one link while 171 card pages existed - and the links a
+    # repair job added were wiped on the next publish. write_sitemap already reads the
+    # disk; this is the same rule for the index.
+    disk_rows = []
+    if os.path.isdir(OUTDIR):
+        for _name in sorted(os.listdir(OUTDIR)):
+            _p = os.path.join(OUTDIR, _name, "index.html")
+            if not os.path.isfile(_p):
+                continue
+            try:
+                _h = open(_p, encoding="utf-8").read(4000)
+            except Exception:
+                continue
+            _t = re.search(r"<title>(.*?)</title>", _h, re.S)
+            _ti = re.sub(r"\s*[|\u00b7]\s*.*$", "", _t.group(1)).strip() if _t else _name
+            disk_rows.append({"slug": _name, "title": _ti, "when": _git_date(_name)})
+    if disk_rows:
         os.makedirs(OUTDIR, exist_ok=True)
         with open(os.path.join(OUTDIR, "index.html"), "w", encoding="utf-8") as f:
-            f.write(index_html(rows))
+            f.write(index_html(disk_rows))
         # The pages are worth nothing if nothing points at them: the site's own sitemap is contested
         # (#871) and 34 of 3093 pages are indexed.
         write_sitemap(rows)
