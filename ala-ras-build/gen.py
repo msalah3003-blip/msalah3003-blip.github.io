@@ -3076,6 +3076,28 @@ def cmd_build(args):
               % (_RDa.ad_slots(), "on" if _RDa.ADS_ON else "off"))
     except Exception as _e:
         print("ads: تعذّر عدّ مساحات الإعلان:", _e)
+    # page_exists بيتقاس وقت نشر الحمولة، فالصفحة اللي بتتكتب في نفس الدورة بتفضل معلّمة
+    # «مش موجودة» لحد الدورة اللي بعدها — والواجهة بتقول صفحة موجودة إنها ناقصة. التصحيح هنا
+    # بعد كتابة الصفحات، من الشجرة نفسها.
+    try:
+        _lp = os.path.join(HERE, "..", "data", "trends", "latest.json")
+        _feed = json.load(open(_lp, encoding="utf-8"))
+        _fixed = 0
+        for _it in _feed.get("items") or []:
+            _s = (_it.get("slug") or "").strip()
+            if not _s:
+                continue
+            _has = (os.path.exists(os.path.join(site_dir, "trends", _s, "index.html"))
+                    or os.path.exists(os.path.join(site_dir, _s, "index.html")))
+            if bool(_it.get("page_exists")) != _has:
+                _it["page_exists"] = _has
+                _fixed += 1
+        if _fixed:
+            with open(_lp, "w", encoding="utf-8") as _fh:
+                json.dump(_feed, _fh, ensure_ascii=False, indent=1)
+            print("page_exists: صحّح %d صف في data/trends/latest.json" % _fixed)
+    except Exception as _e:  # noqa: BLE001
+        print("page_exists: اتخطى (%s)" % _e)
     write("feed.xml", render_feed(published))
     write("sitemap.xml", render_sitemap(published))
     # الطبقات (براند/كارت/سيو/فحص/بصمة) كانت بتشتغل بس لما --outdir ما يتحددش.

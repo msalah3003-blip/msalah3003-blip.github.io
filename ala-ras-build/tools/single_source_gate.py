@@ -37,6 +37,23 @@ def today():
     return dt.datetime.now(CAIRO).date().isoformat()
 
 
+def networks():
+    """نطاق → شبكة. أي نطاق مش في الخريطة شبكته نفسه."""
+    try:
+        d = json.load(open(TIERS, encoding="utf-8"))
+    except Exception:
+        return {}
+    return {str(k).strip().lower(): str(v).strip().lower()
+            for k, v in (d.get("networks") or {}).items()}
+
+
+def net_of(dom, netmap):
+    d = (dom or "").strip().lower()
+    if d.startswith("www."):
+        d = d[4:]
+    return netmap.get(d, d)
+
+
 def tier1():
     try:
         d = json.load(open(TIERS, encoding="utf-8"))
@@ -76,6 +93,11 @@ def main():
     clusters = q.get("clusters") or []
     t1, t1err = tier1()
     used = single_source_today()
+    netmap = networks()
+    for c in clusters:
+        nets = {net_of(d, netmap) for d in (c.get("domains") or [])}
+        c["networks"] = sorted(nets)
+        c["n_networks"] = len(nets)
     if not clusters:
         print("بناء مرفوض: طابور الكلسترز فاضي — مفيش مدخل، ومفيش قرار نشر يتاخد على مدخل فاضي")
         return 1
@@ -83,7 +105,7 @@ def main():
     eligible, rejected = [], []
     for c in clusters:
         why = []
-        if c.get("n_domains") != 1:
+        if c.get("n_networks", c.get("n_domains")) != 1:
             continue                      # متعدد النطاقات مساره التاني، مش البوابة دي
         items = c.get("items") or []
         links = {i.get("link") for i in items if i.get("link")}
@@ -104,7 +126,8 @@ def main():
             eligible.append(c)
 
     print("· %d كلستر · %d بنطاق واحد · الشريحة الأولى %d نطاق · بنطاق واحد اتنشر النهاردة %d"
-          % (len(clusters), sum(1 for c in clusters if c.get("n_domains") == 1), len(t1), used))
+          % (len(clusters),
+             sum(1 for c in clusters if c.get("n_networks", c.get("n_domains")) == 1), len(t1), used))
     print("· البار: ≥%d عنصر مستقل من نفس النطاق على نفس الحدث · نطاق شريحة أولى · سكور ≥%.1f · عنصر واحد باليوم"
           % (MIN_ITEMS, MIN_SCORE))
     for e in eligible:
