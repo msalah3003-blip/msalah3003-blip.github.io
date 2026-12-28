@@ -46,6 +46,12 @@ if ! python3 tools/gate_ad_networks.py . ../ala-ras-kol-daqiqa ../go/sub; then
   echo "ad gate failed — Adsterra term in the tree, nothing pushed"
   exit 1
 fi
+# ٢٩/١٢ (أمر main): البوابات تقيس الدفعة، مش الشجرة. اللي بيتدفع = حاجز، والباقي تقرير.
+# الأداة بتصنّف مخرجات gate_quotes/gate_images/check_seo/gate_sitemap/verify_site على خريطة الدفع.
+if [ -n "$mapf" ] && ! python3 tools/gates_push.py --map "$mapf"; then
+  echo "batch gate failed — حاجز جوه الدفعة، مفيش دفع"
+  exit 1
+fi
 commit=""
 pushed=0
 for f in /tmp/pushchunks/p_* /tmp/pushchunks/maps.txt; do
