@@ -1713,8 +1713,18 @@ def gate_record(rec, queue):
                 bad.append("duplicate_of_published:" + dup)
         if QUOTE_AUDIT.get((slug, code, "quote")) in ("NOT_FOUND", "unverified_fetch"):
             bad.append("quote_not_verbatim")
-        if QUOTE_AUDIT.get((slug, code, "body")) == "BODY_OVERLAP":
+        # 2026-12-29 01:28 (main): «مقارناش» كان بيتحسب «نظيف». مصدر ما اتفتحش = مفيش فحص،
+        # والجزء المقروء مش دليل إن المتن كله نظيف. الاتنين بيعدّوا من البوابة قبل كده،
+        # فسبع مقالات على اللايف بمتن منقول ١٢–٢٥ كلمة والبوابة قالت سليمة.
+        _bstat = QUOTE_AUDIT.get((slug, code, "body"))
+        if _bstat == "BODY_OVERLAP":
             bad.append("body_copied_from_source")
+        elif _bstat == "body_unchecked":
+            bad.append("body_unchecked")
+        elif _bstat == "body_partial":
+            # 2026-12-29 01:30 (main): partial مش دليل نسخ، هو دليل قارئ ضعيف. الـquotecheck
+            # بيعيد الجلب بقارئ أقوى قبل ما يكتب partial — فpartial هنا معناه «فشل مرتين».
+            bad.append("body_partial")
         tr = body.get("translation_of") or {}
         if (body.get("quote") or {}).get("translated") and not tr.get("url"):
             bad.append("translation_not_declared")
@@ -3712,6 +3722,24 @@ def cmd_status(args):
     qp = os.path.join(HERE, "data", "queue.json")
     if os.path.exists(qp):
         q = json.load(open(qp, encoding="utf-8"))
+    # 2026-12-29 01:28 (main): الفحص اللي ما اشتغلش يتكتب في الحالة كـskipped، مش يتساب صامت.
+    body_checked = body_unchecked = body_partial = body_partial_recovered = 0
+    try:
+        for _r in json.load(open(os.path.join(HERE, "data", "quote-audit.json"),
+                                encoding="utf-8")):
+            if (_r.get("kind") or "quote") != "body":
+                continue
+            _s = _r.get("status")
+            if _s == "body_clean":
+                body_checked += 1
+            elif _s == "body_unchecked":
+                body_unchecked += 1
+            elif _s == "body_partial":
+                body_partial += 1
+            if _r.get("recovered"):
+                body_partial_recovered += 1
+    except (OSError, ValueError):
+        pass
     # 2026-12-29: عدّاد المرفوضين من الملف اللي البناء بيكتبه — قياس، مش تقدير.
     rejected_total = rejected_today = 0
     try:
@@ -3797,6 +3825,10 @@ def cmd_status(args):
         "pages_total": len(pages),
         "pages_today": pages_today,
         "rejected_total": rejected_total,
+        "body_checked": body_checked,
+        "body_unchecked": body_unchecked,
+        "body_partial": body_partial,
+        "body_partial_recovered": body_partial_recovered,
         "rejected_today": rejected_today,
         "state": state,
         "state_reason": reason,
