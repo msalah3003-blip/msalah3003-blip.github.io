@@ -1364,7 +1364,7 @@ def data_page(stories, site=None):
               f'فاضية: مفيش نشر عشان نكمّل عدد.</p></div></section>'
             f'<section class="band dplate"><div class="wrap dgrid"><div>'
             + sechead('الأقسام') + f'<div class="sbars">{sbs}</div>'
-              f'<p class="dnote">التوزيع على الأقسام السبعة.</p></div><div>'
+              f'<p class="dnote">التوزيع على الأقسام السبعة، وصفحة تصحيح، وصفحة خدمة. مجموع السطور هنا = عدد الصفحات المخدومة على الموقع.</p></div><div>'
             + sechead('الصور والتنبيهات')
             + f'<div class="sbars">'
               f'<div class="sb"><span class="sb-k">صور مرخّصة</span><span class="sb-t">'
