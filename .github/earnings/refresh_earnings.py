@@ -51,6 +51,10 @@ except Exception:                                    # pragma: no cover
     CAIRO = timezone(timedelta(hours=2))
 
 FEED = "empire-app/data/earnings-415645e604afb7e40e1dbc609bf154bf.json"
+# 28 Dec 2026: the old published path kept a frozen copy (generated_at 14 Dec) on the same
+# domain and a reader took it for the live feed. Every build now writes the same bytes there,
+# so that path can never drift from the real feed again.
+MIRROR = "empire-app/d/earnings.json"
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 YT_URL = "https://youtubeanalytics.googleapis.com/v2/reports"
 ADS_URL = "https://adsense.googleapis.com/v2/accounts/%s/reports:generate"
@@ -349,9 +353,17 @@ def main():
     feed["sources"] = build_sources(accounts, read_now, ads_ready)
     feed["generated_at"] = stamp
     out = os.environ.get("OUT_PATH") or feed_path
+    payload = json.dumps(feed, ensure_ascii=False, indent=1, sort_keys=False) + "\n"
     with open(out, "w", encoding="utf-8") as f:
-        json.dump(feed, f, ensure_ascii=False, indent=1, sort_keys=False)
-        f.write("\n")
+        f.write(payload)
+    # The mirror is written from the same payload, byte for byte. Skipped when OUT_PATH
+    # points somewhere else (tests), so a dry run never touches the repo copy.
+    if out == feed_path:
+        mirror = os.path.join(root, MIRROR)
+        os.makedirs(os.path.dirname(mirror), exist_ok=True)
+        with open(mirror, "w", encoding="utf-8") as f:
+            f.write(payload)
+        print("mirrored the same bytes to %s" % MIRROR)
     print("wrote %s: %d accounts, %d read this run (%s), generated_at %s"
           % (out, len(accounts), len(changed), ", ".join(changed), stamp))
     return 0
