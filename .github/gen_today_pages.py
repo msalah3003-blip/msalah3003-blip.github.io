@@ -393,8 +393,9 @@ def build_weather(now):
                      '<p class="lede">مش قادرين نقرا الطقس دلوقتي. الصفحة مابتخمّنش رقم، '
                      'فبدل ما نعرض قراءة قديمة كأنها حاليّة، سايبينها فاضية.</p>'
                      '<p>آخر محاولة قراءة: {{UPDATED}} بتوقيت القاهرة.</p></div></div>')
-        return write_page('al-taqs-fi-al-qahira', 'الطقس في القاهرة النهاردة — حرارة وريح ورطوبة',
-                          'حرارة القاهرة دلوقتي والجو والريح والرطوبة، بوقت القراءة، من Open-Meteo.',
+        return write_page('al-taqs-fi-al-qahira',
+                          'الطقس في القاهرة النهاردة — تعذّرت القراءة ' + stamp(now),
+                          'الصفحة مابتخمّنش رقم. آخر محاولة قراءة ' + stamp(now) + ' بتوقيت القاهرة.',
                           main_html, now), 0
     hrows = ''.join('<tr><td>%s</td><td>%s°</td></tr>' % (t[11:16], v) for t, v in upcoming)
     main_html = f'''<div class="wrap"><p class="crumbs"><a href="../index.html">الرئيسية</a>
@@ -431,9 +432,9 @@ def build_weather(now):
     link_hub('al-taqs-fi-al-qahira', 'egypt', 'الطقس في القاهرة — قراءة الساعة ' + stamp(read_at),
              human(now) + ' · ' + stamp(now))
     return write_page('al-taqs-fi-al-qahira',
-                      'الطقس في القاهرة النهاردة — الحرارة والريح والرطوبة بوقت القراءة',
-                      'حرارة القاهرة دلوقتي، محسوسة، رطوبة، ريح، وباقي النهاردة، بوقت القراءة '
-                      'ومصدرها Open-Meteo.', main_html, now), 1
+                      'الطقس في القاهرة النهاردة — قراءة الساعة ' + stamp(read_at),
+                      f'دلوقتي في القاهرة {temp}°، محسوسة {feels}°، الرطوبة {hum}%، الريح {wind} كم/ساعة. '
+                      f'قراءة الساعة {stamp(read_at)} بتوقيت القاهرة من Open-Meteo.', main_html, now), 1
 
 
 # ---------------------------------------------------------------- الدولار بكام اليوم
