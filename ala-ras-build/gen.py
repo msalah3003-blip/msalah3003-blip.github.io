@@ -2989,7 +2989,15 @@ def cmd_build(args):
     # Anything still unknown is printed - a value nobody can place must be visible, not absorbed.
     _SEC_KEYS = {'tech', 'money', 'science', 'world', 'egypt', 'culture', 'sport', 'faith', 'build'}
     _SEC_ALIAS = {"economy": "money", "business": "money", "ai": "tech", "technology": "tech",
-                  "space": "science", "health": "science", "religion": "faith"}
+                  "space": "science", "health": "science", "religion": "faith",
+                  # 2026-12-28 21:38 (قرار main): «طقس» مش قسم (صفحة واحدة مش هتعمل hub)،
+                  # والصفحة خبر عن حدث بيضرب ناس في مكان → عالم.
+                  "weather": "world"}
+    # 2026-12-28 21:30: أقسام الموقع بتتكتب بالعربي في السجلات (اقتصاد · مصر · رياضة …)،
+    # والمطابقة كانت إنجليزي بس، فكل صف بقسم عربي كان بيتشال من الخريطة في كل بناء
+    # (سجل 19:24:01: weather×1, اقتصاد×1, رياضة×1, مصر×2). الأسماء دي من SECTIONS نفسها.
+    _SEC_AR = {"عالم": "world", "تقنية": "tech", "اقتصاد": "money", "علوم": "science",
+               "مصر": "egypt", "ثقافة": "culture", "رياضة": "sport", "أديان": "faith"}
     try:
         _sec_map = {rec["slug"]: (rec.get("field") or rec.get("section") or "")
                     for rec in published if rec.get("slug")}
@@ -3008,15 +3016,24 @@ def cmd_build(args):
         for _slug, _sec in list(_sec_map.items()):
             _s = str(_sec or "").strip()
             _k = (_s.lower() if _s.lower() in _SEC_KEYS
-                  else _SEC_ALIAS.get(_s.lower(), ""))
+                  else _SEC_ALIAS.get(_s.lower(), "")
+                  or _SEC_AR.get(_s, ""))
             if not _k:
                 _unknown[_s] = _unknown.get(_s, 0) + 1
-                _sec_map.pop(_slug, None)
-                continue
+                continue                      # الصف بيفضل في _sec_map زي ما هو
             _sec_map[_slug] = _k
         if _unknown:
-            print("page-sections: أقسام مش معروفة اتشالت: %s"
+            print("page-sections: أقسام مش معروفة (اتحفظت زي ما هي): %s"
                   % ", ".join("%s×%d" % (k or "فاضي", v) for k, v in sorted(_unknown.items())))
+            for _slug, _sec in sorted(_sec_map.items()):
+                if str(_sec or "").strip() not in _SEC_AR and str(_sec or "").strip().lower() not in _SEC_KEYS:
+                    print("page-sections: قسم مش معروف للصفحة %s = %r" % (_slug, _sec))
+        _en_dir = os.path.join(site_dir, "en")
+        if os.path.isdir(_en_dir):
+            for _n in sorted(os.listdir(_en_dir)):
+                if (os.path.exists(os.path.join(_en_dir, _n, "index.html"))
+                        and ("en/" + _n) not in _sec_map and _n in _sec_map):
+                    _sec_map["en/" + _n] = _sec_map[_n]
         _p = os.path.join(HERE, "data", "page-sections.json")
         os.makedirs(os.path.dirname(_p), exist_ok=True)
         with open(_p, "w", encoding="utf-8") as _fh:
