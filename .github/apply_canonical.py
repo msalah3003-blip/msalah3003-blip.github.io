@@ -20,6 +20,9 @@ import re
 import sys
 
 CANON = re.compile(r'<link rel="canonical" href="[^"]*"\s*/?>', re.I)
+# 2026-12-29 00:33 (main): a page that says two different things about which URL it is has
+# told the crawler nothing. og:url moves with the canonical, always.
+OGURL = re.compile(r'<meta property="og:url" content="[^"]*"\s*/?>', re.I)
 
 
 def main():
@@ -29,7 +32,7 @@ def main():
     ap.add_argument('--dry-run', action='store_true')
     a = ap.parse_args()
     pairs = json.loads(pathlib.Path(a.map).read_text(encoding='utf-8'))
-    done = same = missing = nocanon = 0
+    done = same = missing = nocanon = ogdone = 0
     for slug, blog in sorted(pairs.items()):
         f = pathlib.Path(a.site) / 'ala-ras-kol-daqiqa' / slug / 'index.html'
         if not f.exists():
@@ -42,6 +45,9 @@ def main():
             print('no canonical tag: %s' % slug)
             continue
         new = CANON.sub('<link rel="canonical" href="%s">' % blog, text, count=1)
+        if OGURL.search(new):
+            new = OGURL.sub('<meta property="og:url" content="%s">' % blog, new, count=1)
+            ogdone += 1
         if new == text:
             same += 1
             continue
@@ -50,6 +56,7 @@ def main():
         done += 1
     print('pairs              : %d' % len(pairs))
     print('canonical set      : %d' % done)
+    print('og:url moved with it: %d' % ogdone)
     print('already correct    : %d' % same)
     print('missing page       : %d' % missing)
     print('no canonical tag   : %d' % nocanon)
