@@ -1682,22 +1682,7 @@ def gate_record(rec, queue):
         if len(srcs) >= 2 and disclosed_same and claims_independent:
             bad.append("claims_independence_but_same_statement")
         if len(srcs) >= 2 and not same_event_ok(body.get("title") or "", srcs):
-            # main 2026-12-29 01:11: حدثين مختلفين = مرفوض دايمًا (`sources_not_same_event`).
-            # نفس الحدث بتفصيل متعارض = `conflicting_detail`، ويعدّي بشرط واحد بس:
-            # التعارض مكتوب في المتن وباسم المصدرين. تعارض مخفي = مرفوض زي الأول.
-            _t = [str(s.get("title") or "") for s in srcs if s.get("title")]
-            _same = False
-            for _i in range(len(_t)):
-                for _j in range(_i + 1, len(_t)):
-                    if dup_signal(entity_sig(_t[_i]), entity_sig(_t[_j])):
-                        _same = True
-                        break
-                if _same:
-                    break
-            if _same and conflict_named_in_body(body, srcs):
-                print("  = conflicting_detail named in body, accepted: %s/%s" % (slug, code))
-            else:
-                bad.append("conflicting_detail" if _same else "sources_not_same_event")
+            bad.append("sources_not_same_event")
         if q:
             def _u(u):
                 return urllib.parse.unquote((u or "").split("?")[0]).rstrip("/")
@@ -2746,25 +2731,6 @@ def merge_trend_editorial(feed_path):
 SKIPPED_TREND = []
 
 
-def conflict_named_in_body(body, srcs):
-    """main 2026-12-29 01:11: تعارض مكتوب بالاسم في المتن = يعدّي؛ تعارض مخفي = رفض.
-
-    سجل مصدرينه على نفس الحدث وبيختلفوا في تفصيل مش عيب — ده أصدق من إجماع ملفّق.
-    بس بشرط واحد: سطر في المتن بيسمّي المصدرين ويقول الاختلاف. تسمية تعارض من غير
-    ما تقوله للقارئ = بتخبّي خلاف.
-    """
-    outlets = {str(s.get("outlet") or "").strip() for s in (srcs or [])}
-    outlets = {o for o in outlets if len(o) >= 3}
-    if len(outlets) < 2:
-        return False
-    words = ("مختلف", "تعارض", "خلاف", "بينما", "في المقابل", "لكن", "على عكس")
-    for p in (body.get("body") or []):
-        p = str(p or "")
-        if len({o for o in outlets if o in p}) >= 2 and any(w in p for w in words):
-            return True
-    return False
-
-
 def _reject(rec, problems, langs, rejected):
     """سجل مرفوض: سجلنا بيفشل بصلابة، وسجل الترند بيتخطى ويتسجل.
 
@@ -2894,10 +2860,7 @@ def cmd_build(args):
             # floor is reported loudly, but unpublishing a live page is worse than
             # fixing it later: the gate blocks NEW pages, it never retracts an old
             # one. Everything else still rejects.
-            # 2026-12-29: `conflicting_detail` هو نفس الرفض بتسمية أدق، فالصفحة الحية
-            # بتفضل حية زي `sources_not_same_event` بالظبط. التسمية ما تغيّرش سلوك النشر.
-            KEEP_LIVE = ("image_unreachable", "below_depth_floor",
-                         "sources_not_same_event", "conflicting_detail")
+            KEEP_LIVE = ("image_unreachable", "below_depth_floor", "sources_not_same_event")
             live_bad = ([x for x in problems if x.startswith(KEEP_LIVE)]
                         + [x for bad in langs.values() for x in bad if x.startswith(KEEP_LIVE)])
             if live_bad and rec.get("slug") in ledger:
@@ -3630,26 +3593,6 @@ def cmd_build(args):
                       ensure_ascii=False, indent=1)
         except Exception as e:  # noqa: BLE001
             print("skipped-trend-records write failed: %s" % e)
-    # 2026-12-29 01:09 (main): الرفض بيتحفظ في ملف. `status` مش بيعيد تشغيل البوابة، فكان
-    # بيطبع rejected=0 والصح ٢ — عدّاد كاذب بيخلي كل تقرير بعده غلط. ملف واحد = مصدر واحد.
-    try:
-        _rp = os.path.join(HERE, "data", "rejected.json")
-        _prev_rej = []
-        if os.path.exists(_rp):
-            try:
-                _prev_rej = json.load(open(_rp, encoding="utf-8")) or []
-            except Exception:
-                _prev_rej = []
-        if not isinstance(_prev_rej, list):
-            _prev_rej = []
-        _seen_rej = {(x.get("slug"), x.get("at")) for x in _prev_rej if isinstance(x, dict)}
-        for _row in rejected:
-            if (_row.get("slug"), _row.get("at")) not in _seen_rej:
-                _prev_rej.append(_row)
-        json.dump(_prev_rej[-500:], open(_rp, "w", encoding="utf-8"),
-                  ensure_ascii=False, indent=1)
-    except Exception as e:  # noqa: BLE001
-        print("rejected.json write failed: %s" % e)
     print(json.dumps({"published": [r["slug"] for r in published], "rejected": rejected,
                       "skipped_trend": [r["slug"] for r in SKIPPED_TREND],
                       "stats": stats}, ensure_ascii=False, indent=1))
@@ -3734,8 +3677,6 @@ def depth_summary(rows, today, live=None):
 
 def cmd_status(args):
     """Record the run, and say out loud when the system has stopped."""
-    global OUTDIR
-    OUTDIR = getattr(args, "outdir", "") or ""
     feed = load_feed(args.feed)
     now = dt.datetime.now(dt.timezone.utc)
     q = {}
@@ -3799,17 +3740,6 @@ def cmd_status(args):
     roundup_pages = [r for r in pages if r.get("kind") == ROUNDUP_KIND]
     depth_rows = depth_ledger(story_pages)
     live_slugs = {r.get("slug") for r in story_pages if r.get("slug")}
-    # 2026-12-29 01:09 (main): عدّاد الرفض من ملف البناء، مش من عدّاد في الذاكرة.
-    _rej_rows = []
-    try:
-        _rejp = os.path.join(HERE, "data", "rejected.json")
-        if os.path.exists(_rejp):
-            _rej_rows = json.load(open(_rejp, encoding="utf-8")) or []
-    except Exception:
-        _rej_rows = []
-    if not isinstance(_rej_rows, list):
-        _rej_rows = []
-    _rej_rows = [r for r in _rej_rows if isinstance(r, dict)]
     status = {
         "updated_at": now.isoformat(timespec="seconds"),
         "depth": depth_summary(depth_rows, today, live=live_slugs),
@@ -3827,13 +3757,6 @@ def cmd_status(args):
         "last_page_at": last_page or None,
         "pages_total": len(pages),
         "pages_today": pages_today,
-        "rejected_total": len(_rej_rows),
-        "rejected_today": len([r for r in _rej_rows
-                               if str(r.get("at") or "")[:10] == today]),
-        "rejected": [{"slug": r.get("slug"),
-                      "problems": r.get("problems") or [],
-                      "langs_ar": (r.get("langs") or {}).get("ar") or [],
-                      "at": r.get("at")} for r in _rej_rows[-50:]],
         "state": state,
         "state_reason": reason,
         "runs": runs,
@@ -3853,18 +3776,6 @@ def cmd_status(args):
             json.dump(status, f, ensure_ascii=False, indent=1)
     except Exception as e:
         print("published status.json not written:", e)
-    # main 2026-12-29 01:12: سطح المراقبة لازم يبقى مخدوم. `status.json` في شجرة المصدر بس
-    # معناها إن أي وكيل يقرا حالة الموقع لازم يفتح الريبو بتوكن — وده اللي خلّى التقارير
-    # تتحوّل لذاكرة. بنكتب نسخة في شجرة الخدمة كمان: /ala-ras-kol-daqiqa/status.json.
-    if OUTDIR:
-        try:
-            _served = os.path.join(HERE, OUTDIR, "status.json")
-            os.makedirs(os.path.dirname(_served), exist_ok=True)
-            with open(_served, "w", encoding="utf-8") as f:
-                json.dump(status, f, ensure_ascii=False, indent=1)
-            print("served status.json written: %s" % _served)
-        except Exception as e:  # noqa: BLE001
-            print("served status.json not written: %s" % e)
     print(json.dumps({k: v for k, v in status.items() if k != "runs"}, ensure_ascii=False, indent=1))
     if state != "ok":
         print("ALARM: %s — %s" % (state, reason))
