@@ -302,7 +302,8 @@ def live_section_counts(site):
     أي صفحة فيها `noindex`، و`blogger` و`jurf-al-sakhar-drone-strike` (صفحة سحب تحقيق) الاتنين
     noindex — فالاتنين كانوا بيختفوا من الجدول، والجدول قال ١٣٨ والإجمالي ١٤١. المشكلة كانت
     **تصنيف ناقص**، مش حساب غلط. كل مجلد فيه `index.html` بيتحسب مرة واحدة: قسمه من الـcrumb،
-    وإلا من خريطة الباني (للنسخ الإنجليزية اللي ملهاش crumb قسم)، وإلا «تصحيح»، وإلا «خدمة» —
+    وإلا من خريطة الباني (للنسخ الإنجليزية اللي ملهاش crumb قسم)، وإلا من `data/daily-services.json`
+    (الصفحات اليومية بتعلن قسمها بالعربي هناك)، وإلا «تصحيح»، وإلا «خدمة» —
     ومفيش صفحة بتختفي ومفيش صفحة بتتحسب مرتين.
     """
     key_site = site or '.'
@@ -325,12 +326,33 @@ def live_section_counts(site):
             continue
         if _secmap:
             break
+    # 2026-12-28 21:16: الصفحات اليومية (الدولار · الطقس · أخبار مصر) بتعلن قسمها بالعربي
+    # في data/daily-services.json. من غير الشاهد ده بتسقط في «خدمة» مع إن قسمها مكتوب على الموقع.
+    # نفس ترتيب البحث بتاع `_secmap`: الملف بيتكتب في `ala-ras-build/data/` مش في مجلد الموقع،
+    # فبنحاول المكانين. من غير كده الشاهد بيسقط ساكت و«خدمة» بيفضل زي ما هو.
+    _ar2key = {name: key for name, key in SECTIONS}
+    _daily = {}
+    for _cand in (os.path.join(key_site, 'data', 'daily-services.json'),
+                  os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                               'data', 'daily-services.json')):
+        try:
+            _pages = json.load(open(_cand, encoding='utf-8')).get('pages') or []
+        except (OSError, ValueError):
+            continue
+        for _p in _pages:
+            _k = _ar2key.get(str(_p.get('section') or '').strip())
+            if _k:
+                _daily[str(_p.get('slug') or '')] = _k
+        if _daily:
+            break
     def _classify(html, slug):
         m2 = re.search(r'class="crumbs">.{0,400}?qism/([a-z-]+)/index\.html', html, re.S)
         if m2 and m2.group(1) in counts:
             return m2.group(1)
         if _secmap.get(slug) in counts:
             return _secmap[slug]
+        if _daily.get(slug) in counts:
+            return _daily[slug]
         if re.search(r'class="crumbs">.{0,400}?تصحيح', html, re.S):
             return 'تصحيح'
         return 'خدمة'
