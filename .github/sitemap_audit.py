@@ -54,6 +54,27 @@ OUT = Path(__file__).with_name('dead_sitemap_paths.txt')
 ALIAS_OUT = Path(__file__).with_name('canonical_elsewhere.txt')
 
 
+# main, 2026-12-28 09:30 and 09:31: these are the aliases he approved one by one, after the audit
+# named them and the pages were measured. A path lands here only by name and only with his word -
+# the audit never drops an alias on its own, because a canonical on another path is sometimes the
+# right answer. /brands/ and /petro/ are here because they are meta-refresh hops, not pages.
+REVIEWED_ALIASES = (
+    '/simple-science/Yrj7p1fONvA.html',
+    '/simple-science/xbJka8lSjv4.html',
+    '/simple-science/why-ocean-salty.html',
+    '/simple-science/tides-twice-a-day.html',
+    '/simple-science/why-two-tides-a-day.html',
+    '/simple-explainers/why-is-the-sea-salty.html',
+    '/simple-explainers/why-thunder-comes-after-lightning.html',
+    '/simple-explainers/reading-unfamiliar-physics-question.html',
+    '/sharh-bebasata/lightning-body.html',
+    '/oneworld-explained/8-disclaimer.html',
+    '/little-hearts-world/Nrva6A6kebU.html',
+    '/lisan/toefl.html',
+    '/brands/',
+    '/petro/',
+)
+
 def fetch(url, cap=READ):
     req = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(req, timeout=20) as r:
@@ -145,7 +166,9 @@ def main():
             else:
                 broken.append('%s -> %s (%s %s)' % (short(u), short(t), verdict, why))
 
-    dead = sorted(set(dead))
+    # only the paths main approved leave the map as aliases; the rest stay and stay visible
+    dead = sorted(set(dead) | {a for a in keep_alias if a in REVIEWED_ALIASES})
+    keep_alias = [a for a in keep_alias if a not in REVIEWED_ALIASES]
     OUT.write_text('# written by .github/sitemap_audit.py - urls that are gone, noindex or a redirect\n'
                    '# %d locs, %d could-not-tell (kept), reasons %s\n' % (len(locs), unknown, reasons)
                    + ''.join(p + '\n' for p in dead), encoding='utf-8')
@@ -158,7 +181,7 @@ def main():
                          '# %d locs, %d aliases\n' % (len(locs), len(keep_alias))
                          + ''.join(p + '\n' for p in keep_alias), encoding='utf-8')
     for a in keep_alias:
-        print('  alias, report only: %s' % a)
+        print('  alias, report only (not approved): %s' % a)
     print('sitemap audit: %d locs, %d dropped %s, %d aliases, %d broken canonical, %d could-not-tell'
           % (len(locs), len(dead), reasons, len(keep_alias), len(broken), unknown))
     for b in broken:
