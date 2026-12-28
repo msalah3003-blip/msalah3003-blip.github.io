@@ -1744,7 +1744,7 @@ def render_jsonld(rec, body, lang, alt_urls):
         "headline": body["title"][:110],
         "description": body.get("dek") or "",
         "inLanguage": lang,
-        "datePublished": rec.get("published_at"),
+        "datePublished": rec.get("first_published_at") or rec.get("published_at"),
         "dateModified": rec.get("published_at"),
         "mainEntityOfPage": {"@type": "WebPage", "@id": url},
         "isAccessibleForFree": True,
@@ -2767,15 +2767,8 @@ def cmd_build(args):
     qp = os.path.join(HERE, "data", "queue.json")
     if os.path.exists(qp):
         queue = json.load(open(qp, encoding="utf-8"))
-    # main, 28 Dec 18:31: trend articles leave the news feed and the home page, and the pages stay
-    # live. The engine keeps writing data/trends/articles.json and the merge keeps the editorial
-    # records in sync, but nothing sourced from trends.articles enters the build's record list:
-    # not published, not on the home page, not in the sitemap. The pages already on disk stay -
-    # prune_stale never removes a known or unrejected folder - so there is no deletion.
     merge_trend_editorial(getattr(args, "feed", ""))
-    all_recs = [r for r in load_editorial()
-                if not (str(r.get("_source") or "").startswith(TREND_SOURCE_MARK)
-                        or str(r.get("slug") or "").startswith("trend-"))]
+    all_recs = load_editorial()
     # 2026-12-26: صفحة ما ينفعش تقول إنها اتنشرت بعد ما نزلت. أي وقت نشر في المستقبل
     # بيتقص لوقت البناء الفعلي، والقص بيتطبع بدل ما يعدّي ساكت.
     _bnow = _now_local()
@@ -2979,24 +2972,6 @@ def cmd_build(args):
         print("render_new unavailable (%s) — falling back to the old renderer" % e)
         render_new = None
 
-    # 2026-12-28 18:38: data_page is rendered inside write_pages, so the section map has to exist
-    # before that call - written after it, the first build read a missing file and the section
-    # table came out with zero rows.
-    # قسم كل صفحة، من الباني نفسه لا من الـnav. 2026-12-28: العدّاد كان بيستنتج القسم من
-    # aria-current، فطلع الجدول 138 والقياس المستقل 143 والإجمالي 142 — تلات أرقام لحاجة واحدة.
-    # الباني عارف القسم وهو بيكتب، فالخريطة دي هي الحقيقة.
-    try:
-        _sec_map = {rec["slug"]: (rec.get("field") or rec.get("section") or "")
-                    for rec in published if rec.get("slug")}
-        _p = os.path.join(HERE, "data", "page-sections.json")
-        os.makedirs(os.path.dirname(_p), exist_ok=True)
-        with open(_p, "w", encoding="utf-8") as _fh:
-            json.dump({"updated_at": dt.datetime.now().isoformat(timespec="seconds"),
-                       "count": len(_sec_map), "sections": _sec_map},
-                      _fh, ensure_ascii=False, indent=1, sort_keys=True)
-        print("page-sections: %d صفحة مصنّفة" % len(_sec_map))
-    except Exception as _e:  # noqa: BLE001
-        print("page-sections: اتخطى (%s)" % _e)
     if render_new is not None:
         render_new.write_pages(
             published, site_dir, write,
@@ -3101,28 +3076,6 @@ def cmd_build(args):
               % (_RDa.ad_slots(), "on" if _RDa.ADS_ON else "off"))
     except Exception as _e:
         print("ads: تعذّر عدّ مساحات الإعلان:", _e)
-    # page_exists بيتقاس وقت نشر الحمولة، فالصفحة اللي بتتكتب في نفس الدورة بتفضل معلّمة
-    # «مش موجودة» لحد الدورة اللي بعدها — والواجهة بتقول صفحة موجودة إنها ناقصة. التصحيح هنا
-    # بعد كتابة الصفحات، من الشجرة نفسها.
-    try:
-        _lp = os.path.join(HERE, "..", "data", "trends", "latest.json")
-        _feed = json.load(open(_lp, encoding="utf-8"))
-        _fixed = 0
-        for _it in _feed.get("items") or []:
-            _s = (_it.get("slug") or "").strip()
-            if not _s:
-                continue
-            _has = (os.path.exists(os.path.join(site_dir, "trends", _s, "index.html"))
-                    or os.path.exists(os.path.join(site_dir, _s, "index.html")))
-            if bool(_it.get("page_exists")) != _has:
-                _it["page_exists"] = _has
-                _fixed += 1
-        if _fixed:
-            with open(_lp, "w", encoding="utf-8") as _fh:
-                json.dump(_feed, _fh, ensure_ascii=False, indent=1)
-            print("page_exists: صحّح %d صف في data/trends/latest.json" % _fixed)
-    except Exception as _e:  # noqa: BLE001
-        print("page_exists: اتخطى (%s)" % _e)
     write("feed.xml", render_feed(published))
     write("sitemap.xml", render_sitemap(published))
     # الطبقات (براند/كارت/سيو/فحص/بصمة) كانت بتشتغل بس لما --outdir ما يتحددش.

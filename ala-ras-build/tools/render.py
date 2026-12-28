@@ -226,8 +226,8 @@ def article_ld(a, prefix, has_img=True):
         "headline": a['title'],
         "description": a['dek'],
         "inLanguage": "ar",
-        "datePublished": a['published'],
-        "dateModified": a.get('modified') or a['published'],
+        "datePublished": a.get('first_published') or a['published'],
+        "dateModified": a['published'],
         "articleSection": a['section'],
         "isBasedOn": [s['url'] for s in a.get('sources') or []],
     }

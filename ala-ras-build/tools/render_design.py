@@ -290,37 +290,37 @@ _LIVE_SEC = {}
 
 
 def live_section_counts(site):
-    """عدد الصفحات المخدومة في كل قسم، من خريطة الباني.
+    """عدد الصفحات المخدومة في كل قسم، من الشجرة نفسها.
 
-    2026-12-28: الاستنتاج من تعليم القسم في الـnav طلّع تلات أرقام لحاجة واحدة (138 في الجدول، 143 في
-    قياس مستقل، 142 الإجمالي). الباني عارف قسم كل سجل وهو بيكتب، فـdata/page-sections.json
-    هو الحقيقة، والدالة دي بتقرا منه. trend- مستثنى صريحًا، وnoindex مستثنى عشان يطابق live_pages.
+    العدّاد القديم كان بيعدّ السجلات، فقسم أديان طلع ٣ ومفيش فيه ولا صفحة مخدومة،
+    وتقنية طلعت ٢١ وفيها ٢٧. القسم هو اللي الصفحة نفسها بتعلنه في الـnav بـaria-current.
     """
     key_site = site or '.'
     if key_site in _LIVE_SEC:
         return _LIVE_SEC[key_site]
     counts = {k: 0 for _, k in SECTIONS}
-    key_by_name = {n: k for n, k in SECTIONS}
     try:
-        d = json.load(open(os.path.join(os.path.dirname(HERE), 'data', 'page-sections.json'),
-                           encoding='utf-8'))
-    except (OSError, ValueError):
-        d = {}
-    for slug, sec in (d.get('sections') or {}).items():
-        # the record stores the section key ("tech"), the nav maps name -> key; accept either
-        k = sec if sec in counts else key_by_name.get(sec)
-        if not k or not slug or slug.startswith('trend-'):
-            continue
-        idx = os.path.join(key_site, slug, 'index.html')
-        if not os.path.exists(idx):
-            continue
-        try:
-            head = open(idx, encoding='utf-8', errors='ignore').read(4000)
-        except OSError:
-            head = ''
-        if 'noindex' in head:
-            continue
-        counts[k] += 1
+        for name in os.listdir(key_site):
+            full = os.path.join(key_site, name)
+            if (not os.path.isdir(full) or name.startswith(('.', '_'))
+                    or name.startswith('trend-')):
+                continue
+            idx = os.path.join(full, 'index.html')
+            if not os.path.exists(idx):
+                continue
+            try:
+                html = open(idx, encoding='utf-8', errors='ignore').read()
+            except OSError:
+                continue
+            if 'noindex' in html[:4000]:
+                continue
+            m2 = re.search(r'class="crumbs">.{0,400}?qism/([a-z-]+)/index\.html', html, re.S)
+            if not m2:
+                m2 = re.search(r'class="kick">([^<]+)<', html) and None
+            if m2 and m2.group(1) in counts:
+                counts[m2.group(1)] += 1
+    except OSError:
+        pass
     _LIVE_SEC[key_site] = counts
     return counts
 
@@ -455,10 +455,10 @@ def log_block(stories, prefix):
             + f'<div class="loggrid">{"".join(html)}</div></div></section>')
 
 
-def plate(stories, prefix, site=None):
+def plate(stories, prefix):
     """لوحة الرقم: رقم محسوب من الصفحات نفسها، مش رقم تصميم. الرابط لصفحة الأرقام."""
     srcs = sum(n_src(a) for a in stories)
-    n = live_pages(site) or len(stories)
+    n = len(stories)
     return (f'<section class="plate" data-reveal="plate"><div class="wrap"><div class="plate-in">'
             f'<div class="plab">{MARK}<span>رقم العدد</span></div>'
             f'<div><div class="pnum">{srcs}<small>مصدر</small></div>'
@@ -710,7 +710,7 @@ def home_page(site, stories):
         body.append('<section class="band tight"><div class="wrap">' + _ad + '</div></section>')
     body.append(log_block(stories[:15], prefix))
     body.append(tape(stories, prefix))
-    body.append(plate(stories, prefix, site))
+    body.append(plate(stories, prefix))
     if with_angle:
         body.append(angle_strip(with_angle, prefix))
     body.append('<section class="band"><div class="wrap">'
@@ -757,6 +757,41 @@ def listen_block(a, prefix='../'):
             f'<audio preload="metadata" src="{attr(prefix + src)}"></audio>'
             '</div></div>')
 
+def ar_clock12(hhmm):
+    """«18:10» → «٦:١٠ م» — عرض بس؛ التخزين في السجل 24 ساعة."""
+    try:
+        h, m = [int(x) for x in str(hhmm).split(':')[:2]]
+    except Exception:
+        return str(hhmm)
+    return '%d:%02d %s' % (h % 12 or 12, m, 'ص' if h < 12 else 'م')
+
+
+def updates_block(ups):
+    """بلوك «تحديثات» فوق المتن (main، ٢٨/١٢ ١٨:١٢).
+
+    الأحدث فوق، كل تحديث: وقته بتوقيت القاهرة + سطر وصف + مصدره. البلوك ما بياخدش
+    أكتر من ٤ سطور قبل «اقرأ التفاصيل»؛ الأقدم بيتلم في <details> تحته.
+    """
+    def _short(t, n=2):
+        """أول جملتين بس — البلوك ملخص، مش نسخة تانية من المتن."""
+        parts = [x for x in re.split(r'(?<=[.!؟])\s+', (t or '').strip()) if x]
+        return ' '.join(parts[:n])
+
+    def li(u):
+        src = u.get('source') or ''
+        txt = _short(u.get('text') or '')
+        return ('<li><time>%s</time><b>%s</b>%s%s</li>' % (
+            esc(ar_clock12(u.get('at') or '')), esc(u.get('line') or ''),
+            (' ' + esc(txt)) if txt else '',
+            (' <span class="usrc">%s</span>' % esc(src)) if src else ''))
+
+    shown = ''.join(li(u) for u in ups[:4])
+    rest = ''.join(li(u) for u in ups[4:])
+    extra = ('<details class="umore"><summary>تحديثات أقدم</summary><ul>%s</ul></details>' % rest) if rest else ''
+    return ('<section class="updates"><h2>تحديثات</h2><ul>%s</ul>%s'
+            '<a class="umorelink" href="#story">اقرأ التفاصيل</a></section>' % (shown, extra))
+
+
 def article_page(site, a, stories):
     global SENSITIVE_PAGE
     SENSITIVE_PAGE = False
@@ -801,10 +836,14 @@ def article_page(site, a, stories):
             '<strong>تحديث لصفحة سابقة، مش خبر مستقل.</strong> '
             'الصفحة دي بتضيف رقماً جديداً على تغطيتنا السابقة: <a href="../%s/">«%s»</a> — '
             'الرقم الجديد: <strong>%s</strong>.</p>' % (attr(_up['slug']), _old_title, _num))
+    _ups = a.get('updates') or []
+    if _ups:
+        prose.append(updates_block(_ups))
     paras = a.get('paras') or []
     for i, p in enumerate(paras):
         cls = ' class="lede"' if i == 0 else ''
-        prose.append(f'<p{cls}>{esc(p)}</p>')
+        _id = ' id="story"' if i == 0 else ''
+        prose.append(f'<p{_id}{cls}>{esc(p)}</p>')
         if i == 1 and not a.get('sensitive'):
             prose.append(adsense_unit())
         if i == 1:

@@ -49,6 +49,8 @@ def to_story(rec):
         "title": ar.get("title", ""),
         "dek": ar.get("dek", ""),
         "published": rec.get("published_at"),
+        "first_published": rec.get("first_published_at") or rec.get("published_at"),
+        "updates": _as_list(ar.get("updates")),
         "meta": [],
         "hero": False,
         "caption": img.get("credit", ""),
