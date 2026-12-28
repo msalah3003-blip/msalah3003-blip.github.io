@@ -53,27 +53,14 @@ on:
       - "ala-ras-kol-daqiqa"
     types: [completed]
 
-concurrency:
-  # 2026-12-26 (main): ١٦٣ workflow · ١٠٣ منهم من غير concurrency، و٥٢ تشغيل في الطابور
-  # على كل push. النشر أكبر مصدر: كل push + كل workflow_run بيفتحوا run جديد.
-  # 26 Dec 01:31 — القياس: `cancel-in-progress: true` بيجوّع الديبلوي. ٤ تشغيلات
-  # اتلغت في دقيقتين (23:28–23:30) لأن وكيل تاني بيدفع كل ~٣٠ ثانية، فمفيش نسخة
-  # بتوصل والموقع بيفضل على artifact قديم. بقى `false`: طابور، كل ديبلوي بيكمل،
-  # وآخر واحد بيخدم آخر نسخة.
-  # 2026-12-27 (main 16:19): kept from the cadence experiment because the overlap is real - the
-  # competitor agent measured the median gap between one deploy ending and the next starting at
-  # minus one second. One group for the whole workflow, a new run cancels the one in flight, so
-  # the site is only ever written by one process. The triggers are back to what they were: the
-  # indexing agent measured 28 consecutive sitemap fetches during three real deploys and got 200,
-  # valid XML, identical bytes, zero failures. Deploys do not break the fetch; a sitemap that
-  # changes 600 times a day makes Google defer processing it, and that is a sitemap problem.
-  group: pages
-  # 2026-12-28 19:08: the comment above records the measurement that made this `false`, and the
-  # value here was `true` again - so the deploys starved exactly as described. Measured before this
-  # change: pages.yml runs at 17:05 (1b293e36) and 17:07 cancelled, 17:08 pending, while the live
-  # site still served the build of 8ca34a46 - the noindex meta and the rebuilt map were in the repo
-  # and not on the site. A queue serves the last commit; cancelling serves an old one.
-  cancel-in-progress: false
+# 2026-12-28 20:22 (agent-01MAYKG8643C94FSDXBBDX2ZYV، أمر main 20:21):
+# الـconcurrency انتقل من مستوى الـworkflow لـjob النشر. السبب مقيس:
+# القيمة هنا كانت `false` من 17:08Z (كوميت 1ddb3d80) ومع كده اتلغى ٥٠ تشغيل في ٨٠ دقيقة
+# (17:00–18:21Z: ٥٠ cancelled · ٢٢ success · آخر نجاح 14755 في 17:48:50Z). السبب إن GitHub
+# بيحتفظ بـ**تشغيل pending واحد لكل group**: كل trigger جديد بيلغي الـpending، والبناء ٣–٦
+# دقايق والكوميت كل ٢٠–٦٠ ثانية، فالتشغيل بيفضل يستبدل قبل ما يبدأ. `cancel-in-progress: false`
+# مابيحلش ده — الحل إن البناء يخرج من الـgroup خالص، والنشر بس يتسلسل (الأحدث يكسب).
+# القاعدة اللي فضلت صح: البناء هو الشغل الحقيقي، وميصحش يتلغى.
 
 permissions:
   contents: read
@@ -496,6 +483,10 @@ jobs:
     needs: build
     if: needs.build.outputs.carries != 'false'
     runs-on: ubuntu-latest
+    # 2026-12-28: النشر واحد في المرة، والأحدث يكسب. البناء فوق مش في أي group.
+    concurrency:
+      group: pages-deploy
+      cancel-in-progress: true
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
