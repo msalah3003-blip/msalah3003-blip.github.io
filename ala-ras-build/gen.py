@@ -3734,6 +3734,8 @@ def depth_summary(rows, today, live=None):
 
 def cmd_status(args):
     """Record the run, and say out loud when the system has stopped."""
+    global OUTDIR
+    OUTDIR = getattr(args, "outdir", "") or ""
     feed = load_feed(args.feed)
     now = dt.datetime.now(dt.timezone.utc)
     q = {}
@@ -3851,6 +3853,18 @@ def cmd_status(args):
             json.dump(status, f, ensure_ascii=False, indent=1)
     except Exception as e:
         print("published status.json not written:", e)
+    # main 2026-12-29 01:12: سطح المراقبة لازم يبقى مخدوم. `status.json` في شجرة المصدر بس
+    # معناها إن أي وكيل يقرا حالة الموقع لازم يفتح الريبو بتوكن — وده اللي خلّى التقارير
+    # تتحوّل لذاكرة. بنكتب نسخة في شجرة الخدمة كمان: /ala-ras-kol-daqiqa/status.json.
+    if OUTDIR:
+        try:
+            _served = os.path.join(HERE, OUTDIR, "status.json")
+            os.makedirs(os.path.dirname(_served), exist_ok=True)
+            with open(_served, "w", encoding="utf-8") as f:
+                json.dump(status, f, ensure_ascii=False, indent=1)
+            print("served status.json written: %s" % _served)
+        except Exception as e:  # noqa: BLE001
+            print("served status.json not written: %s" % e)
     print(json.dumps({k: v for k, v in status.items() if k != "runs"}, ensure_ascii=False, indent=1))
     if state != "ok":
         print("ALARM: %s — %s" % (state, reason))
