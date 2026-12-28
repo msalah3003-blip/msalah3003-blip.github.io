@@ -157,6 +157,10 @@ def main():
             slug = re.sub(r"[^\w\u0600-\u06FF]+", "-", it.get("title_ar") or "").strip("-")[:70]
         if not slug:
             continue
+        # a card is a picture of a page, not a page: never create the directory without one
+        if not os.path.exists(os.path.join(outdir, slug, "index.html")):
+            print("trends-card: no page for %s - no card" % slug[:40])
+            continue
         draw_card(it, os.path.join(outdir, slug, "card.png"))
         made += 1
     print("trends-card: %d cards" % made)
