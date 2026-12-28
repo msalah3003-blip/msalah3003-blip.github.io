@@ -89,15 +89,45 @@ def script_for(rows):
     return lines
 
 
+def _short_title(t, cap=34):
+    """قطع العنوان على آخر مسافة — القطع في نص الكلمة طلع «حسينة أُ» على المخدوم."""
+    t = (t or "").strip()
+    if len(t) <= cap:
+        return t
+    cut = t.rfind(" ", 0, cap)
+    t = t[:cut if cut > 12 else cap].rstrip("،: -")
+    # ما نسيبهاش معلّقة على حرف جر: «... أعلنها ترامب من» مش عنوان
+    for tail in (" من", " في", " على", " إلى", " عن", " مع", " بعد", " قبل", " بين", " عند", " ضد"):
+        if t.endswith(tail):
+            t = t[:-len(tail)].rstrip("،: -")
+    return t
+
+
+def title_for(rows):
+    return "ملخص اليوم: " + "، ".join(
+        _short_title(((r[2].get("langs") or {}).get("ar") or {}).get("title", "")) for r in rows[:3])
+
+
 def duration_of(path):
+    """المدة: ffprobe لو موجود، وإلا من حجم الملف (إحنا بنرمّزه 96k CBR)، وإلا تقدير من الحروف.
+    الترتيب مهم: التقدير من الحروف طلع 3:11 لملف مدته 4:12 على المخدوم، لأن gTTS بينطق أبطأ
+    من 8.3 حرف/ثانية في نص فيه أرقام وأسماء."""
     ff = shutil.which("ffprobe")
     if ff:
         try:
             r = subprocess.run([ff, "-v", "error", "-show_entries", "format=duration",
                                 "-of", "csv=p=0", path], capture_output=True, text=True, timeout=30)
-            return int(float(r.stdout.strip()))
+            secs = int(float(r.stdout.strip()))
+            if secs > 0:
+                return secs
         except (ValueError, subprocess.SubprocessError):
             pass
+    try:
+        secs = int(os.path.getsize(path) * 8 / 96000)   # 96 kbps CBR
+        if secs > 0:
+            return secs
+    except OSError:
+        pass
     return 0
 
 
@@ -119,12 +149,38 @@ def main():
     if not rows:
         print("bulletin: مفيش أخبار النهاردة — مفيش نشرة")
         return 0
-    if os.path.exists(out) and not a.force:
-        print("bulletin: نشرة النهاردة موجودة بالفعل (%d بايت) — سيبتها" % os.path.getsize(out))
-        return 0
-
     lines = script_for(rows)
     text = "\n".join(lines)
+
+    if os.path.exists(out) and not a.force:
+        # النشرة موجودة: بنصلّح بياناتها بس (المدة والعنوان) من غير إعادة توليد.
+        # ٢٨/١٢: السطر اتكتب بمدة مقدّرة 3:11 والملف 4:12، والعنوان اتقطع في نص كلمة.
+        secs = duration_of(out)
+        title = title_for(rows)
+        try:
+            prev = json.load(open(BULLETINS, encoding="utf-8"))
+            if not isinstance(prev, list):
+                prev = []
+        except (OSError, ValueError):
+            prev = []
+        cur = next((e for e in prev if isinstance(e, dict) and e.get("date") == day), None)
+        fresh = bool(cur) and cur.get("seconds") and secs and abs(cur["seconds"] - secs) <= max(3, secs * 0.05) \
+            and (cur.get("title") or "") == title
+        if fresh:
+            print("bulletin: نشرة النهاردة موجودة وبياناتها صح (%d بايت · %d ثانية) — سيبتها"
+                  % (os.path.getsize(out), secs))
+            return 0
+        mm, ss = divmod(secs or 0, 60)
+        entry = {"date": day, "file": "audio/ala-ras-bulletin-%s.mp3" % day,
+                 "duration": "%d:%02d" % (mm, ss), "title": title,
+                 "seconds": secs, "transcript": lines}
+        json.dump([entry] + [e for e in prev if not (isinstance(e, dict) and e.get("date") == day)],
+                  open(BULLETINS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        _log({"slug": "bulletin-" + day, "status": "meta_fixed", "seconds": secs,
+              "was": (cur or {}).get("seconds")})
+        print("bulletin: صلّحت بيانات النشرة الموجودة — %d:%02d بدل %s (من غير إعادة توليد)"
+              % (mm, ss, (cur or {}).get("duration")))
+        return 0
     if a.dry_run:
         print("bulletin: %d خبر · %d حرف" % (len(rows), len(text)))
         for ln in lines:
@@ -147,8 +203,7 @@ def main():
             if not secs:
                 secs = int(len(text) / 8.3)
             mm, ss = divmod(secs, 60)
-            title = "ملخص اليوم: " + "، ".join(
-                ((r[2].get("langs") or {}).get("ar") or {}).get("title", "")[:40] for r in rows[:4])
+            title = title_for(rows)
             entry = {"date": day, "file": "audio/ala-ras-bulletin-%s.mp3" % day,
                      "duration": "%d:%02d" % (mm, ss), "title": title,
                      "seconds": secs, "transcript": lines}
