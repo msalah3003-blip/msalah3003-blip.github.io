@@ -33,6 +33,10 @@ permissions:
 jobs:
   gate-build-publish:
     runs-on: ubuntu-latest
+    # main, 2026-12-28 11:17: مع concurrency وcancel-in-progress:false التشغيل التاني بيستنى، فتشغيل
+    # معلّق كان بيقفل الطابور. التشغيل الواحد بياخد ~٣ دقايق (آخر أربعة نجاحات: 3m · 3m · 3m · 1m)،
+    # فالحد ٢٠ دقيقة سقف واسع ليه، وبيقفل الطابور بدل ما يعلّق.
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -81,21 +85,24 @@ jobs:
       # بيكتب audio/<slug>.mp3 وحقل audio في السجل، والباني (render_new.py) بيركّب المشغّل من
       # الحقل ده. عشان كده بيشتغل **قبل** البناء مش بعده: لو اشتغل بعده، الكوميت هيبقى شايل سجل
       # بيقول عنده صوت وصفحة مش عارضة المشغّل لحد الدورة الجاية.
-      # الأداة نفسها fail-soft (كل فشل بيخرج 0 ويكتب سطر لوج)، و`|| true` هنا عشان أي عطل في
-      # التبعية ما يوقفش النشر أبدًا.
+      # الأداة fail-soft (كل فشل بيخرج 0 ويكتب سطر لوج)، و`|| true` هنا عشان أي عطل في التبعية ما
+      # يوقفش النشر أبدًا.
+      # main, 2026-12-28 11:50: بقى `--queue 3` بدل حلقة السلاجات. الحلقة كانت بتقرا
+      # `git diff HEAD~1 HEAD`، والـconcurrency بتلغي الرن المعلّق لما يجي دفع تاني — فالمقال اللي
+      # في الكوميت الملغي كان صوته بيضيع للأبد. --queue بياخد أقدم ٣ سجلات من غير صوت، فالجديد
+      # بياخد صوته في نفس الدورة والملغي مش بيضيّع حاجة، والباكفيل بيمشي لوحده.
+      # gtts هو الأساسي في الأداة (ENGINE_ORDER)، فبيتثبت هنا مع edge كاحتياطي.
       - name: Article audio for this cycle (fail-soft, never blocks the publish)
         run: |
-          python3 -m pip install --quiet --disable-pip-version-check edge-tts || true
-          slugs=$(git diff --name-only HEAD~1 HEAD -- ala-ras-build/editorial 2>/dev/null | sed -n 's#ala-ras-build/editorial/\(.*\)\.json#\1#p' | grep -v '^_' || true)
-          if [ -z "$slugs" ]; then
-            echo "audio: no editorial record in the last commit — nothing to voice this run"
-            exit 0
-          fi
-          echo "audio: slugs from the last commit = $slugs"
-          for slug in $slugs; do
-            python3 ala-ras-build/tools/tts_article.py --slug "$slug" || true
-          done
-          exit 0
+          python3 -m pip install --quiet --disable-pip-version-check gtts edge-tts || true
+          python3 ala-ras-build/tools/tts_article.py --queue 3 || true
+
+      # main, 2026-12-28 11:50: ملفات `*.part*` صفر بايت من محاولات توليد مقطوعة بتتراكم في
+      # audio/، وأي وكيل بيمسحها بيرجعها gate الملكية لأن `audio/` مش في صف حد. فالتنضيف بيمشي من
+      # الرن نفسه قبل الكوميت، وما بيحتاجش صلاحية جديدة لأي وكيل.
+      - name: Clean zero-byte audio leftovers
+        run: |
+          find ala-ras-kol-daqiqa/audio -name '*.part*' -size 0 -delete 2>/dev/null || true
 
       - name: Build from the editorial set the cycle wrote
         # «all» كان بيشغّل sources الأول، فالمصنّف بيعيد بناء قايمة المرشحين من الفيد ويبني منها،
@@ -218,30 +225,49 @@ jobs:
           set -e
           git config user.name "ala-ras-kol-daqiqa"
           git config user.email "actions@users.noreply.github.com"
-          git add ala-ras-kol-daqiqa ala-ras-build
-          if git diff --cached --quiet; then
-            echo "nothing to commit"
-          else
-            git commit -m "ala-ras-kol-daqiqa: publish $(date -u +%FT%TZ)"
-            # 2026-12-27 21:34: أول rebase بيتعارض بيسيب الريبو في نص rebase، فالمحاولتين اللي
-            # بعده بيفشلوا بـ"already a rebase-merge directory"، والحلقة تخلص والخطوة ترجع صفر —
-            # الـrun يبقى أخضر والصفحة ما اتدفعتش. حصل فعلًا في run 52145527390. التنظيف بين
-            # المحاولات، وفشل حقيقي لو التلاتة فشلت، هو اللي يمنع «نجاح» من غير نشر.
-            pushed=0
+
+          # محاولة الدفع: ٣ مرات، وكل مرة على رأس الريموت.
+          try_push() {
             for i in 1 2 3; do
+              git fetch origin main || return 1
               git rebase --abort 2>/dev/null || true
-              if git fetch origin main && git rebase origin/main && git push origin HEAD:main; then
-                pushed=1
-                break
-              fi
+              if git rebase origin/main && git push origin HEAD:main; then return 0; fi
               git rebase --abort 2>/dev/null || true
               sleep 5
             done
-            if [ "$pushed" != "1" ]; then
-              echo "::error title=ala-ras-kol-daqiqa::الكوميت ما اتدفعش بعد ٣ محاولات — الصفحات مش هتظهر للناس"
-              exit 1
-            fi
+            return 1
+          }
+
+          git add ala-ras-kol-daqiqa ala-ras-build
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
           fi
+          git commit -m "ala-ras-kol-daqiqa: publish $(date -u +%FT%TZ)"
+          if try_push; then echo pushed; exit 0; fi
+
+          # main, 2026-12-28 11:18: تعارض الـrebase مش رفض عابر — إعادة المحاولة بنفس الشجرة
+          # مستحيل تنجح. في وكيل تاني بيكتب نفس الـproperty (صفحات تريند بتنزل في جذر
+          # ala-ras-kol-daqiqa/)، فالحل اللي أثبت نفسه في trends.yml: إعادة بناء على رأس الريموت.
+          # حقول الأوديو بتتحفظ في باتش وبتترجع بعد الـreset، عشان الصفحة ما تطلعش من غير مشغّل
+          # وهي معاها mp3.
+          echo "::warning::rebase/push فشل ٣ مرات — إعادة بناء على رأس الريموت"
+          git diff -- ala-ras-build/editorial > /tmp/editorial.audio.patch || true
+          git reset --hard origin/main
+          if [ -s /tmp/editorial.audio.patch ]; then
+            git apply /tmp/editorial.audio.patch || echo "::warning::حقول الأوديو ما رجعتش — الصفحات هتتبني من غيرها"
+          fi
+          python3 ala-ras-build/gen.py build --feed data/trends/latest.json --outdir ../ala-ras-kol-daqiqa
+          python3 ala-ras-build/gen.py status --feed data/trends/latest.json --outdir ala-ras-kol-daqiqa > /tmp/status.rebuild.out 2>&1 || true
+          git add ala-ras-kol-daqiqa ala-ras-build
+          if git diff --cached --quiet; then
+            echo "رأس الريموت شايل الدورة دي بالفعل — مفيش حاجة تتدفع"
+            exit 0
+          fi
+          git commit -m "ala-ras-kol-daqiqa: publish $(date -u +%FT%TZ) (rebuilt against head)"
+          if try_push; then echo "pushed (rebuilt against head)"; exit 0; fi
+          echo "::error title=ala-ras-kol-daqiqa::الكوميت ما اتدفعش بعد ٣ محاولات + إعادة بناء — الصفحات مش هتظهر للناس"
+          exit 1
 
       - name: Verify the served pages return 200 (proof, not a green run)
         run: |

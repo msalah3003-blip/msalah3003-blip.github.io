@@ -6,16 +6,37 @@ main، ٢٨/١٢ ١٠:٣٥: خط TTS في البايبلاين، صوت عربي
 لما الملف يكون موجود (render_new.py). القاعدة الحاكمة: **الصوت ما يوقفش النشر**.
 كل فشل هنا بيخرج بكود 0 وبيكتب سطر في اللوج — الدورة بتكمّل من غيره.
 
-    python3 tools/tts_article.py --slug <slug> [--voice ar-EG-ShakirNeural] [--force]
+main، ٢٨/١٢ ١١:٤٠: وضع --queue بدل الاعتماد على السلاجات اللي جاية من git diff.
+السبب: رن اتلغى (والـworkflow بيلغي رناته بنفسه لو دفعنا مرتين ورا بعض) = الكوميت
+بتاعه مالوش وجود، فالمقال اللي فيه كان بيضيع من الأوديو للأبد. وضع --queue بياخد
+أقدم N سجل مفيهوش صوت، فالمقال الجديد بياخد صوته في نفس الدورة، والرنات الملغية
+مش بتضيّع حاجة، والباكفيل بيحصل لوحده N كل دورة من غير باس منفصل.
 
-الصوت: ShakirNeural اتقاس على ١٢.١ حرف/ثانية مقابل ١٠.٣ لـ SalmaNeural على نفس
-النص — أقرب لإيقاع نشرة إخبارية. الاتنين شغالين، والتغيير ثابت واحد.
+main، ٢٨/١٢ ١١:٤٥: تلات محركات، والتبديل بينهم بكلمة، والتطبيع/الـlimiter في كل
+الحالات مهما كان المحرك:
+    edge  — edge-tts، مصري (سلمى/شاكر)، أسرع إيقاع، بس خدمة سحابية وقعت فعلًا.
+    gtts  — MSA محايد، آمن المستوى، endpoint جوجل برضه (نفس فئة الخطر).
+    piper — offline بالكامل، موديل `ar_JO-kareem-medium`، لهجة أردنية.
+`--engine auto` بيجرب بالترتيب اللي في ENGINE_ORDER وبيقف عند أول واحد ينجح.
+
+    python3 tools/tts_article.py --slug <slug> [--engine gtts] [--force]
+    python3 tools/tts_article.py --queue 3            # الدورة العادية
+    python3 tools/tts_article.py --queue 20           # باكفيل يدوي
+    python3 tools/tts_article.py --queue 3 --dry-run  # يقول هيعمل إيه من غير ما يعمله
+
+مهلة لكل جزء (20 ثانية) وسقف 90 ثانية للسجل: الخدمة أحيانًا بتفتح الاتصال وما بتبعتش
+حاجة وما بتقفلوش، فالمحاولة كانت بتعلّق لآخر عمر الرن (رن 52265442240 قعد ١٨ دقيقة
+في الخطوة). المهلة بتحوّل التعليق لفشل عادي، والسقف بيمنع سجل واحد ياكل الرن.
 """
 import argparse
 import asyncio
+import glob
 import json
 import os
+import shutil
+import subprocess
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)                      # ala-ras-build
@@ -24,6 +45,18 @@ AUDIO = os.path.join(SITE, "audio")
 EDITORIAL = os.path.join(ROOT, "editorial")
 LOG = os.path.join(ROOT, "data", "tts-log.jsonl")
 VOICE = "ar-EG-ShakirNeural"
+CHUNK_TIMEOUT = 20          # ثانية لكل جزء
+MAX_FAILS = 3               # بعد كده السجل بيتخطى لحد ما --retry-failed
+RECORD_BUDGET = 90          # ثانية لكل سجل — السجل ما ياكلكش الرن
+PERMANENT = ("text_too_short",)
+
+# ترتيب --engine auto، بقرار main ٢٨/١٢ ١١:٤٦: gTTS أساسي (MSA محايد على جمهور
+# مصري)، piper احتياطي offline، edge لو رجع يبقى الأساسي (مصري وأسرع إيقاع).
+ENGINE_ORDER = ("gtts", "piper", "edge")
+ENGINES = ("edge", "gtts", "piper")
+PIPER_MODEL_DEFAULT = os.environ.get(
+    "PIPER_MODEL", "/opt/piper/ar_JO-kareem-medium.onnx")
+PIPER_LENGTH_SCALE = "0.9"
 
 
 def _log(row):
@@ -43,7 +76,7 @@ def article_text(rec):
     return text
 
 
-def _chunks(text, limit=900):
+def _chunks(text, limit=400):
     """يقسّم النص لفقرات تحت الحد اللي الخدمة بتقبله، وبيحافظ على ترتيب الفقرات."""
     out, cur = [], ""
     for para in [p.strip() for p in text.split("\n") if p.strip()]:
@@ -65,82 +98,294 @@ def _chunks(text, limit=900):
     return out or [text]
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--slug", required=True)
-    ap.add_argument("--voice", default=VOICE)
-    ap.add_argument("--force", action="store_true")
-    ap.add_argument("--rate", default="+0%")
-    a = ap.parse_args()
-
-    path = os.path.join(EDITORIAL, a.slug + ".json")
-    out = os.path.join(AUDIO, a.slug + ".mp3")
-    if not os.path.exists(path):
-        _log({"slug": a.slug, "status": "no_record"})
-        print("tts: مفيش سجل للسلاج ده — مفيش صوت، والنشر ماشي")
-        return 0
-    if os.path.exists(out) and not a.force:
-        print("tts: الملف موجود بالفعل — سيبته")
-        return 0
-    rec = json.load(open(path, encoding="utf-8"))
-    text = article_text(rec)
-    if len(text) < 200:
-        _log({"slug": a.slug, "status": "text_too_short", "chars": len(text)})
-        print("tts: نص أقصر من إنه يتقري — مفيش صوت")
-        return 0
+def _log_state():
+    """آخر حالة لكل سلاج: عدد مرات الفشل، والسلاجات اللي نصها أقصر من إنه يتقري."""
+    fails, permanent, done = {}, set(), set()
+    if not os.path.exists(LOG):
+        return fails, permanent, done
     try:
-        import edge_tts
-    except ImportError:
-        _log({"slug": a.slug, "status": "no_edge_tts"})
-        print("tts: edge-tts مش متاح هنا — المقال ينشر من غير صوت")
-        return 0
+        with open(LOG, encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    row = json.loads(line)
+                except ValueError:
+                    continue
+                slug, status = row.get("slug"), row.get("status")
+                if not slug:
+                    continue
+                if status in ("ok", "attached"):
+                    done.add(slug)
+                    fails.pop(slug, None)
+                elif status in PERMANENT:
+                    permanent.add(slug)
+                elif status in ("failed", "too_small"):
+                    fails[slug] = fails.get(slug, 0) + 1
+    except OSError:
+        pass
+    return fails, permanent, done
 
-    os.makedirs(AUDIO, exist_ok=True)
-    # الخدمة بتقطع الاتصال على النصوص الطويلة (close code 1000)، فبنقسّم النص لفقرات
-    # ونلزّق الـmp3 ورا بعضه — نفس الترميز، فالمشغّل بيقراه كملف واحد.
+
+def _record_date(rec):
+    """(ترتيب، تاريخ) — اللي مالوش تاريخ يروح آخر الطابور."""
+    pa = rec.get("published_at") or ""
+    return (0, pa) if pa else (1, "")
+
+
+def queue_candidates(n, retry_failed=False, include_done=False):
+    """أقدم N سجل مفيهوش صوت."""
+    fails, permanent, done = _log_state()
+    rows = []
+    for path in glob.glob(os.path.join(EDITORIAL, "*.json")):
+        slug = os.path.basename(path)[:-5]
+        if slug.startswith("_"):
+            continue
+        try:
+            rec = json.load(open(path, encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if not isinstance(rec, dict):
+            continue
+        if rec.get("audio") and not include_done:
+            continue
+        if slug in permanent:
+            continue
+        if not retry_failed and fails.get(slug, 0) >= MAX_FAILS:
+            continue
+        if len(article_text(rec)) < 200:
+            continue
+        rows.append((_record_date(rec), slug, rec))
+    rows.sort(key=lambda r: (r[0], r[1]))
+    return [(slug, rec) for _, slug, rec in rows[:n]]
+
+
+# ---------------------------------------------------------------- المحركات
+
+async def _edge_save(text, voice, rate, path):
+    await asyncio.wait_for(
+        edge_tts.Communicate(text, voice, rate=rate).save(path),
+        timeout=CHUNK_TIMEOUT,
+    )
+
+
+def _synth_edge(text, voice, rate, raw_out, t0):
+    """edge-tts على أجزاء: الخدمة بتقطع النصوص الطويلة (close code 1000)."""
     chunks = _chunks(text)
-    tmp_paths = []
+    parts = []
     try:
         for i, ch in enumerate(chunks):
-            tmp = out + ".part%d" % i
-            asyncio.run(edge_tts.Communicate(ch, a.voice, rate=a.rate).save(tmp))
-            if not os.path.exists(tmp) or os.path.getsize(tmp) < 5000:
-                raise RuntimeError("chunk %d came back empty" % i)
-            tmp_paths.append(tmp)
-        with open(out, "wb") as w:
-            for tmp in tmp_paths:
+            tmp = raw_out + ".part%d" % i
+            last = None
+            for _attempt in range(2):
+                if time.time() - t0 > RECORD_BUDGET:
+                    raise RuntimeError("record budget %ds exceeded" % RECORD_BUDGET)
+                try:
+                    asyncio.run(_edge_save(ch, voice, rate, tmp))
+                    if os.path.exists(tmp) and os.path.getsize(tmp) >= 3000:
+                        last = None
+                        break
+                    last = RuntimeError("chunk %d came back empty" % i)
+                except Exception as e:  # noqa: BLE001
+                    last = e
+                time.sleep(1.5)
+            if last is not None:
+                raise last
+            parts.append(tmp)
+        with open(raw_out, "wb") as w:
+            for tmp in parts:
                 with open(tmp, "rb") as r:
                     w.write(r.read())
-    except Exception as e:  # noqa: BLE001
-        for f in [out] + tmp_paths:
-            try:
-                os.remove(f)
-            except OSError:
-                pass
-        _log({"slug": a.slug, "status": "failed", "error": str(e)[:200], "chunks": len(chunks)})
-        print("tts: التوليد فشل (%s) — المقال ينشر من غير صوت" % str(e)[:80])
-        return 0
     finally:
-        for tmp in tmp_paths:
+        for tmp in parts:
             try:
                 os.remove(tmp)
             except OSError:
                 pass
 
-    size = os.path.getsize(out)
-    if size < 20000:
+
+GTTS_TIMEOUT = 30           # ثانية للسجل الواحد
+
+
+def _synth_gtts(text, voice, rate, raw_out, t0):
+    """gTTS في ثريد بمهلة — بينده requests من غير مهلة، والتعليق بياكل الرن."""
+    import threading
+    from gtts import gTTS
+    box = {}
+
+    def run():
         try:
-            os.remove(out)
-        except OSError:
-            pass
-        _log({"slug": a.slug, "status": "too_small", "bytes": size})
-        print("tts: الملف صغير أوي (%d بايت) — اتشال" % size)
+            gTTS(text, lang="ar", slow=False).save(raw_out)
+        except Exception as e:  # noqa: BLE001
+            box["err"] = e
+
+    th = threading.Thread(target=run, daemon=True)
+    th.start()
+    th.join(GTTS_TIMEOUT)
+    if th.is_alive():
+        raise RuntimeError("gtts timeout after %ds" % GTTS_TIMEOUT)
+    if box.get("err"):
+        raise box["err"]
+
+
+def _piper_bin():
+    return (os.environ.get("PIPER_BIN")
+            or shutil.which("piper")
+            or os.path.expanduser("~/.local/bin/piper"))
+
+
+def _synth_piper(text, voice, rate, raw_out, t0):
+    model = PIPER_MODEL_DEFAULT
+    if not os.path.exists(model):
+        raise RuntimeError("piper model not found at %s" % model)
+    exe = _piper_bin()
+    if not exe or not os.path.exists(exe):
+        raise RuntimeError("piper binary not found")
+    wav = raw_out + ".wav"
+    try:
+        subprocess.run(
+            [exe, "-m", model, "-f", wav, "--length-scale", PIPER_LENGTH_SCALE],
+            input=text.encode("utf-8"), check=True, timeout=RECORD_BUDGET,
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        shutil.move(wav, raw_out)
+    finally:
+        if os.path.exists(wav):
+            try:
+                os.remove(wav)
+            except OSError:
+                pass
+
+
+SYNTH = {"edge": _synth_edge, "gtts": _synth_gtts, "piper": _synth_piper}
+
+
+def _normalize(raw, out):
+    """التطبيع والـlimiter — لكل محرك، مش مربوط بواحد.
+
+    piper بيطلع الذروة عند 0.0dB (بيلمس الحد)، وgTTS عند ‎-2.2dB. loudnorm بيوحّد
+    المستوى على ‎-16 LUFS وبينزّل الذروة لـ‎-1.5dB، فالصوت ما بيتقطّعش.
+    لو ffmpeg مش موجود، بناخد الملف زي ما هو ونسجّل ده — الصوت أهم من التطبيع.
+    """
+    ff = shutil.which("ffmpeg")
+    if not ff:
+        shutil.move(raw, out)
+        return "no_ffmpeg"
+    r = subprocess.run(
+        [ff, "-y", "-v", "error", "-i", raw,
+         "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
+         "-ac", "1", "-ar", "44100", "-b:a", "96k", out],
+        stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, timeout=120,
+    )
+    try:
+        os.remove(raw)
+    except OSError:
+        pass
+    if r.returncode != 0 or not os.path.exists(out):
+        raise RuntimeError("ffmpeg normalize failed: %s" % r.stderr.decode()[:120])
+    return "ok"
+
+
+def voice_one(slug, engine, voice, rate, force=False):
+    """يولّد صوت سجل واحد (أو يربط ملف موجود). بيرجّع حالة نصية، وما بيرفعش استثناء."""
+    path = os.path.join(EDITORIAL, slug + ".json")
+    out = os.path.join(AUDIO, slug + ".mp3")
+    if not os.path.exists(path):
+        _log({"slug": slug, "status": "no_record"})
+        return "no_record"
+    rec = json.load(open(path, encoding="utf-8"))
+    if rec.get("audio") and not force:
+        return "exists"
+    if os.path.exists(out) and os.path.getsize(out) >= 20000 and not force:
+        rec["audio"] = {"src": "audio/%s.mp3" % slug, "download": "%s.mp3" % slug}
+        json.dump(rec, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        _log({"slug": slug, "status": "attached", "bytes": os.path.getsize(out)})
+        return "attached"
+    text = article_text(rec)
+    if len(text) < 200:
+        _log({"slug": slug, "status": "text_too_short", "chars": len(text)})
+        return "text_too_short"
+
+    order = ENGINE_ORDER if engine == "auto" else (engine,)
+    os.makedirs(AUDIO, exist_ok=True)
+    errors = []
+    for name in order:
+        raw = out + ".raw"
+        t0 = time.time()
+        try:
+            SYNTH[name](text, voice, rate, raw, t0)
+            if not os.path.exists(raw) or os.path.getsize(raw) < 5000:
+                raise RuntimeError("%s came back empty" % name)
+            norm = _normalize(raw, out)
+            size = os.path.getsize(out)
+            if size < 20000:
+                raise RuntimeError("%s produced %d bytes" % (name, size))
+            rec["audio"] = {"src": "audio/%s.mp3" % slug, "download": "%s.mp3" % slug}
+            json.dump(rec, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            _log({"slug": slug, "status": "ok", "engine": name, "bytes": size,
+                  "chars": len(text), "voice": voice, "normalize": norm,
+                  "secs": round(time.time() - t0, 1)})
+            print("tts: %s.mp3 · %d بايت · %d حرف · %s · %.1fث"
+                  % (slug, size, len(text), name, time.time() - t0))
+            return "ok"
+        except Exception as e:  # noqa: BLE001
+            errors.append("%s: %s" % (name, (str(e) or type(e).__name__)[:120]))
+            for f in (raw, out):
+                try:
+                    os.remove(f)
+                except OSError:
+                    pass
+        finally:
+            for f in glob.glob(out + ".raw*"):
+                try:
+                    os.remove(f)
+                except OSError:
+                    pass
+
+    _log({"slug": slug, "status": "failed", "error": " | ".join(errors)[:400],
+          "engines": list(order)})
+    print("tts: %s فشل على كل المحركات (%s) — المقال ينشر من غير صوت"
+          % (slug, errors[0] if errors else ""))
+    return "failed"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--slug", default=None)
+    ap.add_argument("--queue", type=int, default=0)
+    ap.add_argument("--engine", default="auto", choices=ENGINES + ("auto",))
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--retry-failed", action="store_true")
+    ap.add_argument("--voice", default=VOICE)
+    ap.add_argument("--force", action="store_true")
+    ap.add_argument("--rate", default="+0%")
+    a = ap.parse_args()
+
+    if not a.slug and not a.queue:
+        ap.error("محتاج --slug أو --queue N")
+
+    if a.slug:
+        voice_one(a.slug, a.engine, a.voice, a.rate, a.force)
         return 0
 
-    rec["audio"] = {"src": "audio/%s.mp3" % a.slug, "download": "%s.mp3" % a.slug}
-    json.dump(rec, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    _log({"slug": a.slug, "status": "ok", "bytes": size, "chars": len(text), "voice": a.voice})
-    print("tts: %s.mp3 · %d بايت · %d حرف · %s" % (a.slug, size, len(text), a.voice))
+    picked = queue_candidates(a.queue, a.retry_failed)
+    if not picked:
+        print("tts: الطابور فاضي — كل السجلات ليها صوت")
+        return 0
+    if a.dry_run:
+        for slug, rec in picked:
+            has = os.path.exists(os.path.join(AUDIO, slug + ".mp3"))
+            print("queue: %s · %s · %s" % (slug, rec.get("published_at") or "بلا تاريخ",
+                                           "mp3 موجود — هيتلزق" if has else "هيتولّد"))
+        print("queue: اختار %d سجل" % len(picked))
+        return 0
+
+    counts = {}
+    for slug, _rec in picked:
+        status = voice_one(slug, a.engine, a.voice, a.rate, a.force)
+        counts[status] = counts.get(status, 0) + 1
+    print("tts queue: " + " · ".join("%s=%d" % (k, v) for k, v in sorted(counts.items())))
     return 0
 
 
