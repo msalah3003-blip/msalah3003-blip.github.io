@@ -1335,12 +1335,17 @@ def enrich(payload):
     # silent rewrite.
     SITE_TOP_N = int(os.environ.get("FEED_SITE_TOP_N") or 5)
     site_taken = []
+    # 2026-12-29 02:00: the first version asked for why_not == "ready" here, and the payload came back
+    # with site_taken empty on a feed that held 24 ready rows - the flag is not settled this early in the
+    # flow, so the filter emptied the list and the rule never fired. The rule is about score and routing,
+    # not about the readiness flag: excluded rows stay excluded, a row already on the site stays there,
+    # and the rest are ordered by score.
     _cands = [it for it in items
-              if (it.get("why_not") or "") == "ready"
-              and (it.get("route_to") or "").strip().lower() not in ("", "needs a new property")
+              if (it.get("route_to") or "").strip().lower() not in ("", "needs a new property")
               and (it.get("route_to") or "") != ROUTE_SITE
               and not str(it.get("route_to") or "").startswith("excluded")]
     _cands.sort(key=lambda it: -(float(it.get("score") or 0)))
+    print("site routing: %d candidates, taking %d" % (len(_cands), min(SITE_TOP_N, len(_cands))))
     for it in _cands[:SITE_TOP_N]:
         was = it.get("route_to")
         it["route_taken_from"] = was
