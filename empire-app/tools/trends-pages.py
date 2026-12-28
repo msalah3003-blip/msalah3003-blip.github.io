@@ -312,6 +312,30 @@ def backfill():
 
 
 
+def _text_len(html):
+    """Visible length of the page body, so "richer" is a number and not an opinion."""
+    m = re.search(r"<article[^>]*>(.*?)</article>", html, re.S)
+    return len(re.sub(r"<[^>]+>", " ", m.group(1))) if m else 0
+
+
+def _is_noindex(html):
+    return 'content="noindex' in (html or "")[:4000]
+
+
+def _thinner(have, want):
+    """Why the render must not replace what is on disk, or "" when it may.
+
+    main 28 Dec 10:42: a run without briefs rewrote 86 good pages as thin cards in half an hour,
+    and the noindex was only the label on what had already been lost. The page that is on disk is
+    content; a render is a proposal. A proposal that is thinner than the page does not win.
+    """
+    if _is_noindex(want) and not _is_noindex(have):
+        return "النسخة الجديدة رقيقة (noindex) والموجودة مفهرسة"
+    if _text_len(want) + 40 < _text_len(have):
+        return "متن أقصر: %d حرف مقابل %d" % (_text_len(want), _text_len(have))
+    return ""
+
+
 def _noindex_page(path):
     """Keep the page at 200 and take it out of the index.
 
@@ -434,16 +458,17 @@ def main():
                 continue
             if 'content="noindex,follow' in _h:
                 continue
-            _new = _h.replace('<meta name="robots" content="index,follow',
-                              '<meta name="robots" content="noindex,follow', 1)
-            if _new == _h:
-                continue
-            open(_p, "w", encoding="utf-8").write(_new)
+            # main 28 Dec 10:42: noindex is written when a page is BORN thin, not when an old page
+            # is re-read. This sweep used to rewrite existing pages to noindex on every run, and a
+            # run without briefs took 86 good pages out of the index in half an hour. Nothing is
+            # deleted and nothing is re-labelled here now - the count is printed and left alone.
             _marked += 1
-            print("trends-pages: noindex %s (%s)" % (_name, "listing" if _deal else "no summary"))
+            print("trends-pages: على الديسك ورقيقة (مش هتتلمس) %s (%s)"
+                  % (_name, "listing" if _deal else "no summary"))
     if _marked:
-        print("trends-pages: %d cards left the index, none deleted" % _marked)
+        print("trends-pages: %d صفحة رقيقة على الديسك — من غير تعديل" % _marked)
     rows, made, skipped, queued = [], 0, 0, 0
+    skipped_thin = 0
     for it in feed.get("items") or []:
         fr = it.get("freshness")
         if it.get("why_not") != "ready" or fr not in ("new", "followup"):
@@ -479,9 +504,14 @@ def main():
                 with open(_existing, encoding="utf-8") as _f:
                     _have = _f.read()
                 if _want != _have:
-                    with open(_existing, "w", encoding="utf-8") as _f:
-                        _f.write(_want)
-                    print("trends-pages: rewrote %s to the current template" % slug)
+                    _why = _thinner(_have, _want)
+                    if _why:
+                        skipped_thin += 1
+                        print("trends-pages: تخطّي %s — %s" % (slug, _why))
+                    else:
+                        with open(_existing, "w", encoding="utf-8") as _f:
+                            _f.write(_want)
+                        print("trends-pages: rewrote %s to the current template" % slug)
             except Exception as _e:
                 print("trends-pages: rewrite failed for %s (%s)" % (slug, _e))
             # A page can exist without a card: gen.py writes pages for the same rows from the same
@@ -517,6 +547,21 @@ def main():
         # The pages are worth nothing if nothing points at them: the site's own sitemap is contested
         # (#871) and 34 of 3093 pages are indexed.
         write_sitemap(rows)
+    _rich = _thin_n = 0
+    if os.path.isdir(OUTDIR):
+        for _n in sorted(os.listdir(OUTDIR)):
+            _f = os.path.join(OUTDIR, _n, "index.html")
+            if not os.path.isfile(_f):
+                continue
+            try:
+                if _is_noindex(open(_f, encoding="utf-8").read()):
+                    _thin_n += 1
+                else:
+                    _rich += 1
+            except Exception:
+                pass
+    print("trends-pages: على الديسك %d غنية · %d رقيقة · تخطّي النسخة الأرقّ في التشغيل ده: %d"
+          % (_rich, _thin_n, skipped_thin))
     print("trends-pages: %d eligible rows, %d pages written, %d already there, "
           "%d single-source queued, cards %s -> %s"
           % (len(rows), made, skipped, queued, "on" if draw_card else "OFF (no pillow)",
