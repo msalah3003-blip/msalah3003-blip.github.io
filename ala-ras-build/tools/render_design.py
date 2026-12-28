@@ -1062,8 +1062,8 @@ def article_page(site, a, stories):
         corr += ('<aside class="correction" style="border-inline-start:3px solid #b3261e;'
                  'background:rgba(179,38,30,.06);padding:12px 16px;margin:22px 0;'
                  'border-radius:10px;font-size:16px;line-height:1.9">'
-                 f'<p style="margin:0"><strong>تصحيح {esc(_c.get("date") or "")}:</strong> '
-                 f'{esc(_c.get("text") or "")}</p></aside>')
+                 f'<p style="margin:0"><strong>تصحيح {esc(_c.get("date") or _c.get("at") or "")}:</strong> '
+                 f'{esc(_c.get("text") or _c.get("why") or "")}</p></aside>')
 
     head_ld = R.article_ld(a, prefix, has_image(site, a))
     sensitive_meta = ('<meta content="sensitive" name="article-sensitivity"/>\n'
