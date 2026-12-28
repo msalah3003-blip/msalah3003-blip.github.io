@@ -370,6 +370,43 @@ def backfill():
 
 
 
+def relink():
+    """Give a card the link to its article when the article arrived after the card did.
+
+    The card is written from the feed row, and a row leaves the feed once the story ages out; the
+    article is written afterwards from the record. So the loop above, which only walks rows still in
+    the feed, never revisits those cards and they stay without the read-more line - seven of the
+    twenty-nine were in that state on 29 Dec. This walks the directory instead, so a card whose
+    article exists converges once and then stops.
+    """
+    if not os.path.isdir(OUTDIR):
+        return 0
+    fixed = 0
+    for name in sorted(os.listdir(OUTDIR)):
+        d = os.path.join(OUTDIR, name)
+        idx = os.path.join(d, "index.html")
+        art = os.path.join(ROOT, "ala-ras-kol-daqiqa", "trend-" + name, "index.html")
+        if not os.path.isdir(d) or not os.path.exists(idx) or not os.path.exists(art):
+            continue
+        with open(idx, encoding="utf-8") as f:
+            have = f.read()
+        if ("trend-" + name + "/") in have:
+            continue
+        rel = "../../trend-" + name + "/"
+        line = ('<p class="trend-readmore"><a href="%s">اقرأ التحقيق كامل</a></p>' % rel)
+        new = have.replace("</main>", line + "</main>", 1) if "</main>" in have else have + line
+        new = re.sub(r'<link rel="canonical" href="[^"]*/trends/' + re.escape(name) + r'/">',
+                     '<link rel="canonical" href="%strend-%s/">' % (SITE.replace("/trends/", "/"), name),
+                     new, count=1)
+        if new != have:
+            with open(idx, "w", encoding="utf-8") as f:
+                f.write(new)
+            fixed += 1
+    if fixed:
+        print("trends-pages: relinked %d card(s) to their article" % fixed)
+    return fixed
+
+
 def _text_len(html):
     """Visible length of the page body, so "richer" is a number and not an opinion."""
     m = re.search(r"<article[^>]*>(.*?)</article>", html, re.S)
@@ -493,6 +530,9 @@ def main():
         briefs = {str(x.get("topic_id")): x for x in (b.get("briefs") or b.get("items") or [])}
     except Exception:
         pass
+    # 2026-12-29 00:31: cards written before their article existed carry no link to it; the rows
+    # have left the feed, so the loop below never reaches them.
+    relink()
     # 2026-12-27 (main 17:42): nothing is deleted from the server. A page that is a retail listing,
     # or a card with no summary and no source, keeps returning 200 and leaves the index instead. A
     # 404 is a broken link somebody has to find later; a 200 with noindex is a correction.
