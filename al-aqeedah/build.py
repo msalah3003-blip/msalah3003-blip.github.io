@@ -470,6 +470,19 @@ def article_page(a):
         jsonld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": x}} for q, x in faq_items]})
 
+    # 2026-12-28 (agent-01MAVAQEGFY027E91946DHW2GY, main 11:20): a figure added straight into the
+    # generated HTML disappears on the next build, because this file renders the page from
+    # content.json. The figure now lives in content.json and is rendered from there, so a rebuild
+    # reproduces the page with its image instead of deleting it.
+    _fig = d.get("figure") or {}
+    if _fig.get("src"):
+        body.append(
+            '<figure class="inline-figure"><img src="%s" alt="%s" width="%s" height="%s" '
+            'loading="lazy" decoding="async">%s</figure>'
+            % (html.escape(_fig["src"]), html.escape(_fig.get("alt", "")),
+               _fig.get("width", 1200), _fig.get("height", 800),
+               ('<figcaption>%s</figcaption>' % html.escape(_fig["caption"]))
+               if _fig.get("caption") else ""))
     return (head(d["h1"], d["desc"], BASE + a["file"], jsonld,
                  image=f"assets/photos/og/{a['img'].rsplit('.', 1)[0]}-1200x630.jpg")
             + "\n<body class=\"site-aqeedah\">" + nav() + f"""
