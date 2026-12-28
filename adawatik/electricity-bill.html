@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>فاتورة الكهرباء كام؟ حاسبة فاتورة الكهرباء المنزلية في مصر 2026</title>
+<meta name="description" content="احسب فاتورة الكهرباء المنزلية في مصر بشرائح ١ أغسطس ٢٠٢٦: الاستهلاك + مقابل خدمة العملاء، ومعاها الحساب العكسي (عندي فاتورة كذا، استهلكت كام كيلوواط)."/>
+<meta name="robots" content="index,follow,max-image-preview:large"/>
+<link rel="canonical" href="https://msalah3003-blip.github.io/adawatik/electricity-bill.html"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="فاتورة الكهرباء كام؟ حاسبة فاتورة الكهرباء المنزلية في مصر"/>
+<meta property="og:description" content="شرائح ١ أغسطس ٢٠٢٦ + مقابل خدمة العملاء + الحساب العكسي. بدون تسجيل."/>
+<meta property="og:url" content="https://msalah3003-blip.github.io/adawatik/electricity-bill.html"/>
+<meta property="og:locale" content="ar_EG"/>
+<style>
+:root{--bg:#f7f7f2;--ink:#161616;--mut:#666;--line:#e2ded1;--acc:#0b5d3b;--warn:#a8331f}
+@media(prefers-color-scheme:dark){:root{--bg:#12120f;--ink:#f1eee4;--mut:#a8a49a;--line:#2c2a24;--acc:#5fd0a4;--warn:#ff8a70}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Segoe UI",Tahoma,system-ui,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:22px 16px 56px}
+h1{font-size:26px;line-height:1.45;margin:8px 0 10px}
+.lede{color:var(--mut);margin:0 0 22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 20px}
+@media(prefers-color-scheme:dark){.card{background:#1a1a16}}
+label{display:block;font-weight:700;margin:0 0 6px;font-size:15px}
+input[type=number]{width:100%;padding:13px 14px;font-size:20px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);font-family:inherit}
+input[type=number]:focus{outline:2px solid var(--acc)}
+.hint{font-size:13px;color:var(--mut);margin:6px 0 0}
+button{width:100%;margin-top:14px;padding:15px;font-size:18px;font-weight:800;border:0;border-radius:12px;background:var(--acc);color:#fff;font-family:inherit;cursor:pointer}
+.out{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:none}
+.out.on{display:block}
+.big{font-size:34px;font-weight:800;line-height:1.2;margin:2px 0 4px}
+.big small{font-size:16px;font-weight:600;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:14px 0 0}
+th,td{border:1px solid var(--line);padding:8px 6px;text-align:right}
+th{background:rgba(11,93,59,.08);font-weight:700}
+td.num{font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--mut);margin:12px 0 0}
+.warn{color:var(--warn);font-weight:700}
+h2{font-size:20px;margin:28px 0 10px}
+.srcs{font-size:14px;padding-inline-start:20px;color:var(--mut)}
+.srcs a{color:var(--acc)}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+</style>
+</head>
+<body><div class="wrap">
+<h1>فاتورة الكهرباء كام؟ احسبها بالشرائح الرسمية</h1>
+<p class="lede">اكتب استهلاكك بالكيلوواط ساعة، أو اكتب قيمة الفاتورة وهيطلعلك الاستهلاك. الأرقام بشرائح ١ أغسطس ٢٠٢٦، ومقابل خدمة العملاء محسوب معاها.</p>
+
+<div class="card">
+  <label for="kwh">استهلاكك في الشهر (كيلوواط ساعة)</label>
+  <input id="kwh" type="number" inputmode="numeric" min="0" step="1" placeholder="مثال: 300"/>
+  <p class="hint">الرقم موجود في الفاتورة تحت «إجمالي الاستهلاك».</p>
+  <button onclick="calc()">احسب الفاتورة</button>
+  <div class="out" id="out1"></div>
+</div>
+
+<div class="card">
+  <label for="bill">أو: الفاتورة عندك كام جنيه؟</label>
+  <input id="bill" type="number" inputmode="numeric" min="0" step="0.01" placeholder="مثال: 300"/>
+  <p class="hint">الحساب العكسي: من قيمة الفاتورة للاستهلاك بالكيلوواط ساعة.</p>
+  <button onclick="rev()">اعكس الحساب</button>
+  <div class="out" id="out2"></div>
+</div>
+
+<h2>جدول الشرائح (١ أغسطس ٢٠٢٦)</h2>
+<table>
+<tr><th>الشريحة (ك.و.س/شهر)</th><th>سعر الكيلوواط (قرش)</th><th>مقابل خدمة العملاء (جنيه)</th></tr>
+<tr><td>0 – 50</td><td class="num">68</td><td class="num">1</td></tr>
+<tr><td>51 – 100</td><td class="num">98</td><td class="num">2</td></tr>
+<tr><td>101 – 200</td><td class="num">115</td><td class="num">6</td></tr>
+<tr><td>201 – 350</td><td class="num">173</td><td class="num">11</td></tr>
+<tr><td>351 – 650</td><td class="num">214</td><td class="num">15</td></tr>
+<tr><td>651 – 1000</td><td class="num">241</td><td class="num">25</td></tr>
+<tr><td>فوق 1000</td><td class="num">274</td><td class="num">40</td></tr>
+</table>
+<p class="note"><span class="warn">أهم حاجة:</span> لحد ٦٥٠ كيلوواط كل شريحة بسعرها. لكن أول ما تعدّي ٦٥٠، <b>كل الاستهلاك</b> بيتحسب بسعر ٢٤١ قرش من الصفر — مش الشريحة الزيادة بس. وده اللي بيخلي الفاتورة تقفز مرة واحدة.</p>
+
+<h2>الحساب بالتفصيل</h2>
+<p class="note">الفاتورة = (سعر كل شريحة × كمية الاستهلاك فيها) + مقابل خدمة العملاء. <b>مش محسوب فيها الدمغات</b> ولا أي رسوم تانية خاصة بشركتك، لأن مفيش رقم رسمي متحقق منه للدمغات — لو فاتورتك فيها بند زيادة، اطرحه الأول.</p>
+
+<h2>المصادر</h2>
+<ul class="srcs">
+<li>جداول الأسعار ومقابل خدمة العملاء: نواة، «أسعار الكهرباء المنزلية في مصر منذ 2014»، آخر تحديث ١٨ ديسمبر ٢٠٢٦ — <a href="https://nawahstudios.com/ar/data/egypt-electricity-prices" target="_blank" rel="noopener">nawahstudios.com</a> (الجداول مبنية على قرارات جهاز تنظيم مرفق الكهرباء).</li>
+<li>بيان جهاز تنظيم مرفق الكهرباء بزيادات ١ أغسطس ٢٠٢٦ ونسب الدعم، منقول في اليوم السابع ١ أغسطس ٢٠٢٦ — <a href="https://www.youm7.com/story/2026/8/1/%D8%B1%D8%B3%D9%85%D9%8A%D8%A7-%D9%85%D8%B1%D9%81%D9%82-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1-%D9%8A%D9%86%D8%B4%D8%B1-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B4%D8%B1%D8%A7%D8%A6%D8%AD-%D9%88%D9%86%D8%B3%D8%A8-%D8%AF%D8%B9%D9%85-%D8%AA%D8%AA%D8%AD%D9%85%D9%84%D9%87%D8%A7-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A9/7499635" target="_blank" rel="noopener">youm7.com</a>.</li>
+<li>المصدر الأصلي للتعريفة: جهاز تنظيم مرفق الكهرباء وحماية المستهلك — <a href="https://www.egyptera.org/ar/" target="_blank" rel="noopener">egyptera.org</a>.</li>
+</ul>
+<p class="note">آخر تحقق من الأرقام: ٢٨ ديسمبر ٢٠٢٦ — على بيان ١ أغسطس ٢٠٢٦. لو التعريفة اتغيرت، الصفحة دي محتاجة تحديث.</p>
+
+<footer>حاسبة مفتوحة، بدون تسجيل وبدون بيانات. الأرقام تقديرية للاستهلاك المنزلي، والفاتورة الرسمية هي اللي بتيجي من الشركة.</footer>
+</div>
+
+<script>
+var SLABS=[[50,0.68],[50,0.98],[100,1.15],[150,1.73],[300,2.14]];
+var FEES=[[50,1],[100,2],[200,6],[350,11],[650,15],[1000,25],[Infinity,40]];
+function fee(k){for(var i=0;i<FEES.length;i++){if(k<=FEES[i][0])return FEES[i][1];}return 40;}
+function egp(n){return n.toLocaleString('ar-EG',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function compute(k){
+  var rows=[],rest=k,sum=0,edge=0;
+  if(k>1000){sum=k*2.74;rows.push(["> 1000 (كل الاستهلاك من الصفر)",k,2.74,sum]);}
+  else if(k>650){sum=k*2.41;rows.push(["> 650 (كل الاستهلاك من الصفر)",k,2.41,sum]);}
+  else{
+    for(var i=0;i<SLABS.length;i++){
+      var take=Math.min(rest,SLABS[i][0]); if(take<=0)break;
+      var part=take*SLABS[i][1]; rows.push([edge+" – "+(edge+take),take,SLABS[i][1],part]);
+      sum+=part; rest-=take; edge+=take;
+    }
+  }
+  return {rows:rows,sum:sum,fee:fee(k),total:sum+fee(k)};
+}
+function render(el,r,k){
+  var h='<div class="big">'+egp(r.total)+' <small>جنيه في الشهر</small></div>';
+  h+='<p class="note">استهلاك '+k.toLocaleString('ar-EG')+' كيلوواط ساعة</p>';
+  h+='<table><tr><th>الشريحة</th><th>ك.و.س</th><th>سعر الكيلو (جنيه)</th><th>المبلغ (جنيه)</th></tr>';
+  for(var i=0;i<r.rows.length;i++){
+    var x=r.rows[i];
+    h+='<tr><td>'+x[0]+'</td><td class="num">'+x[1].toLocaleString('ar-EG')+'</td><td class="num">'+x[2].toFixed(2)+'</td><td class="num">'+egp(x[3])+'</td></tr>';
+  }
+  h+='<tr><td colspan="3">الاستهلاك</td><td class="num">'+egp(r.sum)+'</td></tr>';
+  h+='<tr><td colspan="3">مقابل خدمة العملاء</td><td class="num">'+egp(r.fee)+'</td></tr>';
+  h+='<tr><td colspan="3"><b>الإجمالي</b></td><td class="num"><b>'+egp(r.total)+'</b></td></tr></table>';
+  el.innerHTML=h; el.classList.add('on');
+}
+function calc(){
+  var k=parseFloat(document.getElementById('kwh').value);
+  var el=document.getElementById('out1');
+  if(!(k>=0)){el.innerHTML='<p class="note warn">اكتب رقم صحيح.</p>';el.classList.add('on');return;}
+  render(el,compute(k),k);
+}
+function rev(){
+  var b=parseFloat(document.getElementById('bill').value);
+  var el=document.getElementById('out2');
+  if(!(b>=0)){el.innerHTML='<p class="note warn">اكتب رقم صحيح.</p>';el.classList.add('on');return;}
+  var best=null;
+  for(var k=0;k<=4000;k++){
+    var t=compute(k).total;
+    if(t<=b+0.005){best=k;} else {break;}
+  }
+  if(best===null){el.innerHTML='<p class="note warn">الفاتورة أقل من الحد الأدنى.</p>';el.classList.add('on');return;}
+  var r=compute(best);
+  var h='<div class="big">'+best.toLocaleString('ar-EG')+' <small>كيلوواط ساعة تقريبًا</small></div>';
+  h+='<p class="note">فاتورة '+egp(b)+' جنيه معناها استهلاك حوالي '+best.toLocaleString('ar-EG')+' ك.و.س، وده يحسب '+egp(r.total)+' جنيه بالشرائح + خدمة العملاء.</p>';
+  el.innerHTML=h; el.classList.add('on');
+}
+</script>
+</body>
+</html>
