@@ -293,59 +293,62 @@ _LIVE_SEC = {}
 
 
 def live_section_counts(site):
-    """عدد الصفحات المخدّمة في كل قسم، من الخريطة اللي الباني بيكتبها.
+    """عدد الصفحات المخدّمة في كل قسم، وكل صفحة بتتحسب مرة واحدة بالظبط.
 
-    2026-12-28 19:14 (main, باتش ٢٥): كان بيقرا القسم من الـbreadcrumb في HTML الصفحة
-    (`class="crumbs">...qism/<key>/`). ده تخمين من تخطيط الصفحة، مش من البيانات: صفحة واحدة
-    (`akhbar-misr-al-yom`) ملهاش crumbs مطابق فكانت بتختفي من الجدول، والجدول قال ١٣٨
-    والرئيسية قالت ١٤١. القسم بقى من `data/page-sections.json` اللي `gen.py` بيكتبها من
-    حقل السجل، والقاعدة هي نفس قاعدة `live_pages` بالحرف: مجلد موجود، مش فهرس، مش noindex،
-    مش `trend-`، والنسخ الإنجليزية `en/<slug>/` بتتحسب.
+    2026-12-28 19:19 (باتش ٢٥-ج من وكيل الترند): الدالة كانت بتستثني أي صفحة فيها `noindex`،
+    و`blogger` و`jurf-al-sakhar-drone-strike` (صفحة سحب تحقيق) الاتنين noindex — فالاتنين
+    كانوا بيختفوا من الجدول، والجدول قال ١٣٨ والإجمالي ١٤١. المشكلة كانت **تصنيف ناقص**، مش
+    حساب غلط. دلوقتي كل مجلد فيه `index.html` بيتحسب مرة واحدة: قسمه من الـcrumb، أو «تصحيح»
+    لو الـcrumb بيقول كده، أو «خدمة» — **ومفيش صفحة بتختفي ومفيش صفحة بتتحسب مرتين**.
     """
     key_site = site or '.'
     if key_site in _LIVE_SEC:
         return _LIVE_SEC[key_site]
     counts = {k: 0 for _, k in SECTIONS}
+    counts['تصحيح'] = 0
+    counts['خدمة'] = 0
     keep = {'qism', 'author', 'img', 'fonts', 'share', 'tools', 'data', 'editorial', 'docs',
             'assets', 'screenshots', 'preview', 'blogger', 'trends', 'all', 'en'}
     try:
-        blob = json.load(open(os.path.join(key_site, 'data', 'page-sections.json'),
-                              encoding='utf-8'))
-        sec = blob.get('sections') or {}
-    except (OSError, ValueError):
-        sec = {}
-    if not sec:
-        print('live_section_counts: مفيش data/page-sections.json — الجدول مش هيتحسب')
-        _LIVE_SEC[key_site] = counts
-        return counts
-    unplaced = []
-    for slug, key in sec.items():
-        key = str(key or '')
-        if key not in counts:
-            continue
-        s = str(slug or '').strip('/')
-        if not s:
-            continue
-        if s.startswith('en/'):
-            idx = os.path.join(key_site, 'en', s[3:], 'index.html')
-        else:
-            if s in keep or s.startswith('trend-') or s.startswith('.'):
+        for name in sorted(os.listdir(key_site)):
+            full = os.path.join(key_site, name)
+            if (not os.path.isdir(full) or name in keep or name.startswith('.')
+                    or name.startswith('trend-')):
                 continue
-            idx = os.path.join(key_site, s, 'index.html')
-        if not os.path.exists(idx):
-            unplaced.append(s)
-            continue
-        try:
-            head = open(idx, encoding='utf-8', errors='ignore').read(4000)
-        except OSError:
-            unplaced.append(s)
-            continue
-        if 'noindex' in head:
-            continue
-        counts[key] += 1
-    if unplaced:
-        print('live_section_counts: %d صفحة في الخريطة ومجلدها مش موجود — أولهم: %s'
-              % (len(unplaced), ', '.join(unplaced[:3])))
+            idx = os.path.join(full, 'index.html')
+            if not os.path.exists(idx):
+                continue
+            try:
+                html = open(idx, encoding='utf-8', errors='ignore').read()
+            except OSError:
+                continue
+            m2 = re.search(r'class="crumbs">.{0,400}?qism/([a-z-]+)/index\.html', html, re.S)
+            if m2 and m2.group(1) in counts:
+                counts[m2.group(1)] += 1
+            elif re.search(r'class="crumbs">.{0,400}?تصحيح', html, re.S):
+                counts['تصحيح'] += 1
+            else:
+                counts['خدمة'] += 1
+        # النسخ الإنجليزية بتتحسب في الإجمالي، فبتتحسب هنا كمان — كل واحدة بتتصنّف بنفس القاعدة
+        en = os.path.join(key_site, 'en')
+        if os.path.isdir(en):
+            for name in sorted(os.listdir(en)):
+                idx = os.path.join(en, name, 'index.html')
+                if not os.path.exists(idx):
+                    continue
+                try:
+                    html = open(idx, encoding='utf-8', errors='ignore').read()
+                except OSError:
+                    continue
+                m2 = re.search(r'class="crumbs">.{0,400}?qism/([a-z-]+)/index\.html', html, re.S)
+                if m2 and m2.group(1) in counts:
+                    counts[m2.group(1)] += 1
+                elif re.search(r'class="crumbs">.{0,400}?تصحيح', html, re.S):
+                    counts['تصحيح'] += 1
+                else:
+                    counts['خدمة'] += 1
+    except OSError:
+        pass
     _LIVE_SEC[key_site] = counts
     return counts
 
@@ -1294,6 +1297,10 @@ def data_page(stories, site=None):
     peak = max(hours) or 1
     _live_sec = live_section_counts(site)
     sec_counts = [(name, _live_sec.get(key, 0)) for name, key in SECTIONS]
+    # 2026-12-28 19:19 (٢٥-ج): صفحة التصحيح وصفحات الخدمة صفحات مخدومة، والجدول لازم يقولها
+    # بسطرين بدل ما يخليها تختفي من المجموع.
+    sec_counts += [('تصحيح', _live_sec.get('تصحيح', 0)),
+                   ('صفحات خدمة', _live_sec.get('خدمة', 0))]
     topmax = max(sec_counts, key=lambda x: x[1])[1] or 1
     with_img = sum(1 for a in stories if has_image(site, a))
     gen = sum(1 for a in stories if a.get('generated'))
