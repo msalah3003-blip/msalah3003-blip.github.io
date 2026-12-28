@@ -385,7 +385,7 @@ jobs:
       - name: Restore the fetch cache
         uses: actions/cache@v4
         with:
-          path: ${{ github.workspace }}/../.cache
+          path: ${{ github.workspace }}/.cache
           key: trend-cache-${{ github.run_id }}
           restore-keys: |
             trend-cache-
