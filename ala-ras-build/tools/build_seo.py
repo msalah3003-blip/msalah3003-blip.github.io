@@ -762,7 +762,6 @@ def write_sitemaps(site, cfg, base, pages):
         if not cfg["pages"].get(p.rel, {}).get("robots", "").startswith("noindex")
         and not _html_noindex(site, p)
         and os.path.basename(p.rel) not in UTILITY
-        and not _trend_path(p.url)
     ]
     dates = [p.date_published[:10] for p in pages if p.date_published]
     newest = max(dates) if dates else datetime.now().strftime("%Y-%m-%d")
