@@ -314,7 +314,9 @@ def live_section_counts(site):
                 continue
             if 'noindex' in html[:4000]:
                 continue
-            m2 = re.search(r'aria-current="page"\s+href="[^"]*qism/([a-z-]+)/index\.html"', html)
+            m2 = re.search(r'class="crumbs">.{0,400}?qism/([a-z-]+)/index\.html', html, re.S)
+            if not m2:
+                m2 = re.search(r'class="kick">([^<]+)<', html) and None
             if m2 and m2.group(1) in counts:
                 counts[m2.group(1)] += 1
     except OSError:
@@ -448,7 +450,7 @@ def log_block(stories, prefix):
         html.append(f'<div class="logcol"><ul>{"".join(items)}</ul></div>')
     return ('<section class="log"><div class="wrap">'
             + sechead('السجل — كل ما نشرناه', f'{prefix}search.html', 'بحث في الصفحات')
-            + f'<div class="stamp"><span class="pulse"></span>آخر تحديث {time_ar(datetime.now(CAIRO))} '
+            + f'<div class="stamp"><span class="pulse"></span>آخر بناء {time_ar(datetime.now(CAIRO))} '
               f'بتوقيت القاهرة · الصفحة بتتحدّث كل ساعة</div>'
             + f'<div class="loggrid">{"".join(html)}</div></div></section>')
 
