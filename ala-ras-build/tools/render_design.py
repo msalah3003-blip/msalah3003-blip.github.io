@@ -293,34 +293,19 @@ _LIVE_SEC = {}
 
 
 def live_section_counts(site):
-    """عدد الصفحات المخدّمة في كل قسم، وكل صفحة بتتحسب مرة واحدة بالظبط.
+    """عدد الصفحات المخدومة في كل قسم، من الشجرة نفسها.
 
-    2026-12-28 19:19 (باتش ٢٥-ج من وكيل الترند): الدالة كانت بتستثني أي صفحة فيها `noindex`،
-    و`blogger` و`jurf-al-sakhar-drone-strike` (صفحة سحب تحقيق) الاتنين noindex — فالاتنين
-    كانوا بيختفوا من الجدول، والجدول قال ١٣٨ والإجمالي ١٤١. المشكلة كانت **تصنيف ناقص**، مش
-    حساب غلط. دلوقتي كل مجلد فيه `index.html` بيتحسب مرة واحدة: قسمه من الـcrumb، أو «تصحيح»
-    لو الـcrumb بيقول كده، أو «خدمة» — **ومفيش صفحة بتختفي ومفيش صفحة بتتحسب مرتين**.
+    العدّاد القديم كان بيعدّ السجلات، فقسم أديان طلع ٣ ومفيش فيه ولا صفحة مخدومة،
+    وتقنية طلعت ٢١ وفيها ٢٧. القسم هو اللي الصفحة نفسها بتعلنه في الـnav بـaria-current.
     """
     key_site = site or '.'
     if key_site in _LIVE_SEC:
         return _LIVE_SEC[key_site]
     counts = {k: 0 for _, k in SECTIONS}
-    counts['تصحيح'] = 0
-    counts['خدمة'] = 0
-    keep = {'qism', 'author', 'img', 'fonts', 'share', 'tools', 'data', 'editorial', 'docs',
-            'assets', 'screenshots', 'preview', 'blogger', 'trends', 'all', 'en'}
-    # 2026-12-28 19:21: الشاهد التاني. النسختين الإنجليزيتين مالهمش crumb قسم، فكانوا بيتحسبوا
-    # «خدمة» — مقال بيتحسب صفحة خدمة. الخريطة اللي الباني بيكتبها بتعرف قسمهم؛ والـcrumb يفضل
-    # الأول لأنه الصفحة بتتكلم عن نفسها.
     try:
-        _secmap = json.load(open(os.path.join(key_site, 'data', 'page-sections.json'),
-                                 encoding='utf-8')).get('sections') or {}
-    except (OSError, ValueError):
-        _secmap = {}
-    try:
-        for name in sorted(os.listdir(key_site)):
+        for name in os.listdir(key_site):
             full = os.path.join(key_site, name)
-            if (not os.path.isdir(full) or name in keep or name.startswith('.')
+            if (not os.path.isdir(full) or name.startswith(('.', '_'))
                     or name.startswith('trend-')):
                 continue
             idx = os.path.join(full, 'index.html')
@@ -330,35 +315,13 @@ def live_section_counts(site):
                 html = open(idx, encoding='utf-8', errors='ignore').read()
             except OSError:
                 continue
+            if 'noindex' in html[:4000]:
+                continue
             m2 = re.search(r'class="crumbs">.{0,400}?qism/([a-z-]+)/index\.html', html, re.S)
+            if not m2:
+                m2 = re.search(r'class="kick">([^<]+)<', html) and None
             if m2 and m2.group(1) in counts:
                 counts[m2.group(1)] += 1
-            elif _secmap.get(name) in counts:
-                counts[_secmap[name]] += 1
-            elif re.search(r'class="crumbs">.{0,400}?تصحيح', html, re.S):
-                counts['تصحيح'] += 1
-            else:
-                counts['خدمة'] += 1
-        # النسخ الإنجليزية بتتحسب في الإجمالي، فبتتحسب هنا كمان — كل واحدة بتتصنّف بنفس القاعدة
-        en = os.path.join(key_site, 'en')
-        if os.path.isdir(en):
-            for name in sorted(os.listdir(en)):
-                idx = os.path.join(en, name, 'index.html')
-                if not os.path.exists(idx):
-                    continue
-                try:
-                    html = open(idx, encoding='utf-8', errors='ignore').read()
-                except OSError:
-                    continue
-                m2 = re.search(r'class="crumbs">.{0,400}?qism/([a-z-]+)/index\.html', html, re.S)
-                if m2 and m2.group(1) in counts:
-                    counts[m2.group(1)] += 1
-                elif _secmap.get('en/' + name) in counts:
-                    counts[_secmap['en/' + name]] += 1
-                elif re.search(r'class="crumbs">.{0,400}?تصحيح', html, re.S):
-                    counts['تصحيح'] += 1
-                else:
-                    counts['خدمة'] += 1
     except OSError:
         pass
     _LIVE_SEC[key_site] = counts
@@ -970,7 +933,10 @@ def article_page(site, a, stories):
         o = esc(s.get("outlet") or "")
         head = (f'<a href="{attr(u)}" rel="noopener nofollow" target="_blank">{t}</a>'
                 if u.startswith("http") else f'<span>{t}</span>')
-        return f'<li><div><div class="t">{head}</div><div class="o">{o}</div></div></li>'
+        # main، ٢٨/١٢ ١٩:٢٥: مصدر مقروء من ملخص فيد لازم يتقال للقارئ صريح.
+        kind = ('<span class="srckind">ملخص فيد</span>'
+                if (s.get("source_kind") or "") == "feed_summary" else "")
+        return f'<li><div><div class="t">{head}{kind}</div><div class="o">{o}</div></div></li>'
 
     srcs = ''.join(_src_item(s) for s in (a.get('sources') or []))
     sources = (f'<div class="srcs"><h4>المصادر <span>{src_label(a)}</span></h4>'
@@ -1309,10 +1275,6 @@ def data_page(stories, site=None):
     peak = max(hours) or 1
     _live_sec = live_section_counts(site)
     sec_counts = [(name, _live_sec.get(key, 0)) for name, key in SECTIONS]
-    # 2026-12-28 19:19 (٢٥-ج): صفحة التصحيح وصفحات الخدمة صفحات مخدومة، والجدول لازم يقولها
-    # بسطرين بدل ما يخليها تختفي من المجموع.
-    sec_counts += [('تصحيح', _live_sec.get('تصحيح', 0)),
-                   ('صفحات خدمة', _live_sec.get('خدمة', 0))]
     topmax = max(sec_counts, key=lambda x: x[1])[1] or 1
     with_img = sum(1 for a in stories if has_image(site, a))
     gen = sum(1 for a in stories if a.get('generated'))

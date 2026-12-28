@@ -34,6 +34,10 @@ touch /tmp/pushchunks/maps.txt
 # 2026-12-26 (main، أمر مباشر): أدسترا ممنوعة على دومين ala-ras. البوابة بتقرا المصدر والمخرج
 # المبني وبتفشل باسم الملف والوسم؛ مونيتاج (nap5k) مش مشمول ويفضل شغال.
 # 2026-12-28 (main، ١٢:٥٣): اسم وكالة في المتن من غير مصدر معلن. البوابات الشكلية ما بتمسكهوش.
+if ! python3 tools/gate_feed_sources.py; then
+  echo "feed-source gate failed — ملخص فيد كمصدر وحيد أو اقتباس منه، مفيش دفع"
+  exit 1
+fi
 if ! python3 tools/gate_named_sources.py; then
   echo "named-source gate failed — اسم مصدر في المتن ومش في بلوك المصادر، مفيش دفع"
   exit 1
