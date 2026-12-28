@@ -108,7 +108,27 @@ def page_html(it, brief, index_rows):
     canon_self = canon
     if has_article:
         canon = SITE.replace("/trends/", "/") + "trend-" + slug + "/"
-    desc = (quote or title)[:155]
+    # 2026-12-29 00:06 (main): الوصف كان اقتطاع للاقتباس، فصفحة اقتباسها ٣٤ حرف طلعت بوصف ٣٤ حرف
+    # (١١ من ١٢ صفحة في عيّنة قياس كانت تحت ٩٠ حرف). الوصف بيتكتب من القصة: أول فقرتين برييف،
+    # وبعدهم الاقتباس، وبعدهم العنوان، وبيتكمّل بسطر وصفي لو لسه قصير — بحد أدنى ١٢٠ وسقف ١٥٥،
+    # والقطع على آخر مسافة عشان ما يتقطعش حرف.
+    _dparts = []
+    if brief and brief.get("paragraphs"):
+        _dparts.append(" ".join(brief["paragraphs"][:2]))
+    if quote:
+        _dparts.append(quote)
+    if title:
+        _dparts.append(title)
+    _pad = (" — الخبر بمصدره، واللي لسه مش معروف منه مكتوب على الصفحة، "
+            "والتحديثات بتتسجل بتاريخها على نفس الصفحة.")
+    desc = re.sub(r"\s+", " ", " ".join(_dparts)).strip()
+    if len(desc) < 120:
+        desc = (desc.rstrip("،,;؛") + _pad).strip() if desc else _pad.lstrip(" —").strip()
+        if desc.startswith("—"):
+            desc = desc.lstrip("— ").strip()
+    if len(desc) > 155:
+        desc = desc[:155].rsplit(" ", 1)[0]
+    desc = desc.rstrip("،,;؛")
     body = []
     if brief and brief.get("paragraphs"):
         for p in brief["paragraphs"][:8]:
