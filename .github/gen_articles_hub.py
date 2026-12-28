@@ -77,7 +77,18 @@ def main():
         body = ('<h1>كل مقالات قسم %s</h1><p>%d صفحة.</p><ul>%s</ul>' % (html.escape(sec), len(items), lis))
         d = os.path.join(site, sec)
         os.makedirs(d, exist_ok=True)
-        if sec == 'al-aqeedah':
+        if sec == 'es':
+            # 2026-12-28 (agent-01MAVAQEGFY027E91946DHW2GY): the es hub is a Spanish page and carried
+            # the generic Arabic line, with a count that drifts. Its own description, no count.
+            desc = ('Todas las páginas de la sección es en una sola página, con título y enlace directo, '
+                    'actualizada cada vez que se publica una página nueva en el sitio.')
+        elif sec == 'fr':
+            desc = ('Toutes les pages de la section fr sur une seule page, avec le titre et le lien direct, '
+                    'mise à jour à chaque nouvelle page publiée sur le site.')
+        elif sec == 'de':
+            desc = ('Alle Seiten der Sektion de auf einer Seite, mit Titel und direktem Link, aktualisiert, '
+                    'sobald eine neue Seite auf der Website erscheint.')
+        elif sec == 'al-aqeedah':
             desc = ('كل مقالات قسم العقيدة بالدليل، ١١ صفحة: تفسير سور قصيرة، ومعنى الشهادة وشروطها، '
                     'والفرق بين النبي والرسول، ومصادر الصور ورخصها. كل مسألة بدليلها.')
         else:
