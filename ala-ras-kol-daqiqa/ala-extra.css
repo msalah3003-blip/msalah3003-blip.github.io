@@ -211,3 +211,17 @@ img{max-width:100%;height:auto}
 @media (prefers-reduced-motion:reduce){
   .ala-listen *{transition:none!important}
 }
+
+/* بلوك «تحديثات» فوق المتن (main، ٢٨/١٢ ١٨:١٢): القارئ يعرف «إيه الجديد» في ثانية. */
+.updates{border:1px solid #e6e2da;border-inline-start:4px solid #b3261e;background:#faf8f4;padding:14px 16px;margin:20px 0 22px}
+.updates h2{font-size:15px;margin:0 0 8px;letter-spacing:.02em;color:#b3261e}
+.updates ul{list-style:none;margin:0;padding:0}
+.updates li{padding:5px 0;border-bottom:1px dotted #dcd7cd;font-size:15px;line-height:1.55}
+.updates li:last-child{border-bottom:0}
+.updates time{font-variant-numeric:tabular-nums;color:#b3261e;font-weight:700;margin-inline-end:6px}
+.updates li b{font-weight:700}
+.updates .usrc{color:#6b6b6b;font-size:13px;white-space:nowrap}
+.updates .umorelink{display:inline-block;margin-top:10px;font-size:13px;font-weight:700}
+.updates .umore{margin-top:8px}
+.updates .umore summary{cursor:pointer;font-size:13px;color:#6b6b6b}
+@media (max-width:520px){.updates{padding:12px}.updates li{font-size:14px}}

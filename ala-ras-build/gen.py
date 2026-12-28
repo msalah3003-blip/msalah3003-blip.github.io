@@ -1762,6 +1762,42 @@ def render_jsonld(rec, body, lang, alt_urls):
     return json.dumps(ld, ensure_ascii=False)
 
 
+def ar_clock(hhmm):
+    """«18:10» → «٦:١٠ م» — توقيت القاهرة زي ما هو مكتوب في السجل، للعرض بس."""
+    try:
+        h, m = [int(x) for x in str(hhmm).split(":")[:2]]
+    except Exception:
+        return str(hhmm)
+    return "%d:%02d %s" % (h % 12 or 12, m, "ص" if h < 12 else "م")
+
+
+def render_updates_block(ups, code):
+    """بلوك «تحديثات» فوق المتن (أمر main، ٢٨/١٢ ١٨:١٢).
+
+    الأحدث فوق، كل تحديث بسطر واحد + وقته + مصدره. البلوك ما بياخدش أكتر من
+    ٤ سطور قبل لينك «اقرأ التفاصيل»، والأقدم بيتلم في <details> تحته.
+    """
+    if not ups:
+        return ""
+    ar = code == "ar"
+    head = "تحديثات" if ar else "Updates"
+    more = "تحديثات أقدم" if ar else "Older updates"
+    link = "اقرأ التفاصيل" if ar else "Read the full story"
+
+    def _li(u):
+        src = u.get("source") or ""
+        return ('<li><time>%s</time> <b>%s</b> %s%s</li>\n' % (
+            esc(ar_clock(u.get("at") or "")), esc(u.get("line") or ""), esc(u.get("text") or ""),
+            (' <span class="usrc">%s</span>' % esc(src)) if src else ""))
+
+    shown = "".join(_li(u) for u in ups[:4])
+    rest = "".join(_li(u) for u in ups[4:])
+    extra = ('<details class="umore"><summary>%s</summary><ul>%s</ul></details>\n' % (esc(more), rest)
+             if rest else "")
+    return ('<section class="updates"><h2>%s</h2><ul>%s</ul>%s'
+            '<a class="umorelink" href="#story">%s</a></section>\n' % (esc(head), shown, extra, esc(link)))
+
+
 def render_page(rec, code, all_langs, feed_stamp):
     body = rec["langs"][code]
     rtl = LANG_DIR[code] == "rtl"
@@ -1864,8 +1900,11 @@ def render_page(rec, code, all_langs, feed_stamp):
     if TEMPLATE == "new":
         parts.append(_photo_block())
 
+    _ups = body.get("updates") or []
+    if _ups:
+        parts.append(render_updates_block(_ups, code))
     for _i, para in enumerate(body.get("body") or []):
-        parts.append("  <p>%s</p>\n" % esc(para))
+        parts.append("  <p%s>%s</p>\n" % (' id="story"' if _i == 0 else "", esc(para)))
         if _i == 1:
             parts.append(article_ad())
     if TEMPLATE != "new":
