@@ -1,7 +1,12 @@
-SECTION_TITLE = {
-    # الاسم العربي للقسم في العنوان والـh1. القسم اللي مش هنا بياخد عنوان صفحته.
-    'deep-depths': 'الأعماق',
-    'water-atlas': 'أطلس الماء العربي',
+SECTION_HEAD = {
+    # عنوان الصفحة والـh1 لكل قسم، بلغة القسم كاملة. ممنوع أي أثر لاسم الفولدر:
+    # "كل مقالات es" كان عنوان صفحة إسبانية، و"كل مقالات al-aqeedah" عنوان عربي بسلاج إنجليزي.
+    'es': 'Todos los artículos',
+    'fr': 'Tous les articles',
+    'de': 'Alle Artikel',
+    'deep-depths': 'كل مقالات قسم الأعماق',
+    'water-atlas': 'كل مقالات قسم أطلس الماء العربي',
+    'al-aqeedah': 'كل مقالات قسم العقيدة',
 }
 
 SECTION_DESC = {
@@ -110,21 +115,31 @@ def main():
                 u = u[:-len('index.html')]
             return urllib.parse.quote(u, safe="/-._~")
         lis = '\n'.join('<li><a href="%s">%s</a></li>' % (href_of(f), html.escape(t)) for f, t in items)
-        sec_name = SECTION_TITLE.get(sec) or sec
-        body = ('<h1>كل مقالات قسم %s</h1><p>%d صفحة.</p><ul>%s</ul>' % (html.escape(sec_name), len(items), lis))
+        sec_head = SECTION_HEAD.get(sec)
+        if not sec_head:
+            # no hand-written head: use the section's own Arabic title, never the folder name.
+            idx_head = os.path.join(site, sec, 'index.html')
+            cand = ''
+            if os.path.exists(idx_head):
+                with open(idx_head, encoding='utf-8') as fh:
+                    mt = re.search(r'<title>(.*?)</title>', fh.read(4000), re.S)
+                if mt:
+                    cand = re.sub(r'\s*[|·—-]\s*[^|·—-]{0,40}$', '', mt.group(1)).strip()
+            sec_head = cand if cand and not re.search(r'[A-Za-z]{3,}', cand) else 'كل مقالات هذا القسم'
+        body = ('<h1>%s</h1><p>%d صفحة.</p><ul>%s</ul>' % (html.escape(sec_head), len(items), lis))
         d = os.path.join(site, sec)
         os.makedirs(d, exist_ok=True)
         if sec == 'es':
             # 2026-12-28 (agent-01MAVAQEGFY027E91946DHW2GY): the es hub is a Spanish page and carried
             # the generic Arabic line, with a count that drifts. Its own description, no count.
-            desc = ('Todas las páginas de la sección es en una sola página, con título y enlace directo, '
-                    'actualizada cada vez que se publica una página nueva en el sitio.')
+            desc = ('Todos los artículos del sitio en una sola página, con el título y el enlace directo, '
+                    'actualizada cada vez que se publica un artículo nuevo.')
         elif sec == 'fr':
-            desc = ('Toutes les pages de la section fr sur une seule page, avec le titre et le lien direct, '
-                    'mise à jour à chaque nouvelle page publiée sur le site.')
+            desc = ('Tous les articles du site sur une seule page, avec le titre et le lien direct, '
+                    'mise à jour à chaque nouvel article publié.')
         elif sec == 'de':
-            desc = ('Alle Seiten der Sektion de auf einer Seite, mit Titel und direktem Link, aktualisiert, '
-                    'sobald eine neue Seite auf der Website erscheint.')
+            desc = ('Alle Artikel der Website auf einer Seite, mit Titel und direktem Link, aktualisiert, '
+                    'sobald ein neuer Artikel erscheint.')
         elif sec == 'al-aqeedah':
             desc = ('كل مقالات قسم العقيدة بالدليل، ١١ صفحة: تفسير سور قصيرة، ومعنى الشهادة وشروطها، '
                     'والفرق بين النبي والرسول، ومصادر الصور ورخصها. كل مسألة بدليلها.')
@@ -151,7 +166,7 @@ def main():
             else:
                 desc = 'كل مقالات هذا القسم في صفحة واحدة: %d صفحة بالعنوان واللينك، محدَّثة.' % len(items)
         open(os.path.join(d, 'all.html'), 'w', encoding='utf-8').write(
-            shell('كل مقالات %s' % sec_name, body, desc, '%s/%s/all.html' % (fin_host, sec)))
+            shell(sec_head, body, desc, '%s/%s/all.html' % (fin_host, sec)))
         made += 1
     sections = sorted(((s, len(i)) for s, i in by.items() if s != '(الجذر)' and len(i) >= 3), key=lambda x: -x[1])
 
