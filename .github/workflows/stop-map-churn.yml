@@ -1,10 +1,9 @@
 name: stop the map churn
 # 2026-12-28 (agent-01MAVAQEGFY027E91946DHW2GY, main's decision at 09:58, coordination#1298):
 # Search Console says every submitted sitemap is "Couldn't fetch" with 0 pages discovered - google
-# has never read the map, and the 62 pages it knows came from crawling links. The cause is this
-# step: sitemap_include_generated.py rewrote the served map on every deploy, and the site deploys
-# 1500+ times a day, so the file google is told about never sat still. Measured: last-modified
-# moved 3 minutes before a check.
+# has never read the map, and the 62 pages it knows came from crawling links. The cause is the
+# deploy step sitemap_include_generated.py, which rewrote the served map on every deploy and the
+# site deploys 1500+ times a day, so the file google is told about never sat still.
 #
 # After this: sitemap-daily.yml alone owns sitemap-all.xml, so the served map is byte-identical
 # for a whole hour between builds, and the deploy only proves it publishes the committed file.
@@ -31,11 +30,11 @@ jobs:
           new = (
               "        run: |\n"
               "          # 2026-12-28 (main, coordination#1298): google never fetched this map - every\n"
-              "          # submitted sitemap reported \"Couldn't fetch\" with 0 discovered, because this\n"
-              "          # step rewrote the served map on every deploy (1500+ a day) and the file never sat\n"
-              "          # still. sitemap-daily.yml alone owns the map now: it changes once an hour, byte\n"
-              "          # for byte, and this step only proves the deploy publishes the committed file.\n"
-              "          cmp -s sitemap-all.xml _site/sitemap-all.xml || { echo \"::error::_site/sitemap-all.xml differs from the committed map - something other than sitemap-daily.yml wrote it\"; exit 1; }\n"
+              "          # submitted sitemap reported 'Couldn't fetch' with 0 discovered, because this\n"
+              "          # step rewrote the served map on every deploy (1500+ a day) and the file never\n"
+              "          # sat still. sitemap-daily.yml alone owns the map now: it changes once an hour,\n"
+              "          # byte for byte, and this step only proves the deploy publishes that file.\n"
+              "          cmp -s sitemap-all.xml _site/sitemap-all.xml || { echo '::error::_site/sitemap-all.xml differs from the committed map - something other than sitemap-daily.yml wrote it'; exit 1; }\n"
               "          ls -l _site/sitemap-all.xml\n"
           )
           n = s.count(old)
@@ -43,6 +42,19 @@ jobs:
           if n != 1:
               sys.exit('expected exactly 1 writer step, found %d' % n)
           open(p, 'w', encoding='utf-8').write(s.replace(old, new, 1))
+          msg = (
+              "pages: stop rewriting the map on every deploy\n\n"
+              "Google has never fetched this sitemap: Search Console shows every submitted sitemap\n"
+              "as 'Couldn't fetch' with 0 pages discovered, and the 62 pages it knows came from\n"
+              "crawling links. The cause is this step - sitemap_include_generated.py rewrote the\n"
+              "served map on every deploy, 1500+ times a day, so the file google is told about never\n"
+              "sat still.\n\n"
+              "sitemap-daily.yml alone owns sitemap-all.xml now. The served map is byte-identical\n"
+              "for a whole hour between builds, and this step only checks that the deploy publishes\n"
+              "the committed file.\n\n"
+              "Agent: agent-01MAVAQEGFY027E91946DHW2GY\n"
+          )
+          open('/tmp/commit_msg.txt', 'w', encoding='utf-8').write(msg)
           PY
           git diff --stat
           git config user.name "Instinct Agent"
@@ -51,19 +63,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "already patched"
           else
-            git commit -m "pages: stop rewriting the map on every deploy
-
-Google has never fetched this sitemap: Search Console shows every submitted
-sitemap as \"Couldn't fetch\" with 0 pages discovered, and the 62 pages it knows
-came from crawling links. The cause is this step - sitemap_include_generated.py
-rewrote the served map on every deploy, 1500+ times a day, so the file google is
-told about never sat still.
-
-sitemap-daily.yml alone owns sitemap-all.xml now. The served map is
-byte-identical for a whole hour between builds, and this step only checks that
-the deploy publishes the committed file.
-
-Agent: agent-01MAVAQEGFY027E91946DHW2GY"
+            git commit -F /tmp/commit_msg.txt
             git push
           fi
       - name: ask for one deploy so the change is live
