@@ -307,6 +307,45 @@ AD_PATTERNS = [
 ]
 
 
+# -- blocks this generator does not own but must not lose -----------------------
+# "اقرأ كمان على الموقع" navs and the AD SLOT placeholders are added to the published
+# pages by another tool, after this build. The build used to rewrite the page without
+# them and call itself a success: 146 shop pages lost them on 28 Dec 2026
+# (coordination#1553). They are carried over from the page on disk, and the build fails
+# if any page comes out with fewer of them than it had.
+EXTRA_PATTERNS = [
+    re.compile(r'<nav class="ow-more".*?</nav>', re.S),
+    re.compile(r'<!--[^\n]*AD SLOT[^\n]*-->', re.S),
+]
+
+
+def extra_spans(html_text):
+    spans = []
+    for pat in EXTRA_PATTERNS:
+        for m in pat.finditer(html_text):
+            spans.append((m.start(), m.end()))
+    spans.sort()
+    merged = []
+    for s, e in spans:
+        if merged and s < merged[-1][1]:
+            merged[-1] = (merged[-1][0], max(e, merged[-1][1]))
+        else:
+            merged.append((s, e))
+    return merged
+
+
+def extra_count(html_text):
+    return len(extra_spans(html_text))
+
+
+def extract_extras(html_text):
+    out = []
+    for s, e in extra_spans(html_text):
+        anchor = html_text[max(0, s - 90):s].strip()
+        out.append((anchor[-70:], html_text[s:e]))
+    return out
+
+
 def ad_spans(html_text):
     spans = []
     for pat in AD_PATTERNS:
@@ -338,9 +377,11 @@ def restore_ads(content, blocks, where=""):
     """Put each ad block back where it was, in document order. If the text before a block
     changed, it goes before </main> rather than being dropped."""
     cursor = 0
+    placed = {}
     for anchor, block in blocks:
-        if block in content:
-            cursor = max(cursor, content.index(block) + len(block))
+        placed[block] = placed.get(block, 0) + 1
+        if content.count(block) >= placed[block]:
+            cursor = max(cursor, content.rindex(block) + len(block))
             continue
         pos = content.find(anchor, cursor) if anchor else -1
         if pos < 0 and anchor:
@@ -446,6 +487,7 @@ if os.path.exists(_bl):
     AD_BASELINE = (json.load(open(_bl, encoding="utf-8")) or {}).get(SITE_ID, {})
 AD_FAIL = []
 AD_NEW = []
+EXTRA_FAIL = []
 
 
 def ad_family(name):
@@ -478,6 +520,8 @@ for name, content in PAGES.items():
     before = ad_count(old)
     if old:
         content = keep_external(content, old, name)
+        if extra_count(old):
+            content = restore_ads(content, extract_extras(old), name)
         if ad_count(old):
             content = restore_ads(content, extract_ads(old), name)
         elif ad_family(name) in AD_DONORS:
@@ -485,6 +529,13 @@ for name, content in PAGES.items():
     elif ad_family(name) in AD_DONORS:
         # صفحة جديدة: بتاخد بلوكات الإعلان من صفحة من نفس النوع موجودة على القرص
         content = restore_ads(content, AD_DONORS[ad_family(name)], name)
+    ex_before = extra_count(old)
+    ex_after = extra_count(content)
+    if ex_before and ex_after < ex_before:
+        # الصفحة اللي على القرص فيها بلوك مش من المولّد والناتج الجديد ناقصه:
+        # منكتبهاش خالص بدل ما نمسحه، والبناء يفشل ويقول أي صفحة وأي عدد.
+        EXTRA_FAIL.append((name, ex_before, ex_after))
+        continue
     after = ad_count(content)
     expected = max(before, AD_BASELINE.get(name, 0))
     if after < expected:
@@ -494,6 +545,13 @@ for name, content in PAGES.items():
     if after == 0:
         AD_NEW.append(name)
 
+if EXTRA_FAIL:
+    print("BUILD FAILED: blocks this generator does not own would be lost", file=sys.stderr)
+    for name, had, now in EXTRA_FAIL:
+        print("  %s: had %d ow-more/AD SLOT blocks, built %d — page not written" % (name, had, now), file=sys.stderr)
+    print("the ow-more navs and AD SLOT comments are written after this build by another tool;"
+          " the build must carry them over, not drop them (coordination#1553)", file=sys.stderr)
+    sys.exit(2)
 if AD_FAIL:
     print("BUILD FAILED: ad blocks missing (nothing is published)", file=sys.stderr)
     for name, expected, after in AD_FAIL:
