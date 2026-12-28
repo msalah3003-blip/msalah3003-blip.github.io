@@ -116,6 +116,10 @@ DENY = [
     ('ala-ras-build/gen.py', {'A-14', 'agent-01MAYKG8S6QVKKVHYQ2RPF75RY',
                               'agent-01MAQN0BFQZGTQ4FY8KG1AEMK3'}),
     ('owners.json', {'A-14', 'agent-01MAQN0BFQZGTQ4FY8KG1AEMK3'}),
+    # 2026-12-28 19:38: بصمة الباني. الحارس بيقارن بنسخة المالك من الكوميتات الموقّعة، والملف
+    # بديل مؤقت لحد أول كوميت من المالك — ومينفعش يكون هو نفسه بلا حماية.
+    ('ala-ras-build/gen.py.sha256', {'A-14', 'agent-01MAYKG8S6QVKKVHYQ2RPF75RY',
+                                     'agent-01MAQN0BFQZGTQ4FY8KG1AEMK3'}),
     ('.github/', {'A-14', 'agent-01MAN1KX8Q4ECPHZF1DPH49SP1', 'agent-01MAVAQEGFY027E91946DHW2GY',
                   'agent-01MAYKG8643C94FSDXBBDX2ZYV', 'agent-01MAQN0BFQZGTQ4FY8KG1AEMK3'}),
     ('sitemap*.xml', {'A-14', 'A-08', 'agent-01M9SJKDCYXAN7SS1GYZMKA83K',

@@ -17,6 +17,7 @@
 """
 import hashlib
 import json
+import re
 import os
 import subprocess
 import sys
@@ -24,7 +25,11 @@ import urllib.request
 
 TARGET = 'ala-ras-build/gen.py'
 PIN = 'ala-ras-build/gen.py.sha256'
-LOOK_BACK = 300
+# 2026-12-28 19:38 (main, الخيار أ): المرجع هو **مالك الملف**، مش ملف بصمة جنبه. ملف البصمة
+# أي حد بيدفع في الريبو يقدر يكتبه مع نسخته القديمة — يعني بيحمي من اللي مش عارف، مش من اللي
+# بيكتب فوق. المرجع بقى آخر كوميت على الملف **موقّع بوكيل الترند**.
+OWNER = 'agent-01MAYKG8S6QVKKVHYQ2RPF75RY'
+LOOK_BACK = 400
 
 
 def sh(*args):
@@ -36,11 +41,28 @@ def digest(data):
 
 
 def pinned():
+    """بصمة نسخة المالك: آخر كوميت على الملف موقّع بـOWNER. ملف البصمة بديل مؤقت بس."""
+    agent_re = re.compile(r'Agent:\s*(A-\d{2}|agent-[A-Z0-9]{20,})')
+    subject_re = re.compile(r'^\s*\[(agent-[A-Z0-9]{20,})\]', re.M)
+    log = sh('git', 'log', '--format=%H', '-%d' % LOOK_BACK, '--', TARGET).stdout.split()
+    for sha in log:
+        body = sh('git', 'log', '-1', '--format=%B', sha).stdout
+        m = agent_re.search(body) or subject_re.search(body)
+        if not m or m.group(1) != OWNER:
+            continue
+        blob = sh('git', 'show', '%s:%s' % (sha, TARGET))
+        if blob.returncode == 0:
+            print('gen_guard: المرجع كوميت %s (موقّع بوكيل الترند)' % sha[:9])
+            return digest(blob.stdout.encode('utf-8'))
+    # مؤقت: لحد ما مالك الملف يوقّع كوميت على الملف، بنستخدم ملف البصمة لو موجود.
     try:
         first = open(PIN, encoding='utf-8').read().split()[0]
     except (OSError, IndexError):
         return ''
-    return first if len(first) == 64 else ''
+    if len(first) == 64:
+        print('gen_guard: مفيش كوميت موقّع للمالك — باستخدام %s مؤقتًا' % PIN)
+        return first
+    return ''
 
 
 def restore(expected):
