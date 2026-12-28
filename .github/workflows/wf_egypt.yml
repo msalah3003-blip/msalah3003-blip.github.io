@@ -13,6 +13,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Cache fetched source text between runs
+        uses: actions/cache@v4
+        with:
+          path: .quote-cache
+          key: quote-cache-${{ github.run_id }}
+          restore-keys: |
+            quote-cache-
+
       - name: Record the starting head
         run: echo "HEAD0=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
       - name: Reword the Sisi sentence
@@ -41,7 +49,11 @@ jobs:
           # (١٦١ سجل متن + الاقتباسات، جلب شبكة) بيعدّيها — فبيخرج كود ٢ و«الفحص ناقص
           # ومش حكم»، والملف القديم بيفضل مكانه. النتيجة: `recovered` صفر و`body_partial`
           # ٨٦ للأبد. المهلة بيقراها الفاحص من البيئة، فبنرفعها هنا بدل ما نلمس الملف.
-          QUOTE_DEADLINE=840 timeout 880 python3 ala-ras-build/tools/quotecheck.py > /tmp/qc.txt 2>&1
+          # 2026-12-29 01:52 (main): كاش للنص المسحوب بين التشغيلات. الفاحص بيكاش ٦ ساعات
+          # على مسار، لكن على الـrunner المسار في /tmp وبيموت مع التشغيل — فكل تشغيل بيعيد
+          # جلب كل مصدر. الفحص اللي بيعيد جلب كل حاجة كل مرة عمره ما هيخلص، وده مش بيتحل
+          # برقم مهلة أكبر.
+          QUOTE_CACHE="$PWD/.quote-cache" QUOTE_DEADLINE=840 timeout 880 python3 ala-ras-build/tools/quotecheck.py > /tmp/qc.txt 2>&1
           echo "quotecheck exit $?"
           tail -3 /tmp/qc.txt
           python3 - <<'PY'
