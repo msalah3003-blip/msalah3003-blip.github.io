@@ -2986,7 +2986,7 @@ def cmd_build(args):
     # aria-current، فطلع الجدول 138 والقياس المستقل 143 والإجمالي 142 — تلات أرقام لحاجة واحدة.
     # الباني عارف القسم وهو بيكتب، فالخريطة دي هي الحقيقة.
     try:
-        _sec_map = {rec["slug"]: (rec.get("section") or "")
+        _sec_map = {rec["slug"]: (rec.get("field") or rec.get("section") or "")
                     for rec in published if rec.get("slug")}
         _p = os.path.join(HERE, "data", "page-sections.json")
         os.makedirs(os.path.dirname(_p), exist_ok=True)

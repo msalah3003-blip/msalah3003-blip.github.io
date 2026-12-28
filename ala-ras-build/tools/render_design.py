@@ -307,7 +307,8 @@ def live_section_counts(site):
     except (OSError, ValueError):
         d = {}
     for slug, sec in (d.get('sections') or {}).items():
-        k = key_by_name.get(sec)
+        # the record stores the section key ("tech"), the nav maps name -> key; accept either
+        k = sec if sec in counts else key_by_name.get(sec)
         if not k or not slug or slug.startswith('trend-'):
             continue
         idx = os.path.join(key_site, slug, 'index.html')
