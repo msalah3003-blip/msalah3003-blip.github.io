@@ -1139,7 +1139,7 @@ def all_page(site, stories):
             f'<p class="crumbs"><a href="{prefix}index.html">الرئيسية</a>'
             f'<span class="sl">›</span><span>كل الصفحات</span></p>'
             f'<header class="ahead"><span class="kick">فهرس</span>'
-            f'<h1>كل الصفحات على «{SITE_NAME}»</h1>'
+            f'<h1>كل الصفحات في «{SITE_NAME}»</h1>'
             f'<div class="stand"><p class="dek">{live_pages(site) or total} صفحة، مرتبة بالقسم والأحدث أولًا. كل سطر لينك واحد لصفحة واحدة، والمجموع بيتجدد مع كل بناء.</p></div>'
             f'</header>'
             f'<div class="allwrap">{"".join(blocks)}'
