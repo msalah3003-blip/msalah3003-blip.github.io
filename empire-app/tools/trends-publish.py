@@ -1323,6 +1323,45 @@ def enrich(payload):
         it["needs_new_site"] = False
         routed_to_site += 1
 
+    # --- the site takes the cycle's strongest stories, not what is left over ------------------------
+    # main, 2026-12-29 01:07: three feed cycles carried 48 unique stories, six reached the site, and none
+    # of the six was the site's own subject: two flagged target_blog "حكايات النجوم", two health rows
+    # bound for clinics, a children's drawing exhibition, one entertainment row with no source. In the
+    # same cycles the digital stories went to blogs - $243m bitcoin to ashum, 25,000 Vodafone customers
+    # to thughrat, a million drones to akhbar, a 25-outlet science story to simple-science. A blog taking
+    # a strong story buys little; the site taking it builds the authority we are trying to index. So the
+    # top five by score route to the site every cycle whatever their target_blog says, and the story that
+    # was taken from a property is recorded with where it was going, so the move is visible and not a
+    # silent rewrite.
+    SITE_TOP_N = int(os.environ.get("FEED_SITE_TOP_N") or 5)
+    site_taken = []
+    _cands = [it for it in items
+              if (it.get("why_not") or "") == "ready"
+              and (it.get("route_to") or "").strip().lower() not in ("", "needs a new property")
+              and (it.get("route_to") or "") != ROUTE_SITE
+              and not str(it.get("route_to") or "").startswith("excluded")]
+    _cands.sort(key=lambda it: -(float(it.get("score") or 0)))
+    for it in _cands[:SITE_TOP_N]:
+        was = it.get("route_to")
+        it["route_taken_from"] = was
+        it["route_to"] = ROUTE_SITE
+        it["route_section"] = ROUTE_SITE_FIELDS.get((it.get("field") or "").strip().lower())
+        it["route_source"] = "site:top5-by-score"
+        site_taken.append({"title_ar": (it.get("title_ar") or "")[:60], "score": it.get("score"),
+                           "was_routed_to": was})
+    # A story with no matching property is the site's, whatever its field: the map above parks travel and
+    # education because a stretch of the field is worse than a park, but a story with nowhere to go is
+    # not a stretch - it is the site's material. A field with no section keeps no section rather than
+    # being forced into one.
+    for it in items:
+        if (it.get("route_to") or "").strip().lower() not in NO_PROPERTY:
+            continue
+        it["route_to"] = ROUTE_SITE
+        it["route_section"] = ROUTE_SITE_FIELDS.get((it.get("field") or "").strip().lower())
+        it["route_source"] = "site:no-property-any-field"
+        it["needs_new_site"] = False
+        routed_to_site += 1
+
     # --- geography: where the story happened, measured from the source and the headline ---------------
     # main, 28 Dec 17:52: a geography field before any routing change. The queue could not answer
     # "how many local Egyptian stories a day" without reading headlines by eye.
@@ -2021,6 +2060,8 @@ def enrich(payload):
                       # main, 25 Dec: log the spread of the five across the properties every cycle. A
                       # single property taking the majority for five cycles running is not a taste
                       # question, it is a routing skew, and it should be visible as a number.
+                      "site_top_n": SITE_TOP_N,
+                      "site_taken": site_taken,
                       "by_property": {k: sum(1 for r in shortlist if r.get("property") == k)
                                       for k in sorted({r.get("property") for r in shortlist if r.get("property")})},
                       "bar": ("ready, under %.0f hours old and carrying an Arabic title: not a duplicate "
