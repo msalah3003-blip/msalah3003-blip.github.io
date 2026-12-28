@@ -129,6 +129,16 @@ jobs:
         run: |
           find ala-ras-kol-daqiqa/audio -name '*.part*' -size 0 -delete 2>/dev/null || true
 
+      - name: Guard the builder — restore gen.py when it is not its owner's version
+        # 2026-12-28 19:35 (قرار main): الحماية قبل النشر، مش بعده. البوابة بتشتغل على push —
+        # بعد ما الكوميت بقى على main — وبتسجّل بس. النهاردة ده كلّف ٤ مرات: بلوك page-sections،
+        # باتش ١٩ مرتين، وجدول الأقسام. الحارس بيرجّع الملف لآخر نسخة بصمتها مطابقة،
+        # **والبناء بيكمل** — مش revert لكوميت كامل، ومش بناء بيقف.
+        id: gen_guard
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 .github/gen_guard.py
+
       - name: Build from the editorial set the cycle wrote
         # «all» كان بيشغّل sources الأول، فالمصنّف بيعيد بناء قايمة المرشحين من الفيد ويبني منها،
         # وبيسيب صفحات قديمة على الشجرة. دلوقتي البناء بيقرا editorial/ — اللي الدورة كتبته —
