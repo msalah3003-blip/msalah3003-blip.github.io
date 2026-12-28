@@ -117,11 +117,16 @@ def section(urls_out, repo):
         text = fetch(base + cand)
         if not text:
             continue
-        for u in locs(text):
-            if u.endswith('.xml'):
-                found.update(pairs(fetch(u)))
-            else:
-                found.setdefault(u, '')
+        # 2026-12-29 01:16: a sibling's own sitemap already says when each of its pages last
+        # changed, and this loop threw that away - it kept the URL and stored an empty lastmod.
+        # Measured on the served map: 123 adawatik URLs with no date while adawatik's own map
+        # carried 87. Read the url blocks whole, so the date travels with the URL.
+        if any(u.endswith('.xml') for u in locs(text)):
+            for u in locs(text):
+                if u.endswith('.xml'):
+                    found.update(pairs(fetch(u)))
+        else:
+            found.update(pairs(text))
         if found:
             break
     return found
@@ -302,11 +307,6 @@ def main():
                 sec = f.split('/')[0]
                 per[sec] = per.get(sec, 0) + 1
         made = {HOST + '/' + s + '/all.html' for s, n in per.items() if n >= 3}
-        # 2026-12-29 00:20: a section whose hub is written as all/index.html (render_new.py
-        # writes ala-ras-kol-daqiqa/all/index.html) has no all.html in the tree, so synthesising
-        # one lists a URL the repo does not contain - the live 200 for it is a stale CDN copy.
-        made = {u for u in made
-                if not os.path.isfile(u.split('msalah3003-blip.github.io', 1)[-1].lstrip('/') + '/index.html')}
         # 2026-12-29 00:02 (A-03): the hub rule runs after the canonical filter, so a page the
         # filter had just dropped came back through this set - /shop/all.html is the case, its own
         # canonical is /shop/all/. The two sets the filter built are applied again to the pages
