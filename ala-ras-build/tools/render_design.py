@@ -1057,12 +1057,23 @@ def article_page(site, a, stories):
     # ده ملك A-14 ومش في صفي. يعني البلوك ما كانش موجود أصلًا حوالين 30719cb8 — التلاتة
     # اللي أنا كتبتهم في التعليق القديم كانوا غلط، والتصحيح هنا.
     # عشان كده التنسيق هنا inline مش في ala-extra.css: البلوك لازم يشتغل من غير ملف مش بتاعي.
+    def _corr_when(v):
+        """تاريخ التصحيح للقارئ: ISO من السجل → «25 ديسمبر 2026». من غير وقت → التاريخ بس."""
+        s = str(v or "").strip()
+        m = re.match(r"^(\d{4})-(\d{2})-(\d{2})", s)
+        if not m:
+            return s
+        try:
+            return date_ar(datetime(int(m.group(1)), int(m.group(2)), int(m.group(3)),
+                                    tzinfo=CAIRO))
+        except ValueError:
+            return s
     corr = ''
     for _c in (a.get('corrections') or []):
         corr += ('<aside class="correction" style="border-inline-start:3px solid #b3261e;'
                  'background:rgba(179,38,30,.06);padding:12px 16px;margin:22px 0;'
                  'border-radius:10px;font-size:16px;line-height:1.9">'
-                 f'<p style="margin:0"><strong>تصحيح {esc(_c.get("date") or _c.get("at") or "")}:</strong> '
+                 f'<p style="margin:0"><strong>تصحيح {esc(_corr_when(_c.get("date") or _c.get("at")))}:</strong> '
                  f'{esc(_c.get("text") or _c.get("why") or "")}</p></aside>')
 
     head_ld = R.article_ld(a, prefix, has_image(site, a))
