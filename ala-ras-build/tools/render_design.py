@@ -249,11 +249,8 @@ def footer(prefix, present=None):
 def live_pages(site):
     """عدد الصفحات الحيّة على الشجرة — نفس اللي الخريطة بتعدّه، مش عدد اللي اترسم في الجولة دي.
     صفحة موجودة ومخدّمة للقارئ بتتحسب، حتى لو سجلها لسه محتاج شغل."""
-    # 2026-12-28: العدّاد كان بيعدّ صفحات الفهرس (blogger/ trends/ all/) وصفحات السحب
-    # (editorial-retracted/ بقالب noindex) كأنها مقالات، فيطلع 164 مقابل 163 في التدقيق
-    # mismatch كل يوم. العدّاد بقى بيعدّ اللي القارئ بيعتبره صفحة خبر: مش فهرس، ومش noindex.
     keep = {'qism', 'author', 'img', 'fonts', 'share', 'tools', 'data', 'editorial', 'docs',
-            'assets', 'screenshots', 'preview', 'blogger', 'trends', 'all'}
+            'assets', 'screenshots', 'preview'}
     site = site or '.'
     n = 0
     try:
@@ -261,23 +258,8 @@ def live_pages(site):
             full = os.path.join(site, name)
             if not os.path.isdir(full) or name in keep or name.startswith('.'):
                 continue
-            idx = os.path.join(full, 'index.html')
-            if not os.path.exists(idx):
-                continue
-            try:
-                head = open(idx, encoding='utf-8').read(4000)
-            except OSError:
-                head = ''
-            if 'noindex' in head:
-                continue
-            n += 1
-        # النسخ الإنجليزية متداخلة (en/<slug>/) وبتتحسب في الخريطة كمقال، فبتتحسب هنا كمان
-        # وإلا العدّاد يطلع 160 والخريطة 162 والتدقيق mismatch كل يوم.
-        en = os.path.join(site, 'en')
-        if os.path.isdir(en):
-            for name in os.listdir(en):
-                if os.path.exists(os.path.join(en, name, 'index.html')):
-                    n += 1
+            if os.path.exists(os.path.join(full, 'index.html')):
+                n += 1
     except OSError:
         pass
     return n or len([])

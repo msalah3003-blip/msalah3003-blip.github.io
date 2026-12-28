@@ -25,7 +25,6 @@ import os
 import re
 import subprocess
 import sys
-import urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -40,10 +39,6 @@ DESIGN_MARKS = {
     "article": ('ala-extra.css', 'class="ahead', 'class="abody', 'motion.js'),
     "section": ('ala-extra.css', 'class="sechero', 'motion.js'),
     "static": ('ala-extra.css', 'class="mast', 'motion.js'),
-    # 2026-12-28: صفحات السحب (editorial-retracted/) قالبها مقصود إنه يكون خفيف ومش مفهرس:
-    # style.css بس، وrobots=noindex، ومفيش motion.js. كانت بتتحسب «قديمة التصميم» و«ناقصة
-    # من الخريطة» وده كان false positive — القالب مش المفروض يبقى زي المقالة.
-    "retraction": ('style.css', 'noindex', 'تصحيح'),
 }
 
 
@@ -57,10 +52,7 @@ def pages():
         if os.path.isdir(full) and name not in KEEP and not name.startswith("."):
             idx = os.path.join(full, "index.html")
             if os.path.exists(idx):
-                _kind = "article"
-                if os.path.exists(os.path.join(ROOT, "editorial-retracted", name + ".json")):
-                    _kind = "retraction"
-                out.append((name + "/index.html", idx, _kind))
+                out.append((name + "/index.html", idx, "article"))
         elif os.path.isfile(full) and name.endswith(".html") and name != "index.html":
             out.append((name, full, "static"))
     for name in sorted(os.listdir(os.path.join(SITE, "qism"))) if os.path.isdir(os.path.join(SITE, "qism")) else []:
@@ -158,53 +150,19 @@ def audit():
     arts = [r for r, p, k in rows if k == "article"]
     sm_path = os.path.join(SITE, "sitemap.xml")
     sm = 0
-    sm_slugs = set()
     if os.path.exists(sm_path):
         locs = re.findall(r"<loc>([^<]+)</loc>", read(sm_path))
         # الجذر نفسه صفحة رئيسية مش مقال، وبيتشال من العدّ
         # 2026-12-25: /all/ صفحة فهرس (زي search.html) — بتتحسب في الخريطة كصفحة، مش كمقال.
         # من غير الاستثناء ده العدّاد بيقول ٦٧ مقابل ٦٦ ويطلع mismatch وهمي.
-        # 2026-12-28: صفحات /trends/<slug>/ عيلة تانية (محرك التريند بينشرها جوه الموقع)،
-        # الصفحات دي متداخلة مش على المستوى الأول، فما كانتش بتتحسب في arts خالص —
-        # والنتيجة ٢٥٣ مقابل ١٦٤ mismatch وهمي كل يوم. بنستثنيها من العدّ ومن المقارنة.
-        _not_articles = {"/qism/", "/author/", "/all/", "/trends/"}
-        _base = "https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/"
-        for u in locs:
-            if not re.search(r"/[^/]+/$", u):
-                continue
-            if any(x in u for x in _not_articles):
-                continue
-            if u.rstrip("/").split("/")[-1] == "ala-ras-kol-daqiqa":
-                continue
-            sm += 1
-            if u.startswith(_base):
-                sm_slugs.add(urllib.parse.unquote(u[len(_base):].rstrip("/")))
-    # المقارنة بالمجموعات مش بالأرقام: الرقم المتساوي بيخفي صفحة ناقصة وأخرى زايدة.
-    # صفحات الفهرس (blogger/ trends/) بتتحسب في rows كـarticle بس مش مقالات في الخريطة.
-    _idx_dirs = {"blogger", "trends", "all"}
-    arts_set = {r.split("/")[0] for r in arts} - _idx_dirs
-    # النسخ الإنجليزية بتتحسب متداخلة (en/<slug>/) ومش على المستوى الأول، فبتتحسب هنا
-    # وإلا الخريطة تطلع «لينكات مفيش لها صفحة» وهي موجودة ومخدومة 200.
-    _en = os.path.join(SITE, "en")
-    if os.path.isdir(_en):
-        for _d in os.listdir(_en):
-            if os.path.exists(os.path.join(_en, _d, "index.html")):
-                arts_set.add("en/" + _d)
-    if sm_slugs:
-        _missing = sorted(arts_set - sm_slugs)
-        _extra = sorted(sm_slugs - arts_set)
-        if _missing:
-            problems.append(("sitemap_missing", "sitemap.xml",
-                             "%d صفحة على الديسك ومش في الخريطة: %s" % (len(_missing), " · ".join(_missing[:6]))))
-        if _extra:
-            problems.append(("sitemap_extra", "sitemap.xml",
-                             "%d لينك في الخريطة ومفيش له صفحة: %s" % (len(_extra), " · ".join(_extra[:6]))))
-    # العدّاد لازم يساوي عدد المقالات الحيّة بنفس تعريف الخريطة (مش عدد مجلدات الشجرة):
-    # صفحات الفهرس (blogger/ trends/ all/) وصفحات السحب مش مقالات، والنسخ الإنجليزية مقال.
-    if counter != len(arts_set):
-        problems.append(("counter_mismatch", "index.html", "%d في العداد · %d صفحة" % (counter, len(arts_set))))
-    if sm != len(arts_set):
-        problems.append(("sitemap_mismatch", "sitemap.xml", "%d في الخريطة · %d صفحة" % (sm, len(arts_set))))
+        _not_articles = {"/qism/", "/author/", "/all/"}
+        sm = len([u for u in locs if re.search(r"/[^/]+/$", u)
+                  and not any(x in u for x in _not_articles)
+                  and u.rstrip("/").split("/")[-1] != "ala-ras-kol-daqiqa"])
+    if counter != len(arts):
+        problems.append(("counter_mismatch", "index.html", "%d في العداد · %d صفحة" % (counter, len(arts))))
+    if sm != len(arts):
+        problems.append(("sitemap_mismatch", "sitemap.xml", "%d في الخريطة · %d صفحة" % (sm, len(arts))))
     # 7. مين لمس الموقع بعدنا — ده مش عيب في الموقع، ده سجل ملكية: بيتطبع لوحده وبيتسمّى،
     # مش بيتحسب «مشكلة» عشان ما يدفنش المشاكل الحقيقية.
     foreign = foreign_edits()
