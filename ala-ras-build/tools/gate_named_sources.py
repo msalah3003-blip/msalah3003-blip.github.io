@@ -70,13 +70,20 @@ def _domains_of(sources):
     return out
 
 
-def _covered(domains):
-    """أسماء الوكالات اللي المصادر المعلنة بتغطيها."""
+def _covered(domains, outlets=()):
+    """أسماء الوكالات اللي المصادر المعلنة بتغطيها — بالنطاق أو باسم المخرج.
+
+    بعض السجلات (خصوصًا بتاعة الرادار) بتحط اسم المخرج من غير رابط، فمطابقة النطاق
+    لوحدها كانت بتطلّع «الجزيرة نت» و«فوربس الشرق الأوسط» حاجز وهما مصدرين معلنين فعلًا.
+    """
     cov = set()
-    for name, (_aliases, doms) in OUTLETS.items():
-        for d in doms:
-            if any(dom == d or dom.endswith("." + d) for dom in domains):
-                cov.add(name)
+    blob = " ".join(str(o or "") for o in outlets)
+    for name, (aliases, doms) in OUTLETS.items():
+        if any(dom == d or dom.endswith("." + d) for dom in domains for d in doms):
+            cov.add(name)
+            continue
+        if any(a in blob for a in aliases):
+            cov.add(name)
     return cov
 
 
@@ -105,7 +112,10 @@ def check_record(rec):
     ar = (rec.get("langs") or {}).get("ar") or {}
     sources = ar.get("sources") or rec.get("sources") or []
     domains = _domains_of(sources)
-    cov = _covered(domains)
+    # سجلات الرادار بتكتب `publisher` مش `outlet` — القاموس بيقرا الاتنين.
+    outlets = [(s.get("outlet") or s.get("publisher") or s.get("name"))
+               for s in (sources or []) if isinstance(s, dict)]
+    cov = _covered(domains, outlets)
     text = " ".join([str(ar.get(k) or "") for k in TEXT_FIELDS[:2]]
                     + [p for p in (ar.get("body") or []) if isinstance(p, str)])
     secondary = ar.get("secondary_mentions") or rec.get("secondary_mentions") or []
