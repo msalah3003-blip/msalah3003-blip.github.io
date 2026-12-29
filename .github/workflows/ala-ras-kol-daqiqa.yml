@@ -161,15 +161,13 @@ jobs:
         run: |
           find ala-ras-kol-daqiqa/audio -name '*.part*' -size 0 -delete 2>/dev/null || true
 
-      - name: Guard the builder — restore gen.py when it is not its owner's version
-        # 2026-12-28 19:35 (قرار main): الحماية قبل النشر، مش بعده. البوابة بتشتغل على push —
-        # بعد ما الكوميت بقى على main — وبتسجّل بس. النهاردة ده كلّف ٤ مرات: بلوك page-sections،
-        # باتش ١٩ مرتين، وجدول الأقسام. الحارس بيرجّع الملف لآخر نسخة بصمتها مطابقة،
-        # **والبناء بيكمل** — مش revert لكوميت كامل، ومش بناء بيقف.
-        id: gen_guard
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 .github/gen_guard.py
+      # 2026-12-29 08:56 (main): gen_guard was removed here. It restored gen.py with
+      # `git checkout <sha> -- ala-ras-build/gen.py` in the runner tree only - no commit, no
+      # push - so main held 4149 lines with no hub_apply while every build used 25c07dd's 4224
+      # lines with it. The repo and the shipped file disagreed, and anyone reviewing code read a
+      # file that was not what ran. The owner of gen.py is one agent (agent-01MAVAQEGFY027E91946DHW2GY,
+      # by name in owners.json), so the guard protects against a risk that no longer exists.
+      # .github/gen_guard.py stays in the repo as a record; nothing calls it.
 
       - name: Build from the editorial set the cycle wrote
         # «all» كان بيشغّل sources الأول، فالمصنّف بيعيد بناء قايمة المرشحين من الفيد ويبني منها،
