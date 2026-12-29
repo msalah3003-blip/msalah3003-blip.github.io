@@ -628,21 +628,49 @@ def read_global_trends(path="data/trends/global.json", top=10):
             "top_by_geo": by_geo}
 
 
-def topic_link(it, ledger):
-    """The earlier page on this story's topic, or None. A story never links to its own page.
+def _subjects(it_or_entry):
+    """The Wikipedia subjects a story carries, folded to one form so two spellings compare equal."""
+    wt = it_or_entry.get("wiki_titles") or {}
+    out = set()
+    for v in (wt.values() if isinstance(wt, dict) else wt or []):
+        v = (v or "").strip()
+        if not v:
+            continue
+        v = v.replace("_", " ").split("(")[0].strip()
+        if len(v) >= 3:
+            out.add(re.sub(r"\s+", " ", v))
+    return out
 
-    main, 26 Dec: what brings an Arabic reader back is a line from the new page to the one before it on
-    the same subject. The engine already keys every story by topic_id and the ledger already keeps the
-    page that topic got, so this is a lookup, not a guess. A topic whose page does not exist yet simply
-    has no link, and nothing here can stop a publish.
+
+def topic_links(it, ledger, cap=3, need=2):
+    """Earlier pages on the same subject: the same Wikipedia subject, twice over, or none at all.
+
+    2026-12-29 03:08 (main): the old lookup asked the ledger for the same topic_id and compared it with
+    the story's own page - a function that could only ever return None, because a topic_id IS the story.
+    A word-based key was measured before it was shipped and linked 1 story correctly in 4: «مخيمات غزة»
+    to «مخيمات الروهينجا» through المياه and مخيمات. So the key is the subject the engine already
+    resolved on Wikipedia, two shared subjects at minimum, three links at most - a page that links to
+    twenty others spreads its authority and nobody gains.
     """
-    e = (ledger or {}).get(it.get("topic_id") or "") or {}
-    prev = e.get("page_slug")
-    if not prev or prev == it.get("page_slug"):
-        return None
-    return {"slug": prev, "url": e.get("page_url"),
-            "title": e.get("page_title") or e.get("title_ar") or e.get("title"),
-            "published_at": e.get("page_published_at")}
+    mine = _subjects(it)
+    if len(mine) < need:
+        return []
+    hits = []
+    for tid, e in (ledger or {}).items():
+        if tid == it.get("topic_id"):
+            continue
+        slug = e.get("page_slug")
+        if not slug or slug == it.get("page_slug"):
+            continue
+        shared = mine & _subjects(e)
+        if len(shared) < need:
+            continue
+        hits.append({"slug": slug, "url": e.get("page_url"),
+                     "title": e.get("page_title") or e.get("title_ar") or e.get("title"),
+                     "published_at": e.get("page_published_at"),
+                     "shared_subjects": sorted(shared)[:4]})
+    hits.sort(key=lambda h: (-len(h["shared_subjects"]), h.get("published_at") or ""))
+    return hits[:cap]
 
 
 def drop_non_arabic_targets(items, path="empire-app/tools/properties.json"):
@@ -1656,7 +1684,9 @@ def enrich(payload):
     # A lookup in the ledger the engine already keeps, one line per story, and nothing that can stop a
     # publish: a topic whose page does not exist yet has no link.
     for it in items:
-        it["topic_prev"] = topic_link(it, ledger)
+        _links = topic_links(it, ledger)
+        it["topic_links"] = _links
+        it["topic_prev"] = _links[0] if _links else None
 
     # 25 Dec, main's decision: the three focus fields - aqeedah, history and civilisations, engineering
     # and architecture - set the priority of the feed, they do not cut it. Every story the engine found
@@ -2010,6 +2040,11 @@ def enrich(payload):
             e["page_slug"] = it.get("page_slug")
             e["page_url"] = it.get("page_url")
             e["page_title"] = it.get("title_ar") or it.get("title")
+            # 2026-12-29 03:08 (main): the page's own subject, kept with the page. Matching stories on
+            # shared words measured 1 correct link in 4; a Wikipedia title is a name, not a word, and it
+            # is the only thing here that can say two stories are the same subject.
+            if it.get("wiki_titles"):
+                e["wiki_titles"] = it.get("wiki_titles")
             fp = parse_dt(it.get("first_published"))
             e["write_latency_hours"] = round((NOW - fp).total_seconds() / 3600.0, 1) if fp else None
             # A stamp only measures the writing stage when the page appeared while we were watching.
@@ -2158,7 +2193,11 @@ def enrich(payload):
                                              if (i.get("brief") or {}).get("shape") == "breaking"),
                       "briefs_shortlist": sum(1 for r in shortlist if (r.get("brief") or {}).get("facts")),
                       "brief_errors": sum(1 for r in shortlist if (r.get("brief") or {}).get("error")),
-                      "with_topic_link": sum(1 for r in shortlist if r.get("topic_prev")),
+                      # Counted over every row, not the five-row shortlist: a number measured on five
+                      # rows cannot say whether the site's pages are linked to each other.
+                      "with_topic_link": sum(1 for i in items if i.get("topic_links")),
+                      "topic_links_total": sum(len(i.get("topic_links") or []) for i in items),
+                      "topic_link_candidates": sum(1 for i in items if _subjects(i)),
                       "max_age_hours": SHORTLIST_MAX_AGE_HOURS,
                       "skipped_old": len(skipped_old),
                       "min_numbers": BRIEF_MIN_NUMBERS,
