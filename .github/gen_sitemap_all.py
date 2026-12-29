@@ -149,7 +149,13 @@ def tree_page_paths():
         if f.startswith('data/'):
             continue
         out.add('/' + f)
-        if f.endswith('/index.html'):
+        if f == 'index.html':
+            # ٢٩/١٢ ٢٢:٢٠ (main, #1660): الجذر كان بيضيع هنا. `index.html` مش بينتهي بـ
+            # '/index.html' (مفيش سلاش قبله)، فـ'/' عمره ما كان بيتضاف للشجرة — والحارس
+            # بعد كده بيرفض الـloc المطبَّع لأنه مش لاقيه. النتيجة: أهم رابط في الموقع
+            # غايب من الخريطة، و`/index.html` هو اللي كان بيتسجل بدله.
+            out.add('/')
+        elif f.endswith('/index.html'):
             out.add('/' + f[:-len('index.html')])
     return out
 
