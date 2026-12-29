@@ -359,42 +359,35 @@ def check_all():
                 # فالحكم القديم لسه صحيح. سجل اتغيّر = فحص جديد، من غير أي توريث.
                 _bsha = hashlib.sha1(((body.get("title") or "") + "\n"
                                       + "\n".join(body.get("body") or [])).encode("utf-8")).hexdigest()[:16]
-                # 2026-12-29 14:30 (main): a source that answers 403 this round is not proof of
-                # innocence. A record measured with a ten-word run last round, and measured short this
-                # round only because one of its sources did not open, keeps the run it had: the body did
-                # not change, so the evidence did not weaken - only our fetch did. The stored value is
-                # carried forward and the record stays BODY_OVERLAP, which the gate already blocks.
-                if status in ("body_partial", "body_unchecked"):
-                    _prev0 = PREV_BODY.get((rec["slug"], code)) or {}
-                    _prev_run0 = int(_prev0.get("longest_run") or 0)
-                    if (_prev_run0 >= NGRAM and _prev0.get("body_sha1") == _bsha
-                            and _prev0.get("status") != "BODY_OVERLAP"):
-                        status = "BODY_OVERLAP"
-                        n = _prev_run0
-                        snippet = _prev0.get("snippet", snippet)
-                        url = _prev0.get("found_in", url)
-                        REUSED[0] += 1
+                # 2026-12-29 14:30 (main): «body_partial ما يعدّيش لو longest_run في الجولة اللي
+                # قبلها كان ≥ ١٠». مصدر رجّع 403 في الجولة دي مش دليل إن المتن بقى نظيف، والبوابة
+                # بتعدّي partial. فالرقم اللي اتقاس قبل كده بيتنقل مع السجل: لو الجولة اللي فاتت
+                # قاست ١٠ كلمات متصلة أو أكتر، والسجل لسه مقارنش بكل مصادره، الحالة BODY_OVERLAP
+                # (وهي في BAD جوه البوابة) مش body_partial.
+                # ومتن اتغيّر = فحص جديد، لكنه كمان مش نظيف: الرقم القديم بيتخزن في
+                # previous_run مع body_changed_since_run=true، وما بيتحسبش كأنه مقاس على المتن
+                # الجديد (longest_run بيفضل رقم الجولة دي). صف رجع نظيف ومصادره كلها اتقرأت
+                # بيمسح التاريخ، لأن ده فحص كامل على المتن الحالي.
                 if status in ("body_partial", "body_unchecked"):
                     _prev = PREV_BODY.get((rec["slug"], code)) or {}
-                    if (_prev.get("status") == "BODY_OVERLAP"
-                            and _prev.get("body_sha1") == _bsha):
+                    _prev_run = max(int(_prev.get("longest_run") or 0),
+                                    int(_prev.get("previous_run") or 0))
+                    if _prev_run >= NGRAM:
+                        _same = bool(_prev.get("body_sha1")) and _prev.get("body_sha1") == _bsha
                         status = "BODY_OVERLAP"
                         REUSED[0] += 1
                         rows.append({"slug": rec["slug"], "lang": code, "kind": "body",
                                      "status": status, "body_sha1": _bsha,
-                                     "longest_run": _prev.get("longest_run", n),
+                                     "longest_run": _prev_run if _same else n,
+                                     "previous_run": _prev_run,
+                                     "body_changed_since_run": not _same,
                                      "snippet": _prev.get("snippet", snippet),
                                      "found_in": _prev.get("found_in", url),
                                      "sources_fetched": len(texts),
                                      "sources_declared": len(declared),
-                                     "reused_from_previous_run": True,
+                                     "reused_from_previous_run": _same,
                                      "reused_at": _prev.get("at", "")})
                         continue
-                rows.append({"slug": rec["slug"], "lang": code, "kind": "body",
-                             "status": status, "body_sha1": _bsha,
-                             "longest_run": n, "snippet": snippet, "found_in": url,
-                             "sources_fetched": len(texts),
-                             "sources_declared": len(declared)})
     # 2026-12-29 09:58 (main): السجل اللي موجود مرتين (ملف خاص + جوّه _legacy-*.json) كان
     # بيطلع صفّين لنفس (slug, lang, kind). العدّاد بيعدّ صفوف، فسجل واحد نضيف كان بيتحسب
     # تداخل مرتين — apple صفّه القديم BODY_OVERLAP ١٣ والجديد body_clean ٠ في نفس الملف.

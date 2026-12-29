@@ -76,6 +76,9 @@ def main():
     for x in bad:
         kind = x.get("kind") or "quote"
         extra = (" run=%s" % x["longest_run"]) if kind == "body" else ""
+        # صف متحوّل من body_partial: الرقم المقاس على المتن القديم، ومتن السجل اتغيّر بعده.
+        if kind == "body" and x.get("body_changed_since_run") and x.get("previous_run"):
+            extra += " (الجولة اللي فاتت: %s كلمة متصلة، والمتن اتغيّر بعدها)" % x["previous_run"]
         if kind != "body" and x.get("captured") is not None:
             extra += " captured=%d" % x["captured"]
         if x.get("fetch_error"):
