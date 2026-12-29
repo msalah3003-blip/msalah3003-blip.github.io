@@ -282,9 +282,12 @@ jobs:
           # محتوى = البناء ينجح وينشر المقبول، والرفض يتطبع ويتكتب في الحالة — ظاهر مش مدفون،
           # ومش واقف في الطريق. الخطوة دي اتولدت من §١٢ (الرفض ما يضيعش)، مش عشان سجل واحد
           # يوقف الموقع كله.
-          BUILD_CLASS = ("no_arabic_page", "image_unreachable", "image_missing", "missing_file",
-                         "schema", "path_", "no_local_share_image")
-          CONTENT_CLASS = ("no_quote_link", "sources_not_same_event", "sources_below_two",
+          # 2026-12-29 02:00 (main): خط الفصل الصح. البايبلاين اللي وقع = فشل بناء.
+          # السجل الناقص (صورة ٤٠٤ · مفيش صفحة عربية · بلا اقتباس · نسخ) = رفض محتوى،
+          # والباقي بينشر. البوابة اللي كشفت النقص شغالة صح — مش هي اللي بايظة.
+          BUILD_CLASS = ("schema", "path_", "crash", "exception", "no_output_file")
+          CONTENT_CLASS = ("no_arabic_page", "image_unreachable", "image_missing", "missing_file",
+                           "no_local_share_image", "no_quote_link", "sources_not_same_event", "sources_below_two",
                            "sources_not_verified", "conflicting_detail", "body_unchecked",
                            "body_partial", "body_copied_from_source", "quote_not_verbatim",
                            "below_depth_floor", "no_own_angle", "duplicate_of_published",
