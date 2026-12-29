@@ -398,6 +398,29 @@ def main():
                        | {'/all-articles.html'}
                        | {u.split(HOST, 1)[-1] for u in ALWAYS})
     urls, rejected, src = guard_locs(urls, repos, generated_paths, tree_page_paths())
+    # 2026-12-29 (A-03): a page whose canonical names another page is a duplicate; the map carries
+    # the page it points at, not both. The list comes from seo.json, the same file build_seo reads,
+    # so the map and the tag cannot disagree.
+    _dup = set()
+    try:
+        _seo = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                           '..', 'ala-ras-build', 'tools', 'seo.json'),
+                              encoding='utf-8'))
+        for _rel, _cfg in (_seo.get('pages') or {}).items():
+            if isinstance(_cfg, dict) and _cfg.get('canonical'):
+                # seo.json paths are relative to the ala-ras site root
+                _dup.add('/ala-ras-kol-daqiqa/' + _rel.replace('index.html', '').strip('/'))
+    except Exception as _e:
+        print('canonical filter skipped: %s' % type(_e).__name__)
+    if _dup:
+        _before = len(urls)
+        _keys = {d.rstrip('/') for d in _dup}
+        def _path(u):
+            u = norm(u)
+            return (u.split(HOST, 1)[-1] if HOST in u else u).rstrip('/')
+        urls = [u for u in urls if _path(u) not in _keys]
+        print('canonical filter: %d duplicate page(s) left out of the map (%d -> %d)'
+              % (len(_dup), _before, len(urls)))
     for u in rejected:
         print('guard drop (no page behind it): %s' % u)
     if len(rejected) > MAX_GUARD_DROPS:

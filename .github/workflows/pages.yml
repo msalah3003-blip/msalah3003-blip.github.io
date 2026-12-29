@@ -533,6 +533,11 @@ jobs:
                   m = re.search(r'<meta[^>]+name=["\']robots["\'][^>]*content=["\']([^"\']*)', head, re.I)
                   if m and 'noindex' in m.group(1).lower():
                       continue
+                  # 2026-12-29 (A-03): a page whose canonical names another page is a duplicate.
+                  # The map carries the page it points at, not both.
+                  c = re.search(r'<link[^>]+rel=["\']canonical["\'][^>]+href=["\']([^"\']+)', head, re.I)
+                  if c and norm(urllib.parse.unquote(c.group(1))[len(BASE) + 1:].strip('/')) not in (norm(rel), ''):
+                      continue
                   missing.append(rel)
 
           ET.register_namespace('', NS)
