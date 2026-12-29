@@ -443,11 +443,6 @@ jobs:
           # takes its last minutes of log lines with it. Unbuffered, the stage and source lines are in
           # the log when the ceiling fires.
           PYTHONUNBUFFERED: "1"
-          # 2026-12-29 00:35 (main): a brief carried five source sentences, about 175 words of material,
-          # and the article target is 250. Eight sentences, and only sentences the source actually
-          # carries: brief_from_html keeps one copy of each sentence and number_details drops a figure
-          # it has already seen, so a shorter source gives fewer facts rather than repeated ones.
-          FEED_BRIEF_FACTS: "8"
         run: |
           cd .engine
           python3 arabic_run.py
@@ -491,6 +486,11 @@ jobs:
         run: python3 empire-app/tools/trends-global.py
 
       - name: Publish the feed and its history
+        env:
+          # 2026-12-29 02:00: the first version of this setting went into the engine step's env block,
+          # and the briefs are built here, in the publisher - so the feed kept five facts and the
+          # setting looked applied while doing nothing. It belongs to the step that reads it.
+          FEED_BRIEF_FACTS: "8"
         run: |
           python3 empire-app/tools/trends-publish.py; rc=$?
           # 78 is the script's "nothing to publish" code: the hub already carries this payload or
