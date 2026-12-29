@@ -458,9 +458,30 @@ jobs:
         # 2026-12-26 (main): المورد اللي بيتغيّر كل ٥٥ ثانية جوجل بيسيبه. sitemap-all.xml بقى
         # ملف متلزم في الجذر (٢٠٠ · ٣٥٢٨٢٠ بايت) وبيتبني مرة واحدة في اليوم في sitemap-daily.yml.
         # النشر بيتحقق من وجوده بس، ومش بيكتبه — فالملف اللي جوجل بيقراه ثابت طول اليوم.
+        env:
+          # the sibling repo list is an API call; unauthenticated it returns nothing on a runner
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           test -s sitemap-all.xml || { echo "::error::sitemap-all.xml is missing from the repo"; exit 1; }
-          ls -l sitemap-all.xml
+          # 2026-12-29 10:26 (main): the hourly cron fired 1 of 30 runs, so a page written today could
+          # wait a day for its loc. Both maps are generated here now, from the same tree this run is
+          # deploying, and served straight out of _site: no commit, no cron, no extra token. The
+          # committed copy stays the fallback, so a generator failure warns instead of failing the
+          # deploy. Nothing here churns the file Google reads: the output is a function of the tree,
+          # so an unchanged tree produces the same bytes.
+          if python3 .github/gen_sitemap_all.py --out _site/sitemap-all.xml; then
+            cp _site/sitemap-all.xml _site/sitemap.xml
+            echo "sitemap-all.xml: generated for this deploy ($(grep -c '<loc>' _site/sitemap-all.xml) locs)"
+          else
+            echo "::warning::sitemap-all.xml could not be generated; serving the committed copy"
+            cp sitemap-all.xml _site/sitemap-all.xml
+            cp sitemap-all.xml _site/sitemap.xml
+          fi
+          if python3 .github/gen_sitemap_news.py --out _site/sitemap-news.xml; then
+            echo "sitemap-news.xml: generated for this deploy ($(grep -c '<loc>' _site/sitemap-news.xml) locs)"
+          else
+            echo "::warning::sitemap-news.xml could not be generated this run"
+          fi
 
       - name: feed-from-tree-before-publish
         # main, 2026-12-26 18:22: the site had no root feed. It is built here from the tree,
