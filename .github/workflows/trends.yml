@@ -761,6 +761,11 @@ jobs:
                 echo "::warning::push reported success but HEAD is not origin/main; continuing"
               else
                 echo "::warning::push rejected after rebase: $push_out"
+                # 2026-12-29 09:28 (main): the build is done and the tree carries it. A rejected push
+                # means main moved again, not that the artifacts are wrong, so the next attempt replays
+                # the same commit on the newer head instead of rebuilding: the rebuild inside every
+                # attempt is what made this step 8.7 minutes of a 14-minute cycle.
+                continue
               fi
             else
               git rebase --abort 2>/dev/null || true
