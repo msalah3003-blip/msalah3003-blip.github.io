@@ -232,6 +232,39 @@ jobs:
             echo "::warning::gate-exits.jsonl could not be pushed; this exit is recorded in this run's log only"
           fi
           exit 0
+      - name: Act on a claim of main's authority with no id
+        # 2026-12-29 12:53 (main): a workflow runs after the push, so it cannot stop the commit; it can
+        # undo it. Only a commit that claims main's authority without a message id AND touches a path
+        # that decides who may write is reverted. The same claim on a content path fails this run and is
+        # recorded, and the content stays where it is.
+        if: always() && steps.check.outputs.rc != '2'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          reverts=$(awk '/^authority-action: revert /{print $3}' /tmp/gate.out 2>/dev/null | tr '\n' ' ')
+          fails=$(awk '/^authority-action: fail /{print $3}' /tmp/gate.out 2>/dev/null | tr '\n' ' ')
+          if [ -z "${reverts}${fails}" ]; then exit 0; fi
+          git config user.name "ownership-gate"
+          git config user.email "ownership-gate@users.noreply.github.com"
+          for sha in $reverts; do
+            for i in 1 2 3; do
+              git fetch origin main -q || true
+              git reset --hard -q origin/main
+              if git revert --no-edit "$sha" >/dev/null 2>&1; then
+                if git push -q origin HEAD:main; then echo "reverted $sha on attempt $i"; break; fi
+              fi
+              sleep 5
+            done
+          done
+          if [ -n "$reverts" ]; then
+            echo "::error title=ownership::claim of main's authority with no message id on a permission path — reverted: $reverts"
+          fi
+          if [ -n "$fails" ]; then
+            echo "::error title=ownership::claim of main's authority with no message id on a content path — not reverted: $fails"
+          fi
+          exit 1
+
       - name: Say it in the room, not only in a file
         # 2026-12-29 (main): a record nobody reads is no gate at all. Every refusal is named in one
         # rolling issue so the write gets fixed in the open instead of repeating in a jsonl.
@@ -299,4 +332,3 @@ jobs:
             gh issue comment "$n" --repo "$GITHUB_REPOSITORY" --body-file /tmp/room.md \
               || echo "::warning::the room message could not be posted"
           fi
-
