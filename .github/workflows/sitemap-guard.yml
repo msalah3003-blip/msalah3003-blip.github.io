@@ -7,6 +7,15 @@ name: sitemap guard
 # three hours old it fails, so the staleness is visible in the Actions list instead of being found
 # by accident.
 on:
+  # 2026-12-28 (main): workflow_run has not fired once since this file landed on main while two
+  # successful deploys completed after it, so it is not relied on alone. The cron is the second
+  # net: hourly at :17, offset from sitemap-daily's :23 so the two never race.
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      force_age_minutes:
+        # MANUAL TESTING ONLY. Ignored on workflow_run and schedule - the env line below
         # gates it on github.event_name == 'workflow_dispatch'.
         description: 'MANUAL TEST ONLY: pretend the map is this many minutes old'
         required: false
