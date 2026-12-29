@@ -25,7 +25,7 @@ WANTED = ("title_tokens", "title_overlap", "published_corpus", "published_duplic
           "dup_overlap", "dup_blocking", "dup_note", "numbers_in", "material_new_fact",
           "update_verdict", "_same_figure", "_as_number", "property_is_dead", "property_urls",
           "brief_from_html", "number_details",
-          "property_languages", "is_arabic_language", "drop_non_arabic_targets", "topic_links", "_subjects", "generic_subjects", "_field_links", "_related_titles",
+          "property_languages", "is_arabic_language", "drop_non_arabic_targets", "topic_links", "_subjects", "generic_subjects", "_field_links", "_related_titles", "_subject_tokens",
           "source_verdict", "latency_minutes", "source_host", "parse_dt")
 CONSTANTS = ("BRIEF_TIMEOUT", "BRIEF_FACTS", "BRIEF_SECTIONS", "_UNITS",
              "DEAD_STATUS", "PROPERTY_CHECK_TIMEOUT", "SOURCE_MIN_WORDS", "SPEED_TARGET_MINUTES",
@@ -33,7 +33,8 @@ CONSTANTS = ("BRIEF_TIMEOUT", "BRIEF_FACTS", "BRIEF_SECTIONS", "_UNITS",
              "_AR_DIACRITICS", "_AR_FOLD", "_AR_STOP", "_AR_DIGITS", "_NEW_PARTY",
              "MAX_UPDATES_PER_PAGE", "_GENERIC_SUBJECTS",
              "_GENERIC_SHARE", "_GENERIC_MIN_PAGES",
-             "_GENERIC_SUBJECT_RE", "_FIELD_NEIGHBOURS")
+             "_GENERIC_SUBJECT_RE", "_FIELD_NEIGHBOURS",
+             "_GENERIC_HEADLINE_WORDS", "_NUM_TOKEN")
 
 
 def load(path=PUBLISHER):

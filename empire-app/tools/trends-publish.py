@@ -274,13 +274,23 @@ _AR_STOP = set(u"""في من على عن الى الي مع هذا هذه ذلك
 هو هي هم نحن انت انا لقد وفي ومن وعلى وعن ولم فلن""".split())
 
 
+# 2026-12-29 09:57 (main): words every headline carries. «اليوم» was already here; the rest were not,
+# and a pair of poultry headlines shared اسعار and الدواجن and a year, so the subject word was doing the
+# work alone. Measured with these added on the 07:38:00Z feed: 11 publishable rows, still 1 with links,
+# still 3 links - the count does not move, which is the point of measuring before shipping it.
+_GENERIC_HEADLINE_WORDS = set("""نهارده النهارده اسعار بكام سعر سعره اسعارها دولار جنيه مليون مليار
+الف عام سنه سنتين جديد جديده رسمي رسميا تفاصيل بالفيديو فيديو صور بالصور عاجل الان امس غدا الاسبوع
+الشهر ساعه دقيقه""".split())
+
+
 def title_tokens(title):
     """The words of a title that carry its subject, after folding Arabic spelling differences."""
     t = (title or "").translate(_AR_FOLD)
     for ch in _AR_DIACRITICS:
         t = t.replace(ch, "")
     t = "".join(c if (c.isalnum() or c.isspace()) else " " for c in t)
-    return set(w for w in t.split() if len(w) > 2 and w not in _AR_STOP)
+    return set(w for w in t.split()
+               if len(w) > 2 and w not in _AR_STOP and w not in _GENERIC_HEADLINE_WORDS)
 
 
 def title_overlap(a, b):
@@ -710,6 +720,18 @@ _FIELD_NEIGHBOURS = {
 }
 
 
+_NUM_TOKEN = re.compile(r"^[0-9٠-٩]{2,}$")
+
+
+def _subject_tokens(text):
+    """The words of a title that can carry a subject: no stopwords, and no bare number.
+
+    A year is not a subject. Two of the poultry row's three links shared ['2026', 'اسعار', 'الدواجن'],
+    so the year was standing in for a second subject word.
+    """
+    return {w for w in title_tokens(text) if not _NUM_TOKEN.match(w)}
+
+
 def _related_titles(a, b, subj_a=None, subj_b=None):
     """Two titles are about the same thing when they share a name or two content words.
 
@@ -721,9 +743,7 @@ def _related_titles(a, b, subj_a=None, subj_b=None):
     # A year is not a subject: «2026» appears in both titles and ties nothing. Measured on the poultry
     # row, two of its three links shared ['2026', 'اسعار', 'الدواجن'] - the year was doing the work of a
     # subject word. Numbers are dropped before the comparison.
-    _num = re.compile(r"^[0-9٠-٩]{2,}$")
-    ta = {w for w in title_tokens(a) if not _num.match(w)}
-    tb = {w for w in title_tokens(b) if not _num.match(w)}
+    ta, tb = _subject_tokens(a), _subject_tokens(b)
     if len(ta & tb) >= 2:
         return True
     return bool(set(subj_a or ()) & set(subj_b or ()))
@@ -762,7 +782,7 @@ def _field_links(it, ledger, cap=3, taken=(), fields=None):
             out.append({"slug": e.get("page_slug"), "url": e.get("page_url"),
                         "title": title,
                         "published_at": e.get("page_published_at"),
-                        "shared_subjects": sorted(title_tokens(mine) & title_tokens(title))[:3],
+                        "shared_subjects": sorted(_subject_tokens(mine) & _subject_tokens(title))[:3],
                         "field": e.get("field"), "source": kind})
         return out
     near = [f for f in (fields or _FIELD_NEIGHBOURS.get(field, ())) if f]
