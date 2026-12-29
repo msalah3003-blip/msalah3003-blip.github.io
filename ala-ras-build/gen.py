@@ -4331,6 +4331,20 @@ def cmd_status(args):
     feed_age = round((now - feed_at).total_seconds() / 60.0) if feed_at else None
 
     pages = load_editorial()
+    # ٣٠/١٢ ٠٢:٠٠ (main): `pages_total` كان بيعدّ **سجلات editorial**، فسجل مرفوض مالوش صفحة
+    # كان بيتحسب صفحة. الدليل: `cuba-airspace-closed-faa-cuba-president-un-appeal` و
+    # `pyramids-zamalek-nasser-maher-penalty-round-13` — ٤٠٤ على الموقع، وفي editorial،
+    # وفيهم صفوف في rejected.json، ومحسوبين في pages_total. العدّ بقى على الصفحات اللي ليها
+    # ملف فعليًا، والمرفوض بيتقال بالاسم في pages_without_page. الرقم اللي بيتقرا لازم يطابق
+    # اللي على الموقع — «سجل بيتحسب صفحة ومفيش صفحة» ممنوع.
+    _site_dir = getattr(args, "outdir", "") or os.path.join(HERE, "..", "ala-ras-kol-daqiqa")
+    if os.path.isdir(_site_dir):
+        pages_without_page = [r.get("slug") for r in pages
+                              if not os.path.exists(os.path.join(_site_dir, str(r.get("slug") or ""),
+                                                                 "index.html"))]
+    else:
+        pages_without_page = []          # مفيش موقع على القرص: منقدرش نحكم، وبنعدّ زي الأول
+    pages_live = [r for r in pages if r.get("slug") not in set(pages_without_page)]
     last_page = max([r.get("published_at") or "" for r in pages] or [""])
     last_page_dt = None
     if last_page:
@@ -4359,16 +4373,6 @@ def cmd_status(args):
                 pages_today += 1
         except ValueError:
             pages_undated += 1
-    # سجل موجود ومفيش له صفحة على القرص: بيدخل pages_total وبيغيب عن الموقع (قاس ٣٠/١٢:
-    # ٢ سجل بـ404). بيتعدّ بالاسم بدل ما الرقم يبقى أكبر من اللي بيتخدم.
-    records_without_page = 0
-    try:
-        for _r in pages:
-            if not os.path.isdir(os.path.join(HERE, OUTDIR, str(_r.get("slug") or ""))):
-                records_without_page += 1
-    except OSError:
-        records_without_page = 0
-
     EXPECTED_INTERVAL = 90
     STALE_AFTER = 240          # two missed cycles
     SILENT_AFTER = 300         # feed fresh, but nothing published for five hours
@@ -4394,7 +4398,7 @@ def cmd_status(args):
                  # فبيفضل زي ما هو لو الجولة ما ضافتش حاجة. الاسم بيقول كده.
                  "published_today": len([r for r in pages
                                          if (r.get("published_at") or "")[:10] == today]),
-                 "pages_total": len(pages)})
+                 "pages_total": len(pages_live)})
     story_pages = [r for r in pages if r.get("kind") != ROUNDUP_KIND]
     roundup_pages = [r for r in pages if r.get("kind") == ROUNDUP_KIND]
     depth_rows = depth_ledger(story_pages)
@@ -4414,10 +4418,11 @@ def cmd_status(args):
         "stale_after_minutes": STALE_AFTER,
         "silent_after_minutes": SILENT_AFTER,
         "last_page_at": last_page or None,
-        "pages_total": len(pages),
+        "pages_total": len(pages_live),
+        "pages_in_editorial": len(pages),
+        "pages_without_page": pages_without_page,
         "pages_today": pages_today,
         "pages_undated": pages_undated,
-        "records_without_page": records_without_page,
         "rejected_total": rejected_total,
         "body_checked": body_checked,
         "body_unchecked": body_unchecked,
