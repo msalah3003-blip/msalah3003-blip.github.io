@@ -302,7 +302,11 @@ def check_all():
                 # 403 بيكلّف ٥٠ ثانية لكل محاولة ويعلّق الفحص كله.
                 urls = [q["url"]] + [s.get("url") for s in (body.get("sources") or [])
                                      if s.get("url") and (s.get("source_kind") or "") != "feed_summary"][:2]
-                os.environ["QUOTE_STAGE"] = "quote:" + rec["slug"][:40]
+                # ٢٩/١٢ ٢٠:٠٥ (main): من غير قصّ. القصّ عند ٤٠ حرف كان بيخلّي صف الـtimeout
+                # مفتاحه slug مقطوع، فما بيتطابقش أبدًا مع rec["slug"] الكامل: الصف بيفضل زبالة
+                # أو بيتمسح في الفحص الكامل، والحكم بيتولد من الأول — يعني إعادة تسمية صفحة
+                # بتضيّع حكمها. المفتاح = الـslug الكامل.
+                os.environ["QUOTE_STAGE"] = "quote:" + rec["slug"]
                 src_text = fetch_text(q["url"], lang=_quote_lang(q.get("text") or ""))
                 primary_ok = len(src_text) >= 2500
                 # 2026-12-27: النص اللي بيتجلب بلغة الاقتباس كان بيُستخدم في سؤال واحد بس
@@ -354,7 +358,7 @@ def check_all():
                 # ملخصات الفيد مش نص مقروء: مقارنة المتن بيها بتفتح لينكات بترجّع 403 وتعلّق
                 # الفحص (قاس ٢٩/١٢ ٠٩:٠٩: سجل بمصدرين 403 = >١١٠ ثانية بلا حكم). المقارنة
                 # بتتم على المصادر اللي اتقرأت فعلًا؛ الملخص بيتسجل كمصدر معلن مش كنص مقارنة.
-                os.environ["QUOTE_STAGE"] = "body:" + rec["slug"][:40]
+                os.environ["QUOTE_STAGE"] = "body:" + rec["slug"]   # كامل — مش أول ٤٠ حرف (شوف فوق)
                 declared = [s.get("url") for s in (body.get("sources") or [])
                             if s.get("url") and (s.get("source_kind") or "") != "feed_summary"]
                 for u in declared:
