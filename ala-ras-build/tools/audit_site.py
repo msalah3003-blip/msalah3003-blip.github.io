@@ -217,8 +217,14 @@ def audit():
                              "%d لينك في الخريطة ومفيش له صفحة: %s" % (len(_extra), " · ".join(_extra[:6]))))
     # العدّاد لازم يساوي عدد المقالات الحيّة بنفس تعريف الخريطة (مش عدد مجلدات الشجرة):
     # صفحات الفهرس (blogger/ trends/ all/) وصفحات السحب مش مقالات، والنسخ الإنجليزية مقال.
-    if counter != len(arts_set):
-        problems.append(("counter_mismatch", "index.html", "%d في العداد · %d صفحة" % (counter, len(arts_set))))
+    # العدّاد بيعدّ صفحات العدد (أخبارنا)، وصفحات `trend-*` منتج وكيل التريند — بتتحسب في
+    # الخريطة كصفحات مخدومة، ومش جزء من عدد العدد. المقارنة لازم تبقى بنفس التعريف وإلا
+    # الـmismatch يطلع كل يوم (قاس ٢٩/١٢: 154 في العداد · 183 بالتعريف القديم).
+    _counter_set = {x for x in arts_set if not x.startswith("trend-")}
+    if counter != len(_counter_set):
+        problems.append(("counter_mismatch", "index.html",
+                         "%d في العداد · %d صفحة (من غير %d صفحة تريند)"
+                         % (counter, len(_counter_set), len(arts_set) - len(_counter_set))))
     if sm != len(arts_set):
         problems.append(("sitemap_mismatch", "sitemap.xml", "%d في الخريطة · %d صفحة" % (sm, len(arts_set))))
     # 7. مين لمس الموقع بعدنا — ده مش عيب في الموقع، ده سجل ملكية: بيتطبع لوحده وبيتسمّى،
