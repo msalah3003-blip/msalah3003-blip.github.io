@@ -30,6 +30,40 @@ SITE = os.path.join(ROOT, "site")
 PY = sys.executable
 CAP_DEFAULT = 180   # سقف أي خطوة
 CAP_QUOTE = 25      # أمر main ٢٩/١٢: quotecheck ٢٥ ثانية وبعدها حكم timeout
+# ٢٩/١٢ ١٩:١٠ (main): الفحص الكامل مستحيل يخلص في ٢٥ ثانية — والنتيجة كانت السقف بيقطع
+# الفحص في مرحلة الاقتباس قبل المتن، فالملف بيتكتب بصفر حكم متن، و١٨٣ صفحة اتجابت، والموقع
+# قعد ٥ ساعات و٤٢ دقيقة ساكت. القياس على ١٧٩ سجل: ١٠ سجلات = ١١ث · ٢٠ = ٢٩ث · ٤٠ = ٨٣ث،
+# يعني ~٢ ثانية للسجل والفحص الكامل ≈ ٦ دقايق ونص. الحل: فحص **تدريجي** — كل دورة تاخد
+# اللي لسه مالوش حكم بس، على دفعات، والفحص الكامل بيحصل مرة واحدة لما الملف مايكونش موجود.
+QUOTE_BATCH = 10    # سجلات في الدورة: ١٠ × ٢ث = ٢٠ث، جوّه سقف الـ٢٥
+CAP_QUOTE_FULL = 480  # الفحص الكامل (مرة واحدة، لما ملف الحكم مايكونش موجود)
+
+
+def pending_quote_slugs(limit=QUOTE_BATCH):
+    """السجلات اللي محتاجة حكم متن: مالوش صف، أو صفه timeout/حالة مش مفهومة.
+
+    None معناها «مفيش ملف حكم» — ساعتها الفحص كامل. [] معناها مفيش حاجة مستنية.
+    """
+    judged = ("body_clean", "body_clean_stored", "body_partial", "body_unchecked")
+    try:
+        aud = json.load(open(os.path.join(ROOT, "data", "quote-audit.json"), encoding="utf-8"))
+    except Exception:
+        return None
+    body = {}
+    for r in aud:
+        if (r.get("kind") or "quote") == "body":
+            body[(r.get("slug"), r.get("lang"))] = r.get("status")
+    try:
+        content = json.load(open(os.path.join(ROOT, "src", "content.json"), encoding="utf-8"))
+    except Exception:
+        return None
+    pending = []
+    for rec in content:
+        s = rec.get("slug")
+        for c in (rec.get("langs") or {"ar": 1}):
+            if body.get((s, c)) not in judged and s not in pending:
+                pending.append(s)
+    return pending[:limit]
 CAP_NET = 90        # أي خطوة بتحتاج شبكة (إعلان، بوّابات بتقرا URLs)
 
 
@@ -202,7 +236,19 @@ def main():
         step("تجميع السجلات", f"{PY} tools/from_editorial.py --editorial editorial --content src/content.json")
         # quotecheck بيسقّف نفسه من QUOTE_CAP ويكتب صف timeout لكل سجل ويخرج ٠.
         # من غير ما نمرّره، السقف الافتراضي ٣٠٠ث (كل السجلات) والجولة تقعد ٥ دقايق سكوت.
-        step("فحص الاقتباس", f"QUOTE_CAP={CAP_QUOTE} {PY} tools/quotecheck.py", timeout=CAP_QUOTE + 20)
+        # ٢٩/١٢ ١٩:١٠ (main): بس السقف لوحده مش كفاية — الفحص الكامل (≈٦ دقايق) بيتقطع
+        # عند ٢٥ث قبل ما يوصل للمتن، فالملف بيتكتب بصفر حكم. فبنتمرّر الدفعة اللي لسه
+        # مالها حكم بس؛ والفحص الكامل بيحصل مرة واحدة لما ملف الحكم مايكونش موجود.
+        _pend = pending_quote_slugs()
+        if _pend is None:
+            step("فحص الاقتباس", f"QUOTE_CAP={CAP_QUOTE_FULL} {PY} tools/quotecheck.py",
+                 timeout=CAP_QUOTE_FULL + 30)
+        elif _pend:
+            step("فحص الاقتباس",
+                 f"QUOTE_SLUGS={','.join(_pend)} QUOTE_CAP={CAP_QUOTE} {PY} tools/quotecheck.py",
+                 timeout=CAP_QUOTE + 20)
+        else:
+            print("فحص الاقتباس: مفيش سجل مستني حكم — الخطوة اتخطّت")
         # 26 Dec (main, #379): مفتاح «كيان + مجال» مطابق = رفض آلي، وتشابه المتن ≥ ٠٫١٠ = تحذير.
         step("بوّابة التكرار", f"{PY} tools/gate_dup.py")
         step("بوّابة الاقتباس", f"QUOTE_CAP={CAP_QUOTE} {PY} tools/gate_quotes.py", timeout=CAP_QUOTE + 30)
