@@ -168,6 +168,24 @@ def _error_page(text):
     return False
 
 
+def _error_title(ttl):
+    """عنوان الصفحة بيقول «مش موجودة» — الحكم من العنوان، مش من نص الصفحة كلها.
+
+    ٣٠/١٢ ٠٠:٢٥ (trend-engine): الحارس على الجلب المباشر كان بيدوّر على نصوص الخطأ في أول
+    ٤٠٠٠ حرف من الصفحة، والصفحات الحقيقية فيها لينكات فوتر ونافيجيشن فيها «الصفحة غير موجودة»
+    و«page not found». القياس: بناء b20aacac6 (بالفحص على النص كله) طلّع ٥١ صفحة بمصدر
+    مش مقروء، والبناء اللي قبله (من غير الفحص ده) طلّع ٢٤ — يعني الحارس منع ٢٧ مصدر شغال.
+    الحكم بقى من العنوان، والطول بيدخل بس لما العنوان نفسه مش واضح.
+    """
+    ttl = (ttl or "").strip()
+    if not ttl:
+        return False
+    if re.match(r"^\s*(404|403|410|500|502|503)\s*$", ttl):
+        return True
+    return bool(re.search(r"404|not found|الصفحة غير موجودة|الصفحة المطلوبة غير موجودة|access denied",
+                          ttl, re.I))
+
+
 def _fetch_via_reader(url):
     """جلب نص الصفحة عبر قارئ (r.jina.ai) لما الموقع يرد 403 أو نص رفيع."""
     try:
@@ -256,7 +274,14 @@ def fetch_text(url, lang=None):
     text = H.unescape(text)
     # ٣٠/١٢ ٠٠:٠١ (trend-engine): نفس الحارس على الجلب المباشر — فيه مواقع بترد ٢٠٠ على
     # صفحة «غير موجودة»، والنص بيعدّي الحد ويبقى «مصدر اتقرا» وهو صفحة خطأ.
-    if _error_page(text):
+    # ٣٠/١٢ ٠٠:٢٥ (trend-engine): الحكم من عنوان الصفحة، مش من نصها — الصفحات الحقيقية فيها
+    # «الصفحة غير موجودة» في الفوتر، والفحص على النص كله منع ٢٧ مصدر شغال (b20aacac6: ٥١
+    # مقابل ٢٤ في البناء اللي قبله).
+    _ttl = ""
+    _m = re.search(r"(?is)<title[^>]*>(.*?)</title>", raw.decode("utf-8", "replace"))
+    if _m:
+        _ttl = re.sub(r"\s+", " ", _m.group(1)).strip()
+    if _error_title(_ttl):
         FETCH_ERRORS[url] = "http_404"
         return ""
     os.makedirs(CACHE, exist_ok=True)
