@@ -632,7 +632,10 @@ def _subjects(it_or_entry):
     """The Wikipedia subjects a story carries, folded to one form so two spellings compare equal."""
     wt = it_or_entry.get("wiki_titles") or {}
     out = set()
-    for v in (wt.values() if isinstance(wt, dict) else wt or []):
+    # 29 Dec 06:07 (main): the engine now sends the other strong subjects the same search returned, so
+    # a story carries two or three names instead of one. Same field semantics, one more source.
+    extra = it_or_entry.get("wiki_entities") or []
+    for v in list(wt.values() if isinstance(wt, dict) else wt or []) + list(extra or []):
         v = (v or "").strip()
         if not v:
             continue
@@ -2111,6 +2114,8 @@ def enrich(payload):
             # is the only thing here that can say two stories are the same subject.
             if it.get("wiki_titles"):
                 e["wiki_titles"] = it.get("wiki_titles")
+            if it.get("wiki_entities"):
+                e["wiki_entities"] = it.get("wiki_entities")
             fp = parse_dt(it.get("first_published"))
             e["write_latency_hours"] = round((NOW - fp).total_seconds() / 3600.0, 1) if fp else None
             # A stamp only measures the writing stage when the page appeared while we were watching.
