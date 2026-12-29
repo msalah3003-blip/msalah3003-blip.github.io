@@ -186,8 +186,19 @@ def link_section_home_links(site):
             missing.append(slug)
             continue
         text = SEC_MARK.sub('', page.read_text(encoding='utf-8', errors='surrogateescape'))
-        rows = ''.join('<li><a href="%s">%s</a></li>' % (h, l) for h, l in SEC_FIXED)
-        rows += ''.join('<li><a href="/%s/">%s</a></li>' % (n, _label(n)) for n in NEAR[slug])
+        # main, 2026-12-29 14:20: the three sibling-repo fronts list /sections/ and /follow/ in NEAR
+        # as well as in SEC_FIXED, so they rendered the same two links twice. One row per href.
+        pairs, seen = [], set()
+        def key(h):
+            return h.rstrip('/').replace('.html', '')
+        for href, label in SEC_FIXED:
+            if key(href) not in seen:
+                seen.add(key(href)); pairs.append((href, label))
+        for n in NEAR[slug]:
+            href = '/%s/' % n
+            if key(href) not in seen:
+                seen.add(key(href)); pairs.append((href, _label(n)))
+        rows = ''.join('<li><a href="%s">%s</a></li>' % (h, l) for h, l in pairs)
         block = ('<!--seclinks-->\n<nav class="seclinks" aria-label="من الموقع" '
                  'style="max-width:880px;margin:26px auto;padding:16px 18px;border-top:1px solid '
                  'rgba(128,128,128,.3);font-size:15px;line-height:1.9">'
