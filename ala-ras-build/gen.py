@@ -1744,11 +1744,11 @@ def gate_record(rec, queue):
             rec["_update_blocked"] = _why
     publishable = [c for c, bad in langs_out.items() if not bad]
     if "ar" not in publishable:
-        # 2026-12-27 06:48 (A-14): اقرا langs_out كمان، مش problems بس. problems بتقول
-        # «no_arabic_page» وده عنوان عام؛ السبب الحقيقي في langs_out["ar"]، زي
-        # translation_not_declared (الـtranslation_of لازم يبقى على مستوى langs.ar مش جوّه
-        # quote). ضيّعت خمس محاولات نشر النهاردة وأنا بقرا problems لوحدها.
-        problems.append("no_arabic_page")
+        # 2026-12-29 02:01 (main): الملصق العام كان بيغطي على السبب الحقيقي. سجل مرفوض
+        # بـbody_copied_from_source كان بيطلع no_arabic_page، فسجلين اتصنّفوا غلط.
+        # الملصق العام بيتحط بس لما مفيش أسباب لغوية خالص.
+        if not (langs_out.get("ar") or []):
+            problems.append("no_arabic_page")
     return problems, langs_out
 
 
@@ -2821,7 +2821,11 @@ def cmd_build(args):
         for _s in (((_it.get("languages") or {}).get("ar") or {}).get("sources") or []):
             _corpus.append(_s.get("title") or "")
     set_df(_corpus)
-    check_images([((r.get("image") or {}).get("src") or "") for r in all_recs])
+    # 2026-12-29 02:02 (main): الفحص كان بيقيس img/<slug>-1200.webp قبل ما _localize_image
+    # تولّده، فبيرجّع 404 ويترفض السجل (cuba وputin). الفحص هنا للروابط الخارجية بس؛
+    # الصورة المحلية دليلها إن _localize_image كتبتها على القرص.
+    check_images([((r.get("image") or {}).get("src") or "") for r in all_recs
+                  if str(((r.get("image") or {}).get("src") or "")).startswith("http")])
     bad_img = [u for u, c in IMAGE_CHECK.items() if not c.get("ok")]
     print("image check: %d checked, %d failing%s"
           % (len(IMAGE_CHECK), len(bad_img),
@@ -2973,6 +2977,10 @@ def cmd_build(args):
                 f.write(raw)
         rec.setdefault("image", {})
         rec["image"]["src"] = "img/" + slug + "-1200.webp"
+        # 2026-12-29: الملف بقى على القرص — الفحص اللي جرى قبل التوليد بيبقى قديم، فبنسجّل
+        # النتيجة الصح مكانه عشان البوابة ما ترفضش سجل صورته موجودة.
+        IMAGE_CHECK[rec["image"]["src"]] = {"ok": True, "status": 200, "ct": "image/webp",
+                                            "why": "localized", "at": None}
         print("[image] localized %s (%d bytes)" % (slug, len(raw)))
         return True
 
