@@ -659,10 +659,35 @@ jobs:
           # attempt count and the last error are written into empire-app/data/trends-status.json, which
           # any reader of main can see without opening Actions.
           attempt=0
-          for delay in 2 4 8 16 32; do
+          # 2026-12-29 06:41 (main): the rebuild is what loses the race, not the push. A commit lands on
+          # main every 30-60 seconds from the other agents now, and the reset-and-rebuild below takes
+          # about fifty, so five attempts can all be rejected by a repository that never stopped moving:
+          # the feed froze at 03:14:34Z while runs at 03:59 and 04:12 rebuilt five times each and lost
+          # every push. The cheap path replays our own commit on the new head and pushes it unchanged.
+          # -X theirs during a rebase keeps the commit being replayed - our rebuilt artifacts - over the
+          # head it lands on, which is the right side for a generated file. The rebuild stays as the
+          # fallback for a real conflict, and the loop is twice as long with a capped backoff.
+          for delay in 2 4 8 16 32 45 60 60 60 60; do
             attempt=$((attempt + 1))
             sleep "$delay"
             git fetch -q origin main
+            if git rebase -q -X theirs origin/main 2>/dev/null; then
+              if push_out=$(git push 2>&1); then
+                echo "$push_out"
+                git fetch -q origin main
+                if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then
+                  echo "pushed and verified on attempt $attempt without a rebuild"
+                  touch "$RUNNER_TEMP/feed-published"
+                  python3 -c 'import json,pathlib,datetime;p=pathlib.Path("empire-app/data/trends-status.json");d=json.loads(p.read_text());d["last_push_ok_at"]=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ");d["last_push_attempts"]=int(d.get("build_attempt") or 0);p.write_text(json.dumps(d,ensure_ascii=False,indent=1),encoding="utf-8")'
+                  exit 0
+                fi
+                echo "::warning::push reported success but HEAD is not origin/main; continuing"
+              else
+                echo "::warning::push rejected after rebase: $push_out"
+              fi
+            else
+              git rebase --abort 2>/dev/null || true
+            fi
             git reset --hard origin/main
             # The reset throws away everything the first pass wrote that was not committed, and the
             # wire reads were exactly that: on 2026-12-27T07:34Z the Arabic step had written 11 feeds
