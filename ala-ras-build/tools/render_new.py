@@ -8,7 +8,9 @@
 بياخد نفس سجل التحرير اللي البوّابة بتقبله (slug, field, published_at, image, langs.ar)
 وبيرسم نفس ماركب البناء المدمج بالظبط، عشان build_share.py وbuild_seo.py يشتغلوا فوقه زي ما هما.
 """
+import json
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -127,6 +129,45 @@ def _with_trend_badge(html):
     return html[:j + 4] + TREND_BADGE + html[j + 4:]
 
 
+# ٢٩/١٢ ٢١:٢٦ (main): الصفحات العربية بتترسم من هنا (RD.article_page)، مش من gen.render_page —
+# فالسطر اللي اتحط هناك ما كانش بيتنفّذ ولا مرة. الملف ده بقى بتاعي (main، ٢١:٢١).
+_AUDIT = [None]
+
+
+def _audit_rows():
+    if _AUDIT[0] is None:
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "quote-audit.json")
+        try:
+            with open(p, encoding="utf-8") as f:
+                _AUDIT[0] = {(r.get("slug"), r.get("lang"), r.get("kind") or "quote"): r
+                             for r in json.load(f)}
+        except Exception:
+            _AUDIT[0] = {}
+    return _AUDIT[0]
+
+
+_UNREAD = {"ar": "مصدر من المصادر المعلنة مش متاح للقراءة من هنا.",
+           "en": "One of the declared sources could not be read from here."}
+_META_RE = re.compile(r'(<div class="meta">.*?</div>)', re.S)
+
+
+def _with_unread_note(html, slug, code="ar"):
+    """سطر واحد باهت بعد البايلاين لما مصدر معلن ما اتفتحش. مش بانر ومش صندوق."""
+    row = _audit_rows().get((slug, code, "body")) or {}
+    try:
+        declared = int(row.get("sources_declared") or 0)
+        fetched = int(row.get("sources_fetched") or 0)
+    except (TypeError, ValueError):
+        return html
+    if not declared or fetched >= declared:
+        return html
+    m = _META_RE.search(html)
+    if not m:
+        return html          # مفيش بايلاين نعلّق عليه: منكتبش في مكان عشوائي
+    return (html[:m.end()] + '<p class="meta unread">%s</p>' % _UNREAD.get(code, _UNREAD["en"])
+            + html[m.end():])
+
+
 def write_pages(published, site_dir, write, all_recs=None, roundup_writer=None):
     """بيرسم كل الصفحات من السجلات المقبولة. write(path, text) هي كتابة gen.py نفسها."""
     recs = [r for r in published if r.get("kind") != "roundup"]
@@ -146,6 +187,7 @@ def write_pages(published, site_dir, write, all_recs=None, roundup_writer=None):
         if not ar:
             continue
         _html = RD.article_page(site_dir, to_story(rec), stories)
+        _html = _with_unread_note(_html, rec.get("slug"), "ar")
         if str(rec.get("slug") or "").startswith("trend-"):
             _html = _with_trend_badge(_html)
         write(rec["slug"] + "/index.html", _html)
