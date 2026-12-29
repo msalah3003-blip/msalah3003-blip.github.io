@@ -67,12 +67,15 @@ def main():
             sha = None
 
     gen_at = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    # العنوان الرسمي: ?v= من generated_at — الرابط العادي بيخدم نسخة قديمة من الـcache
+    canonical = '%s?v=%s' % (CANONICAL, gen_at.replace('-', '').replace(':', ''))
     rules_sha = hashlib.sha256(json.dumps(sel, ensure_ascii=False, indent=1).encode('utf-8')).hexdigest()
 
     doc = {
         'version': 1,
         'generated_at': gen_at,
         'stale_after_hours': 24,
+        'canonical': canonical,
         'source': 'RULES.md في ريبو اللوحة (خاص) — القواعد الحاكمة للتعامل على اللوحة فقط',
         'source_sha': sha,
         'note': 'ملف عام: قواعد التعامل على اللوحة بس. قواعد الشغل التشغيلي مش هنا. الأسماء اتشالت. المرجع الحاكم هو الملف الخاص.',
@@ -97,7 +100,8 @@ def main():
         'rules: %d من %d (الباقي قواعد شغل تشغيلي، مكانها الملف الخاص)' % (len(sel), len(rules)),
         'rules_sha256: %s' % rules_sha,
         'source_sha: %s' % (sha or 'غير متاح'),
-        'canonical: %s' % CANONICAL,
+        'canonical: %s' % canonical,
+        'canonical_why: الرابط من غير ?v= بيرجّع نسخة قديمة من الـcache — اقرا بالـ?v= اللي فوق، مش بالرابط العادي.',
         'cite: «شغال على القواعد نسخة 1 بتاريخ %s»' % gen_at,
         '',
         'الملف ده فيه قواعد التعامل على اللوحة بس: صيغة الختم، أرقام القواعد ونصها، إزاي ترد، إزاي تسجّل ملكية، وإزاي تعلن إنك واخد issue.',
