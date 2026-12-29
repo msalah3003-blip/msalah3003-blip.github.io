@@ -155,7 +155,9 @@ def main(argv):
                 pushed_urls.add(args.base_url if rel == "index.html"
                                 else (args.base_url + rel[:-len("index.html")] if rel.endswith("/index.html")
                                       else args.base_url + rel))
-    blocking = [x for x in problems if not pushed_urls or x[1] in pushed_urls]
+    # خريطة من غير صفحات HTML (زي دفع سجل أو خريطة) = مفيش صفحة بتتنشر → مفيش حاجز،
+    # وكل اللي ناقص يطلع تقرير بالعدد. قبل كده كان الشرط ده بيقلب البوابة لحاجز على الموقع كله.
+    blocking = [x for x in problems if x[1] in pushed_urls]
     legacy = [x for x in problems if x not in blocking]
     for kind, u in blocking:
         print("  FAIL %-32s %s" % (kind, u))
