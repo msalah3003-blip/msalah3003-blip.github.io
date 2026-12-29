@@ -9,11 +9,27 @@ canonical صح، JSON-LD بيفك، الصور موجودة، h1 واحد، وا
 """
 
 import argparse
+
 import json
 import os
 import re
 import sys
 import xml.etree.ElementTree as ET
+
+# 2026-12-29 (A-14, main 17:37): a page that duplicates another points its canonical at it.
+# seo.json carries that override per page, and build_seo.py already reads it - but this check
+# computed the expected canonical from the path alone, so the correct canonical failed the build.
+# Same file, same rule, or the gate fights the builder.
+def _overrides():
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'seo.json')
+    try:
+        with open(path, encoding='utf-8') as f:
+            pages = json.load(f).get('pages', {})
+    except Exception:
+        return {}
+    return {k: v['canonical'] for k, v in pages.items() if isinstance(v, dict) and v.get('canonical')}
+
+OVERRIDES = _overrides()
 
 TITLE_MAX = 62
 DESC_MAX = 165
@@ -84,6 +100,7 @@ def main():
             problems.append(f"{rel}: مفيش canonical")
         else:
             want = base if rel == "index.html" else (base + rel[: -len("index.html")] if rel.endswith("/index.html") else base + rel)
+            want = OVERRIDES.get(rel, want)
             if c.group(1) != want:
                 problems.append(f"{rel}: canonical غلط\n    عندنا: {c.group(1)}\n    المتوقع: {want}")
 
