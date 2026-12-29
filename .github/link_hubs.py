@@ -65,6 +65,29 @@ def strip_related(text):
     return REL_MORE.sub('', REL_BAND.sub('', REL_BLK.sub('', text)))
 
 
+# main, 2026-12-29 08:35: the home page opens with five doors - three answer a question with a
+# number in one second, two are content. The block lives in data/home/doors5.html and is injected
+# here, at deploy, right under the hero and above the categories nav: the home page is a committed
+# file with one owner, so nothing is edited by hand and nothing can be erased by a rebuild.
+HOME_BLOCK = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'home' / 'doors5.html'
+HOME_MARK = re.compile(r'(?s)<!--doors5-->.*?<!--/doors5-->\n?')
+CATS = '<nav class="cats"'
+
+
+def link_home_doors(site):
+    home = site / 'index.html'
+    if not (HOME_BLOCK.is_file() and home.exists()):
+        return 'no data/home/doors5.html or no home page'
+    text = HOME_MARK.sub('', home.read_text(encoding='utf-8', errors='surrogateescape'))
+    if CATS not in text:
+        return 'no <nav class="cats"> on the home page'
+    block = ('<!--doors5-->\n' + HOME_BLOCK.read_text(encoding='utf-8')
+             + '<!--/doors5-->\n')
+    home.write_text(text.replace(CATS, block + CATS, 1),
+                    encoding='utf-8', errors='surrogateescape')
+    return 'doors5 injected above the categories nav'
+
+
 def link_hub_members(site):
     """Put the up-link and the 3 nearest siblings into every member page. Idempotent."""
     if not HUB_DIR.is_dir():
@@ -142,6 +165,7 @@ def main():
                          encoding='utf-8', errors='surrogateescape')
         added += 1
     print('hub members linked up: %s' % link_hub_members(site))
+    print('home doors: %s' % link_home_doors(site))
     print('section fronts linked to their hub: %d added, %d already linked, %d section(s) with a hub '
           'and no front page' % (added, already, len(missing_hub)))
     for s in missing_hub[:10]:
