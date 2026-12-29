@@ -1708,6 +1708,14 @@ def enrich(payload):
     _cands.sort(key=lambda it: (-_ready(it), -float(it.get("score") or 0)))
     print("site routing: %d candidates, taking %d (%d ready first)"
           % (len(_cands), min(SITE_TOP_N, len(_cands)), sum(1 for it in _cands if _ready(it))))
+    # 2026-12-29 19:25: the count above is the only evidence of whether the order can fire, and it
+    # printed 0 on a feed that ends with four ready rows. This line says which input is missing at the
+    # moment the order runs, so the next cycle answers it instead of us guessing.
+    from collections import Counter as _C
+    print("site routing inputs: why_not %s · standing_ok %d/%d · source_verdict %s"
+          % (dict(_C(str(it.get("why_not")) for it in _cands)),
+             sum(1 for it in _cands if (it.get("standing") or {}).get("ok") is True), len(_cands),
+             dict(_C(str(it.get("source_verdict")) for it in _cands))))
     for it in _cands[:SITE_TOP_N]:
         was = it.get("route_to")
         it["route_taken_from"] = was
