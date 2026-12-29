@@ -209,7 +209,10 @@ jobs:
           paths = []
           for m in re.finditer(r'::error[^:]*::(.*)', out):
               for tok in m.group(1).replace('`', ' ').split():
-                  tok = tok.strip('.,:;"')
+                  # 2026-12-29 (main): strip only the quoting and the punctuation a sentence adds,
+                  # and only on the right. The old .strip('.,:;"') ate the leading dot of
+                  # `.github/...`, so the recorded path did not match owners.json.
+                  tok = tok.strip().strip('";,').rstrip('.:;')
                   if '/' in tok:
                       paths.append(tok)
           paths = sorted(set(paths)) or ['(unreported)']
@@ -246,7 +249,10 @@ jobs:
           paths = []
           for m in re.finditer(r'::error[^:]*::(.*)', out):
               for tok in m.group(1).replace('`', ' ').split():
-                  tok = tok.strip('.,:;"')
+                  # 2026-12-29 (main): strip only the quoting and the punctuation a sentence adds,
+                  # and only on the right. The old .strip('.,:;"') ate the leading dot of
+                  # `.github/...`, so the recorded path did not match owners.json.
+                  tok = tok.strip().strip('";,').rstrip('.:;')
                   if '/' in tok and not tok.startswith('::'):
                       paths.append(tok)
           paths = sorted(set(paths)) or ['(unreported)']
