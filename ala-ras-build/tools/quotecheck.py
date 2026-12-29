@@ -222,6 +222,29 @@ PREV_BODY = {}
 REUSED = [0]
 
 
+def _atomic_dump(obj, path):
+    """كتابة ذرية: ملف مؤقت في نفس المجلد، ثم os.replace.
+
+    ٢٩/١٢ ١٩:٤٥ (main): `json.dump(obj, open(path, "w"))` بيقصّ الملف لصفر **قبل** ما يكتب،
+    فأي قارئ في النص بيشوف ملف فاضي — والحارس بيقيس «قبل = صفر» فيسمح. ده اللي خلّى البناء
+    يقرا فحص فاضي الساعة ١٩:٢٤ ويحجب ١٨٨ صفحة، والملف نفسه رجع سليم بعدها.
+    الاستبدال ذري: القارئ يا بيشوف القديم كامل يا الجديد كامل. مفيش نافذة.
+    """
+    import tempfile
+    d = os.path.dirname(path) or "."
+    fd, tmp = tempfile.mkstemp(dir=d, prefix=".quote-audit-", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(obj, f, ensure_ascii=False, indent=1)
+        os.replace(tmp, path)
+    finally:
+        try:
+            if os.path.exists(tmp):
+                os.unlink(tmp)
+        except OSError:
+            pass
+
+
 def check_all():
     rows = []
     # السجلات في مكانين حسب اللي بيشغّل: src/editorial محليًا، و editorial/ جوه الريبو.
@@ -496,7 +519,7 @@ def check_all():
         _new_keys = {(r.get("slug"), r.get("lang"), r.get("kind") or "quote") for r in rows}
         rows = [r for r in _old_rows
                 if (r.get("slug"), r.get("lang"), r.get("kind") or "quote") not in _new_keys] + rows
-    json.dump(rows, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    _atomic_dump(rows, out)
     return rows
 
 
@@ -539,7 +562,7 @@ def _write_timeout_rows(cap, stage):
                             "quote": "", "snippet": "", "longest_run": 0})
     prev.extend(add)
     try:
-        json.dump(prev, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        _atomic_dump(prev, out)
     except Exception as e:  # noqa: BLE001
         print("ALARM: مقدرتش أكتب ملف الحكم (%s)" % e)
     print("ALARM: quotecheck عدّى السقف (%ds) وهو في مرحلة «%s» — الحكم timeout لـ%d سجل، "
