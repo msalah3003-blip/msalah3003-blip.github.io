@@ -2810,6 +2810,11 @@ def _reject(rec, problems, langs, rejected):
     إحنا بتفضل تفشل زي ما هي، لأن الرفض على شغلنا إشارة مش عقبة.
     """
     src = str((rec or {}).get("_source") or "")
+    # 2026-12-29 (main): سجل بيترفض من غير سبب = محدش يقدر يصلحه. الستة اللي وقفوا الليلة
+    # اتكتبوا بـproblems فاضية والسبب كان في langs.ar وضاع. ممنوع رفض بلا سبب.
+    if not (problems or any(v for v in (langs or {}).values())):
+        print("::error title=ala-ras-kol-daqiqa::رفض بلا سبب: %s" % ((rec or {}).get("slug") or "?"))
+        problems = ["reject_without_reason"]
     row = {"slug": (rec or {}).get("slug"), "problems": problems,
            "langs": langs, "source": src,
            "at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
@@ -3708,7 +3713,11 @@ def cmd_build(args):
             _slug = _r.get("slug")
             if not _slug or (_slug, _now.date().isoformat()) in _seen:
                 continue
+            # 2026-12-29 (main): `langs_ar` بوليان بيمحي السبب — الستة اللي اتوقفوا الليلة
+            # كانوا `body_no_judgment` في langs.ar ووصلوا للسجل كـ`true`. بنحفظ السبب نفسه
+            # وبنسيب البوليان للتوافق مع حارس النشر.
             _rows.append({"slug": _slug, "problems": _r.get("problems") or [],
+                          "langs": _r.get("langs") or {},
                           "langs_ar": bool((_r.get("langs") or {}).get("ar")),
                           "at": _now.isoformat(timespec="seconds")})
         os.makedirs(os.path.dirname(_rj), exist_ok=True)
