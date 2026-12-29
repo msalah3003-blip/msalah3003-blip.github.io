@@ -4220,11 +4220,15 @@ def cmd_status(args):
     # وyoum7) والقياس الحقيقي ٠ — وaudit_stale كان بيقول false.
     if quotecheck_ran_at:
         try:
-            _qc_age_h = (dt.datetime.now(dt.timezone.utc)
-                         - dt.datetime.fromisoformat(quotecheck_ran_at)).total_seconds() / 3600.0
+            # ٣٠/١٢ ٠٠:٣٧ (main): الختم ممكن يجي بلا offset (صيغة قديمة أو كاتب تاني)، والطرح
+            # من now(timezone.utc) بيرمي TypeError مش ValueError — فكان بيعدّي ويكسر البناء.
+            _qc_when = dt.datetime.fromisoformat(quotecheck_ran_at)
+            if _qc_when.tzinfo is None:
+                _qc_when = _qc_when.replace(tzinfo=dt.timezone.utc)
+            _qc_age_h = (dt.datetime.now(dt.timezone.utc) - _qc_when).total_seconds() / 3600.0
             if _qc_age_h > 1:
                 audit_stale = True
-        except ValueError:
+        except (ValueError, TypeError):
             audit_stale = True
     else:
         audit_stale = True
