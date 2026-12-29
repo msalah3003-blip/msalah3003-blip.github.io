@@ -302,11 +302,7 @@ def check_all():
                 # 403 بيكلّف ٥٠ ثانية لكل محاولة ويعلّق الفحص كله.
                 urls = [q["url"]] + [s.get("url") for s in (body.get("sources") or [])
                                      if s.get("url") and (s.get("source_kind") or "") != "feed_summary"][:2]
-                # ٢٩/١٢ ٢٠:٠٥ (main): من غير قصّ. القصّ عند ٤٠ حرف كان بيخلّي صف الـtimeout
-                # مفتاحه slug مقطوع، فما بيتطابقش أبدًا مع rec["slug"] الكامل: الصف بيفضل زبالة
-                # أو بيتمسح في الفحص الكامل، والحكم بيتولد من الأول — يعني إعادة تسمية صفحة
-                # بتضيّع حكمها. المفتاح = الـslug الكامل.
-                os.environ["QUOTE_STAGE"] = "quote:" + rec["slug"]
+                os.environ["QUOTE_STAGE"] = "quote:" + rec["slug"][:40]
                 src_text = fetch_text(q["url"], lang=_quote_lang(q.get("text") or ""))
                 primary_ok = len(src_text) >= 2500
                 # 2026-12-27: النص اللي بيتجلب بلغة الاقتباس كان بيُستخدم في سؤال واحد بس
@@ -358,13 +354,18 @@ def check_all():
                 # ملخصات الفيد مش نص مقروء: مقارنة المتن بيها بتفتح لينكات بترجّع 403 وتعلّق
                 # الفحص (قاس ٢٩/١٢ ٠٩:٠٩: سجل بمصدرين 403 = >١١٠ ثانية بلا حكم). المقارنة
                 # بتتم على المصادر اللي اتقرأت فعلًا؛ الملخص بيتسجل كمصدر معلن مش كنص مقارنة.
-                os.environ["QUOTE_STAGE"] = "body:" + rec["slug"]   # كامل — مش أول ٤٠ حرف (شوف فوق)
+                os.environ["QUOTE_STAGE"] = "body:" + rec["slug"][:40]
                 declared = [s.get("url") for s in (body.get("sources") or [])
                             if s.get("url") and (s.get("source_kind") or "") != "feed_summary"]
                 for u in declared:
                     t = fetch_text(u)
                     if len(t) >= 2500:
                         texts.append((u, t))
+                # 2026-12-29 20:16 (main): «المصدر ما اتقرأش» كان بيضيع بعد ما الصف بيتكتب، فصفحة
+                # فيها ١ مقروء من ٣ كانت بتتسجل body_partial من غير ما حد يعرف أنهي مصدر ولا ليه.
+                _read = {u for u, _t in texts}
+                unread = [{"url": u, "reason": FETCH_ERRORS.get(u, "text under 2500 chars")}
+                          for u in declared if u not in _read]
                 n, snippet, url = body_overlap(rec, body, texts)
                 # مفيش نص مصدر اتفتح = مفيش مقارنة. «صفر تداخل» هنا معناه إننا ما قارنّاش،
                 # مش إن المتن نظيف. الحالة بتتقال باسمها وما بتتحسبش نجاح.
@@ -426,6 +427,8 @@ def check_all():
                                      "found_in": _prev.get("found_in", url),
                                      "sources_fetched": len(texts),
                                      "sources_declared": len(declared),
+                                     "unverified": bool(declared) and len(texts) < len(declared),
+                                     "unread_sources": unread,
                                      "reused_from_previous_run": _same,
                                      "reused_at": _prev.get("at", "")})
                         continue
@@ -436,7 +439,9 @@ def check_all():
                 rows.append({"slug": rec["slug"], "lang": code, "kind": "body", "status": status,
                              "body_sha1": _bsha, "longest_run": n, "snippet": snippet,
                              "found_in": url, "sources_fetched": len(texts),
-                             "sources_declared": len(declared)})
+                             "sources_declared": len(declared),
+                             "unverified": bool(declared) and len(texts) < len(declared),
+                             "unread_sources": unread})
     # 2026-12-29 09:58 (main): السجل اللي موجود مرتين (ملف خاص + جوّه _legacy-*.json) كان
     # بيطلع صفّين لنفس (slug, lang, kind). العدّاد بيعدّ صفوف، فسجل واحد نضيف كان بيتحسب
     # تداخل مرتين — apple صفّه القديم BODY_OVERLAP ١٣ والجديد body_clean ٠ في نفس الملف.
@@ -529,6 +534,14 @@ def check_all():
         _new_keys = {(r.get("slug"), r.get("lang"), r.get("kind") or "quote") for r in rows}
         rows = [r for r in _old_rows
                 if (r.get("slug"), r.get("lang"), r.get("kind") or "quote") not in _new_keys] + rows
+    _unv = [r for r in rows if r.get("kind") == "body"
+            and (r.get("sources_fetched") or 0) < (r.get("sources_declared") or 0)]
+    if _unv:
+        _all = [r for r in rows if r.get("kind") == "body"]
+        _d = sum(r.get("sources_declared") or 0 for r in _all)
+        _f = sum(r.get("sources_fetched") or 0 for r in _all)
+        print("غير متحققة: %d من %d صفحة · مصادر مقروءة %d من %d (ناقص %d)"
+              % (len(_unv), len(_all), _f, _d, _d - _f))
     _atomic_dump(rows, out)
     return rows
 
