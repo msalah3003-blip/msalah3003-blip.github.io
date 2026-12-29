@@ -1,6 +1,6 @@
 {
   "schema": "site-stats/1",
-  "generated_at": "2026-12-29T09:00:00+02:00",
+  "generated_at": "2026-12-29T09:01:00+02:00",
   "rule_ar": "كل رقم على صفحة بيقرا من هنا. والرقم مالوش وجود من غير مصدره وتاريخ قراءته. ورقم مالوش قياس كامل مابيظهرش.",
   "rule_en": "Every number on a page reads from here. A number does not exist without its source and its read date. A number with no complete measurement does not appear.",
   "stats": {
@@ -9,22 +9,27 @@
       "public": true,
       "label_ar": "قناة يوتيوب",
       "label_en": "YouTube channels",
-      "definition_ar": "قناة عليها فيديو واحد على الأقل، من قائمة الـ٢١ اللي قراها التطبيق من YouTube Data API v3 (channels.list). القراءة كاملة: ٢١/٢١ قناة رجعت videos_read_ok=true.",
-      "definition_en": "A channel with at least one video, from the 21 the app read through YouTube Data API v3 (channels.list). The read is complete: 21/21 channels came back videos_read_ok=true.",
-      "source": "empire-app/data/channel-stats.json",
-      "source_field": "channels_with_video",
-      "read_at": "2026-12-16T10:57:29+02:00"
+      "definition_ar": "قناة عليها فيديو واحد على الأقل من الـ٢١، من نفس القراءة الحيّة لصفحات القنوات.",
+      "definition_en": "A channel with at least one video out of the 21, from the same live read of the channel pages.",
+      "source": "https://www.youtube.com/<handle>/about -> videoCountText, read by .github/counts/refresh_counts.py (channel_counts_live)",
+      "source_field": "channel_counts_live()",
+      "read_at": "2026-12-29T09:00:54+02:00"
     },
     "videos": {
-      "value": 343,
+      "value": 482,
       "public": true,
       "label_ar": "فيديو منشور",
       "label_en": "published videos",
-      "definition_ar": "إجمالي الفيديوهات على القنوات الـ٢١: statistics.videoCount من channels.list، وعدّ playlistItems في قوائم الرفع في نفس القراءة، والاتنين ٣٤٣.",
-      "definition_en": "Total videos across the 21 channels: statistics.videoCount from channels.list and the playlistItems count of the uploads playlists in the same read. Both give 343.",
-      "source": "empire-app/data/channel-stats.json",
-      "source_field": "total_videos (matched by total_videos_in_uploads_playlists)",
-      "read_at": "2026-12-16T10:57:29+02:00"
+      "definition_ar": "إجمالي الفيديوهات العامة على القنوات الـ٢١، من عدد يوتيوب اللي بيعرضه في صفحة كل قناة (videoCountText). القراءة كاملة: ٢١/٢١ قناة. كان ٣٤٣ في قراءة ١٦ ديسمبر بالـAPI.",
+      "definition_en": "Total public videos across the 21 channels, from the count YouTube prints on each channel page (videoCountText). The read is complete: 21/21 channels. It was 343 in the 16 December API read.",
+      "source": "https://www.youtube.com/<handle>/about -> videoCountText, read by .github/counts/refresh_counts.py (channel_counts_live)",
+      "source_field": "channel_counts_live()",
+      "read_at": "2026-12-29T09:00:54+02:00",
+      "previous": {
+        "value": 343,
+        "read_at": "2026-12-16T10:57:29+02:00",
+        "source": "empire-app/data/channel-stats.json (YouTube Data API v3)"
+      }
     },
     "blogs": {
       "value": 20,
