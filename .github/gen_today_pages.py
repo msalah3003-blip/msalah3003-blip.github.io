@@ -470,13 +470,13 @@ def build_dollar(now):
         print('cbe fetch failed: %s' % e)
     if not d:
         main_html = ('<div class="wrap"><header class="ahead"><span class="kick">اقتصاد</span>'
-                     '<h1>الدولار بكام النهاردة</h1></header><div class="prose">'
+                     '<h1>سعر الدولار اليوم في مصر</h1></header><div class="prose">'
                      '<p class="lede">مش قادرين نقرا جدول البنك المركزي دلوقتي. الصفحة '
                      'مابتكتبش سعر من دماغها ولا بتعرض سعر قديم كأنه النهاردة.</p>'
                      '<p>آخر محاولة قراءة: {{UPDATED}} بتوقيت القاهرة. '
                      '<a href="' + CBE_URL + '" rel="noopener nofollow" target="_blank">'
                      'الجدول الرسمي على موقع البنك المركزي</a>.</p></div></div>')
-        return write_page('al-dollar-bkam-al-yom', 'الدولار بكام النهاردة — سعر البنك المركزي بتاريخه',
+        return write_page('al-dollar-bkam-al-yom', 'سعر الدولار اليوم — الدولار بكام النهاردة؟',
                           'سعر الدولار الرسمي من البنك المركزي المصري، بتاريخ آخر تحديث معلن '
                           'على جدوله.', main_html, now), 0
     lag = (now.date() - d['date'].date()).days
@@ -491,8 +491,8 @@ def build_dollar(now):
                    human(d['date']), ago, human(now))
     main_html = f'''<div class="wrap"><p class="crumbs"><a href="../index.html">الرئيسية</a>
 <span class="sl">›</span><a href="../qism/money/index.html">اقتصاد</a><span class="sl">›</span>
-<span>الدولار بكام النهاردة</span></p>
-<header class="ahead"><span class="kick">اقتصاد</span><h1>الدولار بكام النهاردة</h1>
+<span>سعر الدولار اليوم</span></p>
+<header class="ahead"><span class="kick">اقتصاد</span><h1>سعر الدولار اليوم في مصر</h1>
 <div class="stand"><p class="dek">سعر الدولار الرسمي عند البنك المركزي المصري:
 <b>{d['buy']} جنيه للشراء</b> و<b>{d['sell']} جنيه للبيع</b>. الرقم ده بتاريخ
 <b>{human(d['date'])}</b> — ده تاريخ آخر تحديث البنك نفسه، مش تاريخ النهاردة.</p></div>
@@ -500,9 +500,9 @@ def build_dollar(now):
 <span class="sep">·</span><span>قراءة الصفحة: {human(now)} · {stamp(now)} بتوقيت القاهرة</span></div>
 </header></div><div class="wrap"><div class="abody"><div><div class="prose">
 <p class="lede">{why}</p>
-<p>عشان كده العنوان مكتوب «الدولار بكام النهاردة» والرقم جنبه تاريخه: السعر اللي فوق هو آخر
-سعر رسمي معلن، ولو النهاردة يوم أجازة أو البنك لسه مابعتش تحديث، فالرقم بيفضل بتاع آخر يوم
-عمل. صفحة بتقول «النهاردة» على رقم عمره تلات أيام بتعلّم القارئ ما يثقش فيها.</p>
+<p>والرقم دايمًا جنبه تاريخه: السعر اللي فوق هو آخر سعر رسمي معلن، ولو النهاردة يوم أجازة
+أو البنك لسه مابعتش تحديث، فالرقم بيفضل بتاع آخر يوم عمل. صفحة بتقول «النهاردة» على رقم
+عمره تلات أيام بتعلّم القارئ ما يثقش فيها.</p>
 <h4>الأرقام</h4>
 <div class="figures"><div class="row"><span class="k">شراء</span><span class="v">{d['buy']} جنيه</span></div>
 <div class="row"><span class="k">بيع</span><span class="v">{d['sell']} جنيه</span></div>
@@ -525,10 +525,13 @@ def build_dollar(now):
 <li><a href="../qism/money/index.html">كل صفحات الاقتصاد<span class="s">اقتصاد</span></a></li>
 </ul></div></div></aside></div></div>'''
     link_hub('al-dollar-bkam-al-yom', 'money',
-             'الدولار بكام النهاردة — آخر رقم رسمي بتاريخ ' + human(d['date']),
+             'سعر الدولار اليوم — آخر رقم رسمي بتاريخ ' + human(d['date']),
              human(now) + ' · ' + stamp(now))
+    # العنوان بيحمل الصيغتين بقصد: «سعر الدولار اليوم» هي الكلمة اللي عليها الطلب في
+    # البحث، و«الدولار بكام النهاردة؟» هي اللي المصري بيقولها في الكلام. نفس السؤال
+    # بكلمتين، فمفيش سبب نختار واحدة. السبب ده بتاعنا، مكانه هنا مش في الصفحة.
     return write_page('al-dollar-bkam-al-yom',
-                      'الدولار بكام النهاردة — سعر البنك المركزي بتاريخ آخر تحديث',
+                      'سعر الدولار اليوم — الدولار بكام النهاردة؟',
                       'سعر الدولار الرسمي شراء وبيع من البنك المركزي المصري، بتاريخ آخر تحديث '
                       'معلن، مع وقت قراءة الصفحة.', main_html, now), 1
 
