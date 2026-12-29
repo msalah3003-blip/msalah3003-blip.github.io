@@ -69,6 +69,43 @@ jobs:
           fi
           exit 0
 
+      - name: Record that this range was judged
+        # 2026-12-29 (main): الحارس كان بيسجّل الرفض بس. ملف فيه صف واحد في يومين كان بيتقرا
+        # «مفيش مخالفات» وهو في الحقيقة «مفيش رصد». كل مدى بيتفحص بيتكتب بكوميتاته، عشان
+        # التغطية تبقى رقم مقيس (gate-coverage.json) بدل استنتاج.
+        if: always() && steps.check.outputs.rc != '2'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BASE: ${{ steps.check.outputs.base }}
+          RC: ${{ steps.check.outputs.rc }}
+        run: |
+          set -uo pipefail
+          git config user.name "ownership-gate"
+          git config user.email "ownership-gate@users.noreply.github.com"
+          python3 - "$BASE" "${{ github.sha }}" "${RC:-0}" <<'PY'
+          import datetime, json, subprocess, sys
+          base, head, rc = sys.argv[1], sys.argv[2], sys.argv[3]
+          def sh(*a):
+              return subprocess.run(a, capture_output=True, text=True).stdout
+          commits = [c for c in sh('git', 'rev-list', '%s..%s' % (base, head)).split() if c] if base else [head]
+          row = {"at": datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
+                 .isoformat().replace('+00:00', 'Z'),
+                 "sha": head, "head": head, "base": base or "", "mode": "judged",
+                 "rc": rc, "commits": commits}
+          with open('gate-exits.jsonl', 'a', encoding='utf-8') as f:
+              f.write(json.dumps(row, ensure_ascii=False) + '\n')
+          PY
+          for i in 1 2 3; do
+            git fetch origin main -q || true
+            git reset --hard -q origin/main
+            git add gate-exits.jsonl
+            if git commit -q -m "gate-exits: judged ${{ github.sha }} (log-only)" -m "Agent: ownership-gate"; then
+              if git push -q origin HEAD:main; then echo "judged row logged on attempt $i"; exit 0; fi
+            fi
+            sleep 5
+          done
+          echo "::warning::the judged row could not be pushed"
+
       - name: Name who pushed it and what was refused
         # A-14, 2026-12-27 09:42 (main's order): a revert nobody can read is a silent loss. The
         # publisher's images were reverted 54 seconds after they landed and its agent had no way
