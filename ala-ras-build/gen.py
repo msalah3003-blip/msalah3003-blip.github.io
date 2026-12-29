@@ -1681,12 +1681,10 @@ def load_quote_audit(run=False):
         if not rows:
             print("::error title=ala-ras-kol-daqiqa::quotecheck رجع صفر صف")
             raise RuntimeError("quotecheck returned no rows")
-        try:
-            json.dump({"ran_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")},
-                      open(os.path.join(HERE, "data", "quotecheck-ran.json"), "w",
-                           encoding="utf-8"), ensure_ascii=False, indent=1)
-        except OSError:
-            pass
+        # ٢٩/١٢ ٢٢:٣٣ (main): ختم التشغيل بقى بيتكتب جوّه `quotecheck._write_audit` مع ملف
+        # الفحص في نفس الكتابة. الكتابة اللي كانت هنا كانت كاتب تاني لنفس الملف — اتنين
+        # بيكتبوا ملف واحد يعني الاتنين يقدروا يخلّوا الختم يسبق الصفوف، وهو اللي خلّانا
+        # نشوف audit اتغيّر وran واقف على ١٨:٤٩Z. الباب واحد: check_all.
         prev = {}
         pp = os.path.join(HERE, "data", "quote-audit.json")
         if os.path.exists(pp):
