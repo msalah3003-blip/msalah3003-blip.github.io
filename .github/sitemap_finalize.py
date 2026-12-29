@@ -48,6 +48,12 @@ EXCLUDE_MAP = frozenset((
     # covers the whole page - nothing sits under them.
     '/market/disclosure',
     '/market/en/disclosure',
+    # 2026-12-29 02:53 (main): the ala-ras section has ONE archive, at /all/. Its .html twin is a
+    # redirect to it (noindex, follow) and the archive itself is a way in, not a page that competes
+    # in the index. Both are excluded here by name, on purpose - the exclusion is the rule, not a
+    # side effect of a file happening to be missing or carrying a tag.
+    '/ala-ras-kol-daqiqa/all.html',
+    '/ala-ras-kol-daqiqa/all',
 ))
 
 
