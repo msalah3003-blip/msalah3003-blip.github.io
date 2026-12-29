@@ -1615,7 +1615,6 @@ QUOTE_AUDIT = {}
 # 2026-12-29 05:50 (main): الصف الكامل لكل سجل، مش الحالة بس — عشان السبب والمصدر يطلعوا
 # في data/gate-failures.json بدل «فشل» بلا اسم.
 QUOTE_AUDIT_ROWS = {}
-QUOTE_ROWS_THIS_ROUND = 0
 BODY_UNREADABLE = {}
 
 # A single-story page earns its own URL only if it carries real reporting.
@@ -1682,7 +1681,7 @@ def quotecheck_timed_out():
 
 def load_quote_audit(run=False):
     """Verbatim-quote audit: {slug,lang -> status}. Run the checker when asked."""
-    global QUOTE_AUDIT, QUOTE_ROWS_THIS_ROUND
+    global QUOTE_AUDIT
     if run:
         # الفحص اللي بيجري في بيئة مش بتعرف تفتح الصفحات بيرجّع unverified_fetch لكل حاجة،
         # وكان بيكتب فوق فحص متحقّق وينشر «28 إخفاق» في صفحة الأرقام. الحكم المتحقّق اللي
@@ -1740,7 +1739,6 @@ def load_quote_audit(run=False):
         p = os.path.join(HERE, "data", "quote-audit.json")
         if os.path.exists(p):
             rows = json.load(open(p, encoding="utf-8"))
-    QUOTE_ROWS_THIS_ROUND = len(rows)
     QUOTE_AUDIT = {(r["slug"], r["lang"], r.get("kind") or "quote"): r["status"] for r in rows}
     QUOTE_AUDIT_ROWS.clear()
     for r in rows:
@@ -4401,7 +4399,6 @@ def cmd_status(args):
         "quotecheck_timed_out": bool(_qc_td),
         "quotecheck_deadline_s": (_qc_td or {}).get("deadline_s"),
         "quotecheck_judged_this_round": (_qc_td or {}).get("judged_this_round"),
-        "quotecheck_rows_this_round": QUOTE_ROWS_THIS_ROUND,
         "gate_events_today": gate_events_today,
         "audit_stale": audit_stale,
         "audit_changed_records": audit_changed_records,
