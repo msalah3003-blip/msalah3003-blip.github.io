@@ -270,6 +270,25 @@ def _atomic_dump(obj, path):
             pass
 
 
+def _note_blocked(reason, **extra):
+    """ليش الملف ما اتكتبش — ملف بيتكومت، مش سطر في لوج محدش بيقراه.
+
+    ٢٩/١٢ ٢٢:٠٨ (main): الختم اتحرك وصفوف الفحص ما اتغيّرتش، يعني الحارس حجب الكتابة
+    والسبب اتدفن في اللوج (والتوكن مش بيقرا اللوج). الحارس اللي بيمنع الكتابة بيسيب
+    دليل مقروء في data/quotecheck-blocked.json: أي حارس، وبأنهي أرقام، وامتى.
+    الحارس ما بيمنعش نفسه — بيمنع الكتابة بس، والدليل بيفضل.
+    """
+    import traceback
+    try:
+        _atomic_dump({"at": _time.strftime("%Y-%m-%dT%H:%M:%SZ", _time.gmtime()),
+                      "blocked_by": reason,
+                      "details": extra,
+                      "rows": len(extra.get("rows") or [])},
+                     os.path.join(ROOT, "data", "quotecheck-blocked.json"))
+    except OSError:
+        pass
+
+
 def _stamp_ran():
     """ختم وقت الفحص بيتكتب **مع** ملف الفحص، من جوّه الفاحص نفسه.
 
@@ -537,6 +556,7 @@ def check_all():
         # صفر أحكام والسجلات موجودة = الفاحص ما شافش السجلات، مش إن مفيش اقتباسات.
         # منكتبش ملف فاضي فوق ملف سليم، ونقولها بصوت عالي.
         print("ALARM: quotecheck found 0 records — refusing to overwrite the audit file")
+        _note_blocked("no_records", rows=rows, rec_paths=len(rec_paths))
         return rows
     # 2026-12-29 05:45 (main): ملف فحص أقصر من السجلات ما بيتكتبش فوق ملف أطول.
     # اللي حصل فعلًا: ٣٢٦ صف / ١٦٣ حكم متن (29327de6, ٠٣:٠٤Z) بقى ١٢ صف / ٦ أحكام
@@ -559,12 +579,15 @@ def check_all():
     if _recs_n and _body_n < _prev_body and not _ONLY_SLUGS:
         print("ALARM: الفحص ده %d حكم متن لـ%d سجل — مش فحص كامل، والملف ما بيتكتبش (%d مخزّن)"
               % (_body_n, _recs_n, _prev_body))
+        _note_blocked("shorter_than_stored", rows=rows, body_rows=_body_n,
+                      records=_recs_n, stored_body=_prev_body)
         return rows
     # 2026-12-29 20:05: الحارس فوق بيسكت لما الفاحص ما يشوفش ولا سجل (_recs_n = 0)، وساعتها بيكتب
     # فوق الملف. ده اللي عمل e63bc5132: 188 صف اقتباس بصفر حكم متن فوق 187 حكم، والبوابة بقت عمياء.
     # صفر حكم متن فوق ملف فيه أحكام = الفاحص ما وصلش لمرحلة المتن، مش إن المتن بقى نضيف.
     if _prev_body and not _body_n:
         print("ALARM: الفحص ده صفر حكم متن والملف المخزّن فيه %d — الملف ما بيتكتبش" % _prev_body)
+        _note_blocked("zero_body_rows", rows=rows, stored_body=_prev_body)
         return rows
     # فحص الدفعة ما بيمسحش حكم الأرشيف: بيدمج صفوف الدفعة فوق الملف القديم بنفس المفتاح.
     if _ONLY_SLUGS:
@@ -585,6 +608,13 @@ def check_all():
               % (len(_unv), len(_all), _f, _d, _d - _f))
     _atomic_dump(rows, out)
     _stamp_ran()
+    # كتبنا فعلًا — أي دليل حجب قديم بيتشال، فوجود الملف معناه «محجوب دلوقتي» مش «اتحجب قبل كده».
+    try:
+        _b = os.path.join(ROOT, "data", "quotecheck-blocked.json")
+        if os.path.exists(_b):
+            os.unlink(_b)
+    except OSError:
+        pass
     return rows
 
 
