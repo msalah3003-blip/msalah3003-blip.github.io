@@ -152,7 +152,7 @@ footer{max-width:880px;margin:0 auto;padding:16px;border-top:1px solid rgba(240,
 <!-- 26 Dec (main/PR-17): اللوحة بتتبني بالجافاسكريبت، وجوجل مش بيشغّل JS في الزحف الأول،
      فكانت الصفحة الرئيسية بـ٧ لينكات بس و٣١ قسم ملهاش مدخل. الشريط ده HTML ثابت. -->
 <div id="static-sections" style="background:#14161A;border-bottom:1px solid #2A323B;padding:10px 16px;text-align:center;font:15px/1.9 system-ui,Tahoma,Arial,sans-serif;color:#E9EEF3">
-  <a href="/sections/" style="color:#F5C451;font-weight:800;text-decoration:none">كل الأقسام (٦٩) ←</a>
+  <a href="/sections/" style="color:#F5C451;font-weight:800;text-decoration:none">كل الأقسام ←</a>
   <span style="color:#9FB0BE"> · </span>
   <a href="/ala-ras-kol-daqiqa/" style="color:#E9EEF3;text-decoration:none">على رأس كل دقيقة</a>
   <span style="color:#9FB0BE"> · </span>
@@ -269,10 +269,9 @@ function renderDoors(){
   doors.innerHTML=TYPES.map(function(t){
     var set=DATA.filter(function(i){return keysOf(t.k).indexOf(i.t)>=0&&i.i;}).slice(0,4);
     var tiles=set.map(function(i){return '<img src="'+esc(i.i)+'" alt="" loading="lazy" referrerpolicy="no-referrer">';}).join("");
-    var n=DATA.filter(function(i){return keysOf(t.k).indexOf(i.t)>=0&&i.t!=="vd";}).length;
     return '<button class="door" data-type="'+t.k+'" aria-expanded="'+(state.type===t.k)+'">'
       +'<div class="mosaic">'+tiles+'<span class="msc"></span></div>'
-      +'<div class="dbody"><span class="dnum">'+n+'</span><span class="dlb"><b>'+t.l+'</b><span>'+t.u+' · دوس تفتح</span></span>'
+      +'<div class="dbody"><span class="dlb"><b>'+t.l+'</b><span>'+t.u+' · دوس تفتح</span></span>'
       +'<span class="darrow">'+ARROW+'</span></div></button>';}).join("");
 }
 function renderList(){
