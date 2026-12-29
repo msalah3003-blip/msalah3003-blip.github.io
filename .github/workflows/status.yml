@@ -15,6 +15,7 @@ on:
     branches: [main]
     paths:
       - "empire-app/**"
+      - '.github/workflows/status.yml'
       - "!empire-app/data/status.json"
   schedule:
     - cron: "23 * * * *"

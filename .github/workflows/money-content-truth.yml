@@ -22,6 +22,7 @@ on:
   push:
     paths:
       - 'triggers/money-content-truth'
+      - '.github/workflows/money-content-truth.yml'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}

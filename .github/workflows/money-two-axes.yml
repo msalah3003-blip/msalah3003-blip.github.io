@@ -14,6 +14,7 @@ on:
   push:
     paths:
       - 'triggers/money-two-axes'
+      - '.github/workflows/money-two-axes.yml'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
