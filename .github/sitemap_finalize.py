@@ -54,6 +54,10 @@ EXCLUDE_MAP = frozenset((
     # side effect of a file happening to be missing or carrying a tag.
     '/ala-ras-kol-daqiqa/all.html',
     '/ala-ras-kol-daqiqa/all',
+    # 2026-12-29 17:37 (main, A-14): a second page on the same FCA story. The earlier one
+    # (/uk-fca-ai-agents-bank-passwords/, published 13:10) keeps the index; this one (13:12)
+    # points its canonical there and leaves the map. It stays live and answers 200.
+    '/ala-ras-kol-daqiqa/fca-ai-agents-bank-data-warning',
 ))
 
 
