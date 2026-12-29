@@ -71,6 +71,16 @@ def strip_related(text):
 # file with one owner, so nothing is edited by hand and nothing can be erased by a rebuild.
 HOME_BLOCK = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'home' / 'doors5.html'
 HOME_MARK = re.compile(r'(?s)<!--doors5-->.*?<!--/doors5-->\n?')
+# 2026-12-29 10:46: the doors block's own header comment QUOTES the anchor string ("وقبل
+# <nav class="cats">"), so injecting at the first <nav class="cats" landed inside that comment and
+# split it open: the rest of the comment rendered as text on the live home page, above the doors.
+# Comments in an injected block are for whoever reads the file, not for the served page, so they are
+# stripped before injection - the served bytes get smaller and no comment can ever hold an anchor.
+COMMENT = re.compile(r'(?s)<!--(?!hub:|/hub:|doors5|/doors5).*?-->')
+
+
+def _body(path):
+    return COMMENT.sub('', path.read_text(encoding='utf-8')).strip() + '\n'
 CATS = '<nav class="cats"'
 
 
@@ -81,8 +91,7 @@ def link_home_doors(site):
     text = HOME_MARK.sub('', home.read_text(encoding='utf-8', errors='surrogateescape'))
     if CATS not in text:
         return 'no <nav class="cats"> on the home page'
-    block = ('<!--doors5-->\n' + HOME_BLOCK.read_text(encoding='utf-8')
-             + '<!--/doors5-->\n')
+    block = ('<!--doors5-->\n' + _body(HOME_BLOCK) + '<!--/doors5-->\n')
     home.write_text(text.replace(CATS, block + CATS, 1),
                     encoding='utf-8', errors='surrogateescape')
     return 'doors5 injected above the categories nav'
@@ -103,8 +112,7 @@ def link_home_doors_en(site):
     text = HOME_MARK.sub('', home.read_text(encoding='utf-8', errors='surrogateescape'))
     if EN_ANCHOR not in text:
         return 'no <section id="channels"> on the English home page'
-    block = ('<!--doors5-->\n' + HOME_BLOCK_EN.read_text(encoding='utf-8')
-             + '<!--/doors5-->\n')
+    block = ('<!--doors5-->\n' + _body(HOME_BLOCK_EN) + '<!--/doors5-->\n')
     home.write_text(text.replace(EN_ANCHOR, block + EN_ANCHOR, 1),
                     encoding='utf-8', errors='surrogateescape')
     return 'doors5 (English) injected above the channels section'
@@ -125,8 +133,7 @@ def link_home_hub_all(site):
     text = ALL_MARK.sub('', home.read_text(encoding='utf-8', errors='surrogateescape'))
     if CATS not in text:
         return 'no <nav class="cats"> on the home page'
-    block = ('<!--hub:all-->\n' + HOME_ALL.read_text(encoding='utf-8')
-             + '<!--/hub:all-->\n')
+    block = ('<!--hub:all-->\n' + _body(HOME_ALL) + '<!--/hub:all-->\n')
     home.write_text(text.replace(CATS, block + CATS, 1),
                     encoding='utf-8', errors='surrogateescape')
     return 'hub:all injected above the categories nav (%d links)' % block.count('<a href')
