@@ -422,8 +422,40 @@ jobs:
             git fetch -q origin main || return 1
             # 2026-12-28: الباتش كان بيتاخد بـ`git diff` بعد الكوميت، يعني فاضي دايمًا،
             # فحقول الأوديو كانت بتضيع في إعادة البناء. `git show HEAD` بياخد الكوميت نفسه.
+            # 2026-12-29 23:06 (trend-engine): الـreset تحت بيرمي ملف الفحص اللي البناء الأول
+            # (اللي فيه --quotecheck) كتبه، والبناء التاني مابياخدش --quotecheck — فالملف عمره
+            # ما بيرجع. القياس: كوميت 7bdef885d اسمه «rebuilt against head»، غيّر ٧ ملفات data،
+            # وquote-audit.json sha فضل 87f964419 من ٢٠:٠٧Z. الحفظ والاسترجاع، وبعد الاسترجاع
+            # الـsha لازم يطابق — ولو ما طابقش البناء يفشل بصوت عالي، لأن بناء فاشل أهون من
+            # رقم بيقول «مفحوص» وهو مش مفحوص.
+            _qa_keep=/tmp/quote-audit.keep.json
+            _qa_sha=""
+            if [ -f ala-ras-build/data/quote-audit.json ]; then
+              cp -f ala-ras-build/data/quote-audit.json "$_qa_keep" \
+                || { echo "::error::مقدرتش أحفظ quote-audit.json قبل الـreset — البناء واقف"; exit 1; }
+              _qa_sha=$(sha1sum "$_qa_keep" | cut -d' ' -f1)
+              cp -f ala-ras-build/data/quotecheck-ran.json /tmp/quotecheck-ran.keep.json \
+                || echo "::warning::quotecheck-ran.json مش موجود قبل الـreset"
+            else
+              # ملف الفحص مش موجود قبل الـreset = حاجة غلط في الشجرة، مش «مفيش حاجة تتحفظ».
+              # بنقولها بصوت عالي في اللوج بدل ما نعدّيها بسكوت.
+              echo "::warning::quote-audit.json مش موجود قبل الـreset — مفيش حاجة تتحفظ، والبناء مكمّل بملف origin"
+            fi
             git show HEAD -- ala-ras-build/editorial > /tmp/editorial.audio.patch || true
             git reset --hard -q origin/main
+            if [ -n "$_qa_sha" ]; then
+              cp -f "$_qa_keep" ala-ras-build/data/quote-audit.json \
+                || { echo "::error::quote-audit.json اختفى بعد الـreset — البناء واقف"; exit 1; }
+              if [ -f /tmp/quotecheck-ran.keep.json ]; then
+                cp -f /tmp/quotecheck-ran.keep.json ala-ras-build/data/quotecheck-ran.json || true
+              fi
+              _qa_now=$(sha1sum ala-ras-build/data/quote-audit.json | cut -d' ' -f1)
+              if [ "$_qa_now" != "$_qa_sha" ]; then
+                echo "::error::quote-audit.json رجع بsha مختلف ($_qa_sha -> $_qa_now) — البناء واقف"
+                exit 1
+              fi
+              echo "quote-audit: kept sha=$_qa_now rows=$(python3 -c 'import json;print(len(json.load(open("ala-ras-build/data/quote-audit.json"))))')"
+            fi
             if [ -s /tmp/editorial.audio.patch ]; then
               git apply /tmp/editorial.audio.patch || echo "::warning::حقول الأوديو ما رجعتش — الصفحات هتتبني من غيرها"
             fi
