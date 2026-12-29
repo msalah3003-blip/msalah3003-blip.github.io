@@ -316,12 +316,17 @@ def check_all():
             # مش إن المتن نظيف. الحالة بتتقال باسمها وما بتتحسبش نجاح.
             # ونص المقارنة = مقارنة ناقصة كمان: ست صفحات كانت بتقرأ «نظيف» وهي
             # اتقارنت بمصدر واحد من تلاتة. الجزئي بيتسمّى جزئي وما بيتحسبش نجاح.
-            if not texts:
+            # 2026-12-29 06:55 (main): التداخل بيتقاس الأول. مصدر ما اتفتحش مش دليل براءة —
+            # كان صف فيه ٦٥ كلمة متصلة بيتكتب body_partial لمجرد إن مصدر تالت رجّع 403،
+            # والبوابة بتعدّي partial. دليل النقل ما بيضعفش لأن مصدر تاني مقروءش.
+            if n >= NGRAM:
+                status = "BODY_OVERLAP"
+            elif not texts:
                 status = "body_unchecked"
             elif len(texts) < len(declared):
                 status = "body_partial"
             else:
-                status = "BODY_OVERLAP" if n >= NGRAM else "body_clean"
+                status = "body_clean"
             rows.append({"slug": rec["slug"], "lang": code, "kind": "body",
                          "status": status,
                          "longest_run": n, "snippet": snippet, "found_in": url,
