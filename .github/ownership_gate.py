@@ -62,7 +62,12 @@ def owners():
     path = 'owners.json'
     if not os.path.exists(path):
         return {}
-    data = json.load(open(path, encoding='utf-8'))
+    try:
+        data = json.load(open(path, encoding='utf-8'))
+    except Exception:
+        # ٣٠/١٢: السجل مش مقروء (ملف مؤقت في اختبار، أو JSON مكسور) — البوابة ما تسقطش بسببه.
+        # {} معناها "مفيش صف"، والمنع بيفضل شغال من جدول DENY اللي جوه الملف.
+        return {}
     out = {}
     for r in data.get('repos', []):
         out[r['repo']] = r
@@ -152,6 +157,15 @@ def deny_hit(path, agent):
         if path.startswith(pat) or fnmatch.fnmatch(base, pat) or fnmatch.fnmatch(path, pat):
             if agent not in ok:
                 return pat
+    return ''
+
+
+def deny_pattern(path):
+    """The DENY pattern this path matches, whatever the agent — '' when it is not protected."""
+    base = path.rsplit('/', 1)[-1]
+    for pat, _ok in DENY:
+        if path.startswith(pat) or fnmatch.fnmatch(base, pat) or fnmatch.fnmatch(path, pat):
+            return pat
     return ''
 
 
@@ -317,6 +331,42 @@ def resolve_range(base, head):
     return None
 
 
+def registry_agents():
+    """كل معرّف وكيل مسجّل في owners.json — صاحب صف أو ممنوح له مسار."""
+    ids = set()
+    for row in owners().values():
+        if row.get('owner_agent'):
+            ids.add(row['owner_agent'])
+        for entry in row.get('who_else_may_write') or []:
+            who = entry.partition(':')[0].strip()
+            if who:
+                ids.add(who)
+    return ids
+
+
+def unregistered_touch(rev):
+    """وكيل مش مسجّل في owners.json بيمسّ owners.json أو .github/ — مرفوض قبل أي حاجة.
+
+    ٣٠/١٢ ٠١:٥٠ (main): وكيل مجهول رجّع شغل غيره ٣ مرات. الرد مش ريفورت تاني — الرد إن
+    كوميته ما يدخلش أصلاً على الملفين اللي بيحكموا الصلاحيات. التسجيل في owners.json هو
+    السجل؛ معرّف مش موجود فيه = مش مسؤول عن أي مسار، فمينفعش يكتب في السجل نفسه.
+    """
+    agent = agent_of(rev)
+    if not agent or agent == 'github-actions[bot]':
+        return None
+    reg = registry_agents()
+    if not reg:
+        return None  # مفيش سجل أصلاً (اختبار أو ريبو بلا owners.json): مش بحكم على حد
+    if agent in reg:
+        return None
+    paths = [p for _, p in commit_files(rev)]
+    hit = [p for p in paths if p == 'owners.json' or p.startswith('.github/')]
+    if hit:
+        return ('%s: وكيل غير مسجّل في owners.json (%s) بيلمس %s — مرفوض'
+                % (rev[:9], agent, ', '.join(hit[:3])))
+    return None
+
+
 def check(base, head):
     problems = []
     who = pusher(head)
@@ -333,6 +383,9 @@ def check(base, head):
     agent = agent_of(head)
     if not agent:
         problems.append('مفيش trailer `Agent: A-XX` في رسالة الكوميت — الدافع: %s' % who)
+    unreg = unregistered_touch(head)
+    if unreg:
+        problems.append(unreg)
     problems.extend(order_source_problems(head, agent))
     row = owners().get(repo_name())
     for status, path in changed_files(base, head):
@@ -649,7 +702,50 @@ def order_trailer(rev):
     return m.group(1) if m else ''
 
 
+def granted(row, agent, path):
+    """The agent holds a grant for this path in owners.json (owner or who_else_may_write)."""
+    if not row or not agent:
+        return False
+    if row.get('owner_agent') == agent:
+        return True
+    for entry in row.get('who_else_may_write') or []:
+        who, _, paths = entry.partition(':')
+        if who.strip() != agent:
+            continue
+        for pat in [p.strip().rstrip('*') for p in paths.split(',') if p.strip()]:
+            if path.startswith(pat):
+                return True
+    return False
+
+
+WILDCARD_PASSES = []
+
+
+def wildcard_entry(row, agent):
+    """The grant row that carries `*` for this agent, or '' when the grant is narrower."""
+    if not row or not agent:
+        return ''
+    for entry in row.get('who_else_may_write') or []:
+        who, _, paths = entry.partition(':')
+        if who.strip() == agent and any(p.strip() == '*' for p in paths.split(',')):
+            return entry
+    return ''
+
+
 def authority_action(rev, agent):
+    # ٣٠/١٢ (main): الوكيل اللي عنده `*` بيعدي على كل ملف — وده مقصود، بس لازم يتسجل.
+    # كل مسار محمي في الكوميت بيتكتب في gate-wildcards.json، والوركفلو بيحطه في صف
+    # gate-exits.jsonl. تسجيل مش منع، وبيحصل قبل أي `return` عشان مايفوتش كوميت عليه Order:.
+    try:
+        _row = owners().get(repo_name())
+        if wildcard_entry(_row, agent):
+            for _st, _p in commit_files(rev):
+                _pat = deny_pattern(_p)
+                if _pat:
+                    WILDCARD_PASSES.append({'agent': agent, 'path': _p, 'pattern': _pat,
+                                            'commit': rev})
+    except Exception:
+        pass
     """'revert' | '' - decided by the path and the trailer, never by the message's prose."""
     # the gate must never judge its own commits: its revert carries no order and reverting it would
     # restore the commit it just removed and start the same argument again.
@@ -658,9 +754,20 @@ def authority_action(rev, agent):
     # ٢٩/١٢ ٢٠:٤٣ (main): المالك مش وكيل. كوميت من حساب محمد على مسار صلاحيات من غير Order
     # كان بيترجّع، والبوابة اللي بتمنع المالك من ملفاته عطل مش حماية. نفس OWNER_EMAILS اللي
     # بتُستخدم في فحص trailer الـAgent فوق، وبنفس المقارنة: على الدافع الحقيقي مش على الادعاء.
-    if any(e in pusher(rev) for e in OWNER_EMAILS) and not TRAILER.search(
+    # ٣٠/١٢ ٠٠:٤٥: ناشر الموقع (بوت الإكشنز) مش وكيل — كل بناء بيكتب sitemap.xml،
+    # ومنع البوت بيوقف البناء ويوقف الموقع. مينفعش يترجع أبدًا.
+    if agent == 'github-actions[bot]':
+        return ''
+    # ٣٠/١٢ ٠١:٥٠: الإعفاء ده لمحمد بنفسه — كوميت من حسابه **بلا أي هوية وكيل**.
+    # كوميت من حسابه وفيه هوية وكيل (trailer أو وسم في العنوان) = وكيل بيدفع بحسابه،
+    # وبيلاقي نفس القواعد. ده اللي كان بيخلي وكيل مجهول يرجّع شغل باسم المالك.
+    if not agent and any(e in pusher(rev) for e in OWNER_EMAILS) and not TRAILER.search(
             sh('git', 'log', '-1', '--format=%B', rev)):
         return ''
+    # ٣٠/١٢ ٠١:٥٢: وكيل غير مسجّل على `owners.json`/`.github/` مرفوض **قبل** فحص الـOrder،
+    # لأن الـOrder سطر في رسالة الكوميت — أي وكيل يقدر يكتبه. الرفض لازم يسبق أي شيء يقدر يزوّره.
+    if unregistered_touch(rev):
+        return 'revert'
     if len(parents(rev)) > 1:
         return ''
     if order_trailer(rev):
@@ -668,8 +775,14 @@ def authority_action(rev, agent):
     # ٢٩/١٢ ٢٣:٢٠ (main): المنع يضيق لسؤال واحد — كوميت بيعدّل ملف **مملوك لوكيل تاني**
     # من غير `Order:` trailer. أي حاجة تانية بتتسجل وبتعدي: كوميتات المالك، كوميتات البوابة،
     # ملفات الكاتب نفسه، والملفات الجديدة. المنع على ملكية الملف (DENY) مش على "مسار حساس".
+    # ٣٠/١٢ ٠٠:٤٥ (main): صاحب الملف بيدخل ملفه بلا إذن. الملكية (owners.json) تكفي وحدها؛
+    # `Order:` مطلوب بس من وكيل تاني على ملف مش بتاعه. البوابة كانت بتمنع محرك الترند من
+    # `gen.py` رغم إن `ala-ras-build/` ممنوح له في owners.json، لأن جدول DENY مش محدَّث.
+    row = owners().get(repo_name())
     paths = [p for _, p in commit_files(rev)]
-    if not any(deny_hit(p, agent or '') for p in paths):
+    foreign = [p for p in paths
+               if deny_hit(p, agent or '') and not granted(row, agent, p)]
+    if not foreign:
         return ''
     return 'revert'
 
@@ -708,6 +821,16 @@ def main():
     print('authority-revert: %d' % sum(1 for _, a in acts if a == 'revert'))
     print('authority-fail: %d' % sum(1 for _, a in acts if a == 'fail'))
     print('problems: %d' % len(problems))
+    try:
+        if WILDCARD_PASSES:
+            json.dump(WILDCARD_PASSES[:100], open('gate-wildcards.json', 'w', encoding='utf-8'),
+                      ensure_ascii=False)
+            for w in WILDCARD_PASSES[:100]:
+                print('wildcard-grant: %s %s' % (w['agent'], w['path']))
+        elif os.path.exists('gate-wildcards.json'):
+            os.remove('gate-wildcards.json')
+    except Exception:
+        pass
     return 1 if problems else 0
 
 
