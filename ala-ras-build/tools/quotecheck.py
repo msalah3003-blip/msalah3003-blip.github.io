@@ -132,44 +132,53 @@ def _fetch_error_code(e):
     return "other"
 
 
-def _fetch_via_reader(url):
-    """جلب نص الصفحة عبر قارئ (r.jina.ai) لما الموقع يرد 403 أو نص رفيع.
+_ERR_PAGE_MARKERS = (
+    "access denied", "page not found", "404 not found", "403 forbidden",
+    "target url returned error", "error 404",
+    # ٣٠/١٢ ٠٠:٠١ (جودة الأخبار): الصيغة العربية لصفحة الخطأ — CNN عربية بترجّعها بـ٢٠٠.
+    "الصفحة المطلوبة غير موجودة", "الصفحة غير موجودة", "لا يمكن العثور على الصفحة",
+    # ومصادر بتفتح وترجّع ترخيص خط أو هيدر بس — صفحة فتحت ومفيهاش خبر.
+    "boutros international", "font software is licensed",
+)
 
-    ٢٩/١٢ (task): ٩٢ صفحة `body_partial` سببها إن مصدر واحد من كل صفحة مش بيتقرأ من
-    الشبكة دي (403/404 وهمي/نص تحت الحد). القارئ بيرجّع نفس الصفحة نصًا في أغلب الحالات،
-    وصفحة «Access Denied» أو «Page not found» بترجع زي ما هي فبتتقرا كفشل مش كنجاح.
+
+def _error_page(text):
+    """صفحة خطأ اتقدمت كصفحة مقروءة — سواء جاية من الموقع بـ٢٠٠ أو من القارئ.
+
+    ٣٠/١٢ ٠٠:٠١ (trend-engine): الحارس اتوحّد هنا بدل ما يتكرر في مكانين. القياس اللي
+    خلّاه لازم: القارئ بيرجّع ٢٠٠ مع فهرس الموقع أو صفحة الخطأ لما الأصل ٤٠٤ (٣ روابط
+    مقاسة: ٥٠١٧ و٢٢٣٨٥ و٥٤١٥٠ حرف)، وCNN عربية بترجّع صفحة «غير موجودة» بـ٢٠٠.
+    الطول لوحده مش دليل — فهرس الشرق أطول من أي مقال.
     """
+    head = text[:4000]
+    low = head.lower()
+    for bad in _ERR_PAGE_MARKERS:
+        if bad in low:
+            return True
+    m = re.search(r"target url returned error (\d{3})", low)
+    if m and int(m.group(1)) >= 400:
+        return True
+    t = re.search(r"^title:\s*(.*)$", head, re.M | re.I)
+    ttl = (t.group(1) if t else "").strip()
+    if re.match(r"^\s*(404|403|410|500|502|503)\s*$", ttl):
+        return True
+    if len(text.split()) < 300 and re.search(
+            r"404|not found|الصفحة غير موجودة|access denied|forbidden", ttl, re.I):
+        return True
+    return False
+
+
+def _fetch_via_reader(url):
+    """جلب نص الصفحة عبر قارئ (r.jina.ai) لما الموقع يرد 403 أو نص رفيع."""
     try:
         req = urllib.request.Request("https://r.jina.ai/" + url, headers=dict(UA))
         raw = _open_with_deadline(req, connect_timeout=20, deadline=30)
-    except Exception:
+    except Exception:  # noqa: BLE001
         return b""
     if not raw or len(raw) < 500:
         return b""
     txt = raw.decode("utf-8", "replace")
-    head = txt[:4000]
-    low = head.lower()
-    for bad in ("access denied", "page not found", "404 not found", "403 forbidden"):
-        if bad in low:
-            return b""
-    # ٢٩/١٢ ٢٣:٥٥ (trend-engine): القارئ بيكتب حالة الهدف في سطر صريح:
-    #   Warning: Target URL returned error 404: Not Found
-    # والقايمة اللي فوق بتدوّر على «404 not found» (من غير نقطتين) فبتغيبها. القياس:
-    # ٣ روابط ٤٠٤ رجّعت ٥٠١٧ و٢٢٣٨٥ و٥٤١٥٠ حرف (فهرس الموقع أو صفحة الخطأ) والباتش قبلهم
-    # كنجاح — يعني نص المقارنة يبقى صفحة أخطاء، وده أخطر من «مقروءش».
-    _m = re.search(r"target url returned error (\d{3})", low)
-    if _m and int(_m.group(1)) >= 400:
-        return b""
-    if "target url returned error" in low:
-        return b""
-    # والحارس التاني: الطول لوحده مش كفاية — فهرس الشرق ٥٤١٥٠ حرف، أطول من أي مقال.
-    # نص قصير (أقل من ٣٠٠ كلمة) وعنوانه بيقول 404 / Not Found / الصفحة غير موجودة = صفحة خطأ.
-    _t = re.search(r"^title:\s*(.*)$", head, re.M | re.I)
-    _ttl = (_t.group(1) if _t else "").strip()
-    if re.match(r"^\s*(404|403|410|500|502|503)\s*$", _ttl):
-        return b""
-    if len(txt.split()) < 300 and re.search(
-            r"404|not found|الصفحة غير موجودة|access denied|forbidden", _ttl, re.I):
+    if _error_page(txt):
         return b""
     return raw
 
@@ -245,6 +254,11 @@ def fetch_text(url, lang=None):
     text = re.sub(r"(?s)<[^>]+>", " ", html)
     import html as H
     text = H.unescape(text)
+    # ٣٠/١٢ ٠٠:٠١ (trend-engine): نفس الحارس على الجلب المباشر — فيه مواقع بترد ٢٠٠ على
+    # صفحة «غير موجودة»، والنص بيعدّي الحد ويبقى «مصدر اتقرا» وهو صفحة خطأ.
+    if _error_page(text):
+        FETCH_ERRORS[url] = "http_404"
+        return ""
     os.makedirs(CACHE, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         f.write("#fetched url=%s sha1=%s at=%s\n" % (url, hashlib.sha1(raw).hexdigest()[:16],
