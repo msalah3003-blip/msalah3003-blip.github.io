@@ -139,12 +139,14 @@ def main():
         return 1
 
     dead, unknown, reasons, aliases = [], 0, {}, []
+    dead_why = {}   # 2026-12-29 (main): اسم + سبب لكل مسار خارج الخريطة، مش رقم وبس
     with cf.ThreadPoolExecutor(max_workers=workers) as ex:
         results = list(ex.map(check, locs))
     for u, (verdict, why, canon) in zip(locs, results):
         if verdict == 'dead':
             dead.append(short(u))
             reasons[why] = reasons.get(why, 0) + 1
+            dead_why[short(u)] = why or 'dead_no_reason'
         elif verdict == 'unknown':
             unknown += 1
         elif canon:
@@ -187,6 +189,8 @@ def main():
         for _p in _old:
             _v, _w, _c = _verdicts.get(_p, ('unknown', '', None))
             if _v != 'ok':
+                # الصفوف القديمة اللي فضلت بره الخريطة: بنسجّل سبب بقاءها بالاسم.
+                dead_why.setdefault(_p, (_w or _v or 'legacy_no_reason'))
                 continue
             if _c and fin.normalize(_c) != fin.normalize('https://msalah3003-blip.github.io' + _p):
                 _alias_kept.append(_p)
@@ -217,8 +221,8 @@ def main():
           % (len(locs), len(dead), reasons, len(keep_alias), len(broken), unknown))
     # 2026-12-29 (main): الرقم من غير أسماء مش قابل للتصديق ولا للتصليح. أول خمسة بالاسم،
     # والقايمة الكاملة في .github/dead_sitemap_paths.txt.
-    for _d in dead[:5]:
-        print('  dropped (not in the map): %s' % _d)
+    for _d in dead[:10]:
+        print('  dropped (not in the map): %s [%s]' % (_d, dead_why.get(_d, 'legacy_no_reason')))
     for b in broken:
         print('  needs a content fix, kept in the map: %s' % b)
     return 0
