@@ -393,6 +393,13 @@ jobs:
       # فالاتنين بيفضلوا indexable ومفيش canonical بيشاور على المدونة. الصفحة بتحتفظ
       # بـself-canonical اللي gen.py بيكتبه، والربط بينهم بيحصل باللينك (blog_crosslink.py).
 
+      # 2026-12-29: الكاتب الوحيد للودر أدسنس في الهيدر هو .github/adsense_head_inject.py.
+      # بيتشغّل هنا في نفس الكوميت بتاع النشر، فمفيش push تاني بيتنافس.
+      - name: AdSense loader in every built page head
+        run: |
+          set -euo pipefail
+          python3 .github/adsense_head_inject.py
+
       - name: Commit only this property's directory
         id: publish
         run: |

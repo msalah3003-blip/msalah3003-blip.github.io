@@ -14,6 +14,7 @@ TAG = ('<script async crossorigin="anonymous" '
        'src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=%s"></script>' % CLIENT)
 SKIP = ('_src', '_i18n', 'ala-ras-build', 'empire-app', '.git', '.github', 'node_modules', '_site')
 NETWORK = re.compile(r'nap5k|bauval|atOptions|highperformanceformat|effectivegatecpm|monetag|adsterra', re.I)
+SCRIPT = re.compile(r'<script\b[^>]*>.*?</script>|<script\b[^>]*/>', re.I | re.S)
 
 root = pathlib.Path('.')
 changed = already = total = 0
@@ -24,7 +25,7 @@ for f in sorted(root.rglob('*.html')):
         continue
     total += 1
     s = f.read_text(encoding='utf-8', errors='surrogateescape')
-    if NETWORK.search(s):
+    if NETWORK.search(' '.join(SCRIPT.findall(s))):
         skipped_net = True
         continue
     if 'adsbygoogle.js?client=' in s:
