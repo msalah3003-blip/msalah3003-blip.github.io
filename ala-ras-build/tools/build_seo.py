@@ -456,7 +456,9 @@ def build_head(page, cfg, base):
         f"<title>{title}</title>",
         f'<meta name="description" content="{desc}">',
         f'<meta name="robots" content="{robots}">',
-        f'<link rel="canonical" href="{page.url}">',
+        # 2026-12-29 (A-03): a page that duplicates another can point at it. seo.json
+        # carries the override per page; without it the page canonicalises itself.
+        f'<link rel="canonical" href="{cfg["pages"].get(page.rel, {}).get("canonical") or page.url}">',
         f'<link rel="alternate" hreflang="ar" href="{_ar_url}">',
         *([f'<link rel="alternate" hreflang="en" href="{_en_url}">'] if _en_url else []),
         f'<link rel="alternate" hreflang="x-default" href="{_ar_url}">',
