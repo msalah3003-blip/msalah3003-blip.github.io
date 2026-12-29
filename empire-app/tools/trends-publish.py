@@ -1167,7 +1167,7 @@ def source_probe(url, timeout=None):
     # body is short - a consent wall answers a bot and serves a reader - and a body under 600 words from
     # a source that answered 200 is marked suspect instead of being counted as "no facts": a short body
     # is not a measurement, it is a fetch that did not get the article.
-    raw, b = "", {}
+    raw, b, best = "", {}, {}
     for ua in (BROWSER_UA, MOBILE_UA):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": ua,
@@ -1184,13 +1184,22 @@ def source_probe(url, timeout=None):
             b = brief_from_html(raw, url)
         except Exception:
             b = {}
-        if int(b.get("body_words") or 0) >= 600:
+        words_now = int(b.get("body_words") or 0)
+        if words_now > int(best.get("body_words") or 0):
+            best = b
+        if words_now >= 600:
             break
         out["ua_short"] = out.get("ua_short", 0) + 1
+    b = best
     facts = b.get("facts") or []
     out["words"] = int(b.get("body_words") or 0)
     out["ok"] = bool(raw) and out["words"] > 0
-    out["suspect"] = bool(out["ok"] and out["words"] < 600)
+    # 2026-12-29 13:27: 600 was too high. Measured on the 11:09:23Z feed it flagged 29 of 41 rows, and
+    # most of them were ordinary Arabic articles of 380-564 words - a real page, called unmeasured. The
+    # line that separates a failed fetch from a short article is 150 words: below it there is no article
+    # on the page at all (the empty fetches measured 1, 14, 16 and 17 words), and above it the body is
+    # the source's own text whatever its length. The best of the two attempts is kept, not the last.
+    out["suspect"] = bool(out["ok"] and out["words"] < 150)
     for sent in facts:
         if number_details(sent):
             out["quote"] = sent.strip()
