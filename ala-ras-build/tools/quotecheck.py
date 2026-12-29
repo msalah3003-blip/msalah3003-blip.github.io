@@ -218,6 +218,10 @@ def body_overlap(rec, body, texts):
     return best, snippet, url
 
 
+PREV_BODY = {}
+REUSED = [0]
+
+
 def check_all():
     rows = []
     # السجلات في مكانين حسب اللي بيشغّل: src/editorial محليًا، و editorial/ جوه الريبو.
@@ -227,6 +231,16 @@ def check_all():
     for d in (os.path.join(ROOT, "src", "editorial"), os.path.join(ROOT, "editorial")):
         rec_paths += sorted(glob.glob(os.path.join(d, "*.json")))
     global _ONLY_SLUGS
+    # الحكم القديم لكل (slug, lang) — بيتقرا مرة واحدة قبل الفحص.
+    global PREV_BODY
+    PREV_BODY = {}
+    REUSED[0] = 0
+    try:
+        for _r in json.load(open(os.path.join(ROOT, "data", "quote-audit.json"), encoding="utf-8")):
+            if (_r.get("kind") or "quote") == "body":
+                PREV_BODY[(_r.get("slug"), _r.get("lang"))] = _r
+    except (OSError, ValueError):
+        PREV_BODY = {}
     _only = set(x.strip() for x in (os.environ.get("QUOTE_SLUGS") or "").split(",") if x.strip())
     _ONLY_SLUGS = _only
     if _only:
@@ -327,8 +341,29 @@ def check_all():
                 status = "body_partial"
             else:
                 status = "body_clean"
+            # 2026-12-29 (main): الحكم القديم بيتاخد لو السجل ما اتغيّرش والجلب الجديد فشل.
+            # الفحص في بيئة نضيفة أقوى دليل من فحص في بيئة بترجع 403؛ والسجل زي ما هو،
+            # فالحكم القديم لسه صحيح. سجل اتغيّر = فحص جديد، من غير أي توريث.
+            _bsha = hashlib.sha1(((body.get("title") or "") + "\n"
+                                  + "\n".join(body.get("body") or [])).encode("utf-8")).hexdigest()[:16]
+            if status in ("body_partial", "body_unchecked"):
+                _prev = PREV_BODY.get((rec["slug"], code)) or {}
+                if (_prev.get("status") == "BODY_OVERLAP"
+                        and _prev.get("body_sha1") == _bsha):
+                    status = "BODY_OVERLAP"
+                    REUSED[0] += 1
+                    rows.append({"slug": rec["slug"], "lang": code, "kind": "body",
+                                 "status": status, "body_sha1": _bsha,
+                                 "longest_run": _prev.get("longest_run", n),
+                                 "snippet": _prev.get("snippet", snippet),
+                                 "found_in": _prev.get("found_in", url),
+                                 "sources_fetched": len(texts),
+                                 "sources_declared": len(declared),
+                                 "reused_from_previous_run": True,
+                                 "reused_at": _prev.get("at", "")})
+                    continue
             rows.append({"slug": rec["slug"], "lang": code, "kind": "body",
-                         "status": status,
+                         "status": status, "body_sha1": _bsha,
                          "longest_run": n, "snippet": snippet, "found_in": url,
                          "sources_fetched": len(texts),
                          "sources_declared": len(declared)})
@@ -422,6 +457,7 @@ def main():
         else:
             print("%-12s %-42s %-3s %s" % (r["status"], r["slug"][:42], r["lang"], r["quote"][:60]))
     unv = [r for r in rows if r["status"] in ("unverified_fetch", "BODY_OVERLAP")]
+    print("verdicts_reused: %d" % REUSED[0])
     print("\n%d quotes checked, %d not found in their cited page, %d could not be fetched"
           % (len(rows), len(bad), len(unv)))
     if strict and bad:
