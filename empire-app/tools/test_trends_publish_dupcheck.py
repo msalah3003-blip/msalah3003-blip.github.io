@@ -25,7 +25,7 @@ WANTED = ("title_tokens", "title_overlap", "published_corpus", "published_duplic
           "dup_overlap", "dup_blocking", "dup_note", "numbers_in", "material_new_fact",
           "update_verdict", "_same_figure", "_as_number", "property_is_dead", "property_urls",
           "brief_from_html", "number_details",
-          "property_languages", "is_arabic_language", "drop_non_arabic_targets", "topic_links", "_subjects", "generic_subjects",
+          "property_languages", "is_arabic_language", "drop_non_arabic_targets", "topic_links", "_subjects", "generic_subjects", "_field_links",
           "source_verdict", "latency_minutes", "source_host", "parse_dt")
 CONSTANTS = ("BRIEF_TIMEOUT", "BRIEF_FACTS", "BRIEF_SECTIONS", "_UNITS",
              "DEAD_STATUS", "PROPERTY_CHECK_TIMEOUT", "SOURCE_MIN_WORDS", "SPEED_TARGET_MINUTES",
@@ -33,7 +33,7 @@ CONSTANTS = ("BRIEF_TIMEOUT", "BRIEF_FACTS", "BRIEF_SECTIONS", "_UNITS",
              "_AR_DIACRITICS", "_AR_FOLD", "_AR_STOP", "_AR_DIGITS", "_NEW_PARTY",
              "MAX_UPDATES_PER_PAGE", "_GENERIC_SUBJECTS",
              "_GENERIC_SHARE", "_GENERIC_MIN_PAGES",
-             "_GENERIC_SUBJECT_RE")
+             "_GENERIC_SUBJECT_RE", "_FIELD_NEIGHBOURS")
 
 
 def load(path=PUBLISHER):
@@ -321,6 +321,39 @@ def main():
          bool(_lk({"topic_id": "me", "wiki_titles": {"ar": "الزمالك"}}, {},
                   siblings=[{"topic_id": "other", "page_slug": "z", "page_url": "https://x/z/",
                              "wiki_titles": {"ar": "الزمالك"}}]))),
+        # 29 Dec 06:09, main: the shared subject does not exist in the feed, the field does. Two links
+        # inside the field and at most one from a neighbour, so a page is never alone in its island.
+        ("field: a page in the same field is a link",
+         [h.get("slug") for h in _lk({"topic_id": "n", "field": "ai"},
+                                     {"a": {"page_slug": "a1", "page_url": "https://x/a1/", "field": "ai",
+                                            "page_published_at": "2026-12-28T10:00:00Z"}})] == ["a1"]),
+        ("field: a neighbouring field fills the third slot only",
+         [h.get("source") for h in _lk({"topic_id": "n", "field": "ai"},
+                                       {"a": {"page_slug": "a1", "page_url": "https://x/a1/", "field": "ai",
+                                              "page_published_at": "2026-12-28T10:00:00Z"},
+                                        "a2": {"page_slug": "a2", "page_url": "https://x/a2/", "field": "ai",
+                                               "page_published_at": "2026-12-27T10:00:00Z"},
+                                        "b": {"page_slug": "b1", "page_url": "https://x/b1/", "field": "science",
+                                              "page_published_at": "2026-12-28T11:00:00Z"}})]
+         == ["field", "field", "field-adjacent"]),
+        ("field: a neighbour never stands in for a thin field",
+         [h.get("source") for h in _lk({"topic_id": "n", "field": "ai"},
+                                       {"a": {"page_slug": "a1", "page_url": "https://x/a1/", "field": "ai",
+                                              "page_published_at": "2026-12-28T10:00:00Z"},
+                                        "b": {"page_slug": "b1", "page_url": "https://x/b1/", "field": "science",
+                                              "page_published_at": "2026-12-28T11:00:00Z"}})]
+         == ["field"]),
+        ("field: an unrelated field is not a link",
+         _lk({"topic_id": "n", "field": "ai"},
+             {"a": {"page_slug": "a1", "page_url": "https://x/a1/", "field": "money"}}) == []),
+        ("field: three links at most",
+         len(_lk({"topic_id": "n", "field": "ai"},
+                 {"p%d" % i: {"page_slug": "s%d" % i, "page_url": "https://x/s%d/" % i, "field": "ai"}
+                  for i in range(6)})) <= 3),
+        ("field: a page never links to itself",
+         all(h.get("slug") != "self" for h in _lk({"topic_id": "n", "field": "ai", "page_slug": "self"},
+                                                   {"s": {"page_slug": "self", "page_url": "https://x/self/",
+                                                          "field": "ai"}}))),
         ("topic: a story with no subjects has no link",
          _lk({"topic_id": "t9", "page_slug": "x"}, _ledger) == []),
         ("topic: three links at most",

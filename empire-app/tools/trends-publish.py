@@ -694,6 +694,60 @@ def generic_subjects(ledger, items=None, share=_GENERIC_SHARE, min_pages=_GENERI
     return out
 
 
+# The fields that sit next to each other: a page that links only inside its own field becomes an island,
+# so one of its three links may cross into a neighbouring field. main, 29 Dec 06:09.
+_FIELD_NEIGHBOURS = {
+    "ai": ("science",), "science": ("ai", "health"), "health": ("science",),
+    "money": ("business",), "business": ("money", "engineering"), "engineering": ("cars", "business"),
+    "cars": ("engineering",), "history": ("geography", "religion"), "geography": ("history",),
+    "religion": ("history",), "islam": ("religion",), "aqeedah": ("religion",),
+    "civilisations": ("history",),
+    # The rest of the fields the engine actually emits on a live feed: 14 of them on the 03:14:34Z feed,
+    # and a field with no neighbour would link only inside itself.
+    "mystery": ("history", "entertainment"), "entertainment": ("kids", "mystery"),
+    "kids": ("education", "entertainment"), "education": ("kids", "science"),
+    "nature": ("science", "geography"), "food": ("health",),
+}
+
+
+def _field_links(it, ledger, cap=3, taken=(), fields=None):
+    """Pages in the same field, newest first, and at most one from a neighbouring field.
+
+    main, 29 Dec 06:09: the shared subject does not exist in the feed - a Wikipedia search on an Arabic
+    headline returns country pages, and five rows out of five produced no second subject. The field does
+    exist and is set on every page, so the related-stories block is built from it. Two links stay inside
+    the field and the third may cross into a neighbour, so a page is never alone inside its own island.
+    """
+    field = it.get("field")
+    if not field:
+        return []
+    me = it.get("page_slug")
+    seen = set(taken or ())
+    def pick(wanted, kind, limit):
+        out = []
+        pool = [e for e in (ledger or {}).values()
+                if e.get("page_url") and e.get("page_slug") and e.get("page_slug") != me
+                and e.get("field") in wanted and e.get("page_slug") not in seen]
+        pool.sort(key=lambda e: (e.get("page_published_at") or ""), reverse=True)
+        for e in pool:
+            if len(out) >= limit:
+                break
+            seen.add(e.get("page_slug"))
+            out.append({"slug": e.get("page_slug"), "url": e.get("page_url"),
+                        "title": e.get("page_title") or e.get("title_ar") or e.get("title"),
+                        "published_at": e.get("page_published_at"),
+                        "shared_subjects": [], "field": e.get("field"), "source": kind})
+        return out
+    near = [f for f in (fields or _FIELD_NEIGHBOURS.get(field, ())) if f]
+    same = pick((field,), "field", max(0, cap - (1 if near else 0)))
+    room = cap - len(same)
+    # The neighbour is the third link, never a substitute for a thin field: main asked for a small
+    # share of cross-field links, and one in three is the most this block ever gives it.
+    if room > 0 and len(same) >= 2:
+        return same + pick(set(near), "field-adjacent", room)
+    return same
+
+
 def topic_links(it, ledger, cap=3, need=1, generic=None, siblings=None):
     """Earlier pages on the same subject: one non-generic subject is enough, three links at most.
 
@@ -713,7 +767,8 @@ def topic_links(it, ledger, cap=3, need=1, generic=None, siblings=None):
     blocked |= {sub for sub in _subjects(it) if _GENERIC_SUBJECT_RE.match(sub)}
     mine = _subjects(it) - blocked
     if len(mine) < need:
-        return []
+        # No subject to go on at all: the field is the whole block.
+        return _field_links(it, ledger, cap)
     hits = []
     pool = [(tid, e, "ledger") for tid, e in (ledger or {}).items()]
     if siblings:
@@ -738,7 +793,12 @@ def topic_links(it, ledger, cap=3, need=1, generic=None, siblings=None):
     hits.sort(key=lambda h: (0 if h.get("source") == "ledger" else 1,
                              0 if h.get("published_at") else 1,
                              h.get("published_at") or ""))
-    return hits[:cap]
+    hits = hits[:cap]
+    if len(hits) < cap:
+        # No shared subject, or not enough of them: the field fills the rest of the block.
+        hits += _field_links(it, ledger, cap - len(hits),
+                             taken=[h.get("slug") for h in hits])
+    return hits
 
 
 def drop_non_arabic_targets(items, path="empire-app/tools/properties.json"):
@@ -1736,6 +1796,13 @@ def enrich(payload):
     payload["items"] = items
     for it in items:
         it["why_not"] = why_not(it)
+        # main, 29 Dec 06:09: "ready" promised more than it delivered - the six rows the stale gate had
+        # already taken out of routing were counted as ready, because the recompute above overwrites the
+        # verdict the gate had written. A second field says what can actually be built, and the gate
+        # keeps reading why_not until this one has proved itself in a live cycle.
+        it["publishable"] = bool(it["why_not"] == "ready"
+                                 and not str(it.get("route_to") or "").startswith("excluded")
+                                 and not it.get("needs_new_site"))
         # main, 26 Dec 17:38: a single-source row is labelled, not dropped. Measured on the 13:33Z and
         # 14:44Z feeds, the news search named a second outlet for 0 of 14 rows and the Arabic wires for
         # 1 of 9, so the two-source gate was not filtering weak stories - it was filtering all of them.
@@ -2268,7 +2335,18 @@ def enrich(payload):
                       # rows cannot say whether the site's pages are linked to each other.
                       "with_topic_link": sum(1 for i in items if i.get("topic_links")),
                       "topic_links_total": sum(len(i.get("topic_links") or []) for i in items),
-                      "topic_link_candidates": sum(1 for i in items if _subjects(i)),
+                      "topic_link_candidates": sum(1 for i in items if i.get("field")),
+                      "topic_link_candidates_subject": sum(1 for i in items if _subjects(i)),
+                      "topic_links_by_field": sum(1 for i in items for l in (i.get("topic_links") or [])
+                                                  if l.get("source") == "field"),
+                      "topic_links_adjacent_field": sum(1 for i in items for l in (i.get("topic_links") or [])
+                                                        if l.get("source") == "field-adjacent"),
+                      "publishable": sum(1 for i in items if i.get("publishable")),
+                      "ready_not_publishable": sum(1 for i in items if i.get("why_not") == "ready"
+                                                   and not i.get("publishable")),
+                      "ready_not_publishable_sample": [
+                          {"title_ar": (i.get("title_ar") or "")[:60], "route_to": i.get("route_to")}
+                          for i in items if i.get("why_not") == "ready" and not i.get("publishable")][:6],
                       # Named, not counted: main asked to see what the generic rule takes out.
                       "topic_generic_subjects": sorted(generic_subjects(ledger, items))[:40],
                       "topic_generic_floor": len(_GENERIC_SUBJECTS),
