@@ -1641,12 +1641,53 @@ def update_ok(rec):
     return u, "ok"
 
 
+PLATE_STATS = {"generated": 0, "reused": 0, "failed": 0}
+
+
+def _ensure_local_plate(rec):
+    """2026-12-29 (A-03): a record whose local image file is missing can never publish.
+
+    check_image() looks for the file on disk (gen.py:738) and _localize_image() downloads only
+    an http src (gen.py:2977), so every record that arrives as JSON alone is rejected
+    image_unreachable:404:missing_file. The build draws the plate itself with the repo's own
+    tools/story_card.py, and only a failed draw rejects the record.
+    """
+    img = rec.get("image") or {}
+    src = img.get("src") or ""
+    if not src or src.startswith("http"):
+        return True
+    if os.path.exists(os.path.join(HERE, OUTDIR, src.lstrip("/"))):
+        PLATE_STATS["reused"] += 1
+        return True
+    try:
+        import importlib.util
+        _spec = importlib.util.spec_from_file_location(
+            "story_card", os.path.join(HERE, "tools", "story_card.py"))
+        _sc = importlib.util.module_from_spec(_spec)
+        _spec.loader.exec_module(_sc)
+        _bin = _sc.chrome()
+        if not _bin:
+            print("[plate] no chrome — %s" % (rec.get("slug") or ""))
+            PLATE_STATS["failed"] += 1
+            return False
+        ok = bool(_sc.build(rec, os.path.join(HERE, OUTDIR) or HERE, _bin))
+        print("[plate] %s -> %s" % (rec.get("slug") or "", "drawn" if ok else "failed"))
+        PLATE_STATS["generated" if ok else "failed"] += 1
+        return ok
+    except Exception as _e:  # noqa: BLE001
+        print("[plate] %s: %s" % (rec.get("slug") or "", str(_e)[:90]))
+        PLATE_STATS["failed"] += 1
+        return False
+
+
 def gate_record(rec, queue):
     """Every reason a record may not publish, per language. Empty list = publishable."""
     problems = []
     slug = rec.get("slug") or ""
     if not slug:
         return ["no_slug"], {}
+    if not _ensure_local_plate(rec):
+        return ["image_unreachable:404:missing_file"], {}
     q = next((x for x in (queue.get("queue") or []) if x["slug"] == slug
               or x["title_hash"] == rec.get("title_hash")), None)
     langs_out = {}
@@ -2846,6 +2887,8 @@ def cmd_build(args):
     check_images([((r.get("image") or {}).get("src") or "") for r in all_recs
                   if str(((r.get("image") or {}).get("src") or "")).startswith("http")])
     bad_img = [u for u, c in IMAGE_CHECK.items() if not c.get("ok")]
+    print("plates: generated=%d reused=%d failed=%d"
+          % (PLATE_STATS["generated"], PLATE_STATS["reused"], PLATE_STATS["failed"]))
     print("image check: %d checked, %d failing%s"
           % (len(IMAGE_CHECK), len(bad_img),
              (" -> " + "; ".join("%s [%s %s]" % (u, IMAGE_CHECK[u].get("status"),
@@ -3813,6 +3856,7 @@ def cmd_status(args):
     # لكل سجل، مربوطة ببصمة ملف الفحص نفسه؛ لو الفحص اتولد من جديد البصمة بتتحدث معاه.
     audit_stale = None
     audit_changed_records = 0
+    records_since_audit = 0
     try:
         _ap = os.path.join(HERE, "data", "quote-audit.json")
         _fp_path = os.path.join(HERE, "data", "audit-fingerprint.json")
@@ -3834,6 +3878,9 @@ def cmd_status(args):
         else:
             _old = _fp.get("bodies") or {}
             audit_changed_records = len([1 for _s, _h in _bodies.items() if _old.get(_s) != _h])
+            # 2026-12-29 (main): البصمة بتقول «مفيش تعديل» ومش بتقول «فيه إضافة». الرقم ده
+            # بيعد السجلات اللي دخلت بعد آخر فحص، عشان audit_stale = false متبقاش شهادة نضافة.
+            records_since_audit = len([1 for _s in _bodies if _s not in _old])
             audit_stale = bool(audit_changed_records)
         if audit_stale is False or not _fp.get("audit_sha1"):
             json.dump({"audit_sha1": _a_hash, "bodies": _bodies,
@@ -3930,6 +3977,8 @@ def cmd_status(args):
         "body_unchecked": body_unchecked,
         "body_partial": body_partial,
         "body_partial_recovered": body_partial_recovered,
+        "plates": PLATE_STATS,
+        "records_since_audit": records_since_audit,
         "audit_stale": audit_stale,
         "audit_changed_records": audit_changed_records,
         "body_overlap": body_overlap,
