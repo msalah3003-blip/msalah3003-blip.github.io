@@ -671,7 +671,30 @@ jobs:
             attempt=$((attempt + 1))
             sleep "$delay"
             git fetch -q origin main
-            if git rebase -q -X theirs origin/main 2>/dev/null; then
+            # A conflict is resolved in our favour only for the paths this job regenerates. -X theirs
+            # over the whole rebase would also override a file we do not own, so the conflict is walked
+            # path by path: inside the generated set our version wins, outside it the rebase is aborted
+            # and the rebuild below runs instead. main, 29 Dec 06:43.
+            rebased=0
+            if git rebase -q origin/main 2>/dev/null; then
+              rebased=1
+            else
+              conflict_paths="$(git diff --name-only --diff-filter=U)"
+              ours_ok=1
+              for cf in $conflict_paths; do
+                case "$cf" in
+                  data/trends/*|empire-app/data/*|trends/index.html|ala-ras-kol-daqiqa/trends/*)
+                    git checkout --theirs -- "$cf" 2>/dev/null && git add -- "$cf" ;;
+                  *) ours_ok=0; echo "::warning::conflict outside the generated set: $cf" ;;
+                esac
+              done
+              if [ "$ours_ok" = "1" ] && [ -n "$conflict_paths" ] && git -c core.editor=true rebase --continue >/dev/null 2>&1; then
+                rebased=1
+              else
+                git rebase --abort 2>/dev/null || true
+              fi
+            fi
+            if [ "$rebased" = "1" ]; then
               if push_out=$(git push 2>&1); then
                 echo "$push_out"
                 git fetch -q origin main
