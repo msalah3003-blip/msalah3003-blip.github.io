@@ -718,7 +718,12 @@ def _related_titles(a, b, subj_a=None, subj_b=None):
     reads that as noise and the reader leaves. A link is added only when the two titles share two
     content words after folding the Arabic spelling, or share a Wikipedia subject. No relation, no link.
     """
-    ta, tb = title_tokens(a), title_tokens(b)
+    # A year is not a subject: «2026» appears in both titles and ties nothing. Measured on the poultry
+    # row, two of its three links shared ['2026', 'اسعار', 'الدواجن'] - the year was doing the work of a
+    # subject word. Numbers are dropped before the comparison.
+    _num = re.compile(r"^[0-9٠-٩]{2,}$")
+    ta = {w for w in title_tokens(a) if not _num.match(w)}
+    tb = {w for w in title_tokens(b) if not _num.match(w)}
     if len(ta & tb) >= 2:
         return True
     return bool(set(subj_a or ()) & set(subj_b or ()))
@@ -1847,7 +1852,12 @@ def enrich(payload):
     # publish: a topic whose page does not exist yet has no link.
     _generic = generic_subjects(ledger, items)
     for it in items:
-        _links = topic_links(it, ledger, generic=_generic, siblings=items)
+        # main, 29 Dec 09:54: a link is for a page, so it is counted only on the rows the page builder
+        # will publish - two outlets and a quote, the same bar trends-pages.py applies. Counting links on
+        # rows that can never reach a page is a number that promises work nobody will see: six of thirty
+        # eight rows carried links and four of them are single-source, so they never get a page at all.
+        _links = (topic_links(it, ledger, generic=_generic, siblings=items)
+                  if int(it.get("outlet_count") or 0) >= 2 and it.get("quote") else [])
         it["topic_links"] = _links
         it["topic_prev"] = _links[0] if _links else None
 
@@ -2361,6 +2371,9 @@ def enrich(payload):
                       # Counted over every row, not the five-row shortlist: a number measured on five
                       # rows cannot say whether the site's pages are linked to each other.
                       "with_topic_link": sum(1 for i in items if i.get("topic_links")),
+                      "topic_link_rows_publishable": sum(1 for i in items
+                                                         if int(i.get("outlet_count") or 0) >= 2
+                                                         and i.get("quote")),
                       "topic_links_total": sum(len(i.get("topic_links") or []) for i in items),
                       "topic_link_candidates": sum(1 for i in items if i.get("field")),
                       "topic_link_candidates_subject": sum(1 for i in items if _subjects(i)),
