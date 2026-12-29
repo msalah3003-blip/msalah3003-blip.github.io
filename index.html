@@ -235,8 +235,13 @@ var wall=document.getElementById("wall"),strip=null,cats=document.getElementById
 meta=document.getElementById("meta"),list=document.getElementById("list"),qEl=document.getElementById("q"),pvEl=document.getElementById("pv");
 var hoverable=window.matchMedia("(hover:hover) and (pointer:fine)").matches;
 var ARROW='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>';
-var c=counts();
-document.getElementById("hstat").textContent=c.ch+" قناة · "+c.bl+" مدونة · "+c.si+" موقع · "+c.vd+" فيديو";
+(function(){
+  var e=document.getElementById("hstat");
+  fetch("data/site-stats.json",{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){
+    var s=j.stats;
+    e.textContent=s.channels.value+" قناة · "+s.blogs.value+" مدونة · "+s.articles.value+" مقالاً منشوراً · "+s.videos.value+" فيديو";
+  }).catch(function(){e.textContent="";});
+})();
 (function(){
   var by={ch:[],bl:[],si:[],vd:[]};
   DATA.forEach(function(i){if(i.i)by[i.t].push(i.i);});
