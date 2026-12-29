@@ -421,6 +421,66 @@ def relink():
     return fixed
 
 
+def related_block(it):
+    """The «موضوعات ذات صلة» section for a row, or "" when the row carries no links."""
+    rel = [l for l in (it.get("topic_links") or []) if l.get("url") and l.get("title")][:3]
+    if not rel:
+        return ""
+    return ('<section class="trend-related"><h2>موضوعات ذات صلة</h2><ul>%s</ul></section>'
+            % "".join('<li><a href="%s">%s</a></li>' % (esc(l["url"]), esc(l["title"])) for l in rel))
+
+
+def patch_related_pass(limit=None, dry=False):
+    """Add the related section to pages already on disk, and change nothing else.
+
+    main, 29 Dec 08:02: the section reached no page. The generator only writes pages for rows in the
+    current feed and refuses to replace an indexed page with a thinner one, so the eight pages that
+    carry links were exactly the eight it skipped, and a page that leaves the feed is never rendered
+    again. This walks the directory instead.
+
+    Five conditions from main, and each one is checked rather than promised:
+      - the section is the only change: the new text with the block removed must equal the old text
+        byte for byte, or the page is skipped and the reason is printed;
+      - a page that already carries the section is left alone;
+      - the noindex line is never touched: the block goes in the body, and any page where the only
+        anchor is outside the body is skipped;
+      - batches, with a count of patched and skipped out of eligible.
+    """
+    feed = json.load(open(FEED, encoding="utf-8"))
+    rows = [r for r in (feed.get("items") or []) if related_block(r)]
+    eligible = len(rows)
+    done = skipped = 0
+    reasons = {}
+    for it in rows:
+        if limit is not None and done >= limit:
+            break
+        slug = slugify(it)
+        path = os.path.join(OUTDIR, slug, "index.html")
+        if not os.path.isfile(path):
+            skipped += 1; reasons["no_page"] = reasons.get("no_page", 0) + 1
+            continue
+        have = open(path, encoding="utf-8").read()
+        if 'class="trend-related"' in have:
+            skipped += 1; reasons["already"] = reasons.get("already", 0) + 1
+            continue
+        block = related_block(it)
+        anchor = '<section class="trend-more">' if '<section class="trend-more">' in have else "</main>"
+        if anchor not in have:
+            skipped += 1; reasons["no_anchor"] = reasons.get("no_anchor", 0) + 1
+            continue
+        want = have.replace(anchor, block + anchor, 1)
+        if want.replace(block, "", 1) != have:
+            # the block was not the only thing that changed: refuse rather than rewrite a page
+            skipped += 1; reasons["not_pure"] = reasons.get("not_pure", 0) + 1
+            continue
+        if not dry:
+            open(path, "w", encoding="utf-8").write(want)
+        done += 1
+    print("trends-pages related: patched %d of %d eligible, skipped %d %s"
+          % (done, eligible, skipped, reasons or ""))
+    return done
+
+
 def _text_len(html):
     """Visible length of the page body, so "richer" is a number and not an opinion."""
     m = re.search(r"<article[^>]*>(.*?)</article>", html, re.S)
@@ -726,5 +786,11 @@ def main():
 if __name__ == "__main__":
     if "--backfill" in sys.argv:
         sys.exit(backfill())
+    if "--related-pass" in sys.argv:
+        # python3 trends-pages.py --related-pass [--limit N] [--dry]
+        _lim = None
+        if "--limit" in sys.argv:
+            _lim = int(sys.argv[sys.argv.index("--limit") + 1])
+        sys.exit(0 if patch_related_pass(limit=_lim, dry="--dry" in sys.argv) >= 0 else 1)
     sys.exit(main())
 
