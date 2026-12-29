@@ -175,8 +175,11 @@ jobs:
         # «all» كان بيشغّل sources الأول، فالمصنّف بيعيد بناء قايمة المرشحين من الفيد ويبني منها،
         # وبيسيب صفحات قديمة على الشجرة. دلوقتي البناء بيقرا editorial/ — اللي الدورة كتبته —
         # وبس. كاتب واحد، وباني واحد.
+        env:
+          # الفحص الكامل على ١٧٢ سجل اتقاس على دفعات: ~٢١٠ ثانية. ٨٤٠ سقف آمن.
+          QUOTE_DEADLINE: '840'
         run: |
-          python3 ala-ras-build/gen.py build --feed data/trends/latest.json --outdir ../ala-ras-kol-daqiqa
+          python3 ala-ras-build/gen.py build --feed data/trends/latest.json --outdir ../ala-ras-kol-daqiqa --quotecheck
           python3 ala-ras-build/gen.py status --feed data/trends/latest.json --outdir ../ala-ras-kol-daqiqa
 
       # main, 2026-12-27 00:04: an ad block was being injected into every built page here, four
