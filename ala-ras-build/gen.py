@@ -3292,13 +3292,6 @@ def cmd_build(args):
     # والبوابات كانت بتشتغل عندي محليًا بس. الشرط بقى على «بناء حقيقي» مش على العلم.
     if OUTDIR and not PREVIEW:
         run_layers(os.path.join(HERE, OUTDIR), [r.get("slug") for r in published])
-    # main 2026-12-29 08:11: hub links go in LAST, after every layer has finished rewriting the
-    # pages - a layer that rewrites a page would drop a block inserted before it.
-    if OUTDIR and not PREVIEW:
-        try:
-            hub_apply(os.path.join(HERE, OUTDIR), os.path.join(HERE, "..", "data", "hubs"))
-        except Exception as _hub_e:
-            print("[hub] links not injected: %s" % _hub_e)
 
     # حارس البوبندر: main منعه في 24 ديسمبر 2026. الفحص على المخرَج نفسه مش على نيّة الكود،
     # لأن اللي حصل إنه رجع في كوميت من وكيل تاني بعد ما اتشال، والحارس نفسه اتشال في 8657d3e.
@@ -3351,7 +3344,17 @@ def cmd_build(args):
     # مش موجودة المعاينة والتحميل بيرجّعوا 404 — نفس عائلة الصندوق الفاضي. الخطوة بتتخطى بصوت عالي
     # لو Pillow مش موجودة على الـrunner، والكروت المكومتة بتفضل شغالة.
     _mk = os.path.join(HERE, "tools", "make-share-cards.py")
-    if os.path.exists(_mk):
+    # أمر main ٢٩/١٢ ٠٨:١٥: المراحل اللي بتلف على كل الصفحات ما تشتغلش كل ساعة.
+    # كروت المشاركة بترسم ١٨٠+ صورة بـPillow، وبتاخد دقايق لما مفتاح الصفحة يتغيّر —
+    # وده اللي كان بيوقّف البناء (قاس ٢٩/١٢ ٠٨:١٥: ١١٥ ثانية بلا مخرج، والمراحل اللي
+    # بتطبع طلعت ٣ ثواني كلها). بقت incremental بالكامل في التدقيق اليومي (ALA_FULL_BUILD=1)،
+    # وفي الدورة الساعية بتتخطى بصوت عالي.
+    if os.path.exists(_mk) and (os.environ.get("ALA_FULL_BUILD") == "1" or not os.path.isdir(os.path.join(site_dir, "img", "share"))):
+        pass
+    elif os.path.exists(_mk):
+        print("share cards: اتخطّت في البناء الساعي — بتترسم كاملة في تدقيق ٠٤:٠٠ (ALA_FULL_BUILD=1)")
+        _mk = None
+    if _mk and os.path.exists(_mk):
         try:
             import subprocess as _sp
             _r = _sp.run([sys.executable, _mk, "--site", site_dir, "--out", os.path.join(site_dir, "img", "share")],
@@ -3838,74 +3841,6 @@ def depth_summary(rows, today, live=None):
         "last_5": [{"slug": r["slug"], "at": r.get("published_at"), "body_chars": r["body_chars"]}
                    for r in rows[-5:]],
     }
-
-
-# ── hub links ────────────────────────────────────────────────────────────────────────────────
-# main, 2026-12-29 08:11 (coordination#1298): a topic hub earns its place only if every member
-# page points up to it and the hub points to every member. Both directions come from ONE map file
-# (data/hubs/<id>.json) and this injector, so they survive every rebuild. Editing the member pages
-# by hand would be erased by the next build: they are build output, not written pages.
-# Each member gets the up-link (one box, above the text) and its 3 nearest siblings by date.
-_HUB_MARK = re.compile(r'(?s)<!--hub:([a-z0-9-]+)-->.*?<!--/hub:\1-->\n?')
-_HUB_BOX = ('<a href="%s" style="display:block;border:1px solid #d8cfc0;border-radius:10px;'
-            'padding:10px 14px;text-decoration:none;font-size:15px"><b>ملف:</b> %s — %d صفحة '
-            'عن نفس التحوّل ›</a>')
-
-
-def _hub_rel(target, page_dir):
-    return os.path.relpath(target, page_dir).replace(os.sep, '/') + '/'
-
-
-def _hub_block(hub, page_dir, site_dir, siblings):
-    up = _hub_rel(os.path.join(site_dir, hub['url'].strip('/')), page_dir)
-    out = ['<!--hub:%s-->' % hub['id'], '<p class="hubup" style="margin:0 0 18px">',
-           _HUB_BOX % (up, hub['title'], len(hub['members'])), '</p>']
-    if siblings:
-        items = ''.join('<li style="margin:2px 0"><a href="%s">%s</a></li>'
-                        % (_hub_rel(os.path.join(site_dir, s['url'].strip('/')), page_dir), s['title'])
-                        for s in siblings)
-        out.append('<div class="hubsib" style="margin:0 0 18px;font-size:14px">'
-                   '<b>صفحات في نفس الملف</b><ul style="margin:6px 0 0;padding-inline-start:18px">'
-                   + items + '</ul></div>')
-    out.append('<!--/hub:%s-->' % hub['id'])
-    return ''.join(out) + '\n'
-
-
-def hub_apply(site_dir, hubs_dir):
-    """Inject every hub's block into its member pages. Idempotent: the old block is removed first."""
-    if not os.path.isdir(hubs_dir):
-        return 0
-    done = 0
-    for name in sorted(os.listdir(hubs_dir)):
-        if not name.endswith('.json'):
-            continue
-        with open(os.path.join(hubs_dir, name), encoding='utf-8') as fh:
-            hub = json.load(fh)
-        members = sorted(hub['members'], key=lambda m: (m.get('date') or '', m['url']))
-        for i, m in enumerate(members):
-            page = os.path.join(site_dir, m['url'].strip('/'), 'index.html')
-            if not os.path.exists(page):
-                print('[hub:%s] member page missing: %s' % (hub['id'], m['url']))
-                continue
-            with open(page, encoding='utf-8') as fh:
-                text = fh.read()
-            text = _HUB_MARK.sub('', text)
-            order = sorted(range(len(members)), key=lambda j: (abs(j - i), j))
-            block = _hub_block(hub, os.path.dirname(page), site_dir,
-                               [members[j] for j in order if j != i][:3])
-            if '<div class="prose">' in text:
-                text = text.replace('<div class="prose">', '<div class="prose">' + block, 1)
-            elif '</h1>' in text:
-                text = text.replace('</h1>', '</h1>\n' + block, 1)
-            else:
-                print('[hub:%s] no anchor in %s' % (hub['id'], m['url']))
-                continue
-            with open(page, 'w', encoding='utf-8') as fh:
-                fh.write(text)
-            done += 1
-        print('[hub:%s] %d member pages linked up' % (hub['id'], done))
-    return done
-
 
 def cmd_status(args):
     """Record the run, and say out loud when the system has stopped."""
