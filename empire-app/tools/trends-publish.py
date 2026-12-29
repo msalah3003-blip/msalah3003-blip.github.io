@@ -642,36 +642,98 @@ def _subjects(it_or_entry):
     return out
 
 
-def topic_links(it, ledger, cap=3, need=2):
-    """Earlier pages on the same subject: the same Wikipedia subject, twice over, or none at all.
+# A subject that nearly every page carries cannot tie two pages together. Countries, the generic
+# "Human", and year pages come up on any story at all; the list below is the floor, and the measured
+# rule on top of it drops any subject that appears on more than a tenth of the pages we hold.
+_GENERIC_SUBJECTS = set("""
+السعودية مصر الإمارات هولندا أمريكا الولايات المتحدة روسيا الصين الهند فرنسا ألمانيا بريطانيا
+المملكة المتحدة إيطاليا إسبانيا تركيا إيران إسرائيل اليابان كوريا كوريا الجنوبية كندا أستراليا
+البرازيل المكسيك الأرجنتين نيجيريا جنوب أفريقيا المغرب الجزائر تونس ليبيا السودان سوريا لبنان
+الأردن العراق فلسطين الكويت قطر البحرين عمان اليمن باكستان أفغانستان أوكرانيا بولندا اليونان
+السويد النرويج الدنمارك فنلندا سويسرا النمسا بلجيكا البرتغال أيرلندا المجر رومانيا تشيلي بيرو
+كولومبيا فنزويلا إندونيسيا ماليزيا تايلاند الفلبين فيتنام سنغافورة
+Human Earth World
+United States Russia China India France Germany United Kingdom Italy Spain Turkey Iran Israel
+Japan South Korea Canada Australia Brazil Mexico Argentina Nigeria Netherlands Saudi Arabia Egypt
+Poland Ukraine Greece Sweden Norway Denmark Finland Switzerland Austria Belgium Portugal Ireland
+Indonesia Malaysia Thailand Philippines Vietnam Singapore Pakistan Afghanistan Chile Peru Colombia
+""".split())
+_GENERIC_SHARE = 0.10
+_GENERIC_MIN_PAGES = 5
+# A year page - «2023 في العلوم» - is carried by every story from that year and ties none of them.
+_GENERIC_SUBJECT_RE = re.compile(r"^(?:\d{3,4}|[٠-٩]{3,4})\b")
+
+
+def _is_generic_subject(sub):
+    return sub in _GENERIC_SUBJECTS or bool(_GENERIC_SUBJECT_RE.match(sub))
+
+
+def generic_subjects(ledger, items=None, share=_GENERIC_SHARE, min_pages=_GENERIC_MIN_PAGES):
+    """The subjects that are too common to tie two pages: the fixed floor, plus the measured share.
+
+    main, 29 Dec 06:01: one shared subject is enough, but a subject that appears on more than a tenth
+    of the pages matches everything and means nothing. The fixed floor is countries and "Human"; the
+    measured half only starts once enough pages carry subjects for a share to mean something.
+    """
+    out = set(_GENERIC_SUBJECTS)
+    pool = [e for e in (ledger or {}).values() if _subjects(e)]
+    if items:
+        pool = pool + [i for i in items if _subjects(i)]
+    if len(pool) >= min_pages:
+        seen = {}
+        for e in pool:
+            for sub in _subjects(e):
+                seen[sub] = seen.get(sub, 0) + 1
+        floor = max(2, int(len(pool) * share))
+        out |= {sub for sub, n in seen.items() if n > floor}
+    for e in pool:
+        out |= {sub for sub in _subjects(e) if _GENERIC_SUBJECT_RE.match(sub)}
+    return out
+
+
+def topic_links(it, ledger, cap=3, need=1, generic=None, siblings=None):
+    """Earlier pages on the same subject: one non-generic subject is enough, three links at most.
 
     2026-12-29 03:08 (main): the old lookup asked the ledger for the same topic_id and compared it with
     the story's own page - a function that could only ever return None, because a topic_id IS the story.
     A word-based key was measured before it was shipped and linked 1 story correctly in 4: «مخيمات غزة»
     to «مخيمات الروهينجا» through المياه and مخيمات. So the key is the subject the engine already
-    resolved on Wikipedia, two shared subjects at minimum, three links at most - a page that links to
-    twenty others spreads its authority and nobody gains.
+    resolved on Wikipedia.
+
+    2026-12-29 06:01 (main): two shared subjects was a guess, and the first live feed proved it dead -
+    seven of eight rows carry exactly one subject, so the rule could never fire and a dead feature still
+    counts as working. One shared subject now, minus the generic ones. The link always points at a page
+    on our own site, never at Wikipedia: the subject comes from Wikipedia, the link is ours.
     """
-    mine = _subjects(it)
+    # The fixed floor always applies; the caller adds the measured share on top of it.
+    blocked = set(generic) if generic else set(_GENERIC_SUBJECTS)
+    blocked |= {sub for sub in _subjects(it) if _GENERIC_SUBJECT_RE.match(sub)}
+    mine = _subjects(it) - blocked
     if len(mine) < need:
         return []
     hits = []
-    for tid, e in (ledger or {}).items():
+    pool = [(tid, e, "ledger") for tid, e in (ledger or {}).items()]
+    if siblings:
+        pool += [("item:" + str(s.get("topic_id")), s, "batch") for s in siblings]
+    for tid, e, source in pool:
         if tid == it.get("topic_id"):
             continue
         slug = e.get("page_slug")
-        if not slug or slug == it.get("page_slug"):
+        url = e.get("page_url")
+        if not slug or not url or slug == it.get("page_slug"):
             continue
-        shared = mine & _subjects(e)
+        shared = mine & (_subjects(e) - blocked)
         if len(shared) < need:
             continue
-        hits.append({"slug": slug, "url": e.get("page_url"),
+        hits.append({"slug": slug, "url": url,
                      "title": e.get("page_title") or e.get("title_ar") or e.get("title"),
                      "published_at": e.get("page_published_at"),
-                     "shared_subjects": sorted(shared)[:4]})
-    # A page with a publication date first, then the newest: a link to a page we cannot date is the
-    # weakest link on the list, not the strongest.
-    hits.sort(key=lambda h: (-len(h["shared_subjects"]), 0 if h.get("published_at") else 1,
+                     "shared_subjects": sorted(shared)[:4],
+                     "source": source})
+    # A page we already published first, then a page with a date, then the newest: a link to a page we
+    # cannot date is the weakest link on the list, not the strongest.
+    hits.sort(key=lambda h: (0 if h.get("source") == "ledger" else 1,
+                             0 if h.get("published_at") else 1,
                              h.get("published_at") or ""))
     return hits[:cap]
 
@@ -1686,8 +1748,9 @@ def enrich(payload):
     # --- the page a returning reader comes back to: the same topic's earlier page ---------------------
     # A lookup in the ledger the engine already keeps, one line per story, and nothing that can stop a
     # publish: a topic whose page does not exist yet has no link.
+    _generic = generic_subjects(ledger, items)
     for it in items:
-        _links = topic_links(it, ledger)
+        _links = topic_links(it, ledger, generic=_generic, siblings=items)
         it["topic_links"] = _links
         it["topic_prev"] = _links[0] if _links else None
 
@@ -2201,6 +2264,12 @@ def enrich(payload):
                       "with_topic_link": sum(1 for i in items if i.get("topic_links")),
                       "topic_links_total": sum(len(i.get("topic_links") or []) for i in items),
                       "topic_link_candidates": sum(1 for i in items if _subjects(i)),
+                      # Named, not counted: main asked to see what the generic rule takes out.
+                      "topic_generic_subjects": sorted(generic_subjects(ledger, items))[:40],
+                      "topic_generic_floor": len(_GENERIC_SUBJECTS),
+                      "topic_link_need": 1,
+                      "topic_links_from_batch": sum(1 for i in items for l in (i.get("topic_links") or [])
+                                                    if l.get("source") == "batch"),
                       "max_age_hours": SHORTLIST_MAX_AGE_HOURS,
                       "skipped_old": len(skipped_old),
                       "min_numbers": BRIEF_MIN_NUMBERS,

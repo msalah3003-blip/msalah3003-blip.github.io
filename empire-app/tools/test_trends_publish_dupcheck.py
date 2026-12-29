@@ -25,13 +25,15 @@ WANTED = ("title_tokens", "title_overlap", "published_corpus", "published_duplic
           "dup_overlap", "dup_blocking", "dup_note", "numbers_in", "material_new_fact",
           "update_verdict", "_same_figure", "_as_number", "property_is_dead", "property_urls",
           "brief_from_html", "number_details",
-          "property_languages", "is_arabic_language", "drop_non_arabic_targets", "topic_links", "_subjects",
+          "property_languages", "is_arabic_language", "drop_non_arabic_targets", "topic_links", "_subjects", "generic_subjects",
           "source_verdict", "latency_minutes", "source_host", "parse_dt")
 CONSTANTS = ("BRIEF_TIMEOUT", "BRIEF_FACTS", "BRIEF_SECTIONS", "_UNITS",
              "DEAD_STATUS", "PROPERTY_CHECK_TIMEOUT", "SOURCE_MIN_WORDS", "SPEED_TARGET_MINUTES",
              "DUP_BLOCK_OVERLAP", "DUP_WINDOW_DAYS", "DUP_NOTE_OVERLAP",
              "_AR_DIACRITICS", "_AR_FOLD", "_AR_STOP", "_AR_DIGITS", "_NEW_PARTY",
-             "MAX_UPDATES_PER_PAGE")
+             "MAX_UPDATES_PER_PAGE", "_GENERIC_SUBJECTS",
+             "_GENERIC_SHARE", "_GENERIC_MIN_PAGES",
+             "_GENERIC_SUBJECT_RE")
 
 
 def load(path=PUBLISHER):
@@ -298,8 +300,27 @@ def main():
          all(h.get("slug") != "its-own" for h in _lk({"topic_id": "t2", "page_slug": "its-own",
                                                       "wiki_titles": {"ar": "نادي الأهلي (مصر)",
                                                                       "en": "Al Ahly SC"}}, _ledger))),
-        ("topic: one shared subject is not enough",
-         all(h.get("slug") != "one-subject" for h in _l1)),
+        # 29 Dec 06:01, main: two shared subjects was my guess and the first live feed killed it - seven
+        # of eight rows carry exactly one subject, so the rule could never fire and still counted as
+        # working. One subject is enough, minus the generic ones, and the link is always our own page.
+        ("topic: one shared subject is enough",
+         any(h.get("slug") == "one-subject" for h in _l1)),
+        ("topic: a generic subject ties nothing",
+         _lk({"topic_id": "n", "wiki_titles": {"ar": "السعودية"}},
+             {"o": {"page_slug": "saudi", "page_url": "https://x/saudi/",
+                    "wiki_titles": {"ar": "السعودية"}}}) == []),
+        ("topic: the generic list is passed in, not guessed at",
+         _lk({"topic_id": "n", "wiki_titles": {"ar": "الزمالك"}},
+             {"o": {"page_slug": "zamalek", "page_url": "https://x/zamalek/",
+                    "wiki_titles": {"ar": "الزمالك"}}},
+             generic={"الزمالك"}) == []),
+        ("topic: a page with no address is not a link",
+         _lk({"topic_id": "n", "wiki_titles": {"ar": "الزمالك"}},
+             {"o": {"page_slug": "no-url", "wiki_titles": {"ar": "الزمالك"}}}) == []),
+        ("topic: a page from the same batch can be the link",
+         bool(_lk({"topic_id": "me", "wiki_titles": {"ar": "الزمالك"}}, {},
+                  siblings=[{"topic_id": "other", "page_slug": "z", "page_url": "https://x/z/",
+                             "wiki_titles": {"ar": "الزمالك"}}]))),
         ("topic: a story with no subjects has no link",
          _lk({"topic_id": "t9", "page_slug": "x"}, _ledger) == []),
         ("topic: three links at most",
