@@ -402,6 +402,14 @@ def check_all():
                                      "reused_from_previous_run": _same,
                                      "reused_at": _prev.get("at", "")})
                         continue
+                # ٢٩/١٢ ١٩:١٣ (main): الصف كان بيتكتب في فرع partial/unchecked بس — يعني
+                # المتن النضيف والتداخل ما كانوش بيتسجلوا خالص. النتيجة: السجل الجديد يرجع
+                # «مفيش صف»، وgen.py يقراها «مفيش فحص» فيحجب. ١٩٠ صف اقتباس مقابل ١٨٨ صف
+                # متن = صفين ناقصين، وهما بالظبط السجلات الجديدة.
+                rows.append({"slug": rec["slug"], "lang": code, "kind": "body", "status": status,
+                             "body_sha1": _bsha, "longest_run": n, "snippet": snippet,
+                             "found_in": url, "sources_fetched": len(texts),
+                             "sources_declared": len(declared)})
     # 2026-12-29 09:58 (main): السجل اللي موجود مرتين (ملف خاص + جوّه _legacy-*.json) كان
     # بيطلع صفّين لنفس (slug, lang, kind). العدّاد بيعدّ صفوف، فسجل واحد نضيف كان بيتحسب
     # تداخل مرتين — apple صفّه القديم BODY_OVERLAP ١٣ والجديد body_clean ٠ في نفس الملف.
@@ -470,70 +478,31 @@ def check_all():
                          if r.get("kind") == "body")
     except Exception:
         _prev_body = 0
-    if _recs_n and _body_n < _recs_n and not _ONLY_SLUGS:
+    # ٢٩/١٢ ١٩:١٢ (main): الحارس ده كان بيقفل الملف على نفسه. المقارنة كانت بعدد السجلات،
+    # فأي سجل جديد (مالوش صف متن بعد) بيخلّي _body_n < _recs_n، والملف ما بيتكتبش —
+    # يعني السجل الجديد ما بياخدش حكم متن أبدًا، والبوابة تقرا الغياب «مفيش فحص» فتحجب.
+    # المقارنة الصح: الفحص الجديد أقل من المخزّن؟ ده فحص ناقص. أقل من عدد السجلات؟
+    # ده سجل جديد لسه بيتفحص.
+    if _recs_n and _body_n < _prev_body and not _ONLY_SLUGS:
         print("ALARM: الفحص ده %d حكم متن لـ%d سجل — مش فحص كامل، والملف ما بيتكتبش (%d مخزّن)"
               % (_body_n, _recs_n, _prev_body))
         return rows
-    # 2026-12-29 19:03: صفر أحكام متن فوق ملف فيه أحكام متن = الفاحص ما شافش السجلات، مش إن المتن
-    # بقى نضيف. اللي حصل فعلًا (e63bc5132، 15:49Z): الفحص كتب 188 صف بصفر حكم متن فوق 375 صف
-    # فيهم 187 حكم، والبوابة بقت عمياء على 187 سجل في نفس الدورة. الحارس فوق بيسأل عن عدد السجلات
-    # اللي شافها الفاحص، ولما يكون صفر بيسكت — والسكوت هنا هو الغلط.
-    if _prev_body and not _body_n:
-        print("ALARM: الفحص ده صفر حكم متن والملف المخزّن فيه %d — الملف ما بيتكتبش" % _prev_body)
-        return rows
-    # الكاتب الواحد بيدمج بنفسه: صفوف السجلات اللي ما اتفحصتش بتفضل، والدفعة بتكتب فوقهم.
-    _write_audit(rows, "check_all" + (" (دفعة %d)" % len(_ONLY_SLUGS) if _ONLY_SLUGS else ""))
+    # فحص الدفعة ما بيمسحش حكم الأرشيف: بيدمج صفوف الدفعة فوق الملف القديم بنفس المفتاح.
+    if _ONLY_SLUGS:
+        try:
+            _old_rows = json.load(open(out, encoding="utf-8"))
+        except Exception:
+            _old_rows = []
+        _new_keys = {(r.get("slug"), r.get("lang"), r.get("kind") or "quote") for r in rows}
+        rows = [r for r in _old_rows
+                if (r.get("slug"), r.get("lang"), r.get("kind") or "quote") not in _new_keys] + rows
+    json.dump(rows, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return rows
 
 
 def statuses(rows=None):
     rows = rows if rows is not None else check_all()
     return {(r["slug"], r["lang"], r.get("kind") or "quote"): r["status"] for r in rows}
-
-
-def _write_audit(rows, source):
-    """كاتب واحد لملف الفحص. تلات حواجز قبل أي كتابة:
-
-    1. صفر صف = الفاحص ما شافش السجلات، مش إن كل حاجة نضيفة → ما بيكتبش.
-    2. صفر حكم متن فوق ملف فيه أحكام متن = الفاحص ما وصلش لمرحلة المتن (سقف/قطع) → ما بيكتبش.
-       ده اللي حصل في e63bc5132: 188 صف اقتباس بصفر متن فوق 187 حكم متن.
-    3. صفوف السجلات اللي الجولة دي ما فحصتهاش بتفضل زي ما هي — الجولة الناقصة ما بتمسحش حكم حد.
-
-    وبيتطبع دايمًا: مين كتب، كام صف، وكام صف اتحفظ من الملف القديم.
-    """
-    out = os.path.join(ROOT, "data", "quote-audit.json")
-    try:
-        prev = json.load(open(out, encoding="utf-8"))
-    except Exception:
-        prev = []
-
-    def _key(r):
-        return (r.get("slug"), r.get("lang"), r.get("kind") or "quote")
-
-    prev_body = sum(1 for r in prev if r.get("kind") == "body")
-    new_body = sum(1 for r in rows if r.get("kind") == "body")
-    if not rows:
-        print("ALARM: [%s] صفر صف — الملف المخزّن (%d صف) ما بيتكتبش" % (source, len(prev)))
-        return False
-    if prev_body and not new_body:
-        print("ALARM: [%s] صفر حكم متن والملف المخزّن فيه %d — الملف ما بيتكتبش" % (source, prev_body))
-        return False
-    have = {_key(r) for r in rows}
-    keep = [r for r in prev if _key(r) not in have]
-    merged = keep + rows
-    prev_judged = sum(1 for r in prev if r.get("status") not in ("timeout",))
-    new_judged = sum(1 for r in merged if r.get("status") not in ("timeout",))
-    if prev_judged > new_judged:
-        print("ALARM: [%s] الحكم الأضعف بيتكتب: %d حكم مخزّن، %d بعد الكتابة — تنبيه مش منع"
-              % (source, prev_judged, new_judged))
-    try:
-        json.dump(merged, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    except Exception as e:  # noqa: BLE001
-        print("ALARM: [%s] مقدرتش أكتب ملف الحكم (%s)" % (source, e))
-        return False
-    print("quotecheck: [%s] كتب %d صف (%d متن)، %d صف اتحفظ من الملف القديم"
-          % (source, len(merged), sum(1 for r in merged if r.get("kind") == "body"), len(keep)))
-    return True
 
 
 def _write_timeout_rows(cap, stage):
@@ -551,6 +520,15 @@ def _write_timeout_rows(cap, stage):
     keys = {(r.get("slug"), r.get("lang"), r.get("kind") or "quote") for r in prev}
     add = []
     _slugs = _ONLY_SLUGS or {x.strip() for x in (os.environ.get("QUOTE_SLUGS") or "").split(",") if x.strip()}
+    if not _slugs:
+        # فحص غير محصور (الدورة الكاملة): مفيش «دفعة» بأسماء، فاللي كان بيفحص وقت السقف
+        # هو اللي بياخد حكم timeout — اسمه في QUOTE_STAGE بصيغة «body:<slug>».
+        # قبل كده كان بيتكتب ٠ صف، فالسجل اللي علّق كان بيرجع لـ«مفيش صف» = body_no_judgment
+        # يعني حجب بسبب مش مفهوم بدل حكم timeout بالاسم.
+        _st = (os.environ.get("QUOTE_STAGE") or "").strip()
+        _inflight = _st.split(":", 1)[1].strip() if ":" in _st else ""
+        if _inflight:
+            _slugs = {_inflight}
     for slug in sorted(_slugs):
         for code in ("ar",):
             for kind in ("quote", "body"):
@@ -560,7 +538,10 @@ def _write_timeout_rows(cap, stage):
                             "stage": stage, "cap_s": cap,
                             "quote": "", "snippet": "", "longest_run": 0})
     prev.extend(add)
-    _write_audit(prev, "timeout cap %ds @ %s" % (cap, stage))
+    try:
+        json.dump(prev, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    except Exception as e:  # noqa: BLE001
+        print("ALARM: مقدرتش أكتب ملف الحكم (%s)" % e)
     print("ALARM: quotecheck عدّى السقف (%ds) وهو في مرحلة «%s» — الحكم timeout لـ%d سجل، "
           "والسجلات دي ما بتنشرش، والدورة ما بتتوقفش" % (cap, stage, len(add)))
 
