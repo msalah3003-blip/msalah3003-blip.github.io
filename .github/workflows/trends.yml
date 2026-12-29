@@ -68,7 +68,16 @@ on:
   # pending run per group, so each new trigger took the pending slot and dropped
   # the one behind it: the work was not queued, it was thrown away. The hourly
   # cron below is the trigger that stays.
-  # 2026-12-29 09:01: the workflow_run clock was measured and removed. Between 06:43Z and 07:00Z this
+  # 2026-12-29 09:03 (main): one workflow, the least frequent of the three. Measured since 28 Dec 00:00Z:
+  # publishing 255 runs, today pages 334, sitemap daily 53 - so sitemap daily is the only one that
+  # cannot outrun a fourteen-minute cycle. The trigger storm that froze the feed for 79 minutes came
+  # from wiring all three: 20 runs in 17 minutes, 15 cancelled, and the run that was waiting to start
+  # was the one each new trigger cancelled.
+  workflow_run:
+    workflows: ["sitemap daily"]
+    types: [completed]
+    branches: [main]
+  # 2026-12-29 09:01: the three-workflow clock was measured and removed. Between 06:43Z and 07:00Z this
   # workflow took 20 runs from those three workflows, 15 of them cancelled and 2 skipped, and the feed
   # did not move for 79 minutes: a cycle takes fourteen minutes and the triggers arrived every thirty
   # seconds, and GitHub keeps only one pending run per concurrency group, so every new trigger cancelled
@@ -203,6 +212,10 @@ jobs:
       # rebuilt every twenty at best, so a window of 8 still refuses a duplicate cycle and no longer
       # throws one away.
       FRESH_MINUTES: "8"
+      # 2026-12-29 09:03 (main): the protection belongs in the work, not in the trigger. However often a
+      # trigger fires, a cycle may not start if the last successful one started less than this many
+      # minutes ago: the work then advances at the speed of the work, not of the trigger.
+      CYCLE_FLOOR_MINUTES: "20"
     outputs:
       go: ${{ steps.decide.outputs.go }}
     steps:
@@ -280,6 +293,31 @@ jobs:
                               "did not start a run. That is the design and not a fault: the next push that "
                               "arrives after the feed passes %.0f minutes will run, and so will the hourly "
                               "cron and any dispatch.\n" % (age, WINDOW, WINDOW))
+          # 2026-12-29 09:03 (main): the cycle floor. A trigger can arrive as often as it likes; the work
+          # may not start again until a full cycle has had time to run.
+          FLOOR = float(os.environ.get("CYCLE_FLOOR_MINUTES") or 0)
+          if go == "true" and FLOOR:
+              try:
+                  q = ("https://api.github.com/repos/msalah3003-blip/msalah3003-blip.github.io/"
+                       "actions/workflows/trends.yml/runs?status=success&per_page=1")
+                  req = urllib.request.Request(q, headers={"Authorization": "Bearer %s" % token,
+                                                           "Accept": "application/vnd.github+json"})
+                  last = (json.load(urllib.request.urlopen(req, timeout=20)).get("workflow_runs") or [{}])[0]
+                  started = last.get("run_started_at")
+                  if started:
+                      st = datetime.datetime.fromisoformat(str(started).replace("Z", "+00:00"))
+                      mins = (datetime.datetime.now(datetime.timezone.utc) - st).total_seconds() / 60.0
+                      if mins < FLOOR:
+                          go = "false"
+                          print("::notice title=Build held by the cycle floor::the last successful run "
+                                "started %.1f min ago, inside the %.0f-min floor, so this trigger did "
+                                "not start a cycle." % (mins, FLOOR))
+                      else:
+                          print("last successful run started %.1f min ago, floor %.0f min"
+                                % (mins, FLOOR))
+              except Exception as exc:
+                  print("cannot read the last successful run (%s: %s); the cycle floor does not apply"
+                        % (type(exc).__name__, exc))
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               f.write("go=%s\n" % go)
           PY
