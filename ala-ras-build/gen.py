@@ -3351,11 +3351,13 @@ def cmd_build(args):
     # مش موجودة المعاينة والتحميل بيرجّعوا 404 — نفس عائلة الصندوق الفاضي. الخطوة بتتخطى بصوت عالي
     # لو Pillow مش موجودة على الـrunner، والكروت المكومتة بتفضل شغالة.
     _mk = os.path.join(HERE, "tools", "make-share-cards.py")
-    if os.path.exists(_mk):
+    # كروت المشاركة مسح كامل: بيتشغّل في البناء الكامل بس (ALA_FULL_BUILD=1).
+    # في البناء الساعي كان بيعمل subprocess بمهلة ٩٠٠ ثانية وبيعلّق الدورة كلها.
+    if os.path.exists(_mk) and os.environ.get("ALA_FULL_BUILD") == "1":
         try:
             import subprocess as _sp
             _r = _sp.run([sys.executable, _mk, "--site", site_dir, "--out", os.path.join(site_dir, "img", "share")],
-                         capture_output=True, text=True, timeout=900)
+                         capture_output=True, text=True, timeout=300)
             _tail = [x for x in (_r.stdout or "").strip().split("\n") if x][-1:] or [""]
             print("share cards: %s" % (_tail[0][:120] if _r.returncode == 0 else
                                        "FAILED rc=%d %s" % (_r.returncode, (_r.stderr or "")[-160:])))
