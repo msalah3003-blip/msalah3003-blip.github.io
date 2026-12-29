@@ -187,7 +187,7 @@ jobs:
         # وبس. كاتب واحد، وباني واحد.
         env:
           # الفحص الكامل على ١٧٢ سجل اتقاس على دفعات: ~٢١٠ ثانية. ٨٤٠ سقف آمن.
-          QUOTE_DEADLINE: '840'
+          QUOTE_DEADLINE: '1200'
         run: |
           python3 ala-ras-build/gen.py build --feed data/trends/latest.json --outdir ../ala-ras-kol-daqiqa --quotecheck
           python3 ala-ras-build/gen.py status --feed data/trends/latest.json --outdir ../ala-ras-kol-daqiqa

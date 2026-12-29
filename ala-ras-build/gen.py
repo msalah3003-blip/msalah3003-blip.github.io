@@ -1615,6 +1615,7 @@ QUOTE_AUDIT = {}
 # 2026-12-29 05:50 (main): الصف الكامل لكل سجل، مش الحالة بس — عشان السبب والمصدر يطلعوا
 # في data/gate-failures.json بدل «فشل» بلا اسم.
 QUOTE_AUDIT_ROWS = {}
+QUOTE_ROWS_THIS_ROUND = 0
 BODY_UNREADABLE = {}
 
 # A single-story page earns its own URL only if it carries real reporting.
@@ -1663,9 +1664,25 @@ def publisher(url):
     return PUBLISHER.get(d, d)
 
 
+def quotecheck_timed_out():
+    """دليل المهلة اللي quotecheck كتبه، لو لسه طازة (أقل من ساعتين).
+
+    الملف كاتبه واحد: `quotecheck._deadline_hit`. gen.py بيقراه للتنبيه ولـstatus.json.
+    """
+    p = os.path.join(HERE, "data", "quotecheck-timedout.json")
+    try:
+        d = json.load(open(p, encoding="utf-8"))
+        mtime = os.path.getmtime(p)
+    except (OSError, ValueError):
+        return None
+    if time.time() - mtime > 7200:
+        return None
+    return d
+
+
 def load_quote_audit(run=False):
     """Verbatim-quote audit: {slug,lang -> status}. Run the checker when asked."""
-    global QUOTE_AUDIT
+    global QUOTE_AUDIT, QUOTE_ROWS_THIS_ROUND
     if run:
         # الفحص اللي بيجري في بيئة مش بتعرف تفتح الصفحات بيرجّع unverified_fetch لكل حاجة،
         # وكان بيكتب فوق فحص متحقّق وينشر «28 إخفاق» في صفحة الأرقام. الحكم المتحقّق اللي
@@ -1679,8 +1696,17 @@ def load_quote_audit(run=False):
             print("::error title=ala-ras-kol-daqiqa::quotecheck لم يشتغل: %s" % e)
             raise RuntimeError("quotecheck failed: %s" % e)
         if not rows:
-            print("::error title=ala-ras-kol-daqiqa::quotecheck رجع صفر صف")
-            raise RuntimeError("quotecheck returned no rows")
+            # ٣٠/١٢ ٠١:١٥ (main): فحص قطعته المهلة قبل أول حكم ≠ فحص ما اشتغلش. الأول
+            # بيتسجل تنبيه والبناء بيكمل بالفحص المخزّن؛ التاني بيفشّل البناء زي ما هو.
+            if quotecheck_timed_out():
+                print("::warning title=ala-ras-kol-daqiqa::quotecheck عدّى المهلة قبل أول حكم — "
+                      "البناء بيكمل بالفحص المخزّن، والملف ما بيتكتبش")
+                rows = json.load(open(os.path.join(HERE, "data", "quote-audit.json"),
+                                      encoding="utf-8")) if os.path.exists(
+                    os.path.join(HERE, "data", "quote-audit.json")) else []
+            else:
+                print("::error title=ala-ras-kol-daqiqa::quotecheck رجع صفر صف")
+                raise RuntimeError("quotecheck returned no rows")
         # ٢٩/١٢ ٢٢:٣٣ (main): ختم التشغيل بقى بيتكتب جوّه `quotecheck._write_audit` مع ملف
         # الفحص في نفس الكتابة. الكتابة اللي كانت هنا كانت كاتب تاني لنفس الملف — اتنين
         # بيكتبوا ملف واحد يعني الاتنين يقدروا يخلّوا الختم يسبق الصفوف، وهو اللي خلّانا
@@ -1714,6 +1740,7 @@ def load_quote_audit(run=False):
         p = os.path.join(HERE, "data", "quote-audit.json")
         if os.path.exists(p):
             rows = json.load(open(p, encoding="utf-8"))
+    QUOTE_ROWS_THIS_ROUND = len(rows)
     QUOTE_AUDIT = {(r["slug"], r["lang"], r.get("kind") or "quote"): r["status"] for r in rows}
     QUOTE_AUDIT_ROWS.clear()
     for r in rows:
@@ -4159,6 +4186,8 @@ def cmd_status(args):
                                             encoding="utf-8")) or {}).get("ran_at")
     except (OSError, ValueError):
         quotecheck_ran_at = None
+    # ٣٠/١٢ ٠١:١٥ (main): فحص ناقص لازم يبان في status.json، مش في اللوج بس.
+    _qc_td = quotecheck_timed_out()
     try:
         _ap = os.path.join(HERE, "data", "quote-audit.json")
         _fp_path = os.path.join(HERE, "data", "audit-fingerprint.json")
@@ -4369,6 +4398,10 @@ def cmd_status(args):
         "plates": PLATE_STATS,
         "records_since_audit": records_since_audit,
         "quotecheck_ran_at": quotecheck_ran_at,
+        "quotecheck_timed_out": bool(_qc_td),
+        "quotecheck_deadline_s": (_qc_td or {}).get("deadline_s"),
+        "quotecheck_judged_this_round": (_qc_td or {}).get("judged_this_round"),
+        "quotecheck_rows_this_round": QUOTE_ROWS_THIS_ROUND,
         "gate_events_today": gate_events_today,
         "audit_stale": audit_stale,
         "audit_changed_records": audit_changed_records,

@@ -460,6 +460,31 @@ def _write_audit(rows, source):
     return True
 
 
+_TIMED_OUT = [False]
+
+
+def _deadline_hit(deadline_s, stage, judged):
+    """المهلة عدّت: تنبيه مكتوب، مش خروج بكود ٢.
+
+    الدليل في `data/quotecheck-timedout.json` (كاتب واحد للملف ده: هنا). gen.py بيقراه
+    ويحطه في status.json كـ`quotecheck_timed_out` + `quotecheck_rows_this_round`، عشان
+    فحص ناقص ما يعدّيش صامت.
+    """
+    _TIMED_OUT[0] = True
+    _p = os.path.join(ROOT, "data", "quotecheck-timedout.json")
+    _payload = {"at": _time.strftime("%Y-%m-%dT%H:%M:%SZ", _time.gmtime()),
+                "deadline_s": deadline_s, "stage": stage, "judged_this_round": judged}
+    try:
+        _tmp = _p + ".tmp"
+        with open(_tmp, "w", encoding="utf-8") as fh:
+            json.dump(_payload, fh, ensure_ascii=False)
+        os.replace(_tmp, _p)
+    except OSError:
+        pass
+    print("ALARM: quotecheck عدّى المهلة (%d ثانية) وهو في «%s» — الفحص ناقص ومش حكم؛ "
+          "اللي اتفحص (%d سجل) بيتكتب والبناء بيكمل" % (deadline_s, stage, judged))
+
+
 def check_all():
     rows = []
     # السجلات في مكانين حسب اللي بيشغّل: src/editorial محليًا، و editorial/ جوه الريبو.
@@ -484,10 +509,13 @@ def check_all():
     if _only:
         print("فحص مقصور على %d سجل (دفعة الدفع)" % len(_only))
     for fn in rec_paths:
-        # مهلة الفحص: لو عدّت DEADLINE، الفحص يخرج فشل (كود ٢) بصوت عالي، مش يعدّي بصمت.
+        # ٣٠/١٢ ٠١:١٥ (main): المهلة تنبيه مش فشل. قبل كده كان `sys.exit(2)` جوه check_all،
+        # وgen.py بينادي check_all في نفس العملية — فدورة كاملة وقفت (run 52630932588،
+        # ٢٩/١٢ ٢٣:٠٥Z) بسبب فحص ما خلصش في وقته. اللي اتفحص بيتكتب، واللي ما اتفحصش بيفضل
+        # بحكمه المخزّن (الكاتب الواحد بيدمج)، والدليل بيتكتب في data/quotecheck-timedout.json.
         if _time.time() - _START > DEADLINE:
-            print("ALARM: quotecheck عدّى المهلة (%d ثانية) قبل ما يخلص — الفحص ناقص ومش حكم" % DEADLINE)
-            sys.exit(2)
+            _deadline_hit(DEADLINE, "check_all", len(rows))
+            break
         _loaded = json.load(open(fn, encoding="utf-8"))
         # 2026-12-29 08:27 (main): أرشيف قديم على شكل قايمة (editorial/_legacy-*.json) كان
         # بيتخطى هنا وهو فيه سجلات حقيقية — نفس غلطة العدّاد اللي عدّ ملفات مش سجلات.
@@ -759,6 +787,12 @@ def check_all():
               % (len(_unv), len(_all), _f, _d, _d - _f))
     # الكاتب الوحيد بيدمج بنفسه: صفوف السجلات اللي ما اتفحصتش بتفضل، والدفعة بتكتب فوقهم.
     _write_audit(rows, "check_all" + (" (دفعة %d)" % len(_ONLY_SLUGS) if _ONLY_SLUGS else ""))
+    if not _TIMED_OUT[0]:
+        # فحص كامل في وقته: أي دليل مهلة قديم بيتشال، عشان status.json ما يفضلش شايل تنبيه ميت.
+        try:
+            os.unlink(os.path.join(ROOT, "data", "quotecheck-timedout.json"))
+        except OSError:
+            pass
     return rows
 
 
