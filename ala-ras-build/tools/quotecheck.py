@@ -305,6 +305,60 @@ def _stamp_ran():
         pass
 
 
+def _write_audit(rows, source):
+    """الكاتب الوحيد لملف الفحص — كل مسار كتابة بيمرّ من هنا، ومفيش مسار تاني.
+
+    ٢٩/١٢ ٢٢:٣٠ (main): الحاجز اللي بيكشف ويعالج مش كفاية لو فيه أكتر من كاتب — كل كاتب
+    جديد لازم يتذكر الحاجز، واللي بينسى بيمسح الملف. الكاتب الواحد بيحوّل السؤال من «كل
+    مسار بيتذكر الحاجز؟» لـ«مين بيكتب؟» والجواب واحد.
+
+    تلات حواجز قبل أي كتابة:
+    1. صفر صف = الفاحص ما شافش السجلات، مش إن كل حاجة نضيفة → ما بيكتبش.
+    2. صفر حكم متن فوق ملف فيه أحكام متن = الجولة ما وصلتش لمرحلة المتن (سقف/قطع) → ما بيكتبش.
+    3. صفوف السجلات اللي الجولة دي ما فحصتهاش بتفضل زي ما هي — الجولة الناقصة ما بتمسحش حكم حد.
+
+    وبيكتب معاه ختم التشغيل، وبيمسح دليل الحجب لو كان موجود. بيرجّع True لو كتب.
+    """
+    out = os.path.join(ROOT, "data", "quote-audit.json")
+    try:
+        prev = json.load(open(out, encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        prev = []
+
+    def _key(r):
+        return (r.get("slug"), r.get("lang"), r.get("kind") or "quote")
+
+    prev_body = sum(1 for r in prev if r.get("kind") == "body")
+    new_body = sum(1 for r in rows if r.get("kind") == "body")
+    if not rows:
+        print("ALARM: [%s] صفر صف — الملف المخزّن (%d صف) ما بيتكتبش" % (source, len(prev)))
+        _note_blocked("no_rows", source=source, stored=len(prev))
+        return False
+    if prev_body and not new_body:
+        print("ALARM: [%s] صفر حكم متن والملف المخزّن فيه %d — الملف ما بيتكتبش" % (source, prev_body))
+        _note_blocked("zero_body_rows", source=source, stored_body=prev_body)
+        return False
+    have = {_key(r) for r in rows}
+    keep = [r for r in prev if _key(r) not in have]
+    merged = keep + rows
+    prev_judged = sum(1 for r in prev if r.get("status") != "timeout")
+    new_judged = sum(1 for r in merged if r.get("status") != "timeout")
+    if prev_judged > new_judged:
+        print("ALARM: [%s] الحكم الأضعف بيتكتب: %d حكم مخزّن، %d بعد الكتابة — تنبيه مش منع"
+              % (source, prev_judged, new_judged))
+    _atomic_dump(merged, out)
+    _stamp_ran()
+    try:
+        _b = os.path.join(ROOT, "data", "quotecheck-blocked.json")
+        if os.path.exists(_b):
+            os.unlink(_b)
+    except OSError:
+        pass
+    print("quotecheck: [%s] كتب %d صف (%d متن)، %d صف اتحفظ من الملف القديم"
+          % (source, len(merged), sum(1 for r in merged if r.get("kind") == "body"), len(keep)))
+    return True
+
+
 def check_all():
     rows = []
     # السجلات في مكانين حسب اللي بيشغّل: src/editorial محليًا، و editorial/ جوه الريبو.
@@ -589,15 +643,6 @@ def check_all():
         print("ALARM: الفحص ده صفر حكم متن والملف المخزّن فيه %d — الملف ما بيتكتبش" % _prev_body)
         _note_blocked("zero_body_rows", rows=rows, stored_body=_prev_body)
         return rows
-    # فحص الدفعة ما بيمسحش حكم الأرشيف: بيدمج صفوف الدفعة فوق الملف القديم بنفس المفتاح.
-    if _ONLY_SLUGS:
-        try:
-            _old_rows = json.load(open(out, encoding="utf-8"))
-        except Exception:
-            _old_rows = []
-        _new_keys = {(r.get("slug"), r.get("lang"), r.get("kind") or "quote") for r in rows}
-        rows = [r for r in _old_rows
-                if (r.get("slug"), r.get("lang"), r.get("kind") or "quote") not in _new_keys] + rows
     _unv = [r for r in rows if r.get("kind") == "body"
             and (r.get("sources_fetched") or 0) < (r.get("sources_declared") or 0)]
     if _unv:
@@ -606,15 +651,8 @@ def check_all():
         _f = sum(r.get("sources_fetched") or 0 for r in _all)
         print("غير متحققة: %d من %d صفحة · مصادر مقروءة %d من %d (ناقص %d)"
               % (len(_unv), len(_all), _f, _d, _d - _f))
-    _atomic_dump(rows, out)
-    _stamp_ran()
-    # كتبنا فعلًا — أي دليل حجب قديم بيتشال، فوجود الملف معناه «محجوب دلوقتي» مش «اتحجب قبل كده».
-    try:
-        _b = os.path.join(ROOT, "data", "quotecheck-blocked.json")
-        if os.path.exists(_b):
-            os.unlink(_b)
-    except OSError:
-        pass
+    # الكاتب الوحيد بيدمج بنفسه: صفوف السجلات اللي ما اتفحصتش بتفضل، والدفعة بتكتب فوقهم.
+    _write_audit(rows, "check_all" + (" (دفعة %d)" % len(_ONLY_SLUGS) if _ONLY_SLUGS else ""))
     return rows
 
 
@@ -656,13 +694,8 @@ def _write_timeout_rows(cap, stage):
                             "stage": stage, "cap_s": cap,
                             "quote": "", "snippet": "", "longest_run": 0})
     prev.extend(add)
-    try:
-        _atomic_dump(prev, out)
-        # ٢٩/١٢ ٢١:١٧ (main): مسار السقف الزمني بيكتب حكم timeout للدفعة، وهو برضه «فحص
-        # جرى» — الختم بيتكتب معاه، وإلا القارئ يشوف ملف اتغيّر وعمره مش معروف.
-        _stamp_ran()
-    except Exception as e:  # noqa: BLE001
-        print("ALARM: مقدرتش أكتب ملف الحكم (%s)" % e)
+    # مسار السقف بيكتب من نفس الكاتب الوحيد — والكاتب بيختم ويمسح دليل الحجب مع الكتابة.
+    _write_audit(prev, "timeout cap %ds @ %s" % (cap, stage))
     print("ALARM: quotecheck عدّى السقف (%ds) وهو في مرحلة «%s» — الحكم timeout لـ%d سجل، "
           "والسجلات دي ما بتنشرش، والدورة ما بتتوقفش" % (cap, stage, len(add)))
 
