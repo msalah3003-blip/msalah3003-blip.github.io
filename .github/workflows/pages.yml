@@ -493,6 +493,58 @@ jobs:
             echo "::warning::sitemap-news.xml could not be generated this run"
           fi
 
+      - name: sitemap — add the indexable pages the generator skipped
+        # 2026-12-29 13:55 (main: «حلّوا المشاكل المفتوحة»): قِست الخريطة المخدومة مقابل الشجرة.
+        # ٢٤١ صفحة في الريبو مش في الخريطة: ٢٠٤ منهم noindex (استبعادهم صح)، و١٥ `index,follow`
+        # و٢٢ من غير robots meta (يعني مفهرسة بالافتراضي) — ٣٧ صفحة حقيقية مش داخلة الخريطة.
+        # الخطوة دي **بتضيف بس**: أي ملف HTML في الـartifact مفهرس ومش موجود في الخريطة بيتزود.
+        # مفيش حذف ومفيش إعادة ترتيب، فلو المولّد اتصلح بعدين الخطوة بتضيف صفر.
+        run: |
+          python3 - <<'PY'
+          import os, re, urllib.parse, xml.etree.ElementTree as ET
+          SITE = '_site'
+          SM = os.path.join(SITE, 'sitemap.xml')
+          BASE = 'https://msalah3003-blip.github.io'
+          SKIP = {'.github', '_src', 'ala-ras-build', 'empire-app', 'node_modules', 'android'}
+          NS = 'http://www.sitemaps.org/schemas/sitemap/0.9'
+
+          def norm(p):
+              p = urllib.parse.unquote(p).strip('/')
+              return p[:-len('/index.html')] if p.endswith('/index.html') else p
+
+          root = ET.parse(SM).getroot()
+          have = {norm(el.text.strip()[len(BASE) + 1:]) for el in root.iter()
+                  if el.tag.endswith('loc') and el.text}
+
+          missing = []
+          for dp, dn, fn in os.walk(SITE):
+              dn[:] = [d for d in dn if not d.startswith('.') and d not in SKIP]
+              for f in fn:
+                  if not f.endswith('.html'):
+                      continue
+                  full = os.path.join(dp, f)
+                  rel = os.path.relpath(full, SITE).replace(os.sep, '/')
+                  if norm(rel) in have:
+                      continue
+                  try:
+                      head = open(full, encoding='utf-8', errors='replace').read(4000)
+                  except OSError:
+                      continue
+                  m = re.search(r'<meta[^>]+name=["\']robots["\'][^>]*content=["\']([^"\']*)', head, re.I)
+                  if m and 'noindex' in m.group(1).lower():
+                      continue
+                  missing.append(rel)
+
+          ET.register_namespace('', NS)
+          for rel in sorted(missing):
+              u = ET.SubElement(root, '{%s}url' % NS)
+              loc = ET.SubElement(u, '{%s}loc' % NS)
+              loc.text = BASE + '/' + urllib.parse.quote(rel, safe='/')
+          if missing:
+              ET.ElementTree(root).write(SM, encoding='UTF-8', xml_declaration=True)
+          print('sitemap: added %d indexable pages the generator skipped' % len(missing))
+          PY
+
       - name: feed-from-tree-before-publish
         # main, 2026-12-26 18:22: the site had no root feed. It is built here from the tree,
         # newest commit first, so every deploy refreshes it with nothing stored in between.
