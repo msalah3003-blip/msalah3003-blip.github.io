@@ -1498,6 +1498,10 @@ def load_editorial():
 
 
 QUOTE_AUDIT = {}
+# 2026-12-29 05:50 (main): الصف الكامل لكل سجل، مش الحالة بس — عشان السبب والمصدر يطلعوا
+# في data/gate-failures.json بدل «فشل» بلا اسم.
+QUOTE_AUDIT_ROWS = {}
+BODY_UNREADABLE = {}
 
 # A single-story page earns its own URL only if it carries real reporting.
 # Below this many characters of body text the story belongs in a daily roundup.
@@ -1582,6 +1586,9 @@ def load_quote_audit(run=False):
         if os.path.exists(p):
             rows = json.load(open(p, encoding="utf-8"))
     QUOTE_AUDIT = {(r["slug"], r["lang"], r.get("kind") or "quote"): r["status"] for r in rows}
+    QUOTE_AUDIT_ROWS.clear()
+    for r in rows:
+        QUOTE_AUDIT_ROWS[(r.get("slug"), r.get("lang"), r.get("kind") or "quote")] = r
     return QUOTE_AUDIT
 
 
@@ -1717,14 +1724,26 @@ def gate_record(rec, queue):
         # والجزء المقروء مش دليل إن المتن كله نظيف. الاتنين بيعدّوا من البوابة قبل كده،
         # فسبع مقالات على اللايف بمتن منقول ١٢–٢٥ كلمة والبوابة قالت سليمة.
         _bstat = QUOTE_AUDIT.get((slug, code, "body"))
-        if _bstat == "BODY_OVERLAP":
+        # 2026-12-29 05:50 (main): تلات حالات، مش حالتين.
+        #   مفيش صف خالص      = مفيش حكم              → يتحجب (body_no_judgment)
+        #   BODY_OVERLAP      = دليل إيجابي على نقل   → يتحجب (body_copied_from_source)
+        #   partial/unchecked = المصدر مش بيتفتح     → ينشر، ويتعدّ، ويتسجل بالمصدر وسببه
+        # «مش عارف» ≠ «وحش»: حجب صفحة لأن موقع تاني بيرجّع 403 تعطيل مش حماية، والغياب
+        # (صف مش موجود) حاجة تانية خالص — ده اللي يتحجب.
+        if _bstat is None:
+            bad.append("body_no_judgment")
+        elif _bstat == "BODY_OVERLAP":
             bad.append("body_copied_from_source")
-        elif _bstat == "body_unchecked":
-            bad.append("body_unchecked")
-        elif _bstat == "body_partial":
-            # 2026-12-29 01:30 (main): partial مش دليل نسخ، هو دليل قارئ ضعيف. الـquotecheck
-            # بيعيد الجلب بقارئ أقوى قبل ما يكتب partial — فpartial هنا معناه «فشل مرتين».
-            bad.append("body_partial")
+        elif _bstat in ("body_partial", "body_unchecked"):
+            _row = QUOTE_AUDIT_ROWS.get((slug, code, "body")) or {}
+            _errs = _row.get("fetch_errors") or {}
+            BODY_UNREADABLE[(slug, code)] = {
+                "status": _bstat,
+                "url": next(iter(_errs), "") or (_row.get("found_in") or ""),
+                "reason": next(iter(_errs.values()), "") or "",
+                "declared": _row.get("sources_declared"),
+                "fetched": _row.get("sources_fetched"),
+            }
         tr = body.get("translation_of") or {}
         if (body.get("quote") or {}).get("translated") and not tr.get("url"):
             bad.append("translation_not_declared")
@@ -2869,12 +2888,26 @@ def cmd_build(args):
                 rec["_langs_ok"] = ["ar"]
                 published.append(rec)
                 continue
+        # 2026-12-29 05:50 (main): السجل اللي مصدره ما اتفتحش بيتنشر، بس بيبان بالاسم
+        # في data/gate-failures.json مع الرابط وسبب الفشل — مش «نضيف» ومش مخفي.
+        for _c in (rec.get("langs") or {}):
+            _u = BODY_UNREADABLE.get((rec.get("slug"), _c))
+            if _u:
+                image_warnings.append({"slug": rec.get("slug"),
+                                       "problem": "body_source_unreachable:" + _u["status"],
+                                       "url": _u["url"], "reason": _u["reason"],
+                                       "sources_fetched": _u["fetched"],
+                                       "sources_declared": _u["declared"]})
         if problems or not rec["_langs_ok"]:
             # A live page keeps its URL. A rotted image or a body shorter than the
             # floor is reported loudly, but unpublishing a live page is worse than
             # fixing it later: the gate blocks NEW pages, it never retracts an old
             # one. Everything else still rejects.
-            KEEP_LIVE = ("image_unreachable", "below_depth_floor", "sources_not_same_event")
+            # 2026-12-29 05:50 (main): الصفحة الحيّة اللي مالهاش حكم متن بتفضل مخدومة ومعلنة
+            # في الخريطة. البوابة بتحجب الجديد، ومش بتسحب عنوان قديم — السحب هنا كان هيسيب
+            # ١٦٩ عنوان من sitemap.xml بسبب ملف فحص مقصوص (الرقم بيتقاس، وميتظبطش بإخفاء حاجة).
+            KEEP_LIVE = ("image_unreachable", "below_depth_floor", "sources_not_same_event",
+                         "body_no_judgment")
             live_bad = ([x for x in problems if x.startswith(KEEP_LIVE)]
                         + [x for bad in langs.values() for x in bad if x.startswith(KEEP_LIVE)])
             if live_bad and rec.get("slug") in ledger:
@@ -3588,7 +3621,8 @@ def cmd_build(args):
                                            "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             # فشل بوّابة على صفحة حيّة: ملف منفصل بيتقرا في الفحص اليومي، عشان الصفحة الفاشلة
             # ما تفضلش مخدومة كأنها عدّت.
-            fails = [w for w in image_warnings if str(w.get("problem", "")).startswith("live_page_below_gate")]
+            fails = [w for w in image_warnings if str(w.get("problem", "")).startswith(
+                ("live_page_below_gate", "body_source_unreachable"))]
             json.dump({"at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
                        "failing_live_pages": fails},
                       open(os.path.join(HERE, "data", "gate-failures.json"), "w", encoding="utf-8"),
@@ -3732,11 +3766,22 @@ def cmd_status(args):
         q = json.load(open(qp, encoding="utf-8"))
     # 2026-12-29 01:28 (main): الفحص اللي ما اشتغلش يتكتب في الحالة كـskipped، مش يتساب صامت.
     body_checked = body_unchecked = body_partial = body_partial_recovered = 0
+    # 2026-12-29 05:50 (main): عدّادات بتفصل «نضيف» عن «مش عارف» عن «مفيش حكم» — الرقم
+    # اللي ما بيكذبش. body_overlap لوحده هو اللي بيوقف صفحة.
+    quote_audit_body_rows = 0
+    body_missing_judgment = 0
+    body_overlap = 0
+    body_overlap_slugs = []
     try:
         for _r in json.load(open(os.path.join(HERE, "data", "quote-audit.json"),
                                 encoding="utf-8")):
             if (_r.get("kind") or "quote") != "body":
                 continue
+            quote_audit_body_rows += 1
+            if _r.get("status") == "BODY_OVERLAP":
+                body_overlap += 1
+                if _r.get("slug") not in body_overlap_slugs:
+                    body_overlap_slugs.append(_r.get("slug"))
             _s = _r.get("status")
             if _s == "body_clean":
                 body_checked += 1
@@ -3746,6 +3791,20 @@ def cmd_status(args):
                 body_partial += 1
             if _r.get("recovered"):
                 body_partial_recovered += 1
+    except (OSError, ValueError):
+        pass
+    # 2026-12-29 05:50 (main): كل سجل تحريري لازم يكون له حكم متن. اللي مالوش حكم بيتعدّ
+    # هنا بالاسم — الرقم ده هو اللي بيبان في status.json بدل ما «قلة الصفوف» تبان «نضافة».
+    try:
+        _have = set()
+        for _r in json.load(open(os.path.join(HERE, "data", "quote-audit.json"),
+                                 encoding="utf-8")):
+            if (_r.get("kind") or "quote") == "body":
+                _have.add((_r.get("slug"), _r.get("lang")))
+        for _rec in load_editorial():
+            for _code in (_rec.get("langs") or {}):
+                if (_rec.get("slug"), _code) not in _have:
+                    body_missing_judgment += 1
     except (OSError, ValueError):
         pass
     # 2026-12-29: عدّاد المرفوضين من الملف اللي البناء بيكتبه — قياس، مش تقدير.
@@ -3837,6 +3896,10 @@ def cmd_status(args):
         "body_unchecked": body_unchecked,
         "body_partial": body_partial,
         "body_partial_recovered": body_partial_recovered,
+        "body_overlap": body_overlap,
+        "body_overlap_slugs": body_overlap_slugs,
+        "body_missing_judgment": body_missing_judgment,
+        "quote_audit_body_rows": quote_audit_body_rows,
         "rejected_today": rejected_today,
         "state": state,
         "state_reason": reason,
