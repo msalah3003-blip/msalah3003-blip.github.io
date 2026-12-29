@@ -42,6 +42,12 @@ if [ -n "$mapf" ] && ! python3 tools/gates_push.py --map "$mapf"; then
   echo "batch gate failed — حاجز جوه الدفعة، مفيش دفع"
   exit 1
 fi
+# ٢٩/١٢ (main): صفحة بتشاور على أصل مش في git = مربع مكسور للقارئ لحد ما الـdeploy يلحق.
+# البوابة دي بتوقف الدفع بالاسم قبل ما يحصل. الأصول الأول، بعدها الصفحة.
+if [ -n "$mapf" ] && ! python3 tools/gate_asset_refs.py --map "$mapf"; then
+  echo "asset gate failed — صفحة بتشاور على صورة مش مدفوعة، مفيش دفع"
+  exit 1
+fi
 commit=""
 pushed=0
 for f in /tmp/pushchunks/p_* /tmp/pushchunks/maps.txt; do

@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""بوابة: أي صفحة في الدفعة بتشاور على أصل (img/…) مش موجود في git → الدفع يقف.
+
+السبب (main، ٢٩/١٢ ١١:٢٠): صفحة اتدفعت قبل صورها، فالقارئ شاف مربع مكسور
+لحد ما الـdeploy لحق. الترتيب الصح: الأصول الأول، بعدها الصفحة اللي بتشاور عليها.
+
+    python3 tools/gate_asset_refs.py --map /tmp/map.txt
+خروج ٠ = كل الأصول موجودة في git · خروج ١ = فيه أصل ناقص (بيطبع اسمه والصفحة)
+"""
+import argparse
+import os
+import re
+import subprocess
+import sys
+
+PAT = re.compile(r'(?:src|srcset|href)="([^"]*?img/[^"]+?\.(?:webp|jpg|jpeg|png))"')
+REF = re.compile(r'img/[A-Za-z0-9_\-\.\u0600-\u06FF%]+\.(?:webp|jpg|jpeg|png)')
+
+
+def git_tracked(repo):
+    # المرجع هو origin/main — ده اللي السيرفر بيخدم منه، مش HEAD المحلي
+    # (HEAD المحلي بيبقى قديم بعد أي دفع، فالبوابة كانت هتوقف دفع سليم).
+    subprocess.run(["git", "-C", repo, "fetch", "-q", "origin"], capture_output=True)
+    for ref in ("origin/main", "HEAD"):
+        out = subprocess.run(["git", "-C", repo, "ls-tree", "-r", "--name-only", ref],
+                             capture_output=True, text=True).stdout
+        if out.strip():
+            return set(out.splitlines())
+    return set()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--map", required=True)
+    # المستودع الحقيقي هو اللي فوق ala-ras-build (ala-ras-build نفسه مستودع جيت فرعي)
+    ap.add_argument("--repo", default=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+    a = ap.parse_args()
+    tracked = git_tracked(a.repo)
+    missing = []
+    checked = 0
+    for line in open(a.map, encoding="utf-8"):
+        line = line.strip()
+        if not line or "=" not in line:
+            continue
+        local, repo_path = line.split("=", 1)
+        if not repo_path.startswith("ala-ras-kol-daqiqa/") or not repo_path.endswith(".html"):
+            continue
+        if not os.path.exists(local):
+            continue
+        html = open(local, encoding="utf-8", errors="ignore").read()
+        for ref in set(REF.findall(html)):
+            if ref.startswith("img/og/"):
+                continue
+            checked += 1
+            target = "ala-ras-kol-daqiqa/" + ref
+            if target not in tracked:
+                missing.append((repo_path, ref))
+    if missing:
+        print("gate_asset_refs: %d أصل مش في git (من %d مرجع)" % (len(missing), checked))
+        for page, ref in missing[:20]:
+            print("  FAIL missing_asset  %s  ←  %s" % (ref, page))
+        print("gate_asset_refs: ادفع الأصول الأول، بعدها الصفحة")
+        return 1
+    print("gate_asset_refs: كل الأصول موجودة في git (%d مرجع)" % checked)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
