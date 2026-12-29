@@ -67,6 +67,13 @@ permissions:
   pages: write
   id-token: write
   issues: write
+  actions: read
+
+# 2026-12-29 08:30 (main): الـdebounce. ٧٨ وركفلو بيبعتوا dispatch لـpages.yml، وكل واحد بيعمل
+# runin على نفس الـgroup (٤٩ من ١٠٠ run اتلغت في ساعتين). الرقم هنا قابل للتغيير من الملف،
+# مش مدفون في الخطوة.
+env:
+  DEPLOY_DEBOUNCE_SECONDS: "60"
 
 # 2026-12-14: the concurrency group lives on the deploy job now, not on the workflow. At workflow
 # level every run entered the `pages` group, and the group keeps one pending run only, so a run that
@@ -74,10 +81,52 @@ permissions:
 # 05:56-06:06Z: 100 deploy runs in 9 minutes, 83 cancelled, most of them push deploys.
 
 jobs:
+  # 2026-12-29 08:30 (main): قبل أي بناء، الـrun بيسأل بعد DEPLOY_DEBOUNCE_SECONDS: فيه run أحدث
+  # شغال أو في الطابور؟ لو أيوة بيخرج **skipped** — مش success ومش نشر وهمي — والأحدث هو اللي
+  # بينشر. الشبكة: deploy-watchdog بيعمل dispatch لو عدّى ١٥ دقيقة من غير نشر ناجح وفيه كوميت أحدث.
+  debounce:
+    runs-on: ubuntu-latest
+    outputs:
+      deploy: ${{ steps.d.outputs.deploy }}
+    steps:
+      - name: wait, then yield to a newer run
+        id: d
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -e
+          WAIT="${DEPLOY_DEBOUNCE_SECONDS:-60}"
+          echo "debounce: waiting ${WAIT}s before deciding"
+          sleep "$WAIT"
+          NEWER=$(python3 -c '
+          import json, os, urllib.request
+          url = "https://api.github.com/repos/%s/actions/workflows/pages.yml/runs?branch=main&per_page=30" % os.environ["REPO"]
+          req = urllib.request.Request(url, headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                                                     "Accept": "application/vnd.github+json"})
+          data = json.load(urllib.request.urlopen(req, timeout=25))
+          me = int(os.environ["RUN_ID"])
+          newer = [r for r in data.get("workflow_runs", [])
+                   if r["id"] > me and r["status"] in ("queued", "in_progress")]
+          print("yes" if newer else "no")
+          ')
+          echo "newer run waiting: $NEWER"
+          if [ "$NEWER" = "yes" ]; then
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+            {
+              echo "### deploy debounced"
+              echo "A newer pages run is queued or running. This run yields to it and deploys nothing."
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
+    needs: debounce
     runs-on: ubuntu-latest
     # a trends run that failed committed nothing, so there is nothing new to publish
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    if: needs.debounce.outputs.deploy == 'true' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     outputs:
       carries: ${{ steps.carries.outputs.carries }}
     steps:
