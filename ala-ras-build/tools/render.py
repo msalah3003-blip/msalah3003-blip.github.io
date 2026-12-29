@@ -278,9 +278,16 @@ def article_page(site, a, stories):
         cite = esc(q.get('cite_text') or '')
         if q.get('cite_url'):
             cite += f' — <a href="{attr(q["cite_url"])}" rel="noopener nofollow" target="_blank">{esc(q.get("cite_outlet") or "")}</a>'
+        # اقتباس أجنبي: الترجمة العربية في البلوك، والأصل الإنجليزي في سطر صغير تحته معلَّم
+        # إنه ترجمة — الاقتباس المترجم من غير تعليم بيقدّم كلامًا للمتحدث ما قالهوش بالعربي.
+        _qt = q.get("text_ar") or q["text"]
         quote = (f'<div class="quote"><p class="qlead">{esc(q.get("qlead") or "")}</p>'
-                 f'<blockquote>{esc(q["text"])}</blockquote>\n'
-                 f'<cite>{cite}</cite><p class="qmean">{esc(q.get("qmean") or "")}</p></div>')
+                 f'<blockquote>{esc(_qt)}</blockquote>\n'
+                 f'<cite>{cite}</cite>')
+        if q.get("text_ar"):
+            quote += (f'<p class="qtr"><span class="trlab">ترجمةً عن {esc(q.get("cite_outlet") or "")}</span>'
+                      f' · النص الأصلي: «{esc(q.get("orig") or "")}»</p>')
+        quote += f'<p class="qmean">{esc(q.get("qmean") or "")}</p></div>'
 
     angle = ''
     if a.get('angle'):

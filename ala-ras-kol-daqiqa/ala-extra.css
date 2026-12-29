@@ -228,3 +228,9 @@ img{max-width:100%;height:auto}
 
 /* شارة «ملخص فيد» جنب المصدر (main، ٢٨/١٢ ١٩:٢٥): القارئ يعرف إن المصدر ملخص مش نص المقال. */
 .srckind{display:inline-block;margin-inline-start:8px;padding:1px 6px;border-radius:3px;background:#f3efe6;color:#8a6d3b;font-size:11px;font-weight:700;vertical-align:middle}
+
+/* اقتباس مترجم: الترجمة في البلوك، والأصل الأجنبي في سطر صغير تحته معلَّم إنه ترجمة */
+.qtr{font-size:14px;line-height:1.95;color:#6d6a63;margin:10px 0 4px;
+  padding-inline-start:14px;border-inline-start:3px solid #ddd5c6;overflow-wrap:anywhere}
+.qtr .trlab{font-weight:700;color:#8a5a2b}
+@media (max-width:480px){.qtr{font-size:13px;line-height:1.9}}

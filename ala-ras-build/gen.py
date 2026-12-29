@@ -1944,8 +1944,12 @@ def render_page(rec, code, all_langs, feed_stamp):
     <p>«%(t)s»</p>
     <footer>%(who)s — <a href="%(url)s" rel="noopener nofollow" target="_blank">%(outlet)s</a></footer>
   </blockquote>
-""" % {"t": esc(q["text"]), "who": esc(q.get("speaker") or ""), "url": esc(q.get("url")),
+""" % {"t": esc(q.get("text_ar") or q["text"]), "who": esc(q.get("speaker") or ""), "url": esc(q.get("url")),
        "outlet": esc(q.get("outlet") or "")})
+        if q.get("text_ar"):
+            _orig = (q.get("translation_source_text") or q["text"]).strip().strip("«»").strip()
+            parts.append('  <p class="qtr"><span class="trlab">ترجمةً عن %s</span> · النص الأصلي: «%s»</p>\n'
+                         % (esc(q.get("outlet") or ""), esc(_orig)))
         if q.get("meaning"):
             parts.append('  <p class="qmean">%s</p>\n' % esc(q["meaning"]))
 

@@ -976,9 +976,16 @@ def article_page(site, a, stories):
                      + (f'<p class="qlead">{_lead}</p>' if _lead else '')
                      + (f'<p class="mean"><b>يعني إيه</b>{_mean}</p>' if _mean else '')
                      + '</details>')
+        # اقتباس أجنبي: الترجمة في البلوك، والأصل الإنجليزي في سطر صغير معلَّم إنه ترجمة.
+        _qt = q.get('text_ar') or q['text']
+        _tr = ''
+        if q.get('text_ar'):
+            _tr = ('<p class="qtr"><span class="trlab">ترجمةً عن %s</span>'
+                   ' · النص الأصلي: «%s»</p>'
+                   % (esc(q.get('cite_outlet') or ''), esc(q.get('orig') or '')))
         pull = (f'<div class="pull"><span class="qmark">”</span>'
-                f'<blockquote>{esc(q["text"])}</blockquote>'
-                f'<cite>{cite}</cite>' + _fold + '</div>')
+                f'<blockquote>{esc(_qt)}</blockquote>'
+                f'<cite>{cite}</cite>' + _tr + _fold + '</div>')
 
     context = ''
     if a.get('context'):
