@@ -1858,10 +1858,16 @@ def gate_record(rec, queue):
         # مش «مفيش فحص» — وده بالظبط حالة body_unchecked اللي بتنشر وتتسجّل.
         if _bstat is None and not any(is_arabic_source(x) for x in srcs):
             _bstat = "body_unchecked"
+        # ٢٩/١٢ ١٩:٠٠ (main): قايمة بيضا مش سودا. قبل كده كان بيتحجب على حالتين بس
+        # (مفيش حكم / BODY_OVERLAP)، وأي حالة تانية — زي صفوف الـ`timeout` السبعة اللي
+        # حلت محل ١٨٧ صف متن — كانت بتعدّي **نضيفة**. الحالة المجهولة مش نظافة.
+        _BODY_JUDGED = ("body_clean", "body_clean_stored", "body_partial", "body_unchecked")
         if _bstat is None:
             bad.append("body_no_judgment")
         elif _bstat == "BODY_OVERLAP":
             bad.append("body_copied_from_source")
+        elif _bstat not in _BODY_JUDGED:
+            bad.append("body_status_unknown:" + str(_bstat))
         elif _bstat in ("body_partial", "body_unchecked"):
             _row = QUOTE_AUDIT_ROWS.get((slug, code, "body")) or {}
             _errs = _row.get("fetch_errors") or {}
@@ -4043,6 +4049,7 @@ def cmd_status(args):
     audit_stale = None
     audit_changed_records = 0
     records_since_audit = 0
+    audit_shrunk_rows = 0
     # 2026-12-29 (main): البصمة بتقارن السجلات بالفحص. ده بيقارن الفحص بالوقت — فحص عمره
     # ساعات مش حكم على متن اتغيّر بعده.
     quotecheck_ran_at = None
@@ -4055,6 +4062,17 @@ def cmd_status(args):
         _ap = os.path.join(HERE, "data", "quote-audit.json")
         _fp_path = os.path.join(HERE, "data", "audit-fingerprint.json")
         _a_hash = hashlib.sha1(open(_ap, "rb").read()).hexdigest() if os.path.exists(_ap) else ""
+        # 2026-12-29 19:00 (main): عدد صفوف المتن في الملف دلوقتي، وعدد اللي المفروض يكون.
+        _body_rows_now = 0
+        _expected_pairs = 0
+        try:
+            for _r in json.load(open(_ap, encoding="utf-8")):
+                if (_r.get("kind") or "quote") == "body":
+                    _body_rows_now += 1
+        except (OSError, ValueError):
+            _body_rows_now = 0
+        for _rec in load_editorial():
+            _expected_pairs += len((_rec.get("langs") or {}))
         _bodies = {}
         for _rec in load_editorial():
             _ar = (_rec.get("langs") or {}).get("ar") or {}
@@ -4076,8 +4094,19 @@ def cmd_status(args):
             # بيعد السجلات اللي دخلت بعد آخر فحص، عشان audit_stale = false متبقاش شهادة نضافة.
             records_since_audit = len([1 for _s in _bodies if _s not in _old])
             audit_stale = bool(audit_changed_records)
+        # 2026-12-29 19:00 (main): الحكم النهائي بعدد الصفوف مش بالبصمة. البصمة بتتحدث مع أي
+        # ملف جديد، فمش بتشوف ملف **أصغر**. اللي حصل: ١٨٧ صف متن بقوا ٧ (كلها timeout)،
+        # والبصمة اتحدثت، وaudit_stale قال false والموقع قعد ٥ ساعات و٤٢ دقيقة واقف.
+        # القاعدة: الملف أصغر من اللي قبله = stale، مهما كانت البصمة. وأقل من عدد السجلات = stale.
+        _prev_rows = int(_fp.get("body_rows") or 0)
+        if _prev_rows and _body_rows_now < _prev_rows:
+            audit_stale = True
+            audit_shrunk_rows = _prev_rows - _body_rows_now
+        if _expected_pairs and _body_rows_now < _expected_pairs:
+            audit_stale = True
         if audit_stale is False or not _fp.get("audit_sha1"):
             json.dump({"audit_sha1": _a_hash, "bodies": _bodies,
+                       "body_rows": _body_rows_now,
                        "at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")},
                       open(_fp_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     except (OSError, ValueError):
@@ -4240,6 +4269,7 @@ def cmd_status(args):
         "audit_changed_records": audit_changed_records,
         "audit_mismatched_rows": audit_mismatched_rows,
         "audit_mismatched_slugs": audit_mismatched_slugs,
+        "audit_shrunk_rows": audit_shrunk_rows,
         "body_overlap": body_overlap,
         "body_overlap_slugs": body_overlap_slugs,
         "body_missing_judgment": body_missing_judgment,
