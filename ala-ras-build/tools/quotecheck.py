@@ -112,6 +112,26 @@ def _open_with_deadline(req, connect_timeout=20, deadline=25):
     return box.get("data", b"")
 
 
+def _fetch_error_code(e):
+    """كود قصير لسبب فشل الجلب، عشان العدّاد يبقى قابل للعد.
+
+    ٢٩/١٢ ٢١:١٥ (main): السبب كان جملة طويلة (HTTPError: HTTP Error 403: Forbidden)،
+    فالسؤال «ده حجب ولا بطء؟» كان بيتجاوب بقراءة ١١٢ سطر. الأكواد: http_403 · http_404 ·
+    http_5xx · timeout · dns · net · other.
+    """
+    import socket
+    import urllib.error
+    if isinstance(e, urllib.error.HTTPError):
+        return "http_%d" % e.code
+    if isinstance(e, TimeoutError) or "timed out" in str(e).lower():
+        return "timeout"
+    if isinstance(e, urllib.error.URLError) and isinstance(getattr(e, "reason", None), socket.gaierror):
+        return "dns"
+    if isinstance(e, urllib.error.URLError):
+        return "net"
+    return "other"
+
+
 def fetch_text(url, lang=None):
     key = hashlib.sha1((url + "|" + (lang or "")).encode()).hexdigest()[:20] + ".txt"
     path = os.path.join(CACHE, key)
@@ -134,7 +154,7 @@ def fetch_text(url, lang=None):
                 return cached.split("\n", 1)[1] if "\n" in cached else ""
     raw = b""
     err = ""
-    for _ in range(2):  # محاولة تانية قبل ما نقول «مش مقروء»
+    for _attempt in range(2):
         try:
             hdrs = dict(UA)
             if lang:
@@ -144,11 +164,16 @@ def fetch_text(url, lang=None):
             if len(raw) > 500:
                 err = ""
                 break
-            err = "body %d bytes" % len(raw)
+            err = "thin"
             raw = b""
         except Exception as e:
-            err = "%s: %s" % (type(e).__name__, str(e)[:120])
+            err = _fetch_error_code(e)
             raw = b""
+        # ٢٩/١٢ ٢١:١٥ (main): إعادة المحاولة على 5xx بس. السبب مقيس مش مفترض: أسباب الـ١١٢
+        # مصدر الناقص كانت 403 و404 و520 و«نص رفيع» — مفيش timeout واحد بينهم. ٤٠٣ و٤٠٤
+        # مش بيستنوا، فإعادة المحاولة عليهم مضيعة وقت؛ و520 سيرفر بيرجع فبيستاهل محاولة.
+        if not err.startswith("http_5"):
+            break
     if not raw:
         FETCH_ERRORS[url] = err or "empty"
         return ""
@@ -243,6 +268,22 @@ def _atomic_dump(obj, path):
                 os.unlink(tmp)
         except OSError:
             pass
+
+
+def _stamp_ran():
+    """ختم وقت الفحص بيتكتب **مع** ملف الفحص، من جوّه الفاحص نفسه.
+
+    ٢٩/١٢ ٢١:١٥ (main): الختم كان بيتكتب في gen.py بعد ما check_all يرجّع، وcheck_all
+    بيكتب الملف بنفسه. النتيجة اللي شفناها: quote-audit.json اتغيّر وquotecheck-ran.json
+    فضل ١٨:٤٩Z — يعني ملف الفحص بيتحدّث من غير ما حد يعرف إن الفحص جرى، وأي قياس بيبني
+    على «آخر فحص» بيقيس حاجة مش عارف عمرها. الختم دلوقتي جوّه الفاحص: كل كاتب للملف
+    بيسيب وقته معاه، ومستحيل يتفرقوا.
+    """
+    try:
+        _atomic_dump({"ran_at": _time.strftime("%Y-%m-%dT%H:%M:%S", _time.gmtime())},
+                     os.path.join(ROOT, "data", "quotecheck-ran.json"))
+    except OSError:
+        pass
 
 
 def check_all():
@@ -543,6 +584,7 @@ def check_all():
         print("غير متحققة: %d من %d صفحة · مصادر مقروءة %d من %d (ناقص %d)"
               % (len(_unv), len(_all), _f, _d, _d - _f))
     _atomic_dump(rows, out)
+    _stamp_ran()
     return rows
 
 
@@ -586,6 +628,9 @@ def _write_timeout_rows(cap, stage):
     prev.extend(add)
     try:
         _atomic_dump(prev, out)
+        # ٢٩/١٢ ٢١:١٧ (main): مسار السقف الزمني بيكتب حكم timeout للدفعة، وهو برضه «فحص
+        # جرى» — الختم بيتكتب معاه، وإلا القارئ يشوف ملف اتغيّر وعمره مش معروف.
+        _stamp_ran()
     except Exception as e:  # noqa: BLE001
         print("ALARM: مقدرتش أكتب ملف الحكم (%s)" % e)
     print("ALARM: quotecheck عدّى السقف (%ds) وهو في مرحلة «%s» — الحكم timeout لـ%d سجل، "
