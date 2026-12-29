@@ -15,6 +15,9 @@ permissions:
   contents: read
 jobs:
   guard:
+    # 2026-12-29 (main): runs on schedule and manual dispatch only. The workflow_run
+    # trigger was removed because it fed the deploy rebuild loop; this condition keeps
+    # workflow_dispatch working for manual tests.
     if: github.event_name != 'workflow_run'
     runs-on: ubuntu-latest
     steps:
