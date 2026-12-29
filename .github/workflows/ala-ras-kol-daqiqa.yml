@@ -22,6 +22,18 @@ on:
       # ونفس الحكاية للنصوص الثابتة (الخصوصية، الشروط): تعديلها ما كانش بيبني، فالصفحة
       # المخدومة بتفضل بالنص القديم. اتقفلت بعد ما صحّحنا نصّين غلط في الخصوصية.
       - 'ala-ras-build/src/**'
+      # 2026-12-29 (A-03): البوابات بتقرا دفاتر في data/ — وتعديلها ما كانش بيشغّل بناء.
+      # سجل FCA اتكتب بإيده، وصف الفحص بتاعه اتحط على main، ومافيش run اتعمل، فالصفحة
+      # فضلت محجوبة بـbody_no_judgment. الملفات دي gen.py بيقراها فعلاً.
+      # المخرجات اللي البناء بيكتبها بنفسه (status.json، gate-failures.json، lastmod.json،
+      # page-sections.json) مش في القايمة دي، والبناء بيدفع بالـGITHUB_TOKEN فما بيشغّلش
+      # نفسه — اتأكدت: مفيش run واحد في الـ30 الأخيرة headه كوميت «publish».
+      - 'ala-ras-build/data/quote-audit.json'
+      - 'ala-ras-build/data/seen.json'
+      - 'ala-ras-build/data/published.json'
+      - 'ala-ras-build/data/novelty.json'
+      - 'ala-ras-build/data/rss-pool.json'
+      - 'ala-ras-build/data/rejected.json'
       # 2026-12-29 01:38 (main): إصلاح في الـworkflow نفسه ما كانش بيشغّل بناء، فالسطر
       # اللي اتصلح بيقعد على main ومحدش بينفذه — حصل مع إصلاح الـfallback (8b848e521)
       # واضطريت أعمل dispatch بالإيد. تعديل الحارس لازم يشغّل الحارس.
