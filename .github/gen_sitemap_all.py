@@ -503,7 +503,9 @@ def main():
         'locs_from_tracked_sitemaps': len(tracked_norm),
         'locs_rejected': len(rejected),
         'locs_rejected_from_tracked_sitemaps': len(set(rejected) & tracked_norm),
-        'with_lastmod': sum(1 for u in urls if u in lastmods),
+        # the same lookup entry() uses: a loc can take its date from the 'loc + index.html' key,
+        # so counting `u in lastmods` alone printed 1813 against a map carrying 1816.
+        'with_lastmod': sum(1 for u in urls if lastmods.get(u) or lastmods.get(u + 'index.html')),
         'rejected_sample': rejected[:50],
     }
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'status.json'), 'w',
