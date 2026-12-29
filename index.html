@@ -269,10 +269,9 @@ function renderDoors(){
   doors.innerHTML=TYPES.map(function(t){
     var set=DATA.filter(function(i){return keysOf(t.k).indexOf(i.t)>=0&&i.i;}).slice(0,4);
     var tiles=set.map(function(i){return '<img src="'+esc(i.i)+'" alt="" loading="lazy" referrerpolicy="no-referrer">';}).join("");
-    var n=DATA.filter(function(i){return keysOf(t.k).indexOf(i.t)>=0&&i.t!=="vd";}).length;
     return '<button class="door" data-type="'+t.k+'" aria-expanded="'+(state.type===t.k)+'">'
       +'<div class="mosaic">'+tiles+'<span class="msc"></span></div>'
-      +'<div class="dbody"><span class="dnum">'+n+'</span><span class="dlb"><b>'+t.l+'</b><span>'+t.u+' · دوس تفتح</span></span>'
+      +'<div class="dbody"><span class="dlb"><b>'+t.l+'</b><span>'+t.u+' · دوس تفتح</span></span>'
       +'<span class="darrow">'+ARROW+'</span></div></button>';}).join("");
 }
 function renderList(){
