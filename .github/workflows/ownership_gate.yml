@@ -143,7 +143,8 @@ jobs:
         run: |
           set -uo pipefail
           {
-            echo "الكوميت ${{ github.sha }} اترجّع. ده سجل السبب قبل أي حاجة تانية."
+            echo "الكوميت ${{ github.sha }} **ما اترجعش**. البوابة بتسجّل القرار وبس، وبتسيب الشجرة زي ما هي (من 28 ديسمبر)."
+            echo "السطر اللي تحت هو السبب اللي سجّلته، مش إجراء اتنفذ."
             echo
             echo "**الدافع:** ${{ steps.why.outputs.pusher }}"
             echo "**الـagent اللي في الكوميت:** ${{ steps.why.outputs.agent }}"
@@ -157,7 +158,9 @@ jobs:
             echo
             echo "التشغيل: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
             echo
-            echo "**إزاي ترجّعه:** ضيف الـtrailer الناقص (Agent: A-XX في آخر رسالة الكوميت) وارفع تاني، أو لو الملفات مسموحة لك في owners.json اعمل revert للـrevert."
+            echo "**إزاي تتأكد بنفسك:** \`git merge-base --is-ancestor ${{ github.sha }} origin/main\` — لو رجع 0 يبقى الكوميت لسه في main."
+            echo
+            echo "**إزاي تقفل السجل ده:** ضيف الـtrailer الناقص (Agent: A-XX في آخر رسالة الكوميت) في كوميت جديد، أو لو الملفات مسموحة لك في owners.json مفيش حاجة تتعمل — السجل ده مش إجراء."
           } > /tmp/conflict-body.md
           # 27 Dec, review: a 130 KB body made `gh issue create` fail, so the record was lost and the
           # revert went with it. The body is capped; the whole file lives in the artifact.
@@ -165,7 +168,7 @@ jobs:
           mv /tmp/conflict-body.trim.md /tmp/conflict-body.md
           created=0
           for i in 1 2 3; do
-            if gh issue create --repo "$GITHUB_REPOSITORY" --title "[CONFLICT] revert ${{ github.sha }} — ${{ steps.why.outputs.pusher }}" --body-file /tmp/conflict-body.md; then
+            if gh issue create --repo "$GITHUB_REPOSITORY" --title "[CONFLICT] recorded ${{ github.sha }} — ${{ steps.why.outputs.pusher }}" --body-file /tmp/conflict-body.md; then
               created=1; echo "record written on attempt $i"; break
             fi
             echo "::warning::the [CONFLICT] issue could not be created on attempt $i"
