@@ -36,6 +36,13 @@ PUBLISHED = re.compile(r'"datePublished"\s*:\s*"([^"]+)"')
 TITLE = re.compile(r'<title[^>]*>(.*?)</title>', re.S | re.I)
 OG_TITLE = re.compile(r'<meta[^>]+property=["\']og:title["\'][^>]+content=["\']([^"\']+)', re.I)
 SOURCES = ('ala-ras-kol-daqiqa/trends/', 'akhbar/')
+# 2026-12-29 (A-03): most explained-news pages are published at the top level,
+# ala-ras-kol-daqiqa/<slug>/index.html, not under trends/. The path filter ran
+# before the 48-hour filter, so those pages could never enter the news map: 14
+# articles published 2026-12-27 were missing from a map whose window started
+# 2026-12-27T12:22Z. Depth is pinned to one segment so section pages, en/ pages
+# and every other index.html under the tree stay out.
+ARTICLE_ROOT = 'ala-ras-kol-daqiqa/'
 
 
 def tracked_pages():
@@ -47,6 +54,9 @@ def tracked_pages():
         if f.endswith('/index.html') and f.startswith(SOURCES[0]):
             yield f
         elif f.startswith(SOURCES[1]) and f.endswith('.html'):
+            yield f
+        elif (f.startswith(ARTICLE_ROOT) and f.endswith('/index.html')
+              and len(f.split('/')) == 3):
             yield f
 
 
