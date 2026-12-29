@@ -67,7 +67,9 @@ permissions:
   pages: write
   id-token: write
   issues: write
-  actions: read
+  # 2026-12-29 13:25 (main): `gh run cancel` محتاج actions: write مش read. بالـread الإلغاء
+  # بيفشل، والخطوة خرجت بكود ١ → ٥ runs طلعوا **failure** والبناء اتخطى، وكل واحد فتح إيشو.
+  actions: write
 
 # 2026-12-29 08:30 (main): الـdebounce. ٧٨ وركفلو بيبعتوا dispatch لـpages.yml، وكل واحد بيعمل
 # runin على نفس الـgroup (٤٩ من ١٠٠ run اتلغت في ساعتين). الرقم هنا قابل للتغيير من الملف،
@@ -88,6 +90,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       deploy: ${{ steps.d.outputs.deploy }}
+      yielded: ${{ steps.d.outputs.yielded }}
     steps:
       - name: wait, then yield to a newer run
         id: d
@@ -140,6 +143,8 @@ jobs:
               echo "A newer pages run is queued or running and this commit touches no published path."
               echo "This run cancels itself so it is not counted as a successful deploy."
             } >> "$GITHUB_STEP_SUMMARY"
+            # «ييأس لواحد أحدث» شغل صح مش فشل — الإشعار مايبلغش عنه (main، 2026-12-29).
+            echo "yielded=true" >> "$GITHUB_OUTPUT"
             gh run cancel "$RUN_ID" --repo "$REPO" && sleep 5
             echo "::error::cancel failed - this run published nothing and must not report success"
             exit 1
@@ -668,8 +673,9 @@ jobs:
     # قديمة، والوكيل بيفتكر إنه نشر. كل فشل هنا بيسيب سجل في issues الريبو ده.
     # (الـGITHUB_TOKEN بيكتب في issues الريبو ده بس؛ الـcoordination repo محتاج PAT
     # ومفيش PAT في الريبو، فالسجل هنا وبيتبعت للوحة من الوكيل.)
-    needs: [build, deploy]
-    if: failure()
+    needs: [debounce, build, deploy]
+    # 2026-12-29 (main): الـrun اللي بييأس لواحد أحدث مش فشل - مايبلغش عنه ولا يفتح إيشو.
+    if: failure() && needs.debounce.outputs.yielded != 'true'
     runs-on: ubuntu-latest
     permissions:
       issues: write
