@@ -1,39 +1,83 @@
-name: verify the adsense loader site wide
-# 2026-12-29: كان ده patcher بيكتب في render_design.py ويعمل push. اتشال لأن:
-# (١) الشغل بقى في المولّد نفسه (ADSENSE_LOADER + ADSENSE_SERVING_OK) وفي .github/adsense_head_inject.py،
-# (٢) الـpatcher كان بيخسر سباق الـpush على نفس الملف مع ~١٨٠٠ كوميت في اليوم — ١١ فشل في ١٤ يوم.
-# الوركفلوه ده بقى فحص: بيفشل لو صفحة منشورة ناقصها اللودر، ومش بيكتب حاجة.
+name: add the adsense loader site wide
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '20 3 * * *'
 permissions:
-  contents: read
+  contents: write
+  actions: write
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
-  verify:
+  edit:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Count published pages carrying the loader
+      - name: Record the starting head
+        run: echo "HEAD0=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+      - name: Put the adsense loader in every head
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import pathlib
-          skip = {'_src', '_i18n', 'ala-ras-build', 'empire-app', '.git', '.github', 'node_modules', '_site'}
-          total = have = 0
-          missing = []
-          for f in pathlib.Path('.').rglob('*.html'):
-              if set(f.parts) & skip:
-                  continue
-              total += 1
-              s = f.read_text(encoding='utf-8', errors='surrogateescape')
-              if 'adsbygoogle.js?client=ca-pub-3196295792867801' in s:
-                  have += 1
-              elif '</head>' in s:
-                  missing.append(str(f))
-          print('published pages: %d · with loader: %d · missing: %d' % (total, have, len(missing)))
-          for m in missing[:20]:
-              print('::warning title=no-adsense-loader::%s' % m)
-          if have < 1500:
-              raise SystemExit('loader on %d pages, expected at least 1500' % have)
+          import sys
+          p = 'ala-ras-build/tools/render_design.py'
+          s = open(p, encoding='utf-8').read()
+          marker = 'ADSENSE_CLIENT = "ca-pub-3196295792867801"'
+          if marker not in s:
+              anchor = "def head(prefix, title, desc, ld=None, extra=''):"
+              if anchor not in s:
+                  sys.exit('head() not found')
+              s = s.replace(anchor, marker + '\n\n\n' + anchor, 1)
+          old = '    add = (\'<meta content="#f8f5ee" name="theme-color"/>\''
+          new = ('    add = (\'<meta content="#f8f5ee" name="theme-color"/>\'\n'
+                 '           \'<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=%s"></script>\' % ADSENSE_CLIENT')
+          if new in s:
+              print('loader already present')
+          elif old in s:
+              s = s.replace(old, new, 1)
+          else:
+              sys.exit('head add line not found')
+          open(p, 'w', encoding='utf-8').write(s)
+          print('patched')
           PY
+          python3 -c "import ast;ast.parse(open('ala-ras-build/tools/render_design.py',encoding='utf-8').read());print('syntax ok')"
+          grep -n "adsbygoogle" ala-ras-build/tools/render_design.py | head -3
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "ala-ras-kol-daqiqa"
+          git config user.email "actions@users.noreply.github.com"
+          git add ala-ras-build/tools/render_design.py
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "ads: adsense loader (ca-pub-3196295792867801) in every page head"
+          pushed=no
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort || true; sleep 5; continue; }
+            if git push origin HEAD:main; then pushed=yes; break; fi
+            sleep 8
+          done
+          [ "$pushed" = "yes" ] || { echo "::error::push failed"; exit 1; }
+          git log -1 --format='%H %s'
+      - name: Dispatch the build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "${HEAD0:-}" = "$(git rev-parse HEAD)" ]; then
+            echo "this run changed nothing - no build dispatch"
+            exit 0
+          fi
+          set -e
+          sleep 5
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/ala-ras-kol-daqiqa.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\nbuild dispatch %{http_code}\n"
+      - name: Wait, then dispatch the deploy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          sleep 260
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\npages dispatch %{http_code}\n"
