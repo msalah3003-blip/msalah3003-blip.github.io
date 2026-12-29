@@ -143,8 +143,16 @@ def main():
 
     now = datetime.now(CAIRO)
     report = {"at": now.isoformat(timespec="seconds"), "steps": [], "ok": False}
-    fails = []
+    fails = []       # حواجز: سجل في الدفعة
+    reports = []     # تقارير: شغل قديم على الشجرة، بيتسجل ومش بيوقف
 
+    # ═══ قاعدة الحاجز (main، ٢٩/١٢ ١٨:٣١ — نهائية، مفيش استثناء) ═══
+    # حاجز = سجل في الدفعة دي (سجل لسه ملهاش صفحة على الشجرة، أو اسم في ALA_BATCH_SLUGS).
+    # تقرير = أي حاجة تانية على الموقع، مهما كان عددها — ١٨ عنوان قديم طويل، ٤٨٦ صفحة،
+    # ٧٠٨ رابط، ولا واحد فيهم يوقف مصنع بيستنى ينشر خبر النهاردة.
+    # أي فحص بيلف على الشجرة كلها = required=False، ونتيجته بتتسجل باسمه في report["reports"]
+    # وبتتصلح في تدقيق ٠٤:٠٠، مش في دورة النشر.
+    # الدرس ده اتدفع تمنه تلات مرات في يوم واحد (images، ثم check_seo، ثم verify_site).
     def step(name, cmd, required=True, timeout=CAP_DEFAULT):
         # الاسم بيتطبع قبل التشغيل، مش بعده: خطوة بتعلّق لازم تسمّي نفسها في اللوج
         # وإنت بتقرا، مش تسيب سكوت ٩٠٠ ثانية.
@@ -164,6 +172,11 @@ def main():
         for line in out.strip().splitlines()[-6:]:
             print("    " + line)
         if code != 0:
+            if not required:
+                # تقرير على الشجرة، مش دفعة: بيتسجل باسمه وبيكمّل
+                reports.append({"name": name, "verdict": verdict, "tail": report["steps"][-1]["tail"]})
+                report["steps"][-1]["blocking"] = False
+                return code
             autopark(name, out, now.isoformat(timespec="seconds"))
             fails.append(name)
             if required:
@@ -245,11 +258,15 @@ def main():
 
     report["ok"] = not fails
     report["fails"] = fails
+    report["reports"] = reports
     save(report, now, fails)
+    if reports:
+        print("\n· %d تقرير على الشجرة (مش حواجز، بتتصلح في تدقيق ٠٤:٠٠): %s"
+              % (len(reports), ", ".join(r["name"] for r in reports)))
     if fails:
-        print(f"\n✗ فشل: {', '.join(fails)}")
+        print(f"\n✗ حاجز في الدفعة: {', '.join(fails)}")
         return 1
-    print("\n✓ الجولة خلصت: 0 مشاكل، البصمة مطابقة، الصفحات بتتخدم.")
+    print("\n✓ الجولة خلصت: 0 حاجز في الدفعة · البصمة مطابقة · الصفحات بتتخدم.")
     return 0
 
 
