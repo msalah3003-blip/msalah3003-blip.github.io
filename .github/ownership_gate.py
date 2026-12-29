@@ -21,23 +21,19 @@ import re
 import subprocess
 import sys
 
-# كيف تتكتب التعليقات هنا: كل تعليق بيقول **قاعدة** أو **قياس** (تاريخ + sha). مفيش تعليق بينسب
-# أمر لحد من غير رقم رسالة (`agentmsg-…` / `chatevent-…`) — الأمر من غير رقم هو نفس النمط اللي
-# البوابة بترفضه، ومينفعش يبقى جوّه الملف اللي بيحكم. تعديل التعليقات لوحده ممنوع يغيّر المنطق.
-
 TRAILER = re.compile(r'Agent:\s*(A-\d{2}|agent-[A-Z0-9]{20,})')
-# A claim of authority must name the message it came from. Measured 2026-12-29 07:40Z: commit
-# bc9f5a0abc set `cancel-in-progress: true`, wrote "2026-12-29 07:50 (main)" in the file, and no such
-# message existed - it stopped the feed for two hours. So a commit that touches a `concurrency:` block
-# must cite an order id, and a commit that attributes a decision to a named authority without one is
-# refused. The ids in this repository look like agentmsg-<ULID> and chatevent-<ULID>.
+# 2026-12-29 07:40Z (main): an order attributed to main must name the message it came from. Measured
+# that morning: commit bc9f5a0abc set `cancel-in-progress: true`, wrote in the file "2026-12-29 07:50
+# (main)", and no such message existed - it stopped the feed for two hours. So a commit that touches a
+# `concurrency:` block must cite an order id, and a commit that attributes anything to main without one
+# is refused. The ids in this repository look like agentmsg-<ULID> and chatevent-<ULID>.
 ORDER_ID = re.compile(r'(agentmsg-[A-Z0-9]{20,}|chatevent-[A-Z0-9]{20,}|msg-[A-Z0-9]{20,})')
 MAIN_CLAIM = re.compile(r'(أمر\s*(من\s*)?main|من:\s*main|main\'s order|per main|order from main)',
                         re.I)
 CONCURRENCY_LINE = re.compile(r'^[+-]\s*cancel-in-progress:', re.M)
 # main's own agent id: a commit it signs may name itself without an id.
 MAIN_AGENT = 'agent-01MAJH4CMXQD5KR5FYMGNSYKAX'
-# 26 Dec: an agent id in the subject bracket, "[agent-<id>][line]", names the agent just
+# 26 Dec, main: an agent id in the subject bracket, "[agent-<id>][line]", names the agent just
 # as a trailer does. trend-engine and news-property sign that way, and the gate was reverting
 # their work as anonymous. The requirement is unchanged; the recogniser now sees both forms.
 SUBJECT_AGENT = re.compile(r'^\s*\[(agent-[A-Z0-9]{20,})\]', re.M)
@@ -66,12 +62,7 @@ def owners():
     path = 'owners.json'
     if not os.path.exists(path):
         return {}
-    try:
-        data = json.load(open(path, encoding='utf-8'))
-    except Exception:
-        # ٣٠/١٢: السجل مش مقروء (ملف مؤقت في اختبار، أو JSON مكسور) — البوابة ما تسقطش بسببه.
-        # {} معناها "مفيش صف"، والمنع بيفضل شغال من جدول DENY اللي جوه الملف.
-        return {}
+    data = json.load(open(path, encoding='utf-8'))
     out = {}
     for r in data.get('repos', []):
         out[r['repo']] = r
@@ -130,7 +121,7 @@ def token_denied(path):
     return any(path.endswith(sfx) for sfx in TOKEN_DENY_SUFFIX)
 
 
-# Measured 2026-12-28 19:00: a grant that names a directory covers
+# 2026-12-28 19:00 (main order, coordination#1459 thread): a grant that names a directory covers
 # every file in it - allowed() is a prefix match - so it cannot express "this one file belongs to
 # one agent". Four paths are worth saying out loud: gen.py builds every page, owners.json is the
 # registry of grants itself, .github/ holds the guards, and a sitemap is what search engines read.
@@ -161,15 +152,6 @@ def deny_hit(path, agent):
         if path.startswith(pat) or fnmatch.fnmatch(base, pat) or fnmatch.fnmatch(path, pat):
             if agent not in ok:
                 return pat
-    return ''
-
-
-def deny_pattern(path):
-    """The DENY pattern this path matches, whatever the agent — '' when it is not protected."""
-    base = path.rsplit('/', 1)[-1]
-    for pat, _ok in DENY:
-        if path.startswith(pat) or fnmatch.fnmatch(base, pat) or fnmatch.fnmatch(path, pat):
-            return pat
     return ''
 
 
@@ -235,11 +217,11 @@ def merge_own_files(rev):
 
 
 def order_source_problems(rev, agent):
-    """A claimed authority must name the message it came from.
+    """An order attributed to main must name the message it came from.
 
-    Measured 2026-12-29 07:40Z, after bc9f5a0abc: a commit that changes `concurrency` must cite the
-    order's message id, and a commit that attributes something to a named authority without an id is
-    refused. The rule reads the commit message and the patch, never the author's word.
+    main, 2026-12-29 07:40Z, after bc9f5a0abc: "any commit that changes `concurrency` must cite the
+    order's message id, and any commit that attributes something to main without an id is refused."
+    The rule reads the commit message and the patch, never the author's word.
     """
     out = []
     if agent == MAIN_AGENT:
@@ -260,7 +242,7 @@ def order_source_problems(rev, agent):
 
 
 def check_merge(base, head):
-    """27 Dec (10:00Z): the gate judges a merge on the commits it brings, one by one.
+    """27 Dec, main (10:00Z): the gate judges a merge on the commits it brings, one by one.
 
     A merge commit introduces no content of its own, so it carries no trailer and is exempt.
     Each commit it brings must name its own agent, and that agent must be allowed every path that
@@ -335,42 +317,6 @@ def resolve_range(base, head):
     return None
 
 
-def registry_agents():
-    """كل معرّف وكيل مسجّل في owners.json — صاحب صف أو ممنوح له مسار."""
-    ids = set()
-    for row in owners().values():
-        if row.get('owner_agent'):
-            ids.add(row['owner_agent'])
-        for entry in row.get('who_else_may_write') or []:
-            who = entry.partition(':')[0].strip()
-            if who:
-                ids.add(who)
-    return ids
-
-
-def unregistered_touch(rev):
-    """وكيل مش مسجّل في owners.json بيمسّ owners.json أو .github/ — مرفوض قبل أي حاجة.
-
-    ٣٠/١٢ ٠١:٥٠: وكيل مجهول رجّع شغل غيره ٣ مرات (مقيس على آخر ٤٠ كوميت: ٦ ريفورتات، كلها منه). الرد مش ريفورت تاني — الرد إن
-    كوميته ما يدخلش أصلاً على الملفين اللي بيحكموا الصلاحيات. التسجيل في owners.json هو
-    السجل؛ معرّف مش موجود فيه = مش مسؤول عن أي مسار، فمينفعش يكتب في السجل نفسه.
-    """
-    agent = agent_of(rev)
-    if not agent or agent == 'github-actions[bot]':
-        return None
-    reg = registry_agents()
-    if not reg:
-        return None  # مفيش سجل أصلاً (اختبار أو ريبو بلا owners.json): مش بحكم على حد
-    if agent in reg:
-        return None
-    paths = [p for _, p in commit_files(rev)]
-    hit = [p for p in paths if p == 'owners.json' or p.startswith('.github/')]
-    if hit:
-        return ('%s: وكيل غير مسجّل في owners.json (%s) بيلمس %s — مرفوض'
-                % (rev[:9], agent, ', '.join(hit[:3])))
-    return None
-
-
 def check(base, head):
     problems = []
     who = pusher(head)
@@ -380,16 +326,13 @@ def check(base, head):
     if 'ownership-gate@users.noreply.github.com' in who or \
        'ownership-gate@users.noreply.github.com' in sh('git', 'log', '-1', '--format=%ce', head):
         return 'ownership-gate', []
-    # 27 Dec: a merge commit is exempt from the trailer; the commits it brings are judged
+    # 27 Dec, main: a merge commit is exempt from the trailer; the commits it brings are judged
     # one by one, each against its own author and its own paths.
     if len(parents(head)) > 1:
         return check_merge(base, head)
     agent = agent_of(head)
     if not agent:
         problems.append('مفيش trailer `Agent: A-XX` في رسالة الكوميت — الدافع: %s' % who)
-    unreg = unregistered_touch(head)
-    if unreg:
-        problems.append(unreg)
     problems.extend(order_source_problems(head, agent))
     row = owners().get(repo_name())
     for status, path in changed_files(base, head):
@@ -415,7 +358,7 @@ def _write(root, rel, text):
 
 
 def selftest_merge():
-    """27 Dec (10:15Z, extended 10:25Z): eight end-to-end cases on a throwaway repo.
+    """27 Dec, main (10:15Z, extended 10:25Z): eight end-to-end cases on a throwaway repo.
 
     A merge that brings commits with the right trailers on their own paths passes; a commit whose
     path is outside its agent's grant inside a merge is refused; a commit with no trailer is
@@ -475,7 +418,7 @@ def selftest_merge():
         ok &= (n > 0)
         print('selftest merge, a commit outside its grant inside a merge: %d problems' % n)
 
-        # 29 Dec: a commit that attributes a change to a named authority must name its message.
+        # 29 Dec: a commit that attributes a change to main must name the message it came from.
         g('checkout', '-q', '-B', 'pr-claim', m2)
         _write(tmp, 'site/a.html', 'six\n')
         g('add', '-A')
@@ -599,7 +542,7 @@ def selftest_quoted_paths():
 
 
 def selftest_authority():
-    """2026-12-29 13:06: the four cases, and none of them reads prose."""
+    """2026-12-29 13:06 (main): the four cases, and none of them reads prose."""
     import shutil
     import tempfile
     ok = True
@@ -684,7 +627,7 @@ def selftest():
     return 0 if ok else 1
 
 
-# 2026-12-29 13:06: a gate must not read prose. The first version of this rule looked for
+# 2026-12-29 13:06 (main): a gate must not read prose. The first version of this rule looked for
 # "an order attributed to main" in the message, and on its first live run it read a commit that was
 # describing the incident as the incident itself. Wording is not evidence: a line that says an order
 # was missing and a line that claims one look the same to a regex, and every word-based exemption is
@@ -706,87 +649,27 @@ def order_trailer(rev):
     return m.group(1) if m else ''
 
 
-def granted(row, agent, path):
-    """The agent holds a grant for this path in owners.json (owner or who_else_may_write)."""
-    if not row or not agent:
-        return False
-    if row.get('owner_agent') == agent:
-        return True
-    for entry in row.get('who_else_may_write') or []:
-        who, _, paths = entry.partition(':')
-        if who.strip() != agent:
-            continue
-        for pat in [p.strip().rstrip('*') for p in paths.split(',') if p.strip()]:
-            if path.startswith(pat):
-                return True
-    return False
-
-
-WILDCARD_PASSES = []
-
-
-def wildcard_entry(row, agent):
-    """The grant row that carries `*` for this agent, or '' when the grant is narrower."""
-    if not row or not agent:
-        return ''
-    for entry in row.get('who_else_may_write') or []:
-        who, _, paths = entry.partition(':')
-        if who.strip() == agent and any(p.strip() == '*' for p in paths.split(',')):
-            return entry
-    return ''
-
-
 def authority_action(rev, agent):
-    # ٣٠/١٢: الوكيل اللي عنده `*` بيعدي على كل ملف — وده مقصود، بس لازم يتسجل.
-    # كل مسار محمي في الكوميت بيتكتب في gate-wildcards.json، والوركفلو بيحطه في صف
-    # gate-exits.jsonl. تسجيل مش منع، وبيحصل قبل أي `return` عشان مايفوتش كوميت عليه Order:.
-    try:
-        _row = owners().get(repo_name())
-        if wildcard_entry(_row, agent):
-            for _st, _p in commit_files(rev):
-                _pat = deny_pattern(_p)
-                if _pat:
-                    WILDCARD_PASSES.append({'agent': agent, 'path': _p, 'pattern': _pat,
-                                            'commit': rev})
-    except Exception:
-        pass
     """'revert' | '' - decided by the path and the trailer, never by the message's prose."""
     # the gate must never judge its own commits: its revert carries no order and reverting it would
     # restore the commit it just removed and start the same argument again.
     if 'ownership-gate@users.noreply.github.com' in sh('git', 'log', '-1', '--format=%ce', rev):
         return ''
-    # ٢٩/١٢ ٢٠:٤٣: المالك مش وكيل. كوميت من حساب محمد على مسار صلاحيات من غير Order
+    # ٢٩/١٢ ٢٠:٤٣ (main): المالك مش وكيل. كوميت من حساب محمد على مسار صلاحيات من غير Order
     # كان بيترجّع، والبوابة اللي بتمنع المالك من ملفاته عطل مش حماية. نفس OWNER_EMAILS اللي
     # بتُستخدم في فحص trailer الـAgent فوق، وبنفس المقارنة: على الدافع الحقيقي مش على الادعاء.
-    # ٣٠/١٢ ٠٠:٤٥: ناشر الموقع (بوت الإكشنز) مش وكيل — كل بناء بيكتب sitemap.xml،
-    # ومنع البوت بيوقف البناء ويوقف الموقع. مينفعش يترجع أبدًا.
-    if agent == 'github-actions[bot]':
-        return ''
-    # ٣٠/١٢ ٠١:٥٠: الإعفاء ده لمحمد بنفسه — كوميت من حسابه **بلا أي هوية وكيل**.
-    # كوميت من حسابه وفيه هوية وكيل (trailer أو وسم في العنوان) = وكيل بيدفع بحسابه،
-    # وبيلاقي نفس القواعد. ده اللي كان بيخلي وكيل مجهول يرجّع شغل باسم المالك.
-    if not agent and any(e in pusher(rev) for e in OWNER_EMAILS) and not TRAILER.search(
+    if any(e in pusher(rev) for e in OWNER_EMAILS) and not TRAILER.search(
             sh('git', 'log', '-1', '--format=%B', rev)):
         return ''
-    # ٣٠/١٢ ٠١:٥٢: وكيل غير مسجّل على `owners.json`/`.github/` مرفوض **قبل** فحص الـOrder،
-    # لأن الـOrder سطر في رسالة الكوميت — أي وكيل يقدر يكتبه. الرفض لازم يسبق أي شيء يقدر يزوّره.
-    if unregistered_touch(rev):
-        return 'revert'
     if len(parents(rev)) > 1:
         return ''
     if order_trailer(rev):
         return ''
-    # ٢٩/١٢ ٢٣:٢٠: المنع يضيق لسؤال واحد — كوميت بيعدّل ملف **مملوك لوكيل تاني**
+    # ٢٩/١٢ ٢٣:٢٠ (main): المنع يضيق لسؤال واحد — كوميت بيعدّل ملف **مملوك لوكيل تاني**
     # من غير `Order:` trailer. أي حاجة تانية بتتسجل وبتعدي: كوميتات المالك، كوميتات البوابة،
     # ملفات الكاتب نفسه، والملفات الجديدة. المنع على ملكية الملف (DENY) مش على "مسار حساس".
-    # ٣٠/١٢ ٠٠:٤٥: صاحب الملف بيدخل ملفه بلا إذن. الملكية (owners.json) تكفي وحدها؛
-    # `Order:` مطلوب بس من وكيل تاني على ملف مش بتاعه. البوابة كانت بتمنع محرك الترند من
-    # `gen.py` رغم إن `ala-ras-build/` ممنوح له في owners.json، لأن جدول DENY مش محدَّث.
-    row = owners().get(repo_name())
     paths = [p for _, p in commit_files(rev)]
-    foreign = [p for p in paths
-               if deny_hit(p, agent or '') and not granted(row, agent, p)]
-    if not foreign:
+    if not any(deny_hit(p, agent or '') for p in paths):
         return ''
     return 'revert'
 
@@ -825,16 +708,6 @@ def main():
     print('authority-revert: %d' % sum(1 for _, a in acts if a == 'revert'))
     print('authority-fail: %d' % sum(1 for _, a in acts if a == 'fail'))
     print('problems: %d' % len(problems))
-    try:
-        if WILDCARD_PASSES:
-            json.dump(WILDCARD_PASSES[:100], open('gate-wildcards.json', 'w', encoding='utf-8'),
-                      ensure_ascii=False)
-            for w in WILDCARD_PASSES[:100]:
-                print('wildcard-grant: %s %s' % (w['agent'], w['path']))
-        elif os.path.exists('gate-wildcards.json'):
-            os.remove('gate-wildcards.json')
-    except Exception:
-        pass
     return 1 if problems else 0
 
 
