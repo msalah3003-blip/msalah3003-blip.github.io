@@ -46,7 +46,7 @@ jobs:
           API: ${{ github.api_url }}/repos/${{ github.repository }}
         run: |
           python3 - <<'PY'
-          import json, os, sys, urllib.request
+          import calendar, json, os, sys, time, urllib.request
           api = os.environ['API']
           tok = os.environ['GH_TOKEN']
           H = {'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github+json'}
@@ -75,6 +75,26 @@ jobs:
           active = [r for r in same if r['status'] in ('in_progress', 'queued', 'requested', 'waiting', 'pending')]
           if active:
               print('a run for this commit is already active (%s) - not dispatching' % active[0]['status'])
+              sys.exit(0)
+
+          # 2026-12-29 22:25 (main, coordination#1645): batching. The push trigger is gone from
+          # pages.yml, so this watchdog is what turns a commit into a deploy. It asks for one when
+          # the newest commit is BATCH_MINUTES old, when BATCH_COMMITS are waiting, or when the
+          # newest commit message carries [deploy]. A page still goes live in under 20 minutes.
+          BATCH_MINUTES = 10
+          BATCH_COMMITS = 5
+          newest = get('/commits/' + head)['commit']
+          msg = newest.get('message') or ''
+          age_min = (calendar.timegm(time.gmtime())
+                     - calendar.timegm(time.strptime(newest['committer']['date'], '%Y-%m-%dT%H:%M:%SZ'))) / 60.0
+          base = ok[0]['head_sha'] if ok else None
+          ahead = None
+          if base and base != head:
+              ahead = get('/compare/%s...%s' % (base, head)).get('total_commits')
+          urgent = '[deploy]' in msg.lower()
+          print('batch: age=%.1f min, ahead=%s, urgent=%s' % (age_min, ahead, urgent))
+          if not urgent and (ahead is None or ahead < BATCH_COMMITS) and age_min < BATCH_MINUTES:
+              print('batching: waiting for %d minutes, %d commits, or [deploy]' % (BATCH_MINUTES, BATCH_COMMITS))
               sys.exit(0)
 
           spent = [r for r in same if r['event'] == 'workflow_dispatch']
