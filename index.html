@@ -250,7 +250,7 @@ var ARROW='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="c
   wall.innerHTML=out.map(function(u){return '<img src="'+esc(u)+'" alt="" loading="lazy" referrerpolicy="no-referrer">';}).join("");
 })();
 function renderCats(){
-  var html='<button class="chip" aria-pressed="'+(state.cat==="الكل")+'" data-cat="الكل">الكل <b>'+DATA.length+'</b></button>';
+  var html='<button class="chip" aria-pressed="'+(state.cat==="الكل")+'" data-cat="الكل">الكل</button>';
   CATS.forEach(function(k){var n=DATA.filter(function(i){return i.c===k&&i.t!=="vd"}).length;if(!n)return;
     html+='<button class="chip'+(state.preview===k?" prev":"")+'" aria-pressed="'+(state.cat===k)+'" data-cat="'+esc(k)+'">'+esc(k)+' <b>'+n+'</b></button>';});
   cats.innerHTML=html;
