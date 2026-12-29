@@ -302,9 +302,17 @@ def same_event_pair(a, b):
     sh = sa & sb
     if not sh:
         return False
+    jac = len(sh) / max(1, len(sa | sb))
+    # ٢٩/١٢ ٢٠:١١ (main): «Jaccard ١.٠ والبوابة بترجّع False — ده مش بوابة ضيقة، ده البوابة
+    # بتتجاهل أقوى إشارة عندها». التطابق شبه التام (≥ ٠٫٨) = نفس الحدث، وما بيسألش عن اسم نادر:
+    # شرط الاسم النادر اتحط للعناوين اللي مش متطابقة عشان يفرّق بين حدثين شبه بعض.
+    # الترتيب: القاعدة الأقوى تتحكم الأول، والأضعف تشتغل في المساحة اللي بعدها.
+    if jac >= 0.8:
+        return True
+    if jac < 0.3:
+        return False
     if not any(_DF.get(t, 0) <= EVENT_DF_LIMIT for t in sh):
         return False
-    jac = len(sh) / max(1, len(sa | sb))
     return jac >= EVENT_JACCARD or len(sh) >= 3
 
 
@@ -1240,7 +1248,10 @@ def cmd_sources(args):
             pub_titles.append(t)
             pub_sigs.append((r.get("slug"), entity_sig(t), r.get("published_at")))
     df = df_map([r["title_ar"] for r in rows] + pub_titles)
-    set_df([r["title_ar"] for r in rows] + pub_titles)
+    # ٢٩/١٢ ٢٠:١١ (main): الكوربس بتاع الـDF كان كل عناوين الفيد (٤٤٨٧)، فكل كلمة خبرية بتبقى
+    # «شائعة» وشرط الاسم النادر بيبقى مستحيل في أي خبر كبير. السؤال «الكلمة نادرة في موقعنا»
+    # مش «نادرة في الدنيا» — فالكوربس = عناوين الموقع المنشورة.
+    set_df(pub_titles)
     n_titles = len(rows) + len(pub_titles)
     queue_sigs = []
     stats["same_event_hits"] = []
