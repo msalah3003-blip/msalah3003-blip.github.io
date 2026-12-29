@@ -168,3 +168,11 @@ html[dir=rtl] .buybtn,html[dir=rtl] .card .spec,html[dir=rtl] .card h3{text-alig
 .buybtn{font-weight:600;font-size:15px;padding:10px 14px;background:#0F766E;border:1px solid #0B5D57}
 .buybtn:hover{background:#0B5D57;box-shadow:none}
 .buy .price{font-size:16px;font-weight:700}
+
+/* 2026-12-29: the read-next nav is added to published pages by another tool with inline colours
+   (#0b57a4 links). On a coloured page head that is 1.15-1.58:1 against the indigo gradient -
+   unreadable. The nav gets its own dark panel and white underlined links, so contrast no longer
+   depends on where the tool drops it: white on #14161A is 18.1:1, the amber heading 11.1:1. */
+nav.ow-more{background:#14161A;color:#F5C451;border-radius:12px;padding:14px 18px}
+nav.ow-more p{color:#F5C451}
+nav.ow-more a{color:#fff !important;text-decoration:underline}
