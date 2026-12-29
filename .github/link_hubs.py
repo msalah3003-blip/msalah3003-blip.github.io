@@ -139,6 +139,75 @@ def link_home_hub_all(site):
     return 'hub:all injected above the categories nav (%d links)' % block.count('<a href')
 
 
+# main, 2026-12-29 12:19: measured by crawling every property's front page: 15 of 110 have ZERO links
+# to another property of his. Google already sees those section fronts (9 of the 44 indexed pages were
+# section hubs), so a link from one is the fastest discovery path the site owns. Each gets the same four
+# fixed links plus the five sections nearest it in subject, injected at deploy with its own marker.
+SECTION_LINKS = ('ala-ras-kol-daqiqa', 'darak', 'dawak', 'exams', 'fb-groups', 'fiqh-bebasata',
+                 'market', 'news', 'nusuk-codes', 'payroll', 'petro', 'qasas-al-anbiya',
+                 'sallaha-codes', 'souqna', 'wazeefna')
+NEAR = {
+    'ala-ras-kol-daqiqa': ('akhbar', 'news', 'petro', 'market', 'exams'),
+    'news': ('ala-ras-kol-daqiqa', 'akhbar', 'petro', 'market', 'exams'),
+    'darak': ('souqna', 'shop', 'market', 'payroll', 'wazeefna'),
+    'souqna': ('darak', 'shop', 'market', 'payroll', 'wazeefna'),
+    'market': ('shop', 'adawatik', 'souqna', 'darak', 'payroll'),
+    'petro': ('ala-ras-kol-daqiqa', 'news', 'market', 'akhbar', 'exams'),
+    'dawak': ('exams', 'wazeefna', 'sallaha-codes', 'nusuk-codes', 'payroll'),
+    'exams': ('dawak', 'wazeefna', 'payroll', 'nusuk-codes', 'sallaha-codes'),
+    'wazeefna': ('exams', 'payroll', 'dawak', 'nusuk-codes', 'sallaha-codes'),
+    'payroll': ('wazeefna', 'exams', 'nusuk-codes', 'sallaha-codes', 'dawak'),
+    'nusuk-codes': ('sallaha-codes', 'exams', 'payroll', 'dawak', 'wazeefna'),
+    'sallaha-codes': ('nusuk-codes', 'exams', 'payroll', 'wazeefna', 'dawak'),
+    'fb-groups': ('molakhas-all', 'sections', 'follow', 'ala-ras-kol-daqiqa', 'market'),
+    'fiqh-bebasata': ('al-aqeedah', 'molakhas-all', 'sections', 'follow', 'qasas-al-anbiya'),
+    'qasas-al-anbiya': ('al-aqeedah', 'fiqh-bebasata', 'molakhas-all', 'sections', 'follow'),
+}
+SEC_MARK = re.compile(r'(?s)<!--seclinks-->.*?<!--/seclinks-->\n?')
+SEC_FIXED = (('/molakhas-all.html', 'كل الملخصات في صفحة واحدة'),
+             ('/sections/', 'كل الأقسام'),
+             ('/follow/', 'تابع القنوات'),
+             ('/', 'الصفحة الرئيسية'))
+
+
+def _label(slug):
+    return {'molakhas-all': 'كل الملخصات', 'sections': 'كل الأقسام', 'follow': 'تابع القنوات',
+            'ala-ras-kol-daqiqa': 'على رأس كل دقيقة', 'adawatik': 'أدواتك', 'akhbar': 'أخبار بخمسة أسطر',
+            'al-aqeedah': 'العقيدة بالدليل', 'market': 'السوق', 'shop': 'أوبن شيلف'}.get(
+        slug, slug.replace('-', ' '))
+
+
+def link_section_home_links(site):
+    """Give each zero-link section front a fixed block of links to the rest of the site."""
+    done, missing = [], []
+    for slug in SECTION_LINKS:
+        page = site / slug / 'index.html'
+        if not page.exists():
+            missing.append(slug)
+            continue
+        text = SEC_MARK.sub('', page.read_text(encoding='utf-8', errors='surrogateescape'))
+        rows = ''.join('<li><a href="%s">%s</a></li>' % (h, l) for h, l in SEC_FIXED)
+        rows += ''.join('<li><a href="/%s/">%s</a></li>' % (n, _label(n)) for n in NEAR[slug])
+        block = ('<!--seclinks-->\n<nav class="seclinks" aria-label="من الموقع" '
+                 'style="max-width:880px;margin:26px auto;padding:16px 18px;border-top:1px solid '
+                 'rgba(128,128,128,.3);font-size:15px;line-height:1.9">'
+                 '<div style="font-weight:700;margin-bottom:6px">من الموقع</div>'
+                 '<ul style="margin:0;padding-inline-start:1.2rem">%s</ul></nav>\n'
+                 '<!--/seclinks-->\n' % rows)
+        if '</main>' in text:
+            text = text.replace('</main>', block + '</main>', 1)
+        elif '</body>' in text:
+            text = text.replace('</body>', block + '</body>', 1)
+        else:
+            missing.append(slug)
+            continue
+        page.write_text(text, encoding='utf-8', errors='surrogateescape')
+        done.append(slug)
+    return 'section fronts linked: %d (%s)%s' % (
+        len(done), ', '.join(done[:6]),
+        (' | not in this tree, their own repo: ' + ', '.join(missing)) if missing else '')
+
+
 def link_hub_members(site):
     """Put the up-link and the 3 nearest siblings into every member page. Idempotent."""
     if not HUB_DIR.is_dir():
@@ -219,6 +288,7 @@ def main():
     print('home doors: %s' % link_home_doors(site))
     print('home doors (en): %s' % link_home_doors_en(site))
     print('home hub:all: %s' % link_home_hub_all(site))
+    print('section fronts: %s' % link_section_home_links(site))
     print('section fronts linked to their hub: %d added, %d already linked, %d section(s) with a hub '
           'and no front page' % (added, already, len(missing_hub)))
     for s in missing_hub[:10]:
