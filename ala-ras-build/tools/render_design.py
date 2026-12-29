@@ -403,6 +403,8 @@ def shot(a, prefix, site, ratio='r32', sizes='(max-width:760px) 100vw, 620px', l
 
 
 def genline(a):
+    if is_plate(a):
+        return f'<span class="cap gen">{esc(PLATE_LABEL)}</span>'
     return f'<span class="cap gen">{esc(GEN_LABEL)}</span>' if a.get('generated') else ''
 
 
