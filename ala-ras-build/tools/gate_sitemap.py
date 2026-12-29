@@ -68,6 +68,7 @@ def main(argv):
     ap.add_argument("--site", default=os.path.join(ROOT, "..", "ala-ras-kol-daqiqa"))
     ap.add_argument("--base-url", default=BASE)
     ap.add_argument("--offline", action="store_true", help="افحص خريطة الموقع بس، من غير شبكة")
+    ap.add_argument("--pushed", default="", help="خريطة الدفع: الصفحات اللي بتتنشر دلوقتي بس هي اللي تفشّل البوابة؛ الباقي يتطبع بالعدد")
     args = ap.parse_args(argv[1:])
 
     site = os.path.abspath(args.site)
@@ -83,7 +84,10 @@ def main(argv):
     if not os.path.exists(sm_path):
         print("gate_sitemap: FAIL — مفيش sitemap.xml في الشجرة")
         return 1
-    site_sm = set(re.findall(r"<loc>([^<]+)</loc>", open(sm_path, encoding="utf-8").read()))
+    # المقارنة لازم تكون زي زي: الخريطة بتكتب الروابط العربية مُرمّزة (%D8..)
+    # والشجرة بتطلعها عربية خام — من غير فك الترميز كل صفحة عربية بتتحسب ناقصة.
+    from urllib.parse import unquote as _unq
+    site_sm = {_unq(u) for u in re.findall(r"<loc>([^<]+)</loc>", open(sm_path, encoding="utf-8").read())}
 
     indexable = {u for u, m in pages.items() if not m["noindex"]}
     skipped = {u for u, m in pages.items() if m["noindex"]}
@@ -127,7 +131,7 @@ def main(argv):
         except Exception as exc:
             print("gate_sitemap: FAIL — الخريطة المعلنة %s مش بتتقرا: %s" % (declared, exc))
             return 1
-        agg_urls = set(re.findall(r"<loc>([^<]+)</loc>", agg))
+        agg_urls = {_unq(u) for u in re.findall(r"<loc>([^<]+)</loc>", agg)}
         ours = {u for u in indexable}
         missing_agg = sorted(u for u in ours if u not in agg_urls)
         print("gate_sitemap: robots.txt بيعلن %s · %d رابط فيه · %d من صفحاتنا قابلة للفهرسة · %d ناقصة"
@@ -137,10 +141,30 @@ def main(argv):
                 continue
             problems.append(("missing_from_declared_sitemap", u))
 
-    for kind, u in problems:
+    # أمر main ٢٩/١٢ ١٧:١٤: «البوابة لازم تفشل على الدفعة، مش على الموقع».
+    # الصفحات القديمة اللي مش معلنة بتتطبع بالاسم والعدد، والدفعة اللي بتتنشر دلوقتي هي اللي توقف.
+    pushed_urls = set()
+    if args.pushed and os.path.exists(args.pushed):
+        for line in open(args.pushed, encoding="utf-8"):
+            line = line.strip()
+            if not line or "=" not in line:
+                continue
+            repo = line.split("=", 1)[1].strip()
+            if repo.startswith("ala-ras-kol-daqiqa/") and repo.endswith(".html"):
+                rel = repo[len("ala-ras-kol-daqiqa/"):]
+                pushed_urls.add(args.base_url if rel == "index.html"
+                                else (args.base_url + rel[:-len("index.html")] if rel.endswith("/index.html")
+                                      else args.base_url + rel))
+    blocking = [x for x in problems if not pushed_urls or x[1] in pushed_urls]
+    legacy = [x for x in problems if x not in blocking]
+    for kind, u in blocking:
         print("  FAIL %-32s %s" % (kind, u))
-    if problems:
-        print("gate_sitemap: %d مشكلة — صفحة منشورة مش معلنة لجوجل بالاسم فوق" % len(problems))
+    if legacy:
+        print("gate_sitemap: %d صفحة قديمة مش معلنة (تقرير، مش حاجز — مش في الدفعة دي): %s%s"
+              % (len(legacy), ", ".join(sorted(x[1].replace(args.base_url, "/") for x in legacy)[:10]),
+                 " …" if len(legacy) > 10 else ""))
+    if blocking:
+        print("gate_sitemap: %d مشكلة في الدفعة — صفحة بننشرها دلوقتي مش معلنة لجوجل بالاسم فوق" % len(blocking))
         return 1
     print("gate_sitemap: 0 problems — كل صفحة قابلة للفهرسة معلنة في خريطة الموقع%s"
           % ("" if args.offline else " وفي الخريطة المعلنة من robots.txt"))
