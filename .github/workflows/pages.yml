@@ -95,6 +95,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
           RUN_ID: ${{ github.run_id }}
+          SHA: ${{ github.sha }}
         run: |
           set -e
           WAIT="${DEPLOY_DEBOUNCE_SECONDS:-60}"
@@ -112,11 +113,30 @@ jobs:
           print("yes" if newer else "no")
           ')
           echo "newer run waiting: $NEWER"
-          if [ "$NEWER" = "yes" ]; then
+          # 2026-12-29 09:08 (main): a commit that touches a published path must not be yielded.
+          # Measured: commit 6b1d652 (data/site-stats.json only) hit debounce=success with
+          # build=skipped deploy=skipped because a newer run was queued, and the file stayed 404
+          # until the next run that actually deployed. A published path is what a reader can open:
+          # html, json, xml, or anything under data/ and adawatik/. Narrow on purpose.
+          PUBLISHED=$(python3 -c '
+          import json, os, urllib.request
+          sha = os.environ["SHA"]
+          url = "https://api.github.com/repos/%s/commits/%s" % (os.environ["REPO"], sha)
+          req = urllib.request.Request(url, headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                                                     "Accept": "application/vnd.github+json"})
+          data = json.load(urllib.request.urlopen(req, timeout=25))
+          files = [f.get("filename", "") for f in data.get("files", [])]
+          hit = any(f.endswith((".html", ".json", ".xml")) or f.startswith(("data/", "adawatik/"))
+                    for f in files)
+          print("yes" if hit else "no")
+          ')
+          echo "published path touched: $PUBLISHED"
+          if [ "$NEWER" = "yes" ] && [ "$PUBLISHED" != "yes" ]; then
             echo "deploy=false" >> "$GITHUB_OUTPUT"
             {
               echo "### deploy debounced"
-              echo "A newer pages run is queued or running. This run yields to it and deploys nothing."
+              echo "A newer pages run is queued or running and this commit touches no published path."
+              echo "This run yields to it and deploys nothing."
             } >> "$GITHUB_STEP_SUMMARY"
           else
             echo "deploy=true" >> "$GITHUB_OUTPUT"
