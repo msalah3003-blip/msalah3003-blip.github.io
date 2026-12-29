@@ -132,12 +132,17 @@ jobs:
           ')
           echo "published path touched: $PUBLISHED"
           if [ "$NEWER" = "yes" ] && [ "$PUBLISHED" != "yes" ]; then
-            echo "deploy=false" >> "$GITHUB_OUTPUT"
+            # 2026-12-29 11:45 (main): الـrun اللي بييأس كان بيطلع **success** وهو مش بينشر —
+            # ١١ run في ٣ ساعات ونص قالوا نجح وما عملوش حاجة. الإلغاء الذاتي بيخلي التصنيف صادق:
+            # الـrun بيطلع cancelled، وده محسوب في القياس مش مغطّى على حد.
             {
               echo "### deploy debounced"
               echo "A newer pages run is queued or running and this commit touches no published path."
-              echo "This run yields to it and deploys nothing."
+              echo "This run cancels itself so it is not counted as a successful deploy."
             } >> "$GITHUB_STEP_SUMMARY"
+            gh run cancel "$RUN_ID" --repo "$REPO" && sleep 5
+            echo "::error::cancel failed - this run published nothing and must not report success"
+            exit 1
           else
             echo "deploy=true" >> "$GITHUB_OUTPUT"
           fi
