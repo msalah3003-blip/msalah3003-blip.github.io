@@ -13,9 +13,13 @@ cd "$(dirname "$0")/.." || exit 1
 mapf=""
 msg=""
 prev=""
+del_args=""
 for a in "$@"; do
   if [ "$prev" = "--map-file" ]; then mapf="$a"; fi
   if [ "$prev" = "--message" ]; then msg="$a"; fi
+  # ٢٩/١٢: --delete كان مكتوب في الاستخدام ومش مقروء هنا، فالحذف كان بيتجاهل بصمت
+  # (السجلين اتركنوا وفضلوا في editorial/ في origin). بيتجمّع وبيتمرّر لـpush_tree.
+  if [ "$prev" = "--delete" ]; then del_args="$del_args --delete $a"; fi
   prev="$a"
 done
 # ملف حكم الاقتباس بيتدفع مع كل دفعة: الحكم القديم على سجل اتصلّح هو اللي حبس خبر طول اليوم
@@ -52,7 +56,7 @@ commit=""
 pushed=0
 for f in /tmp/pushchunks/p_* /tmp/pushchunks/maps.txt; do
   [ -s "$f" ] || continue
-  out="$(python3 tools/push_tree.py --message "$msg" --map-file "$f")"
+  out="$(python3 tools/push_tree.py --message "$msg" --map-file "$f" $del_args)"
   echo "$out"
   if echo "$out" | grep -qi 'secondary rate limit'; then
     echo "rate limit — وقفت الدفع في الجولة دي بعد $pushed دفعة. الملفات باقية، والجولة الجاية تعيد اللي فشل."
