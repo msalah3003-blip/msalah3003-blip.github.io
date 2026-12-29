@@ -585,6 +585,13 @@ def selftest_authority():
         g('config', 'user.name', 'x')
         # 6. and an agent commit on the same path still gets reverted
         ok &= authority_action(commit('owners.json', trailer), me) == 'revert'
+        # 7. الإعفاء للإنسان بس. دفع بحساب المالك ومعه `Agent:` = وكيل.
+        g('config', 'user.email', OWNER_EMAILS[0])
+        g('config', 'user.name', 'owner')
+        ok &= authority_action(commit('.github/workflows/z.yml', trailer), me) == 'revert'
+        ok &= authority_action(commit('owners.json', trailer + order + '\n'), me) == ''
+        g('config', 'user.email', 'x@example.com')
+        g('config', 'user.name', 'x')
         print('selftest authority: %s' % ('PASS' if ok else 'FAIL'))
     finally:
         os.chdir(old_cwd)
@@ -651,7 +658,8 @@ def authority_action(rev, agent):
     # ٢٩/١٢ ٢٠:٤٣ (main): المالك مش وكيل. كوميت من حساب محمد على مسار صلاحيات من غير Order
     # كان بيترجّع، والبوابة اللي بتمنع المالك من ملفاته عطل مش حماية. نفس OWNER_EMAILS اللي
     # بتُستخدم في فحص trailer الـAgent فوق، وبنفس المقارنة: على الدافع الحقيقي مش على الادعاء.
-    if any(e in pusher(rev) for e in OWNER_EMAILS):
+    if any(e in pusher(rev) for e in OWNER_EMAILS) and not TRAILER.search(
+            sh('git', 'log', '-1', '--format=%B', rev)):
         return ''
     if len(parents(rev)) > 1:
         return ''
