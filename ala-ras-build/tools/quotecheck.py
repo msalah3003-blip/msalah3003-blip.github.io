@@ -339,6 +339,21 @@ def check_all():
         # منكتبش ملف فاضي فوق ملف سليم، ونقولها بصوت عالي.
         print("ALARM: quotecheck found 0 records — refusing to overwrite the audit file")
         return rows
+    # 2026-12-29 05:45 (main): ملف فحص أقصر من السجلات ما بيتكتبش فوق ملف أطول.
+    # اللي حصل فعلًا: ٣٢٦ صف / ١٦٣ حكم متن (29327de6, ٠٣:٠٤Z) بقى ١٢ صف / ٦ أحكام
+    # (77881c04, ٠٤:٢٢Z)، والبوابة قالت «٣ نضيف» عن ١٧٦ سجل. الفحص الناقص مش حكم،
+    # وسكوت الملف القديم على الشجرة أسوأ من مفيش ملف: البوابة بتقرا الغياب نضافة.
+    _recs_n = len(rec_paths)
+    _body_n = sum(1 for r in rows if r.get("kind") == "body")
+    try:
+        _prev_body = sum(1 for r in json.load(open(out, encoding="utf-8"))
+                         if r.get("kind") == "body")
+    except Exception:
+        _prev_body = 0
+    if _recs_n and _body_n < _recs_n:
+        print("ALARM: الفحص ده %d حكم متن لـ%d سجل — مش فحص كامل، والملف ما بيتكتبش (%d مخزّن)"
+              % (_body_n, _recs_n, _prev_body))
+        return rows
     json.dump(rows, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return rows
 
