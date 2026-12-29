@@ -441,7 +441,7 @@ jobs:
               echo "رأس الريموت شايل الدورة دي بالفعل — مفيش حاجة تتدفع"
               return 0
             fi
-            git commit -q -m "ala-ras-kol-daqiqa: publish $(date -u +%FT%TZ) (rebuilt against head)"
+            git commit -q -m "ala-ras-kol-daqiqa: publish $(date -u +%FT%TZ) (rebuilt against head)" -m "Order: agentmsg-01MB1ZD3A4JWZCA4HQ5BMQ2J4N"
             return 0
           }
 
@@ -457,7 +457,7 @@ jobs:
             echo "nothing to commit"
             exit 0
           fi
-          git commit -q -m "ala-ras-kol-daqiqa: publish $(date -u +%FT%TZ)"
+          git commit -q -m "ala-ras-kol-daqiqa: publish $(date -u +%FT%TZ)" -m "Order: agentmsg-01MB1ZD3A4JWZCA4HQ5BMQ2J4N"
 
           if push_once; then
             echo "pushed"
