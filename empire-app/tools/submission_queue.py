@@ -132,12 +132,25 @@ def site_list():
     return blogs, list(EXTRA_SITES)
 
 
-def sitemap_urls(site, children=10):
-    """Every page <loc> the host declares. Empty list when the sitemap is missing.
+def parse_url_blocks(text):
+    """[(url, lastmod-or-None)] from a urlset document."""
+    out = []
+    for block in re.findall(r"<url>(.*?)</url>", text, re.S):
+        m = re.search(r"<loc>\s*([^<\s]+)\s*</loc>", block)
+        if not m:
+            continue
+        lm = re.search(r"<lastmod>\s*([^<\s]+)\s*</lastmod>", block)
+        out.append((m.group(1), lm.group(1) if lm else None))
+    return out
 
-    A sitemapindex is followed one level: its <loc>s are child sitemaps, not pages, and submitting
-    them as pages would send the engine a list of sitemap files. Blogger serves an index, GitHub
-    Pages serves a plain urlset, so both shapes are normal here.
+
+def sitemap_entries(site, children=10):
+    """[(url, lastmod-or-None)] the host declares. One sitemapindex level is followed.
+
+    2026-12-29 (agent-01MAJH4D3NRZ3RKBCZ0NCK33H4, ordered by main): the queue used to submit the
+    whole set every time the set changed, which tells the engine "all 3,700 are as they were" and
+    buries the few that actually changed. lastmod is what separates them; a sitemap that omits it
+    leaves its URLs in the "cannot tell" bucket, which is reported and still sent.
     """
     try:
         status, text = get(site + "/sitemap.xml")
@@ -145,18 +158,37 @@ def sitemap_urls(site, children=10):
         return []
     if status != 200:
         return []
-    locs = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", text)
     if "<sitemapindex" not in text:
-        return sorted(dict.fromkeys(locs))
-    pages = []
-    for child in locs[:children]:
+        return parse_url_blocks(text)
+    entries = []
+    for child in re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", text)[:children]:
         try:
             s2, t2 = get(child)
         except Exception:
             continue
         if s2 == 200:
-            pages += re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", t2)
-    return sorted(dict.fromkeys(pages))
+            entries += parse_url_blocks(t2)
+    return entries
+
+
+def sitemap_urls(site, children=10):
+    """Every page <loc> the host declares, deduplicated."""
+    return sorted({u for u, _ in sitemap_entries(site, children)})
+
+
+def changed_since(entries, at_iso):
+    """URLs whose lastmod is on or after the day of at_iso. None when lastmod is missing.
+
+    Day precision on purpose: a same-day rebuild counts as changed, which is the safe direction.
+    """
+    if not at_iso:
+        return None
+    day = str(at_iso)[:10]
+    out = []
+    for url, lm in entries:
+        if lm and str(lm)[:10] >= day:
+            out.append(url)
+    return out
 
 
 def indexnow_ready(site):
@@ -249,10 +281,12 @@ def main():
 
     rows = []
     for site in sites:
-        urls = sitemap_urls(site)
+        entries = sitemap_entries(site)
+        urls = sorted({u for u, _ in entries})
         ready = indexnow_ready(site)
         row = {"site": site, "urls": len(urls), "indexnow_ready": ready, "submitted": None,
-               "dropped_dead": 0, "dropped_404": 0, "unreadable": 0, "note": ""}
+               "dropped_dead": 0, "dropped_404": 0, "unreadable": 0,
+               "no_lastmod": sum(1 for _, lm in entries if not lm), "note": ""}
         if not urls:
             row["note"] = "sitemap empty or unreadable"
         elif not ready:
@@ -279,6 +313,16 @@ def main():
                 row["note"] = "every loc dead or unencodable; nothing submitted"
                 rows.append(row)
                 continue
+            changed = changed_since(entries, (state["submitted"].get(site) or {}).get("at"))
+            if changed is not None:
+                keep = set(changed)
+                narrowed = [u for u in sendable if u in keep]
+                if not narrowed:
+                    row["note"] = "no loc newer than last submit; nothing sent"
+                    rows.append(row)
+                    continue
+                row["sent_changed"] = len(narrowed)
+                sendable = narrowed
             payload = {
                 "host": site.split("//", 1)[1],
                 "key": KEY,
@@ -316,6 +360,8 @@ def main():
         "urls_total": sum(r["urls"] for r in rows),
         "dropped_dead": sum(r.get("dropped_dead", 0) for r in rows),
         "dropped_404": sum(r.get("dropped_404", 0) for r in rows),
+        "no_lastmod": sum(r.get("no_lastmod", 0) for r in rows),
+        "sent_changed": sum(r.get("sent_changed", 0) for r in rows),
         "coverage": coverage,
         "rows": rows,
     }
@@ -327,10 +373,11 @@ def main():
         json.dump(report, f, ensure_ascii=False, indent=1)
 
     print("sites=%d (blogs=%d, github.io=%d) new=%d indexnow_ready=%d submitted_ok=%d urls=%d"
-          " dropped_dead=%d dropped_404=%d"
+          " dropped_dead=%d dropped_404=%d sent_changed=%d no_lastmod=%d"
           % (report["sites"], report["blogs"], report["github_io"], len(new_sites),
              report["indexnow_ready"], report["submitted_ok"], report["urls_total"],
-             report["dropped_dead"], report["dropped_404"]))
+             report["dropped_dead"], report["dropped_404"],
+             report["sent_changed"], report["no_lastmod"]))
     if new_sites:
         print("NEW:", ", ".join(new_sites))
     print("--- engine coverage (google = blogs only; everything else = blogs + github.io) ---")
