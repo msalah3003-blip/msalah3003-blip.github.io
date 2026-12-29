@@ -1560,8 +1560,19 @@ def load_quote_audit(run=False):
             import quotecheck
             rows = quotecheck.check_all()
         except Exception as e:
-            print("quotecheck unavailable: %s" % e)
-            rows = []
+            # 2026-12-29 (main): فحص ما اشتغلش ≠ مفيش مشاكل. البناء كان بيكمّل بملف قديم
+            # والبوابة بتقرا أحكام عمرها ساعات. لما الفحص مطلوب، فشله بيفشّل البناء.
+            print("::error title=ala-ras-kol-daqiqa::quotecheck لم يشتغل: %s" % e)
+            raise RuntimeError("quotecheck failed: %s" % e)
+        if not rows:
+            print("::error title=ala-ras-kol-daqiqa::quotecheck رجع صفر صف")
+            raise RuntimeError("quotecheck returned no rows")
+        try:
+            json.dump({"ran_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")},
+                      open(os.path.join(HERE, "data", "quotecheck-ran.json"), "w",
+                           encoding="utf-8"), ensure_ascii=False, indent=1)
+        except OSError:
+            pass
         prev = {}
         pp = os.path.join(HERE, "data", "quote-audit.json")
         if os.path.exists(pp):
@@ -1580,6 +1591,12 @@ def load_quote_audit(run=False):
                 kept += 1
         if kept:
             print("quote audit: %d حكم متحقّق محفوظ من تشغيل سابق (البيئة دي مش بتفتح الصفحات)" % kept)
+        # 2026-12-29 (main): الفحص الجديد لازم يتكتب على القرص، وإلا status بيقرا الملف القديم
+        # ويفضل يقول نفس الرقم. نفس اللي quotecheck بيعمله لما بيتشغّل لوحده.
+        try:
+            json.dump(rows, open(pp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        except OSError:
+            pass
     else:
         rows = []
         p = os.path.join(HERE, "data", "quote-audit.json")
@@ -3873,6 +3890,14 @@ def cmd_status(args):
     audit_stale = None
     audit_changed_records = 0
     records_since_audit = 0
+    # 2026-12-29 (main): البصمة بتقارن السجلات بالفحص. ده بيقارن الفحص بالوقت — فحص عمره
+    # ساعات مش حكم على متن اتغيّر بعده.
+    quotecheck_ran_at = None
+    try:
+        quotecheck_ran_at = (json.load(open(os.path.join(HERE, "data", "quotecheck-ran.json"),
+                                            encoding="utf-8")) or {}).get("ran_at")
+    except (OSError, ValueError):
+        quotecheck_ran_at = None
     try:
         _ap = os.path.join(HERE, "data", "quote-audit.json")
         _fp_path = os.path.join(HERE, "data", "audit-fingerprint.json")
@@ -3910,6 +3935,16 @@ def cmd_status(args):
     #   - المصدر اللي اتلقى فيه النص (found_in) مش من مصادر السجل الحالية.
     # ده اللي كشف apple: الصف بيقول ١٣ كلمة من almashhad.news، والسجل بقى مصدرين (arageek
     # وyoum7) والقياس الحقيقي ٠ — وaudit_stale كان بيقول false.
+    if quotecheck_ran_at:
+        try:
+            _qc_age_h = (dt.datetime.now(dt.timezone.utc)
+                         - dt.datetime.fromisoformat(quotecheck_ran_at)).total_seconds() / 3600.0
+            if _qc_age_h > 1:
+                audit_stale = True
+        except ValueError:
+            audit_stale = True
+    else:
+        audit_stale = True
     audit_mismatched_rows = 0
     audit_mismatched_slugs = []
     try:
@@ -4028,6 +4063,7 @@ def cmd_status(args):
         "body_partial_recovered": body_partial_recovered,
         "plates": PLATE_STATS,
         "records_since_audit": records_since_audit,
+        "quotecheck_ran_at": quotecheck_ran_at,
         "audit_stale": audit_stale,
         "audit_changed_records": audit_changed_records,
         "audit_mismatched_rows": audit_mismatched_rows,
