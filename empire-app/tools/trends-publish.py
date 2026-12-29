@@ -103,7 +103,7 @@ if old and old >= new:
 # old while the story is a week old, and a reader that treats the first as the second calls a
 # four-day-old story new. Both facts are written now, plus a stable id so one topic can be followed
 # across runs and matched to the radar.
-import hashlib, re, urllib.request, urllib.error, email.utils
+import hashlib, re, urllib.request, urllib.error, urllib.parse, email.utils
 import html as html_mod
 from concurrent.futures import ThreadPoolExecutor
 
@@ -1470,12 +1470,30 @@ def enrich(payload):
     except Exception:
         pass
 
+    def _page_live(slug):
+        """True only when the page builder's own address answers 200 right now."""
+        if not slug:
+            return False
+        url = "https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/trends/%s/" % urllib.parse.quote(str(slug))
+        if url in _page_cache:
+            return _page_cache[url]
+        ok = False
+        try:
+            req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "Mozilla/5.0"})
+            ok = urllib.request.urlopen(req, timeout=8).status == 200
+        except Exception as exc:
+            code = getattr(exc, "code", None)
+            ok = (code == 200)
+        _page_cache[url] = ok
+        return ok
+
     def trend_slug(it):
         s0 = (it.get("slug") or "").strip()
         if not s0:
             s0 = re.sub(r"[^\w\u0600-\u06FF]+", "-", (it.get("title_ar") or it.get("title") or "")).strip("-")[:70]
         return s0.strip("-")
 
+    _page_cache = {}
     for it in items:
         page = by_url.get(canon_url(it.get("source_url"))) if it.get("source_url") else None
         if not page:
@@ -1491,8 +1509,13 @@ def enrich(payload):
             ts = trend_slug(it)
             if ts and ts in trend_pages:
                 trend_page = ts
-        it["page_exists"] = bool(page or trend_page)
-        it["page_slug"] = page or trend_page
+        # 2026-12-29 12:34 (main): the map is not a source of truth, and the field built from it was
+        # inverted in four rows out of four - two said false with a page answering 200, two said false
+        # with no page at all. The page builder writes ala-ras-kol-daqiqa/trends/<trend_slug>/, so that
+        # address is asked directly and only a 200 counts. A field that lies is worse than no field.
+        _cand = page or trend_page or trend_slug(it)
+        it["page_exists"] = _page_live(_cand) if _cand else False
+        it["page_slug"] = _cand
         it["page_exists_editorial"] = bool(page)
         if trend_page:
             it["page_kind"] = "trend"
