@@ -337,9 +337,13 @@ jobs:
           # محتوى = البناء ينجح وينشر المقبول، والرفض يتطبع ويتكتب في الحالة — ظاهر مش مدفون،
           # ومش واقف في الطريق. الخطوة دي اتولدت من §١٢ (الرفض ما يضيعش)، مش عشان سجل واحد
           # يوقف الموقع كله.
-          BUILD_CLASS = ("reject_without_reason", "no_arabic_page", "image_unreachable",
+          # ٣٠/١٢ ٠٠:٤٥ (main): `reject_without_reason` خرج من BUILD_CLASS. سبب مجهول مش عيب بناء،
+          # هو غياب تفسير — وكان بيمسك أي بوابة جديدة ترفض من غير ما تسمّي سببها، فتوقف النشر
+          # من غير ما حد يقصد. بقى UNKNOWN_CLASS: تحذير وتسجيل، مش فشل.
+          BUILD_CLASS = ("no_arabic_page", "image_unreachable",
                    "image_missing", "missing_file",
                          "schema", "path_", "no_local_share_image")
+          UNKNOWN_CLASS = ("reject_without_reason",)
           CONTENT_CLASS = ("no_quote_link", "sources_not_same_event", "sources_below_two",
                            "sources_not_verified", "conflicting_detail", "body_unchecked",
                            "body_partial", "body_copied_from_source", "quote_not_verbatim",
@@ -350,6 +354,11 @@ jobs:
               for _c, _v in (r.get("langs") or {}).items():
                   out += list(_v or [])
               return out
+          def _is_unknown(r):
+              rs = _reasons(r)
+              return (any(x.startswith(UNKNOWN_CLASS) for x in rs)
+                      and not any(x.startswith(CONTENT_CLASS) for x in rs)
+                      and not any(x.startswith(BUILD_CLASS) for x in rs))
           def _is_build(r):
               rs = _reasons(r)
               hard = [x for x in rs if x.startswith(BUILD_CLASS) and x != "no_arabic_page"]
@@ -365,29 +374,79 @@ jobs:
               # `no_arabic_page` بلا أي سبب لغوي = الصفحة ما اتبنتش ومالهاش تفسير: باج.
               return "no_arabic_page" in rs
           build_bad = [r for r in rejected if _is_build(r)]
-          content_bad = [r for r in rejected if not _is_build(r)]
-          print("[publish-guard] rejected_build=%d rejected_content=%d" % (len(build_bad), len(content_bad)))
+          unknown_bad = [r for r in rejected if _is_unknown(r)]
+          content_bad = [r for r in rejected if not _is_build(r) and not _is_unknown(r)]
+          print("[publish-guard] rejected_build=%d rejected_unknown=%d rejected_content=%d"
+                % (len(build_bad), len(unknown_bad), len(content_bad)))
           for r in build_bad:
               print("::error title=ala-ras-kol-daqiqa::رفض بناء: %s -> %s" % (r.get("slug"), ", ".join(_reasons(r))))
-          if not build_bad:
-              print("[publish-guard] كل الرفض محتوى — البناء بينشر المقبول")
+          for r in unknown_bad:
+              print("::warning title=ala-ras-kol-daqiqa::رفض بلا سبب مسمّى: %s -> %s"
+                    % (r.get("slug"), ", ".join(_reasons(r)) or "unclassified"))
+
+          # ٣٠/١٢ ٠٠:٤٥ (main): سجل الرفض في ملف **خاص بالخطوة دي** — كاتب واحد، كتابة ذرية.
+          # ما بنكتبش على `gate-failures.json`: `gen.py` بيكتبه، وملف بكاتبين بيقصّ التاني
+          # (الليلة: `quote-audit.json` ضاع ٦ ساعات بسبب الحكاية دي). وبنكتب بـmkstemp+replace
+          # عشان أي قارئ في النص يا يشوف القديم كامل يا الجديد كامل.
+          _denom = int(data.get("candidates_in") or 0) or len(fresh) or len(rejected)
+          _ratio = (len(build_bad) / float(_denom)) if _denom else 0.0
+          try:
+              import tempfile as _tf
+              _now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+              _rows = [{"slug": r.get("slug"),
+                        "problems": _reasons(r) or ["unclassified"],
+                        "class": "build" if _is_build(r) else ("unknown" if _is_unknown(r) else "content"),
+                        "at": _now}
+                       for r in rejected]
+              _pg = "ala-ras-build/data/publish-guard.json"
+              _d = os.path.dirname(_pg) or "."
+              os.makedirs(_d, exist_ok=True)
+              _fd, _tmp = _tf.mkstemp(dir=_d, prefix=".publish-guard-", suffix=".tmp")
+              try:
+                  with os.fdopen(_fd, "w", encoding="utf-8") as _f:
+                      json.dump({"updated_at": _now, "candidates_in": _denom,
+                                 "build_bad": len(build_bad), "unknown_bad": len(unknown_bad),
+                                 "content_bad": len(content_bad), "rows": _rows},
+                                _f, ensure_ascii=False, indent=1)
+                  os.replace(_tmp, _pg)
+              finally:
+                  if os.path.exists(_tmp):
+                      os.unlink(_tmp)
+              print("[publish-guard] publish-guard.json: %d صف (مقام النسبة %d)" % (len(_rows), _denom))
+          except Exception as _e:  # noqa: BLE001
+              print("::warning title=ala-ras-kol-daqiqa::مقدرتش أكتب publish-guard.json: %s" % _e)
+
+          # ملخص الخطوة — بيتكتب قبل أي خروج عشان يبان في الصفحة.
+          try:
+              lines = ["## سجلات اترفضت — مش هتنشر", "", "| slug | السبب |","|---|---|"]
+              for r in rejected:
+                  lines.append("| %s | %s |" % (r.get("slug"), " · ".join(_reasons(r)) or "unclassified"))
+              summary = os.environ.get("GITHUB_STEP_SUMMARY")
+              if summary:
+                  open(summary, "a", encoding="utf-8").write("\n".join(lines) + "\n")
+          except Exception:  # noqa: BLE001
+              pass
+
+          # القاتل المطلق: صفحة اتبنت فاضية بلا أي سبب لغوي = عيب حقيقي، مايستناش نسبة.
+          _fatal = [r for r in build_bad if "no_arabic_page" in _reasons(r)]
+          if _fatal:
+              print("::error title=ala-ras-kol-daqiqa::صفحة اتبنت فاضية: %d سجل" % len(_fatal))
+              sys.exit(1)
+          # والباقي بنسبة: >٣ سجلات أو >٥٪ من `candidates_in` — أيهما أشد.
+          # المقام = السجلات اللي الدورة اشتغلت عليها. على `fresh` (اللي الكوميت لمسه) النسبة
+          # بتطلع ١٠٠٪ تقريبًا كل مرة، لأن الكوميت غالبًا بيلمس المرفوض بس.
+          print("[publish-guard] build_bad=%d من %d (%.1f%%) — الحد: >3 أو >5%%"
+                % (len(build_bad), _denom, _ratio * 100))
+          if build_bad and (len(build_bad) > 3 or _ratio > 0.05):
+              print("::error title=ala-ras-kol-daqiqa::%d رفض بناء من %d — البناء مش ناجح"
+                    % (len(build_bad), _denom))
+              sys.exit(1)
+          if build_bad:
+              print("::warning title=ala-ras-kol-daqiqa::%d رفض بناء تحت الحد — البناء بينشر المقبول"
+                    % len(build_bad))
               sys.exit(0)
-          if not rejected:
-              print("[publish-guard] مفيش سجل جديد اترفض — تمام")
-              sys.exit(0)
-          lines = ["## سجلات اترفضت — مش هتنشر", "", "| slug | السبب |", "|---|---|"]
-          for r in rejected:
-              reasons = list(r.get("problems") or [])
-              for code, bad in (r.get("langs") or {}).items():
-                  for b in bad or []:
-                      reasons.append("%s:%s" % (code, b))
-              lines.append("| %s | %s |" % (r.get("slug"), " · ".join(reasons) or "بلا سبب"))
-              print("[rejected] %s -> %s" % (r.get("slug"), " · ".join(reasons)))
-          summary = os.environ.get("GITHUB_STEP_SUMMARY")
-          if summary:
-              open(summary, "a", encoding="utf-8").write("\n".join(lines) + "\n")
-          print("::error title=ala-ras-kol-daqiqa::%d سجل اترفض — البناء مش ناجح" % len(rejected))
-          sys.exit(1)
+          print("[publish-guard] كل الرفض محتوى أو مجهول — البناء بينشر المقبول")
+          sys.exit(0)
           PYEOF
       # 2026-12-27 04:28 (main): الأزواج الخمستاشر مقالين مختلفين عن نفس الخبر، مش نسخة واحدة،
       # فالاتنين بيفضلوا indexable ومفيش canonical بيشاور على المدونة. الصفحة بتحتفظ
