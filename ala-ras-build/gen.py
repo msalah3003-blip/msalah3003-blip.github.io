@@ -2163,7 +2163,7 @@ def render_page(rec, code, all_langs, feed_stamp):
     parts.append("""</main>
 <footer class="bottom"><div class="wrap">
   <p>%(foot)s</p>
-  <p><a href="%(home)s">%(home_label)s</a> · <a href="%(about)s">%(about_label)s</a> · <a href="/properties/">فهرس المواقع</a></p>
+  <p><a href="%(home)s">%(home_label)s</a> · <a href="%(about)s">%(about_label)s</a> · <a href="%(author)s">%(author_label)s</a> · <a href="/properties/">فهرس المواقع</a></p>
 </div></footer>
 
 <script src="/i18n.js" defer></script>
@@ -2177,6 +2177,10 @@ def render_page(rec, code, all_langs, feed_stamp):
        "home": "../" if code == "ar" else "../../",
        "home_label": "الصفحة الرئيسية" if code == "ar" else "Front page",
        "about": "../about.html" if code == "ar" else "../../about.html",
+       # ٢٩/١٢: صفحة المحرر المسؤول كانت يتيمة — about.html مش في الخريطة، فكل لينكاتها
+       # ما بتتحسبش. الربط من فوتر المقال (وهو في الخريطة) بيخليها موصولة من كل صفحة.
+       "author": "../author/mohamed-salah/" if code == "ar" else "../../author/mohamed-salah/",
+       "author_label": "المحرر المسؤول" if code == "ar" else "Responsible editor",
        "about_label": "عن الموقع" if code == "ar" else "About"})
     return "".join(parts)
 
@@ -2318,7 +2322,7 @@ def render_roundup(rec, feed_stamp):
 
 <div class="blog-links" style="margin:26px 0 0;padding:16px 18px;border:1px solid rgba(255,255,255,.14);border-radius:14px;text-align:center;font-size:15px;line-height:1.9">   <span style="opacity:.75">المدونة:</span>   <a href="https://ala-ras-kol-daqiqa.blogspot.com/" rel="noopener">المدونة</a> · <a href="https://ala-ras-kol-daqiqa.blogspot.com/p/blog-page.html" rel="noopener">عن المدونة</a> · <a href="https://ala-ras-kol-daqiqa.blogspot.com/p/blog-page_25.html" rel="noopener">اتصل بنا</a> </div> 
 </body></html>
-""" % {"brand": BRAND})
+""" % {"brand": BRAND, "author_url": BASE + "/author/mohamed-salah/"})
     return "".join(out)
 
 
@@ -2602,7 +2606,7 @@ def render_board(recs, feed_stamp, stats):
     out.append("""</main>
 <footer class="bottom"><div class="wrap">
   <p>%(brand)s · صفحات عربية أول، ومترجمة بلغات قنواتنا لما الخبر يستاهل. كل خبر مربوط بمصادره.</p>
-  <p><a href="about.html">عن الموقع وقواعد النشر</a> · <a href="feed.xml">RSS</a> · <a href="sitemap.xml">خريطة الموقع</a> · <a href="https://ala-ras-kol-daqiqa.blogspot.com/" rel="noopener">المدونة</a></p>
+  <p><a href="about.html">عن الموقع وقواعد النشر</a> · <a href="feed.xml">RSS</a> · <a href="sitemap.xml">خريطة الموقع</a> · <a href="%(author_url)s">المحرر المسؤول</a> · <a href="https://ala-ras-kol-daqiqa.blogspot.com/" rel="noopener">المدونة</a></p>
 </div></footer>
 
 <script src="/i18n.js" defer></script>
@@ -2610,7 +2614,7 @@ def render_board(recs, feed_stamp, stats):
 
 <div class="blog-links" style="margin:26px 0 0;padding:16px 18px;border:1px solid rgba(255,255,255,.14);border-radius:14px;text-align:center;font-size:15px;line-height:1.9">   <span style="opacity:.75">المدونة:</span>   <a href="https://ala-ras-kol-daqiqa.blogspot.com/" rel="noopener">المدونة</a> · <a href="https://ala-ras-kol-daqiqa.blogspot.com/p/blog-page.html" rel="noopener">عن المدونة</a> · <a href="https://ala-ras-kol-daqiqa.blogspot.com/p/blog-page_25.html" rel="noopener">اتصل بنا</a> </div> 
 </body></html>
-""" % {"brand": BRAND})
+""" % {"brand": BRAND, "author_url": BASE + "/author/mohamed-salah/"})
     return "".join(out)
 
 

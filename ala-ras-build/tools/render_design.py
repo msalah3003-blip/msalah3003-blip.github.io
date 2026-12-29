@@ -218,6 +218,9 @@ def footer(prefix, present=None):
             f'<div><h4>الأقسام</h4><ul>{secs}</ul></div>'
             f'<div><h4>الموقع</h4><ul>'
             f'<li><a href="{prefix}about.html">عن الموقع وقواعد النشر</a></li>'
+            # ٢٩/١٢: صفحة المحرر المسؤول كانت يتيمة — about.html مش في الخريطة، فكل
+            # لينكاتها ما بتتحسبش. الربط من فوتر المقال (وهو في الخريطة) بيحلها من كل صفحة.
+            f'<li><a href="{prefix}author/mohamed-salah/index.html">المحرر المسؤول</a></li>'
             f'<li><a href="/properties/">فهرس المواقع</a></li>'
             f'<li><a href="{prefix}editorial-method.html">طريقة التحرير والمصادر</a></li>'
             f'<li><a href="{prefix}privacy.html">الخصوصية والكوكيز</a></li>'
