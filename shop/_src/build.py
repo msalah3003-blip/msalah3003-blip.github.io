@@ -158,10 +158,29 @@ def shell(title, desc, body, path, bodyclass="", ld=None, crumbs=None, head_extr
         html = html.replace("</nav>", '<a href="ar/" hreflang="ar" lang="ar">العربية</a></nav>', 1)
     return html.replace('<meta property="og:title"', alts(path) + '<meta property="og:title"', 1)
 
+def _fresh_hours():
+    try:
+        return float(J("data", "prices.json")["rule"]["fresh_hours"])
+    except Exception:
+        return 0.0
+
+
+def price_is_fresh(pr):
+    try:
+        import datetime as _dt
+        read = _dt.date.fromisoformat(str(pr.get("read_at", ""))[:10])
+        return (_dt.date.today() - read).days * 24.0 <= _fresh_hours()
+    except Exception:
+        return False
+
+
 def status(p):
     if linked(p):
         a = p["affiliate"]; pr = a.get("price"); price = ""
-        if pr: price = '<p class="price" dir="auto">%s %s%s <span dir="auto">%s %s</span></p>' % (e(pr["amount"]), e(pr["currency"]), (" " + e(pr["per"])) if pr.get("per") else "", e(S["price_read"]), e(pr["read_at"]))
+        if pr and price_is_fresh(pr):
+            price = '<p class="price" dir="auto">%s %s%s <span dir="auto">%s %s</span></p>' % (e(pr["amount"]), e(pr["currency"]), (" " + e(pr["per"])) if pr.get("per") else "", e(S["price_read"]), e(pr["read_at"]))
+        elif pr:
+            price = '<p class="price stale" dir="auto">%s</p>' % e("السعر بيتأكد وقت الشراء")
         if a.get("out_of_stock"):
             # حالة تالتة: الصانع نفسه بيقول مش متوفر — الزرار بيقول الحقيقة ومش بيوعد بشراء
             return '<div class="buy linked">%s<a class="btn buybtn oos" rel="sponsored nofollow noopener" href="%s">%s</a></div>' % (price, e(a["url"]), e(S["status_out_of_stock"]))
@@ -214,7 +233,10 @@ def product_ld(p):
         prod["image"] = [a["image"]]
     if pr:
         # السعر بيتكتب بس لما يكون مقروء من صفحة البائع — ومفيش offers من غير سعر.
-        prod["offers"] = {"@type": "Offer", "price": str(pr["amount"]), "priceCurrency": pr["currency"], "availability": ("https://schema.org/OutOfStock" if a.get("out_of_stock") else "https://schema.org/InStock"), "url": a["url"]}
+        _offer = {"@type": "Offer", "priceCurrency": pr["currency"], "availability": ("https://schema.org/OutOfStock" if a.get("out_of_stock") else "https://schema.org/InStock"), "url": a["url"]}
+        if price_is_fresh(pr):
+            _offer["price"] = str(pr["amount"])
+        prod["offers"] = _offer
     return [prod, art]
 
 # -- index
