@@ -16,6 +16,11 @@ import os, re, sys
 BASE = "https://msalah3003-blip.github.io"
 SKIP_DIRS = {".git", "node_modules", "_site"}
 CANON = re.compile(r'(<link[^>]+rel=["\']canonical["\'][^>]*href=["\'])([^"\']+)(["\'])', re.I)
+# 2026-12-29 (main): /lang/ held 18 .html pages and not one carried a canonical. Every one of
+# them already had the right URL in og:url, so the canonical is read from there, never built
+# from a guess. A page that already carries a canonical is left alone.
+LANG_CANON = re.compile(r'<link[^>]+rel=["\']canonical["\']', re.I)
+OGURL = re.compile(r'(<meta\s+property=["\']og:url["\']\s+content=["\']([^"\']+)["\'][^>]*>)', re.I)
 
 
 def url_for(rel):
@@ -23,8 +28,45 @@ def url_for(rel):
     return f"{BASE}/{d}/" if d else f"{BASE}/"
 
 
+
+def add_missing_lang_canonicals():
+    """Give every /lang/ page without a canonical the URL it already declares in og:url.
+
+    Scoped to lang/ and nothing else, idempotent (a page with a canonical is skipped), and it
+    counts before it writes: if nothing is missing, nothing is opened for writing.
+    """
+    plan = []
+    for dp, dn, fn in os.walk("lang"):
+        dn[:] = [d for d in dn if d not in SKIP_DIRS]
+        for name in sorted(fn):
+            if not name.endswith(".html"):
+                continue
+            p = os.path.join(dp, name)
+            try:
+                s = open(p, encoding="utf-8", errors="ignore").read()
+            except OSError:
+                continue
+            if LANG_CANON.search(s):
+                continue
+            m = OGURL.search(s)
+            if not m:
+                print(f"  REVIEW {p}: no canonical and no og:url")
+                continue
+            plan.append((p, s, m))
+    print(f"lang: {len(plan)} page(s) without a canonical")
+    for p, s, m in plan:
+        new = s.replace(m.group(1), m.group(1) + '\n<link rel="canonical" href="%s">' % m.group(2).strip(), 1)
+        open(p, "w", encoding="utf-8").write(new)
+        print(f"  {p}: canonical {m.group(2).strip()}")
+    return len(plan)
+
+
 def main():
+    if "--lang-only" in sys.argv:
+        return 0 if add_missing_lang_canonicals() >= 0 else 1
     check = "--check" in sys.argv
+    if not check:
+        add_missing_lang_canonicals()
     changed = []
     for dp, dn, fn in os.walk("."):
         dn[:] = [d for d in dn if d not in SKIP_DIRS and not d.startswith(".git")]
