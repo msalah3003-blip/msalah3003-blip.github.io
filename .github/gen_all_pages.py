@@ -1,94 +1,65 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""all-pages.html من نفس مصدر السايتماب (أمر main ٢٩/١٢ ٠٩:٢٥).
+"""يبني all-pages.html من سايتماب الموقع نفسه (نفس المصدر، رقم واحد).
 
-الصفحة كانت ١,١٤٨ لينك والسايتماب ٣,٣١٣، فبقى فيه رقمين للحقيقة نفسها. المولّد ده
-بيقرا `search-index.json` (نفس الفهرس اللي بيتولّد منه البحث والسايتماب) وبيكتب
-الصفحة كاملة: كل عنوان، مقسّم بأقسامه، مع لينك واضح لـ`molakhas-all.html` اللي كان
-محبوس ومش متوصّل من أي مكان.
-
-    python3 .github/gen_all_pages.py            # يكتب all-pages.html
+المصدر: sitemap.xml (كل <loc>). العنوان من search-index.json لو موجود،
+وإلا من مسار الصفحة. لا يقرأ ولا يعدّل أي صفحة أخرى.
 """
-import json
-import os
-import re
-import sys
-from collections import OrderedDict
-from datetime import datetime, timezone
+import json, os, re, html, collections
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BASE = "https://msalah3003-blip.github.io/"
-SECTION_NAMES = {
-    "": "صفحات الموقع الرئيسية", "market": "السوق", "shop": "المتجر", "en": "النسخة الإنجليزية",
-    "es": "النسخة الإسبانية", "fr": "النسخة الفرنسية", "de": "النسخة الألمانية", "tr": "النسخة التركية",
-    "pt": "النسخة البرتغالية", "it": "النسخة الإيطالية", "ar": "النسخة العربية",
-}
+SITE = "https://msalah3003-blip.github.io"
 
+def load_titles():
+    p = os.path.join(ROOT, "search-index.json")
+    t = {}
+    if os.path.exists(p):
+        for e in json.load(open(p, encoding="utf-8")):
+            u = (e.get("u") or "").rstrip("/")
+            if u: t[u] = e.get("t") or ""
+    return t
 
-def norm(u):
-    p = u[len(BASE):] if u.startswith(BASE) else u.lstrip("/")
-    return "/" + p if not p.startswith("/") else p
-
+def section_of(path):
+    seg = path.strip("/").split("/")
+    if len(seg) == 1:
+        return "الصفحات الرئيسية"
+    return seg[0]
 
 def main():
-    idx = json.load(open(os.path.join(ROOT, "search-index.json"), encoding="utf-8"))
-    groups = OrderedDict()
-    seen = set()
-    for it in idx:
-        u = (it.get("u") or "").strip()
-        t = (it.get("t") or "").strip()
-        if not u or not t:
-            continue
-        p = norm(u)
-        if p in seen:
-            continue
+    sm = open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read()
+    locs = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", sm)
+    titles = load_titles()
+    seen, rows = set(), []
+    for u in locs:
+        p = re.sub(r"^https?://[^/]+", "", u).lstrip("/")
+        if not p or p in seen: continue
         seen.add(p)
-        seg = p.strip("/").split("/")[0]
-        if seg.endswith(".html"):
-            seg = ""
-        groups.setdefault(seg, []).append((p, t))
-    for k in groups:
-        groups[k].sort(key=lambda x: x[1])
-    order = [""] + sorted([k for k in groups if k], key=lambda k: -len(groups[k]))
-    total = sum(len(v) for v in groups.values())
-    stamp = datetime.now(timezone.utc).strftime("%d %B %Y").replace("December", "ديسمبر")
-    style = open(os.path.join(ROOT, "all-pages.html"), encoding="utf-8").read()
-    style = re.search(r"(?s)<style>.*?</style>", style).group(0)
-
-    out = ['<!doctype html>', '<html lang="ar" dir="rtl">', '<head>', '<meta charset="utf-8">',
-           '<meta name="viewport" content="width=device-width, initial-scale=1">',
-           '<title>كل صفحات عالم واحد: فهرس كامل لكل صفحة على الموقع · عالم واحد</title>',
-           '<meta name="description" content="فهرس كامل لكل صفحات عالم واحد: %d صفحة في %d قسمًا، مرتبة بالاسم لا بالرابط، مع فهرس الملخصات.">'
-           % (total, len([k for k in groups if k])),
-           '<link rel="canonical" href="https://msalah3003-blip.github.io/all-pages.html">',
-           '<link rel="alternate" hreflang="ar" href="https://msalah3003-blip.github.io/all-pages.html">',
-           '<link rel="alternate" hreflang="x-default" href="https://msalah3003-blip.github.io/all-pages.html">',
-           '<meta property="og:title" content="كل صفحات عالم واحد">',
-           '<meta property="og:description" content="فهرس كامل: %d صفحة.">' % total,
-           '<meta property="og:type" content="website">', style, '</head>', '<body>', '<main>',
-           '<h1>كل صفحات عالم واحد</h1>',
-           '<p class="lead">فهرس كامل: <b>%d صفحة</b> في %d قسمًا، مبنية من نفس فهرس البحث اللي '
-           'بيتبني منه السايتماب — رقم واحد للحقيقة. ومفيش صفحة محبوسة: فهرس الملخصات '
-           '<a href="/molakhas-all.html">molakhas-all</a> متوصّل من هنا ومن الرئيسية.</p>'
-           % (total, len([k for k in groups if k]))]
-    toc = ''.join('<a href="#s-%s">%s <span class="n">%d</span></a>'
-                  % (k or "root", SECTION_NAMES.get(k, k), len(groups[k])) for k in order)
-    out.append('<nav class="toc">%s</nav>' % toc)
-    for k in order:
-        out.append('<section id="s-%s"><h2>%s <span class="n">%d</span></h2><ul>'
-                   % (k or "root", SECTION_NAMES.get(k, k or "الجذر"), len(groups[k])))
-        out.extend('<li><a href="%s">%s</a></li>' % (p, t.replace("<", "&lt;")) for p, t in groups[k])
-        out.append('</ul></section>')
-    out.append('<p class="top"><a href="/book/all-channels.html">الصفحة الرئيسية</a> · '
-               '<a href="/molakhas-all.html">فهرس الملخصات الكامل</a> · '
-               '<a href="/properties/">فهرس المواقع</a> · <a href="/about/">من نحن</a> · '
-               '<a href="/privacy-site.html">الخصوصية</a></p>')
-    out += ['</main>', '<script src="/assets/search.js" defer></script>', '<script src="/i18n.js" defer></script>',
-            '</body>', '</html>']
-    html = "\n".join(out)
-    open(os.path.join(ROOT, "all-pages.html"), "w", encoding="utf-8").write(html)
-    print("all-pages.html: %d صفحة في %d قسم" % (total, len([k for k in groups if k])))
-
+        rows.append((p, titles.get(u.rstrip("/"), "")))
+    groups = collections.OrderedDict()
+    for p, t in rows:
+        groups.setdefault(section_of(p), []).append((p, t))
+    out = ['<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">',
+           '<meta name="viewport" content="width=device-width,initial-scale=1">',
+           '<title>فهرس كل الصفحات — %d صفحة</title>' % len(rows),
+           '<meta name="description" content="كل صفحات الموقع في صفحة واحدة، مقسّمة بالأقسام: %d صفحة.">' % len(rows),
+           '<style>body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;margin:0;padding:16px;line-height:1.7;'
+           'background:#fff;color:#111}h1{font-size:22px;margin:.2rem 0}h2{font-size:17px;margin:1.4rem 0 .4rem;'
+           'border-bottom:1px solid #ddd;padding-bottom:.2rem}ul{margin:0;padding-inline-start:1.1rem}'
+           'li{margin:.15rem 0;font-size:14px}a{color:#0b57d0;text-decoration:none}a:hover{text-decoration:underline}'
+           '.n{color:#666;font-size:13px}</style></head><body>',
+           '<h1>فهرس كل الصفحات</h1>',
+           '<p class="n">%d صفحة — مولّد من سايتماب الموقع. '
+           '<a href="/molakhas-all.html">فهرس الملخصات الكامل</a> · <a href="/">الرئيسية</a></p>' % len(rows)]
+    for sec, items in groups.items():
+        out.append('<h2 id="%s">%s <span class="n">(%d)</span></h2><ul>' % (
+            html.escape(sec), html.escape(sec), len(items)))
+        for p, t in sorted(items):
+            out.append('<li><a href="/%s">%s</a></li>' % (html.escape(p), html.escape(t or p)))
+        out.append('</ul>')
+    out.append('</body></html>')
+    dest = os.path.join(ROOT, "all-pages.html")
+    open(dest, "w", encoding="utf-8").write("\n".join(out))
+    print(json.dumps({"pages": len(rows), "sections": len(groups), "hrefs": sum(1 for p, _ in rows),
+                      "out": dest, "bytes": os.path.getsize(dest)}, ensure_ascii=False))
 
 if __name__ == "__main__":
     main()
