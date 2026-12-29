@@ -215,6 +215,10 @@ def main():
         print('  alias, report only (not approved): %s' % a)
     print('sitemap audit: %d locs, %d dropped %s, %d aliases, %d broken canonical, %d could-not-tell'
           % (len(locs), len(dead), reasons, len(keep_alias), len(broken), unknown))
+    # 2026-12-29 (main): الرقم من غير أسماء مش قابل للتصديق ولا للتصليح. أول خمسة بالاسم،
+    # والقايمة الكاملة في .github/dead_sitemap_paths.txt.
+    for _d in dead[:5]:
+        print('  dropped (not in the map): %s' % _d)
     for b in broken:
         print('  needs a content fix, kept in the map: %s' % b)
     return 0
