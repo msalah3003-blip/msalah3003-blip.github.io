@@ -210,7 +210,10 @@ jobs:
               for f in sorted(root.rglob('*.html')):
                   files += 1
                   s = f.read_text(encoding='utf-8', errors='surrogateescape')
-                  m = BAD.search(s)
+                  # 2026-12-29: الفحص على كود السكربت بس. البحث في نص الصفحة كان بيعتبر
+                  # أي جملة بتذكر اسم شبكة دليل على وجودها (نفس غلط بوابة التعارض).
+                  code = ' '.join(re.findall(r'<script\b[^>]*>.*?</script>', s, re.S))
+                  m = BAD.search(code)
                   if m:
                       hits.append((str(f), m.group(0)))
           print('pages scanned: %d | pages carrying an ad script: %d' % (files, len(hits)))
