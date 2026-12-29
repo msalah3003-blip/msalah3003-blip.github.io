@@ -143,6 +143,11 @@ def tree_page_paths():
                             capture_output=True, text=True).stdout.split('\0'):
         if not f:
             continue
+        # 2026-12-29 (A-03): data/home/*.html are fragments the home page pastes in, not pages.
+        # They were listed in the map (3 locs) while data/home/ answers 404. Only the top-level
+        # data/ is a fragment store: molakhas/.../math/data/ is a real lesson and stays.
+        if f.startswith('data/'):
+            continue
         out.add('/' + f)
         if f.endswith('/index.html'):
             out.add('/' + f[:-len('index.html')])
