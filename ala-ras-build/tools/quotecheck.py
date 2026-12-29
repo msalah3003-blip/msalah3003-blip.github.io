@@ -372,7 +372,15 @@ def check_all():
                     _prev = PREV_BODY.get((rec["slug"], code)) or {}
                     _prev_run = max(int(_prev.get("longest_run") or 0),
                                     int(_prev.get("previous_run") or 0))
-                    if _prev_run >= NGRAM:
+                    # 2026-12-29 14:51 (main): الرقم بيتنقل لما ما قدرناش نبص على الصفحة اللي
+                    # كان فيها. لو الصفحة اللي اتلقى فيها المقطع اتقرأت في الجولة دي، يبقى
+                    # قسناها على المتن الحالي والرقم الجديد هو الحكم — مفيش نقل، ومفيش داعي
+                    # نحمل رقم على متن مش فيه. اللي ما اتقرأش هو اللي بياخد حكم الجولة اللي فاتت.
+                    _prev_src = (_prev.get("found_in") or "").split(" ")[0]
+                    _seen_src = bool(_prev_src) and any(
+                        u == _prev_src or u.startswith(_prev_src) for u, _t in texts)
+                    if _prev_run >= NGRAM and (_seen_src is False or
+                                               (bool(_prev.get("body_sha1")) and _prev.get("body_sha1") == _bsha)):
                         _same = bool(_prev.get("body_sha1")) and _prev.get("body_sha1") == _bsha
                         status = "BODY_OVERLAP"
                         REUSED[0] += 1
