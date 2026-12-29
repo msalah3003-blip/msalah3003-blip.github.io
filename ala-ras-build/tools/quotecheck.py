@@ -507,6 +507,15 @@ def _write_timeout_rows(cap, stage):
     keys = {(r.get("slug"), r.get("lang"), r.get("kind") or "quote") for r in prev}
     add = []
     _slugs = _ONLY_SLUGS or {x.strip() for x in (os.environ.get("QUOTE_SLUGS") or "").split(",") if x.strip()}
+    if not _slugs:
+        # فحص غير محصور (الدورة الكاملة): مفيش «دفعة» بأسماء، فاللي كان بيفحص وقت السقف
+        # هو اللي بياخد حكم timeout — اسمه في QUOTE_STAGE بصيغة «body:<slug>».
+        # قبل كده كان بيتكتب ٠ صف، فالسجل اللي علّق كان بيرجع لـ«مفيش صف» = body_no_judgment
+        # يعني حجب بسبب مش مفهوم بدل حكم timeout بالاسم.
+        _st = (os.environ.get("QUOTE_STAGE") or "").strip()
+        _inflight = _st.split(":", 1)[1].strip() if ":" in _st else ""
+        if _inflight:
+            _slugs = {_inflight}
     for slug in sorted(_slugs):
         for code in ("ar",):
             for kind in ("quote", "body"):

@@ -22,8 +22,16 @@ def main():
     import time
     audit_path = os.path.join(ROOT, "data", "quote-audit.json")
     started = time.time() - 2
-    r = subprocess.run([sys.executable, os.path.join(HERE, "quotecheck.py")],
-                       capture_output=True, text=True, timeout=900)
+    # الفاحص بيسقّف نفسه من QUOTE_CAP. من غير تمريره كان بياخد ٣٠٠ث (كل السجلات)
+    # فالبوّابة تعلّق صامتة — نفس عيب الدورة اللي اتصلح ٢٩/١٢ ١٨:٠٧، بس في خطوة تانية.
+    _cap = int(os.environ.get("QUOTE_CAP", "60"))
+    _env = dict(os.environ, QUOTE_CAP=str(_cap))
+    try:
+        r = subprocess.run([sys.executable, os.path.join(HERE, "quotecheck.py")],
+                           capture_output=True, text=True, timeout=_cap + 20, env=_env)
+    except subprocess.TimeoutExpired:
+        print("  ✗ فاحص الاقتباس عدّى سقف %dث واتقتل — الحكم: timeout" % (_cap + 20))
+        return 1
     # فاحص وقع وملف قديم = «صفر مشاكل» كذابة: الفاحص بيموت بكود 1، والبوّابة كانت بتقرا
     # ملف الجولة اللي قبله. الملف لازم يكون اتكتب في الجولة دي، وإلا البوّابة بتقف.
     if os.path.exists(audit_path) and os.path.getmtime(audit_path) < started:

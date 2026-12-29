@@ -28,12 +28,23 @@ CAIRO = timezone(timedelta(hours=2))
 BASE = "https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/"
 SITE = os.path.join(ROOT, "site")
 PY = sys.executable
+CAP_DEFAULT = 180   # سقف أي خطوة
+CAP_QUOTE = 25      # أمر main ٢٩/١٢: quotecheck ٢٥ ثانية وبعدها حكم timeout
+CAP_NET = 90        # أي خطوة بتحتاج شبكة (إعلان، بوّابات بتقرا URLs)
 
 
 def run(cmd, cwd=ROOT, timeout=900):
     t0 = time.time()
-    res = subprocess.run(cmd, shell=True, cwd=cwd, capture_output=True, text=True, timeout=timeout)
+    try:
+        res = subprocess.run(cmd, shell=True, cwd=cwd, capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        # 29/12 (main 18:07): خطوة بتعلّق صامت بتاكل الساعة كلها. السقف بيرجّع حكم صريح
+        # باسم الخطوة بدل ما الجولة تختفي، زي ما quotecheck بيرجّع timeout بعد ٢٥ ثانية.
+        return TIMEOUT_CODE, f"timeout: الخطوة عدّت السقف ({timeout}ث) واتقتلت", time.time() - t0
     return res.returncode, (res.stdout or "") + (res.stderr or ""), time.time() - t0
+
+
+TIMEOUT_CODE = 124
 
 
 def local_check(slugs, port=8765):
@@ -134,18 +145,25 @@ def main():
     report = {"at": now.isoformat(timespec="seconds"), "steps": [], "ok": False}
     fails = []
 
-    def step(name, cmd, required=True, timeout=900):
+    def step(name, cmd, required=True, timeout=CAP_DEFAULT):
+        # الاسم بيتطبع قبل التشغيل، مش بعده: خطوة بتعلّق لازم تسمّي نفسها في اللوج
+        # وإنت بتقرا، مش تسيب سكوت ٩٠٠ ثانية.
+        print(f"▶ {name} (سقف {timeout}ث)", flush=True)
         code, out, took = run(cmd, timeout=timeout)
+        verdict = "timeout" if code == TIMEOUT_CODE else ("ok" if code == 0 else "fail")
         report["steps"].append({"name": name, "cmd": cmd, "code": code, "secs": round(took, 1),
+                                "verdict": verdict,
                                 "tail": "\n".join(out.strip().splitlines()[-14:])})
         state = "✓" if code == 0 else "✗"
-        print(f"{state} {name} ({took:.1f}ث)")
+        print(f"{state} {name} ({took:.1f}ث) · الحكم: {verdict}")
         for line in out.strip().splitlines()[-6:]:
             print("    " + line)
         if code != 0:
             fails.append(name)
             if required:
-                print(f"\n✗ الجولة وقفت عند «{name}» — مفيش نشر.")
+                why = (f"الحكم: timeout — الخطوة «{name}» عدّت سقف {timeout}ث واتقتلت"
+                       if code == TIMEOUT_CODE else f"الحكم: فشل — الخطوة «{name}» خرجت بكود {code}")
+                print(f"\n✗ الجولة وقفت عند «{name}» — {why} — مفيش نشر.")
                 save(report, now, fails)
                 raise SystemExit(1)
         return code
@@ -153,12 +171,14 @@ def main():
     if not args.verify_only:
         # §٢٦: السطر الأول قبل أول خطوة بناء، مش بعدها.
         run(f'{PY} tools/announce.py announce --line "جولة نشر: تجميع · بوّابات · رسم · طبقات · فحص" '
-            f'--files "editorial/ · site/"', timeout=60)
+            f'--files "editorial/ · site/"', timeout=CAP_NET)
         step("تجميع السجلات", f"{PY} tools/from_editorial.py --editorial editorial --content src/content.json")
-        step("فحص الاقتباس", f"{PY} tools/quotecheck.py")
+        # quotecheck بيسقّف نفسه من QUOTE_CAP ويكتب صف timeout لكل سجل ويخرج ٠.
+        # من غير ما نمرّره، السقف الافتراضي ٣٠٠ث (كل السجلات) والجولة تقعد ٥ دقايق سكوت.
+        step("فحص الاقتباس", f"QUOTE_CAP={CAP_QUOTE} {PY} tools/quotecheck.py", timeout=CAP_QUOTE + 20)
         # 26 Dec (main, #379): مفتاح «كيان + مجال» مطابق = رفض آلي، وتشابه المتن ≥ ٠٫١٠ = تحذير.
         step("بوّابة التكرار", f"{PY} tools/gate_dup.py")
-        step("بوّابة الاقتباس", f"{PY} tools/gate_quotes.py")
+        step("بوّابة الاقتباس", f"QUOTE_CAP={CAP_QUOTE} {PY} tools/gate_quotes.py", timeout=CAP_QUOTE + 30)
         step("بوّابة الصور", f"{PY} tools/gate_images.py")
         # الترخيص والمؤلف في سطر الحقوق لازم يطابقوا صفحة الملف على كومنز — بيتعاد كل 30 يوم.
         step("بوّابة الحقوق", f"{PY} tools/gate_credits.py")
