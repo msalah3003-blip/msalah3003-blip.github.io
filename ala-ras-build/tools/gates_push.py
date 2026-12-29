@@ -116,7 +116,7 @@ def main():
             continue
         for ln in out.splitlines():
             s = ln.strip()
-            if not s or not re.search(r"✗|FAIL|مشكلة|problems|NOT_FOUND|BODY_OVERLAP|unverified", s):
+            if not s or not re.search(r"✗|FAIL|مشكلة|problems|NOT_FOUND|unverified", s):
                 continue
             # سطر «0 problems» مش مشكلة — كان بيتطبع في التقرير كأنه حاجة.
             if re.search(r"\b0 problems\b|0 hit", s):

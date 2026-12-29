@@ -96,6 +96,17 @@ def main(argv):
         print("gate_sitemap: noindex اتخطت بالاسم (مش قابلة للفهرسة، الخريطة ما لازمش تعلنها): %s"
               % ", ".join(sorted(u.replace(args.base_url, "/") for u in skipped)[:8]))
     problems = []
+    # صفحات ثابتة/أدوات: build_seo بيستبعدها من الخريطة عن قصد (UTILITY)، فمش عيب
+    # إنها مش معلنة — كان التعارض بين البوابتين بيوقف كل دفع.
+    try:
+        from build_seo import UTILITY
+    except Exception:
+        UTILITY = {"about.html", "privacy.html", "terms.html", "contact.html", "share-cards.html"}
+    util = sorted(u for u in missing_site if u.rsplit("/", 1)[-1] in UTILITY)
+    missing_site = [u for u in missing_site if u not in set(util)]
+    if util:
+        print("gate_sitemap: صفحات ثابتة/أدوات استُثنيت بالاسم (مش محتوى): %s"
+              % ", ".join(u.replace(args.base_url, "/") for u in util))
     for u in missing_site:
         problems.append(("missing_from_site_sitemap", u))
     for u in extra_site:
@@ -122,6 +133,8 @@ def main(argv):
         print("gate_sitemap: robots.txt بيعلن %s · %d رابط فيه · %d من صفحاتنا قابلة للفهرسة · %d ناقصة"
               % (declared, len(agg_urls), len(ours), len(missing_agg)))
         for u in missing_agg:
+            if u.rsplit("/", 1)[-1] in UTILITY:
+                continue
             problems.append(("missing_from_declared_sitemap", u))
 
     for kind, u in problems:

@@ -2578,8 +2578,14 @@ def email_date(iso):
         return ""
 
 
+STATIC_PAGES = ("about.html", "contact.html", "privacy.html", "terms.html",
+                "share-cards.html", "all/")
+
+
 def render_sitemap(recs):
-    urls = ["%s/" % BASE]
+    # الصفحات الثابتة لازم تكون في الخريطة: gate_sitemap بيعتبر أي صفحة بتتدفع
+    # ومش في خريطة الموقع حاجز، وكانت ٥ صفحات بتوقف كل دفع.
+    urls = ["%s/" % BASE] + ["%s%s" % (BASE, p) for p in STATIC_PAGES]
     for rec in recs:
         for code in (rec.get("langs") or {}):
             urls.append(page_url(rec["slug"], code))
