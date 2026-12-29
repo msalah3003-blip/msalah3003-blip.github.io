@@ -481,16 +481,8 @@ def check_all():
     if _prev_body and not _body_n:
         print("ALARM: الفحص ده صفر حكم متن والملف المخزّن فيه %d — الملف ما بيتكتبش" % _prev_body)
         return rows
-    # فحص الدفعة ما بيمسحش حكم الأرشيف: بيدمج صفوف الدفعة فوق الملف القديم بنفس المفتاح.
-    if _ONLY_SLUGS:
-        try:
-            _old_rows = json.load(open(out, encoding="utf-8"))
-        except Exception:
-            _old_rows = []
-        _new_keys = {(r.get("slug"), r.get("lang"), r.get("kind") or "quote") for r in rows}
-        rows = [r for r in _old_rows
-                if (r.get("slug"), r.get("lang"), r.get("kind") or "quote") not in _new_keys] + rows
-    _write_audit(rows, "الفحص العادي")
+    # الكاتب الواحد بيدمج بنفسه: صفوف السجلات اللي ما اتفحصتش بتفضل، والدفعة بتكتب فوقهم.
+    _write_audit(rows, "check_all" + (" (دفعة %d)" % len(_ONLY_SLUGS) if _ONLY_SLUGS else ""))
     return rows
 
 
@@ -499,27 +491,48 @@ def statuses(rows=None):
     return {(r["slug"], r["lang"], r.get("kind") or "quote"): r["status"] for r in rows}
 
 
-def _write_audit(rows, why):
-    """كاتب واحد لكل مسارات الكتابة، وحاجز واحد: عدد صفوف المتن ما يقلّش أبدًا.
+def _write_audit(rows, source):
+    """كاتب واحد لملف الفحص. تلات حواجز قبل أي كتابة:
 
-    ٢٩/١٢ ١٨:٥٥ — الملف على main بقى ١٩٨ صف: ١٩١ اقتباس و**٧ صفوف متن كلها `timeout`**،
-    والسجل كان فيه ١٨٧ صف متن. الحاجز كان على مسار الكتابة العادي بس، ومسار السقف
-    (`_write_timeout_rows`) والخيط اللي بيكمّل بعد السقف بيكتبوا فوقه. النتيجة: الموقع
-    دخل `state: silent` — مفيش صفحة اتولدت ٣٤٢ دقيقة، وbody_missing_judgment ١٨٣.
-    القاعدة هنا: أي كتابة بتقلّل صفوف المتن عن الملف الموجود بترجع بدون كتابة.
+    1. صفر صف = الفاحص ما شافش السجلات، مش إن كل حاجة نضيفة → ما بيكتبش.
+    2. صفر حكم متن فوق ملف فيه أحكام متن = الفاحص ما وصلش لمرحلة المتن (سقف/قطع) → ما بيكتبش.
+       ده اللي حصل في e63bc5132: 188 صف اقتباس بصفر متن فوق 187 حكم متن.
+    3. صفوف السجلات اللي الجولة دي ما فحصتهاش بتفضل زي ما هي — الجولة الناقصة ما بتمسحش حكم حد.
+
+    وبيتطبع دايمًا: مين كتب، كام صف، وكام صف اتحفظ من الملف القديم.
     """
     out = os.path.join(ROOT, "data", "quote-audit.json")
     try:
-        _prev = json.load(open(out, encoding="utf-8"))
+        prev = json.load(open(out, encoding="utf-8"))
     except Exception:
-        _prev = []
-    _prev_body = sum(1 for r in _prev if r.get("kind") == "body")
-    _new_body = sum(1 for r in rows if r.get("kind") == "body")
-    if _prev_body and _new_body < _prev_body:
-        print("ALARM: كتابة %s بتقلّل صفوف المتن %d -> %d — الملف ما اتلمسش"
-              % (why, _prev_body, _new_body))
+        prev = []
+
+    def _key(r):
+        return (r.get("slug"), r.get("lang"), r.get("kind") or "quote")
+
+    prev_body = sum(1 for r in prev if r.get("kind") == "body")
+    new_body = sum(1 for r in rows if r.get("kind") == "body")
+    if not rows:
+        print("ALARM: [%s] صفر صف — الملف المخزّن (%d صف) ما بيتكتبش" % (source, len(prev)))
         return False
-    json.dump(rows, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    if prev_body and not new_body:
+        print("ALARM: [%s] صفر حكم متن والملف المخزّن فيه %d — الملف ما بيتكتبش" % (source, prev_body))
+        return False
+    have = {_key(r) for r in rows}
+    keep = [r for r in prev if _key(r) not in have]
+    merged = keep + rows
+    prev_judged = sum(1 for r in prev if r.get("status") not in ("timeout",))
+    new_judged = sum(1 for r in merged if r.get("status") not in ("timeout",))
+    if prev_judged > new_judged:
+        print("ALARM: [%s] الحكم الأضعف بيتكتب: %d حكم مخزّن، %d بعد الكتابة — تنبيه مش منع"
+              % (source, prev_judged, new_judged))
+    try:
+        json.dump(merged, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    except Exception as e:  # noqa: BLE001
+        print("ALARM: [%s] مقدرتش أكتب ملف الحكم (%s)" % (source, e))
+        return False
+    print("quotecheck: [%s] كتب %d صف (%d متن)، %d صف اتحفظ من الملف القديم"
+          % (source, len(merged), sum(1 for r in merged if r.get("kind") == "body"), len(keep)))
     return True
 
 
@@ -547,10 +560,7 @@ def _write_timeout_rows(cap, stage):
                             "stage": stage, "cap_s": cap,
                             "quote": "", "snippet": "", "longest_run": 0})
     prev.extend(add)
-    try:
-        _write_audit(prev, "سقف زمني")
-    except Exception as e:  # noqa: BLE001
-        print("ALARM: مقدرتش أكتب ملف الحكم (%s)" % e)
+    _write_audit(prev, "timeout cap %ds @ %s" % (cap, stage))
     print("ALARM: quotecheck عدّى السقف (%ds) وهو في مرحلة «%s» — الحكم timeout لـ%d سجل، "
           "والسجلات دي ما بتنشرش، والدورة ما بتتوقفش" % (cap, stage, len(add)))
 
