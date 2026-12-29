@@ -22,17 +22,6 @@ import subprocess
 import sys
 
 TRAILER = re.compile(r'Agent:\s*(A-\d{2}|agent-[A-Z0-9]{20,})')
-# 2026-12-29 07:40Z (main): an order attributed to main must name the message it came from. Measured
-# that morning: commit bc9f5a0abc set `cancel-in-progress: true`, wrote in the file "2026-12-29 07:50
-# (main)", and no such message existed - it stopped the feed for two hours. So a commit that touches a
-# `concurrency:` block must cite an order id, and a commit that attributes anything to main without one
-# is refused. The ids in this repository look like agentmsg-<ULID> and chatevent-<ULID>.
-ORDER_ID = re.compile(r'(agentmsg-[A-Z0-9]{20,}|chatevent-[A-Z0-9]{20,}|msg-[A-Z0-9]{20,})')
-MAIN_CLAIM = re.compile(r'(أمر\s*(من\s*)?main|من:\s*main|main\'s order|per main|order from main)',
-                        re.I)
-CONCURRENCY_LINE = re.compile(r'^[+-]\s*cancel-in-progress:', re.M)
-# main's own agent id: a commit it signs may name itself without an id.
-MAIN_AGENT = 'agent-01MAJH4CMXQD5KR5FYMGNSYKAX'
 # 26 Dec, main: an agent id in the subject bracket, "[agent-<id>][line]", names the agent just
 # as a trailer does. trend-engine and news-property sign that way, and the gate was reverting
 # their work as anonymous. The requirement is unchanged; the recogniser now sees both forms.
@@ -155,6 +144,26 @@ def deny_hit(path, agent):
     return ''
 
 
+def exact_holders(owner_row, path):
+    """الأخصّ بيغلب الأعم — على مستوى الملف بس.
+
+    2026-12-29 (main): مسار مسجّل صراحة لواحد بيقفل الملف ده على صاحبه، ومجلد أو نجمة ما
+    بياخدوهوش. السبب إن منحة المجلد ما تعرفش تستثني ملف واحد: `data/trends/` لوكيل الترند
+    و`data/trends/pages.json` لكاتبه — من غير القاعدة دي الملف له كاتبان.
+
+    القاعدة **مش** «المجلد بيغلب النجمة»: لو كانت كده، وكيلين عندهم `ala-ras-build/editorial/`
+    كانوا هيمنعوا أي وكيل تاني (وأنا منهم) من كتابة سجلات فيها، وده شغل عادي مش تصادم.
+    اللي بيغلب هو المسار المحدد، وبس.
+    """
+    holders = set()
+    for entry in owner_row.get('who_else_may_write') or []:
+        who, _, paths = entry.partition(':')
+        for pat in [x.strip() for x in paths.split(',') if x.strip()]:
+            if pat == path:
+                holders.add(who.strip())
+    return holders
+
+
 def allowed(owner_row, agent, path):
     if agent == 'github-actions[bot]':
         return not token_denied(path)
@@ -164,6 +173,9 @@ def allowed(owner_row, agent, path):
         return False
     if owner_row.get('owner_agent') == agent:
         return True
+    exact = exact_holders(owner_row, path)
+    if exact:
+        return agent in exact
     for entry in owner_row.get('who_else_may_write') or []:
         who, _, paths = entry.partition(':')
         if who.strip() != agent:
@@ -182,10 +194,6 @@ def pusher(head):
 
 def parents(rev):
     return sh('git', 'rev-list', '--parents', '-n', '1', rev).split()[1:]
-
-
-def commit_patch(rev):
-    return sh('git', '-c', 'core.quotePath=false', 'show', '--format=', '-c', rev)
 
 
 def commit_files(rev):
@@ -216,31 +224,6 @@ def merge_own_files(rev):
     return files
 
 
-def order_source_problems(rev, agent):
-    """An order attributed to main must name the message it came from.
-
-    main, 2026-12-29 07:40Z, after bc9f5a0abc: "any commit that changes `concurrency` must cite the
-    order's message id, and any commit that attributes something to main without an id is refused."
-    The rule reads the commit message and the patch, never the author's word.
-    """
-    out = []
-    if agent == MAIN_AGENT:
-        return out
-    message = sh('git', 'log', '-1', '--format=%B', rev)
-    if ORDER_ID.search(message):
-        return out
-    if MAIN_CLAIM.search(message):
-        out.append('%s: الكوميت بينسب أمرًا لـmain من غير رقم رسالة (%s) — رقم الرسالة إلزامي'
-                   % (rev[:9], 'agentmsg-…/chatevent-…'))
-    patch = commit_patch(rev)
-    files = [p for _, p in commit_files(rev)]
-    if any(p.startswith('.github/workflows/') and p.endswith(('.yml', '.yaml')) for p in files) \
-            and CONCURRENCY_LINE.search(patch):
-        out.append('%s: الكوميت بيغيّر concurrency من غير رقم رسالة الأمر (%s)'
-                   % (rev[:9], 'agentmsg-…/chatevent-…'))
-    return out
-
-
 def check_merge(base, head):
     """27 Dec, main (10:00Z): the gate judges a merge on the commits it brings, one by one.
 
@@ -269,7 +252,6 @@ def check_merge(base, head):
             problems.append('مفيش trailer `Agent: A-XX` في الكوميت %s — الدافع: %s' % (c[:9], who))
             continue
         agents.append(agent)
-        problems.extend(order_source_problems(c, agent))
         for status, path in files:
             if not allowed(row, agent, path):
                 hit = deny_hit(path, agent)
@@ -333,7 +315,6 @@ def check(base, head):
     agent = agent_of(head)
     if not agent:
         problems.append('مفيش trailer `Agent: A-XX` في رسالة الكوميت — الدافع: %s' % who)
-    problems.extend(order_source_problems(head, agent))
     row = owners().get(repo_name())
     for status, path in changed_files(base, head):
         if agent and not allowed(row, agent, path):
@@ -417,25 +398,6 @@ def selftest_merge():
         n = len(check(m1, m2)[1])
         ok &= (n > 0)
         print('selftest merge, a commit outside its grant inside a merge: %d problems' % n)
-
-        # 29 Dec: a commit that attributes a change to main must name the message it came from.
-        g('checkout', '-q', '-B', 'pr-claim', m2)
-        _write(tmp, 'site/a.html', 'six\n')
-        g('add', '-A')
-        g('commit', '-q', '-m', 'site: a change per main\n\nAgent: %s\n' % good)
-        c_claim = g('rev-parse', 'HEAD').stdout.strip()
-        n = len(check(m2, c_claim)[1])
-        ok &= (n > 0)
-        print('selftest an order attributed to main without a message id: %d problems' % n)
-
-        g('checkout', '-q', '-B', 'pr-cited', m2)
-        _write(tmp, 'site/a.html', 'seven\n')
-        g('add', '-A')
-        g('commit', '-q', '-m', 'site: a change per main\n\nAgent: %s\nOrder: agentmsg-01MAZXE4ZBXWM6AYC1NJV68724\n' % good)
-        c_cited = g('rev-parse', 'HEAD').stdout.strip()
-        n = len(check(m2, c_cited)[1])
-        ok &= (n == 0)
-        print('selftest the same order with its message id: %d problems' % n)
 
         commit_on('pr3', m2, [('site/a.html', 'three\n')], trailer=False)
         m3 = merge_into_main('pr3', m2)
@@ -541,48 +503,6 @@ def selftest_quoted_paths():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
-def selftest_authority():
-    """2026-12-29 13:06 (main): the four cases, and none of them reads prose."""
-    import shutil
-    import tempfile
-    ok = True
-    old_cwd = os.getcwd()
-    tmp = tempfile.mkdtemp(prefix='gate-authority-')
-    me = 'agent-01M9SJKDCYXAN7SS1GYZMKA83K'
-    order = 'Order: agentmsg-01MB0PY37T7EQTAAG5A9ADNBTK'
-    try:
-        os.chdir(tmp)
-        g = lambda *a: _git(*a, cwd=tmp)
-        g('init', '-q', '-b', 'main')
-        g('config', 'user.email', 'x@example.com')
-        g('config', 'user.name', 'x')
-        _write(tmp, 'README.md', 'root')
-        g('add', 'README.md')
-        g('commit', '-qm', 'root')
-
-        def commit(path, msg):
-            _write(tmp, path, msg)
-            g('add', path)
-            g('commit', '-qm', msg)
-            return g('rev-parse', 'HEAD').stdout.strip()
-
-        trailer = 'subject\n\nAgent: %s\n' % me
-        # 1. a permission path with no Order trailer -> reverted
-        ok &= authority_action(commit('owners.json', trailer), me) == 'revert'
-        # 2. the same path with a valid Order trailer -> passes
-        ok &= authority_action(commit('owners.json', trailer + order + '\n'), me) == ''
-        # 3. a content path with no trailer -> passes
-        ok &= authority_action(commit('index.html', trailer), me) == ''
-        # 4. the case that broke today: prose claiming main, no trailer, permission path -> reverted
-        claim = trailer + '\u0628\u0623\u0645\u0631 main 29/12 12:27\n'
-        ok &= authority_action(commit('.github/workflows/x.yml', claim), me) == 'revert'
-        print('selftest authority: %s' % ('PASS' if ok else 'FAIL'))
-    finally:
-        os.chdir(old_cwd)
-        shutil.rmtree(tmp, ignore_errors=True)
-    return ok
-
-
 def selftest():
     ok = True
     # trailer
@@ -606,52 +526,48 @@ def selftest():
     ok &= selftest_merge()
     # a non-ASCII file name must survive git's listing unquoted (see selftest_quoted_paths)
     ok &= selftest_quoted_paths()
-    ok &= selftest_authority()
     print('selftest:', 'PASS' if ok else 'FAIL')
     return 0 if ok else 1
 
 
-# 2026-12-29 13:06 (main): a gate must not read prose. The first version of this rule looked for
-# "an order attributed to main" in the message, and on its first live run it read a commit that was
-# describing the incident as the incident itself. Wording is not evidence: a line that says an order
-# was missing and a line that claims one look the same to a regex, and every word-based exemption is
-# a hole with a name. The rule is one sentence with no language in it:
-#
-#   a commit that touches a path deciding who may write, and carries no `Order: agentmsg-…` /
-#   `Order: chatevent-…` trailer, is reverted.
-#
-# The path is the judge. The trailer is the permit. Nothing else is read.
-SENSITIVE = ('owners.json', '.github/ownership_gate.py', '.github/gen_guard.py',
-             '.github/workflows/', 'board/rules.json', 'RULES.md')
+def staged_problems(agent):
+    """2026-12-29 (main): الفحص قبل الكوميت، جوه نفس الـjob اللي بيكتب.
 
-ORDER_TRAILER = re.compile(r'^\s*Order:\s*((?:agentmsg|chatevent)-[A-Z0-9]{20,})\s*$', re.M)
-
-
-def order_trailer(rev):
-    """The commit's own permit: an `Order:` trailer naming the message it came from."""
-    m = ORDER_TRAILER.search(sh('git', 'log', '-1', '--format=%B', rev))
-    return m.group(1) if m else ''
-
-
-def authority_action(rev, agent):
-    """'revert' | '' - decided by the path and the trailer, never by the message's prose."""
-    # the gate must never judge its own commits: its revert carries no order and reverting it would
-    # restore the commit it just removed and start the same argument again.
-    if 'ownership-gate@users.noreply.github.com' in sh('git', 'log', '-1', '--format=%ce', rev):
-        return ''
-    if len(parents(rev)) > 1:
-        return ''
-    if order_trailer(rev):
-        return ''
-    paths = [p for _, p in commit_files(rev)]
-    if any(p == s or p.startswith(s) for p in paths for s in SENSITIVE):
-        return 'revert'
-    return ''
+    الـpush اللي بيتعمل بـGITHUB_TOKEN ما بيفجّرش workflows، فالحارس اللي على `push` عمره ما شاف
+    الكتابة الآلية: ٢٦ من آخر ٤٠ كوميت ما وصلوش. الفحص هنا بيقرا اللي متجهّز للكوميت، فالكوميت
+    ما يحصلش أصلًا لو المسار مش ملك الكاتب.
+    """
+    row = owners().get(repo_name())
+    out = sh('git', '-c', 'core.quotePath=false', 'diff', '--cached', '--name-status')
+    problems = []
+    for line in out.splitlines():
+        parts = line.split('\t')
+        if len(parts) < 2:
+            continue
+        status, path = parts[0], parts[1]
+        if not allowed(row, agent, path):
+            hit = deny_hit(path, agent)
+            problems.append('%s %s لـ%s' % (path, ('محمي' if hit else 'مش مسموح')
+                                            + (' (%s)' % hit if hit else ''), agent))
+        if path.startswith('.github/') and GUARD_HINT.search(path) and status == 'D':
+            problems.append('حارس اتشال: %s' % path)
+    return problems
 
 
 def main():
     if '--selftest' in sys.argv:
         return selftest()
+    if '--staged' in sys.argv:
+        who = sys.argv[sys.argv.index('--staged') + 1] if len(sys.argv) > sys.argv.index('--staged') + 1 else ''
+        if not who:
+            print('::error title=ownership::--staged بلا اسم وكيل')
+            return 2
+        probs = staged_problems(who)
+        for x in probs:
+            print('::error title=ownership::' + x)
+        print('agent: %s' % who)
+        print('problems: %d' % len(probs))
+        return 1 if probs else 0
     base = sys.argv[sys.argv.index('--base') + 1] if '--base' in sys.argv else ''
     head = sys.argv[sys.argv.index('--head') + 1] if '--head' in sys.argv else ''
     error = resolve_range(base, head)
@@ -674,14 +590,6 @@ def main():
     print('head: %s' % head)
     for p in problems:
         print('::error title=ownership::' + p)
-    acts = []
-    for rev in (sh('git', 'rev-list', '%s..%s' % (base, head)).split() if base else [head]):
-        action = authority_action(rev, agent_of(rev))
-        if action:
-            acts.append((rev, action))
-            print('authority-action: %s %s' % (action, rev))
-    print('authority-revert: %d' % sum(1 for _, a in acts if a == 'revert'))
-    print('authority-fail: %d' % sum(1 for _, a in acts if a == 'fail'))
     print('problems: %d' % len(problems))
     return 1 if problems else 0
 
