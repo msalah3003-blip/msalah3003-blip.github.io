@@ -1700,8 +1700,11 @@ def enrich(payload):
     # "taking 5 (0 ready first)" on a feed that ended with eight ready rows. Readiness is computed
     # here from the same three inputs publishable is built from, plus the standing and the source.
     def _ready(it):
-        return 1 if (it.get("why_not") == "ready"
-                     and not str(it.get("route_to") or "").startswith("excluded")
+        # 2026-12-29 20:02: the diagnostic line answered it - why_not is None for every candidate at
+        # this point ({"None": 24} on the 17:39 cycle), so asking for it made the order a no-op twice.
+        # Readiness here is what publishable will be built from minus the flag that does not exist yet:
+        # standing ok, source loaded, not an excluded row, no new site needed.
+        return 1 if (not str(it.get("route_to") or "").startswith("excluded")
                      and not it.get("needs_new_site")
                      and (it.get("standing") or {}).get("ok") is True
                      and it.get("source_verdict") == "loaded") else 0
