@@ -44,7 +44,12 @@ os.makedirs(OUT, exist_ok=True); os.makedirs(os.path.join(OUT, "img"), exist_ok=
 e = lambda t: html.escape(str(t), quote=True)
 bdi = lambda t: "<bdi>%s</bdi>" % e(t)
 def linked(p): return bool(p.get("affiliate") and p["affiliate"].get("url"))
-def ver(): return "6"
+def ver():
+    """The stylesheet's own hash, so a returning visitor gets the new file the moment it changes.
+    A fixed number is forgotten (29 Dec: style.css changed twice while every page still said v=6)."""
+    import hashlib
+    with open(os.path.join(ROOT, "assets", "style.css"), "rb") as f:
+        return hashlib.sha1(f.read()).hexdigest()[:8]
 def pcat(p): return CATS[p["category"]]
 def imgfile(p):
     m = IMG.get(p["slug"])
