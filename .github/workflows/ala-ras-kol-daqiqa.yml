@@ -469,6 +469,11 @@ jobs:
           # بتتولد من جديد فوق الرأس فمفيش تعارض أصلًا.
           echo "pushed=false" >> "$GITHUB_OUTPUT"
 
+          # ٣٠/١٢ ٠٠:٤٩ (main): ممنوع معرّف ثابت في الرسالة — كل الكوميتات بتحمل نفس السطر
+          # يبقى أسوأ من مفيش سطر. لو الريبو فيه متغيّر ORDER_ID بمعرّف رسالة حقيقية بيتحط،
+          # وإلا الكوميت بينزل بلا Order: (والبوت/المالك بيعدّي على البوابة على أي حال).
+          ORDER="${ORDER_ID:-}"
+
           push_once() {
             git fetch -q origin main || return 1
             git rebase --abort 2>/dev/null || true
@@ -500,7 +505,9 @@ jobs:
               echo "رأس الريموت شايل الدورة دي بالفعل — مفيش حاجة تتدفع"
               return 0
             fi
-            git commit -q -m "ala-ras-kol-daqiqa: publish $(date -u +%FT%TZ) (rebuilt against head)" -m "Order: agentmsg-01MB1ZD3A4JWZCA4HQ5BMQ2J4N"
+            MSG="ala-ras-kol-daqiqa: publish $(date -u +%FT%TZ) (rebuilt against head)"
+            [ -n "$ORDER" ] && MSG="$(printf '%s\n\nOrder: %s' "$MSG" "$ORDER")"
+            git commit -q -m "$MSG"
             return 0
           }
 
@@ -516,7 +523,9 @@ jobs:
             echo "nothing to commit"
             exit 0
           fi
-          git commit -q -m "ala-ras-kol-daqiqa: publish $(date -u +%FT%TZ)" -m "Order: agentmsg-01MB1ZD3A4JWZCA4HQ5BMQ2J4N"
+          MSG="ala-ras-kol-daqiqa: publish $(date -u +%FT%TZ)"
+          [ -n "$ORDER" ] && MSG="$(printf '%s\n\nOrder: %s' "$MSG" "$ORDER")"
+          git commit -q -m "$MSG"
 
           if push_once; then
             echo "pushed"

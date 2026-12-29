@@ -55,10 +55,19 @@ fi
 # ٣٠/١٢ ٠٠:٤٢ (main، Order: agentmsg-01MB1ZD3A4JWZCA4HQ5BMQ2J4N): كل كوميت على مسار حساس
 # لازم يحمل سطر Order: وإلا البوابة بتسحبه في ٨ دقايق. الرسالة اللي بتتبعت لـpush_tree
 # بتحمل السطر، وسطر الإعلان بيفضل نضيف.
-ORDER_ID="${ORDER_ID:-agentmsg-01MB1ZD3A4JWZCA4HQ5BMQ2J4N}"
-msgc="$msg
+# ٣٠/١٢ ٠٠:٤٩ (main): ممنوع معرّف ثابت — كل الكوميتات بتحمل نفس السطر يبقى أسوأ من مفيش سطر.
+# السطر بيتحط بس لو اللي بينادي مرّر ORDER_ID بمعرّف رسالة حقيقية، وبيتطبع عشان يبان في السجل.
+ORDER_ID="${ORDER_ID:-}"
+if [ -n "$ORDER_ID" ]; then
+  case "$ORDER_ID" in
+    agentmsg-*|chatevent-*) msgc="$msg
 
-Order: $ORDER_ID"
+Order: $ORDER_ID" ;;
+    *) echo "ORDER_ID مش معرّف رسالة ($ORDER_ID) — الكوميت هينزل بلا Order:"; msgc="$msg" ;;
+  esac
+else
+  msgc="$msg"
+fi
 
 commit=""
 pushed=0
