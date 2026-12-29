@@ -571,6 +571,13 @@ jobs:
         # ليها. الـcanonical في اتجاه واحد (موقع -> مدونة) وده اللينك في الاتجاه التاني.
         run: python3 .github/blog_crosslink.py _site
 
+      - name: owners.json is not published
+        # 2026-12-29 13:25 (main): owners.json was served at the site root - 82 agent ids, 30 repo paths
+        # and 12 internal paths, readable by anyone with the URL. The gate reads it from the repo
+        # checkout and never from the site, so dropping it from the artifact closes the map and costs
+        # the gate nothing. The file stays in the repo: it is the gate's input.
+        run: rm -f _site/owners.json
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
