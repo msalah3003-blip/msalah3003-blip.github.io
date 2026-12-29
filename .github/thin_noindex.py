@@ -20,6 +20,18 @@ import sys
 CHROME = re.compile(r'<(script|style|nav|footer|header)[^>]*>.*?</\1>', re.S | re.I)
 TAGS = re.compile(r'<[^>]+>')
 ROBOTS = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]*>', re.I)
+
+# صفحات هيكلية بيقصدها الزائر — القصر مش ضعف، والطول مش مقياس القيمة.
+# 2026-12-29 (main, coordination#1661): about · compare · how-we-pick · assistant were marked
+# noindex,follow by the length rule below (234-471 characters of visible text) and left the index
+# even though a visitor looks them up by name. The rule is right for generated empty pages; it is
+# not a measure of a site's own structural pages. The rest of the rule is unchanged.
+STRUCTURAL = {
+    'news/about.html',
+    'market/en/assistant/index.html',
+    'shop/compare.html',
+    'shop/ar/how-we-pick.html',
+}
 ENT = re.compile(r'&[a-zA-Z#0-9]+;')
 
 
@@ -60,7 +72,7 @@ def main():
     ap.add_argument('--limit', type=int, default=500)
     ap.add_argument('--dry-run', action='store_true')
     a = ap.parse_args()
-    scanned = thin = marked = already = nohead = sent = 0
+    scanned = thin = marked = already = nohead = sent = structural = 0
     for root, _d, files in os.walk(a.site):
         for name in files:
             if not name.endswith(('.html', '.htm')):
@@ -69,6 +81,10 @@ def main():
             try:
                 s = open(p, encoding='utf-8', errors='surrogateescape').read()
             except OSError:
+                continue
+            rel = os.path.relpath(p, a.site).replace(os.sep, '/')
+            if rel in STRUCTURAL:
+                structural += 1
                 continue
             scanned += 1
             n = text_len(s)
@@ -95,6 +111,7 @@ def main():
     print('already noindex : %d' % already)
     print('no </head>      : %d' % nohead)
     print('sentence titles kept: %d' % sent)
+    print('structural pages skipped: %d' % structural)
 
 
 if __name__ == '__main__':
