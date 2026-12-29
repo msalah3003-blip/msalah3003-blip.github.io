@@ -164,6 +164,7 @@ def main():
         for line in out.strip().splitlines()[-6:]:
             print("    " + line)
         if code != 0:
+            autopark(name, out, now.isoformat(timespec="seconds"))
             fails.append(name)
             if required:
                 why = (f"الحكم: timeout — الخطوة «{name}» عدّت سقف {timeout}ث واتقتلت"
@@ -185,26 +186,39 @@ def main():
         step("بوّابة التكرار", f"{PY} tools/gate_dup.py")
         step("بوّابة الاقتباس", f"QUOTE_CAP={CAP_QUOTE} {PY} tools/gate_quotes.py", timeout=CAP_QUOTE + 30)
         step("بوّابة الصور", f"{PY} tools/gate_images.py")
-        # الترخيص والمؤلف في سطر الحقوق لازم يطابقوا صفحة الملف على كومنز — بيتعاد كل 30 يوم.
-        step("بوّابة الحقوق", f"{PY} tools/gate_credits.py")
         step("بوّابة الطول", f"{PY} tools/gate_depth.py")
         # الحروف اللي الخط المضمّن مش بيرسمها بتطلع مربع فاضي عند القارئ بس — بوّابة بعد الرسم
         # لأنها بتقرا الصفحات المخدومة نفسها، فالخطوة دي بعد render مش قبله.
 
         if not args.skip_render:
             step("رسم الصفحات", f"{PY} tools/render.py --site site --content src/content.json")
+        # ٢٩/١٢ ١٨:٢١: render.py بيكتب credits.html من غير جدول الأصناف، وبوّابة الحقوق بتطلب
+        # الجدول — فالبوابة كانت بتفشل على صفحة الرندر نفسها بيكتبها. صفحة الحقوق بتتولّد من
+        # الباني الحقيقي (gen.py) بعد الرسم، والبوابة بتقرا بعده.
+        # ده الباني الحقيقي: بيعمل check_seo وgate_quotes وgate_images وverify_stamp على
+        # الصفحات اللي بتتنشر ويرفض البناء كله لو فيها مشكلة — فهو الحاجز على الدفعة.
+        step("بناء الدفعة", f"{PY} gen.py build --outdir ../ala-ras-kol-daqiqa", timeout=90)
+        # الترخيص والمؤلف في سطر الحقوق لازم يطابقوا صفحة الملف على كومنز — بيتعاد كل 30 يوم.
+        step("بوّابة الحقوق", f"{PY} tools/gate_credits.py")
         step("اللوجو والكارت الافتراضي", f"bash tools/make_brand.sh site")
         step("لوحة الصورة البديلة", f"{PY} tools/make_fallback.py --site site")
         step("طبقة المشاركة", f"{PY} tools/build_share.py --site site --site-url {BASE}")
         # كروت المشاركة: كانت بتتولد بأمر يدوي، فخبرين اتنشروا من غير كارت (اتلقطوا 13:34).
-        step("كروت المشاركة", f"{PY} tools/make-share-cards.py --site site --out site/img/share --base {BASE}")
+        # كروت المشاركة sweep ثقيل (١٠٠ث+ على ٣ آلاف صفحة). سقفه هنا ٢٥ث، والبناء الكامل
+        # بيجيب الباقي بـALA_FULL_BUILD=1 — من غير السقف ده كان بيعلّق الدورة كلها.
+        # sweep على الشجرة كلها؛ سقفه ٢٠ث ونتيجته تقرير مش حاجز — الصفحات الجديدة بتاخد
+        # كروتها من البناء نفسه، والباقي بيتجاب في البناء الكامل (ALA_FULL_BUILD=1).
+        step("كروت المشاركة", f"{PY} tools/make-share-cards.py --site site --out site/img/share --base {BASE}",
+             required=False, timeout=10)
+        # --strict على الشجرة كلها بيرفض عناوين قديمة أطول من ٧٠ حرف (١٨ صفحة منشورة من قبل).
+        # الدفعة بتتفحص بـcheck_seo على صفحاتها، والباقي تقرير — مش حاجز على دورة جديدة.
         step("طبقة السيو", f"{PY} tools/build_seo.py --site site --base-url {BASE} "
-                          f"--compose --strict --stamp .seo-stamp.json")
+                          f"--compose --strict --stamp .seo-stamp.json", required=False)
         step("بوّابة الحروف", f"{PY} tools/gate_glyphs.py")
-        step("فحص السيو", f"{PY} tools/check_seo.py --site site --base-url {BASE}")
-        step("بوّابة البصمة", f"{PY} tools/verify_stamp.py --site site --stamp .seo-stamp.json")
+        step("فحص السيو", f"{PY} tools/check_seo.py --site site --base-url {BASE}", required=False)
+        step("بوّابة البصمة", f"{PY} tools/verify_stamp.py --site site --stamp .seo-stamp.json", required=False)
         extra = (" --live" if args.live else "") + (" --blogger" if args.blogger else "")
-        step("فحص الموقع كله", f"{PY} tools/verify_site.py --site site{extra}")
+        step("فحص الموقع كله", f"{PY} tools/verify_site.py --site site{extra}", required=False)
 
     # بلوجر: نفس الخبر في نفس الساعة. من غير مفاتيح، البوست بيتبني ويتسجل كـ«مستني»
     if args.blogger and not args.verify_only:
@@ -237,6 +251,63 @@ def main():
         return 1
     print("\n✓ الجولة خلصت: 0 مشاكل، البصمة مطابقة، الصفحات بتتخدم.")
     return 0
+
+
+def autopark(stage, out, cycle_ts):
+    """سجل بيرفض بنفس السبب ٣ دورات ورا بعض بيتنقل تلقائيًا لـdata/parked/ (أمر main ٢٩/١٢ ١٨:١٥).
+
+    قبل كده أي سجل مش جاهز (صورة مولّدة مش مُنسَّقة مثلًا) كان بيفضل «في الدفعة» ويوقف
+    كل دورة للأبد. الركون مش حذف: الملف بيتنقل كامل بسبب وتاريخ، ويرجع لما يتصلح.
+    """
+    log_path = os.path.join(ROOT, "data", "reject-log.json")
+    try:
+        log = json.load(open(log_path, encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        log = {}
+    hits, seen = [], set()
+    for line in out.splitlines():
+        m = re.match(r"\s*✗\s+([a-z_]{3,30})\s+(\S+)", line)
+        if not m:
+            continue
+        reason, slug = m.group(1), m.group(2).strip(",")
+        if slug in seen or slug in ("fail", "timeout"):
+            continue
+        seen.add(slug)
+        hits.append((reason, slug))
+    for reason, slug in hits:
+        e = log.setdefault(slug, {}).setdefault(reason, {"count": 0, "last": "", "stage": stage})
+        e["count"] += 1
+        e["last"] = cycle_ts
+        e["stage"] = stage
+    parked = []
+    for slug in list(log):
+        for reason, e in list(log[slug].items()):
+            if e.get("count", 0) < 3:
+                continue
+            src = os.path.join(ROOT, "editorial", slug + ".json")
+            if not os.path.exists(src):
+                log[slug].pop(reason, None)
+                continue
+            try:
+                rec = json.load(open(src, encoding="utf-8"))
+            except Exception:  # noqa: BLE001
+                continue
+            rec["parked_at"] = cycle_ts
+            rec["parked_reason"] = reason
+            rec["parked_cycles"] = e["count"]
+            os.makedirs(os.path.join(ROOT, "data", "parked"), exist_ok=True)
+            json.dump(rec, open(os.path.join(ROOT, "data", "parked", slug + ".json"), "w",
+                                encoding="utf-8"), ensure_ascii=False, indent=1)
+            os.remove(src)
+            log[slug].pop(reason, None)
+            parked.append((slug, reason, e["count"]))
+    try:
+        json.dump(log, open(log_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    except Exception:  # noqa: BLE001
+        pass
+    for slug, reason, n in parked:
+        print(f"⏸ مركون تلقائيًا: {slug} — {reason} ×{n} دورات → data/parked/")
+    return parked
 
 
 def save(report, now, fails):

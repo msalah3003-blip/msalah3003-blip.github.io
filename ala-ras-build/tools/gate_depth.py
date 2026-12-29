@@ -58,15 +58,29 @@ def main():
         for slug, n in sorted(rows, key=lambda r: r[1]):
             print("  %-52s %5d" % (slug[:52], n))
         return 0
+    # أمر main ٢٩/١٢ ١٨:١٥: اللي في الدفعة حاجز، والباقي تقرير بالاسم.
+    # سجل قديم قصير منشور من قبل مش سبب لوقف دورة بتاعة خبر جديد.
+    batch_env = (os.environ.get("ALA_BATCH_SLUGS") or "").strip()
+    if batch_env:
+        batch = {x.strip() for x in batch_env.split(",") if x.strip()}
+    else:
+        site_dir = os.path.join(ROOT, "site")
+        batch = {slug for slug, _ in fails if not os.path.isdir(os.path.join(site_dir, slug))}
+    blockers = [(s, n) for s, n in fails if s in batch]
+    legacy = [(s, n) for s, n in fails if s not in batch]
     for slug, n in pending:
         print("  · قيد التوسيع %-44s %4d/%d" % (slug[:44], n, FLOOR))
-    for slug, n in fails:
+    for slug, n in blockers:
         print("  ✗ تحت الحد %-46s %4d/%d" % (slug[:46], n, FLOOR))
+    if legacy:
+        print("  · %d سجل قديم تحت الحد (تقرير، مش حاجز): %s"
+              % (len(legacy), ", ".join(s for s, _ in legacy[:6])))
+    fails = blockers
     if not (rows or fails or pending):
         print("  ✗ البوابة ما فحصتش ولا سجل — المسار غلط أو السجلات مش موجودة")
         return 1
-    print("  · %d سجل · %d تحت الحد · %d قيد التوسيع"
-          % (len(rows), len(fails), len(pending)))
+    print("  · %d سجل · %d حاجز في الدفعة · %d قيد التوسيع · %d تقرير على الشجرة"
+          % (len(rows), len(fails), len(pending), len(legacy)))
     return 1 if fails else 0
 
 

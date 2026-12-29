@@ -26,6 +26,11 @@ def main():
     # فالبوّابة تعلّق صامتة — نفس عيب الدورة اللي اتصلح ٢٩/١٢ ١٨:٠٧، بس في خطوة تانية.
     _cap = int(os.environ.get("QUOTE_CAP", "60"))
     _env = dict(os.environ, QUOTE_CAP=str(_cap))
+    # الفحص اللي قبله في نفس الدورة بيكتب نفس الملف. إعادة تشغيله كانت بتاكل ٢٥ ثانية
+    # زيادة في كل دورة (قاسها ٢٩/١٢ ١٨:١٨: خطوتين × ٢٥ث). ملف أحدث من دقيقتين = فحص طازة.
+    if os.path.exists(audit_path) and (time.time() - os.path.getmtime(audit_path)) < 120:
+        print("  · بستخدم ملف الفحص الطازة (%dث)" % int(time.time() - os.path.getmtime(audit_path)))
+        return _judge(audit_path)
     try:
         r = subprocess.run([sys.executable, os.path.join(HERE, "quotecheck.py")],
                            capture_output=True, text=True, timeout=_cap + 20, env=_env)
@@ -44,6 +49,11 @@ def main():
     if r.returncode not in (0, 1):
         print("  ✗ فاحص الاقتباس وقع: " + (r.stderr or r.stdout or "")[-300:])
         return 1
+    return _judge(audit_path)
+
+
+def _judge(audit_path):
+    import time
     audit = os.path.join(ROOT, "data", "quote-audit.json")
     if not os.path.exists(audit):
         print("  ! مفيش data/quote-audit.json — الفحص ما اشتغلش")
