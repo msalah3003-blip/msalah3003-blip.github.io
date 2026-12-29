@@ -3062,13 +3062,14 @@ def cmd_build(args):
             print("  %s: %s -> %s" % (_s2, _o2, _n2))
     roundups = [r for r in all_recs if r.get("kind") == ROUNDUP_KIND]
     recs = [r for r in all_recs if r.get("kind") != ROUNDUP_KIND]
+    # ٢٩/١٢ ٢٠:١١ (main): الكوربس بتاع الـDF كان كل عناوين الفيد (آلاف)، فكل كلمة خبرية
+    # بتبقى «شائعة» وشرط الاسم النادر بيبقى مستحيل في أي خبر كبير. القاعدة بتسأل «الكلمة نادرة
+    # في موقعنا» مش «نادرة في الدنيا» — فالكوربس = عنوان عربي واحد لكل سجل عندنا.
     _corpus = []
     for _r in all_recs:
-        for _s in (((_r.get("langs") or {}).get("ar") or {}).get("sources") or []):
-            _corpus.append(_s.get("title") or "")
-    for _it in ((queue or {}).get("queue") or []):
-        for _s in (((_it.get("languages") or {}).get("ar") or {}).get("sources") or []):
-            _corpus.append(_s.get("title") or "")
+        _t = (((_r.get("langs") or {}).get("ar") or {}).get("title") or "").strip()
+        if _t:
+            _corpus.append(_t)
     set_df(_corpus)
     # 2026-12-29 02:02 (main): الفحص كان بيقيس img/<slug>-1200.webp قبل ما _localize_image
     # تولّده، فبيرجّع 404 ويترفض السجل (cuba وputin). الفحص هنا للروابط الخارجية بس؛
