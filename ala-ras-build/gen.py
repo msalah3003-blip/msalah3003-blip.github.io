@@ -3708,6 +3708,13 @@ def cmd_build(args):
                 _old = []
             _rows = [r for r in _old
                      if str(r.get("at") or "")[:10] >= _cut and r.get("slug")]
+        # 2026-12-29 (main): صف رفض بتاريخ النهاردة ومش في رفض البناء الحالي = المشكلة اتحلت
+        # والسجل فضل. `iran` و`putin` و`pyramids` و`cuba-cuts` قعدوا في الملف يوهموا إنهم
+        # لسه مرفوضين. بنشيل صفوف النهاردة اللي مش متكررة في البناء ده.
+        _today = _now.date().isoformat()
+        _cur = {_r.get("slug") for _r in rejected}
+        _rows = [r for r in _rows
+                 if not (str(r.get("at") or "")[:10] == _today and r.get("slug") not in _cur)]
         _seen = {(r.get("slug"), str(r.get("at") or "")[:10]) for r in _rows}
         for _r in rejected:
             _slug = _r.get("slug")
