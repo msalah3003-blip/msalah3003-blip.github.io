@@ -286,15 +286,17 @@ def main():
     # /ala-ras-kol-daqiqa/trends/ links and 30 /trend- links: the trend product announced as news
     # pages on the one map Google is told to read. The news map was cleaned first; this is the map
     # that counts. The root /trends/ property is a separate site and keeps its entries.
-    # 2026-12-28 19:48 (coordination#1497): كروت /trends/ هي اللي بتتشال — صفحات noindex رفيعة،
-    # مش عايزينها في الفهرس. أما /trend-<slug>/ فهي مقالات حقيقية `index,follow`: شيلها من
-    # الخريطة كان بيخفي ٢٩ مقال عن جوجل. الفلتر بقى على الفهرس بس.
-    _TREND_IN_NEWS = re.compile(r'^/ala-ras-kol-daqiqa/trends/')
-    _before_trend = len(urls)
-    urls = {u for u in urls
-            if not _TREND_IN_NEWS.match(urllib.parse.urlsplit(u).path)}
-    print('trend filter: %d urls removed (%d -> %d)'
-          % (_before_trend - len(urls), _before_trend, len(urls)))
+    # 2026-12-29 09:32 (main, coordination#1549): the /ala-ras-kol-daqiqa/trends/ pages were
+    # excluded on the assumption that they were thin noindex cards. Measured on 28-29 Dec:
+    # 145-258 words of body text, HTTP 200, no robots meta at all. Excluding a page from this map
+    # does not keep it out of Google, it only stops it being discovered - so the filter cost
+    # discovery and bought nothing. They are back in the map.
+    # The index page /ala-ras-kol-daqiqa/trends/ itself is a listing, not an article, and it is
+    # the one entry that still comes out.
+    # No filter is applied here any more: every /ala-ras-kol-daqiqa/trends/ url that reached
+    # this point stays in the map, the listing index included. If the listing should ever be
+    # excluded on its own, it has to be named with a reason - not swept by a prefix rule.
+    print('trend filter: 0 urls removed (%d urls kept)' % len(urls))
 
     # 2026-12-27 21:40 (A-03, coordination#1396, main's decision): the local-file read above only
     # sees pages whose file is in THIS tree. Four /future-world/ video pages are generated in their
