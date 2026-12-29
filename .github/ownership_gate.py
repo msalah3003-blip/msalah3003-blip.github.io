@@ -665,10 +665,13 @@ def authority_action(rev, agent):
         return ''
     if order_trailer(rev):
         return ''
+    # ٢٩/١٢ ٢٣:٢٠ (main): المنع يضيق لسؤال واحد — كوميت بيعدّل ملف **مملوك لوكيل تاني**
+    # من غير `Order:` trailer. أي حاجة تانية بتتسجل وبتعدي: كوميتات المالك، كوميتات البوابة،
+    # ملفات الكاتب نفسه، والملفات الجديدة. المنع على ملكية الملف (DENY) مش على "مسار حساس".
     paths = [p for _, p in commit_files(rev)]
-    if any(p == s or p.startswith(s) for p in paths for s in SENSITIVE):
-        return 'revert'
-    return ''
+    if not any(deny_hit(p, agent or '') for p in paths):
+        return ''
+    return 'revert'
 
 
 def main():
