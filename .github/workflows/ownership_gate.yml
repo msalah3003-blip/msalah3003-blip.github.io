@@ -100,6 +100,13 @@ jobs:
                  .isoformat().replace('+00:00', 'Z'),
                  "sha": head, "head": head, "base": base or "", "mode": "judged",
                  "rc": rc, "commits": commits}
+          # ٣٠/١٢ (main): كل مسار محمي عدّى بفضل منحة `*` بيتحط في الصف — تسجيل مش منع.
+          try:
+              wc = json.load(open('gate-wildcards.json', encoding='utf-8'))
+              if wc:
+                  row['wildcards'] = wc[:100]
+          except Exception:
+              pass
           with open('gate-exits.jsonl', 'a', encoding='utf-8') as f:
               f.write(json.dumps(row, ensure_ascii=False) + '\n')
           PY

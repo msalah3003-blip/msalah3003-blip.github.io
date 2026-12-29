@@ -160,6 +160,15 @@ def deny_hit(path, agent):
     return ''
 
 
+def deny_pattern(path):
+    """The DENY pattern this path matches, whatever the agent — '' when it is not protected."""
+    base = path.rsplit('/', 1)[-1]
+    for pat, _ok in DENY:
+        if path.startswith(pat) or fnmatch.fnmatch(base, pat) or fnmatch.fnmatch(path, pat):
+            return pat
+    return ''
+
+
 def allowed(owner_row, agent, path):
     if agent == 'github-actions[bot]':
         return not token_denied(path)
@@ -670,8 +679,35 @@ def granted(row, agent, path):
     return False
 
 
+WILDCARD_PASSES = []
+
+
+def wildcard_entry(row, agent):
+    """The grant row that carries `*` for this agent, or '' when the grant is narrower."""
+    if not row or not agent:
+        return ''
+    for entry in row.get('who_else_may_write') or []:
+        who, _, paths = entry.partition(':')
+        if who.strip() == agent and any(p.strip() == '*' for p in paths.split(',')):
+            return entry
+    return ''
+
+
 def authority_action(rev, agent):
     """'revert' | '' - decided by the path and the trailer, never by the message's prose."""
+    # ٣٠/١٢ (main): الوكيل اللي عنده `*` بيعدي على كل ملف — وده مقصود، بس لازم يتسجل.
+    # كل مسار محمي في الكوميت بيتكتب في gate-wildcards.json، والوركفلو بيحطه في صف
+    # gate-exits.jsonl. تسجيل مش منع، وبيحصل قبل أي `return` عشان مايفوتش كوميت عليه Order:.
+    try:
+        _row = owners().get(repo_name())
+        if wildcard_entry(_row, agent):
+            for _st, _p in commit_files(rev):
+                _pat = deny_pattern(_p)
+                if _pat:
+                    WILDCARD_PASSES.append({'agent': agent, 'path': _p, 'pattern': _pat,
+                                            'commit': rev})
+    except Exception:
+        pass
     # the gate must never judge its own commits: its revert carries no order and reverting it would
     # restore the commit it just removed and start the same argument again.
     if 'ownership-gate@users.noreply.github.com' in sh('git', 'log', '-1', '--format=%ce', rev):
@@ -739,6 +775,16 @@ def main():
     print('authority-revert: %d' % sum(1 for _, a in acts if a == 'revert'))
     print('authority-fail: %d' % sum(1 for _, a in acts if a == 'fail'))
     print('problems: %d' % len(problems))
+    try:
+        if WILDCARD_PASSES:
+            json.dump(WILDCARD_PASSES[:100], open('gate-wildcards.json', 'w', encoding='utf-8'),
+                      ensure_ascii=False)
+            for w in WILDCARD_PASSES[:100]:
+                print('wildcard-grant: %s %s' % (w['agent'], w['path']))
+        elif os.path.exists('gate-wildcards.json'):
+            os.remove('gate-wildcards.json')
+    except Exception:
+        pass
     return 1 if problems else 0
 
 
