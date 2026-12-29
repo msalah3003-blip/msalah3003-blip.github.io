@@ -576,6 +576,15 @@ def selftest_authority():
         # 4. the case that broke today: prose claiming main, no trailer, permission path -> reverted
         claim = trailer + '\u0628\u0623\u0645\u0631 main 29/12 12:27\n'
         ok &= authority_action(commit('.github/workflows/x.yml', claim), me) == 'revert'
+        # 5. the repository owner's own commit on a permission path, no Order trailer -> passes
+        g('config', 'user.email', OWNER_EMAILS[0])
+        g('config', 'user.name', 'owner')
+        ok &= authority_action(commit('owners.json', 'owner push 1\n\n'), '') == ''
+        ok &= authority_action(commit('.github/workflows/y.yml', 'owner push 2\n\n'), '') == ''
+        g('config', 'user.email', 'x@example.com')
+        g('config', 'user.name', 'x')
+        # 6. and an agent commit on the same path still gets reverted
+        ok &= authority_action(commit('owners.json', trailer), me) == 'revert'
         print('selftest authority: %s' % ('PASS' if ok else 'FAIL'))
     finally:
         os.chdir(old_cwd)
@@ -638,6 +647,11 @@ def authority_action(rev, agent):
     # the gate must never judge its own commits: its revert carries no order and reverting it would
     # restore the commit it just removed and start the same argument again.
     if 'ownership-gate@users.noreply.github.com' in sh('git', 'log', '-1', '--format=%ce', rev):
+        return ''
+    # ٢٩/١٢ ٢٠:٤٣ (main): المالك مش وكيل. كوميت من حساب محمد على مسار صلاحيات من غير Order
+    # كان بيترجّع، والبوابة اللي بتمنع المالك من ملفاته عطل مش حماية. نفس OWNER_EMAILS اللي
+    # بتُستخدم في فحص trailer الـAgent فوق، وبنفس المقارنة: على الدافع الحقيقي مش على الادعاء.
+    if any(e in pusher(rev) for e in OWNER_EMAILS):
         return ''
     if len(parents(rev)) > 1:
         return ''
