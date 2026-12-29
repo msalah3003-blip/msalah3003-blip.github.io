@@ -62,7 +62,12 @@ def owners():
     path = 'owners.json'
     if not os.path.exists(path):
         return {}
-    data = json.load(open(path, encoding='utf-8'))
+    try:
+        data = json.load(open(path, encoding='utf-8'))
+    except Exception:
+        # ٣٠/١٢: السجل مش مقروء (ملف مؤقت في اختبار، أو JSON مكسور) — البوابة ما تسقطش بسببه.
+        # {} معناها "مفيش صف"، والمنع بيفضل شغال من جدول DENY اللي جوه الملف.
+        return {}
     out = {}
     for r in data.get('repos', []):
         out[r['repo']] = r
@@ -649,6 +654,22 @@ def order_trailer(rev):
     return m.group(1) if m else ''
 
 
+def granted(row, agent, path):
+    """The agent holds a grant for this path in owners.json (owner or who_else_may_write)."""
+    if not row or not agent:
+        return False
+    if row.get('owner_agent') == agent:
+        return True
+    for entry in row.get('who_else_may_write') or []:
+        who, _, paths = entry.partition(':')
+        if who.strip() != agent:
+            continue
+        for pat in [p.strip().rstrip('*') for p in paths.split(',') if p.strip()]:
+            if path.startswith(pat):
+                return True
+    return False
+
+
 def authority_action(rev, agent):
     """'revert' | '' - decided by the path and the trailer, never by the message's prose."""
     # the gate must never judge its own commits: its revert carries no order and reverting it would
@@ -658,6 +679,10 @@ def authority_action(rev, agent):
     # ٢٩/١٢ ٢٠:٤٣ (main): المالك مش وكيل. كوميت من حساب محمد على مسار صلاحيات من غير Order
     # كان بيترجّع، والبوابة اللي بتمنع المالك من ملفاته عطل مش حماية. نفس OWNER_EMAILS اللي
     # بتُستخدم في فحص trailer الـAgent فوق، وبنفس المقارنة: على الدافع الحقيقي مش على الادعاء.
+    # ٣٠/١٢ ٠٠:٤٥: ناشر الموقع (بوت الإكشنز) مش وكيل — كل بناء بيكتب sitemap.xml،
+    # ومنع البوت بيوقف البناء ويوقف الموقع. مينفعش يترجع أبدًا.
+    if agent == 'github-actions[bot]':
+        return ''
     if any(e in pusher(rev) for e in OWNER_EMAILS) and not TRAILER.search(
             sh('git', 'log', '-1', '--format=%B', rev)):
         return ''
@@ -668,8 +693,14 @@ def authority_action(rev, agent):
     # ٢٩/١٢ ٢٣:٢٠ (main): المنع يضيق لسؤال واحد — كوميت بيعدّل ملف **مملوك لوكيل تاني**
     # من غير `Order:` trailer. أي حاجة تانية بتتسجل وبتعدي: كوميتات المالك، كوميتات البوابة،
     # ملفات الكاتب نفسه، والملفات الجديدة. المنع على ملكية الملف (DENY) مش على "مسار حساس".
+    # ٣٠/١٢ ٠٠:٤٥ (main): صاحب الملف بيدخل ملفه بلا إذن. الملكية (owners.json) تكفي وحدها؛
+    # `Order:` مطلوب بس من وكيل تاني على ملف مش بتاعه. البوابة كانت بتمنع محرك الترند من
+    # `gen.py` رغم إن `ala-ras-build/` ممنوح له في owners.json، لأن جدول DENY مش محدَّث.
+    row = owners().get(repo_name())
     paths = [p for _, p in commit_files(rev)]
-    if not any(deny_hit(p, agent or '') for p in paths):
+    foreign = [p for p in paths
+               if deny_hit(p, agent or '') and not granted(row, agent, p)]
+    if not foreign:
         return ''
     return 'revert'
 
