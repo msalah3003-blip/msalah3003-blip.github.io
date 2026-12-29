@@ -1976,9 +1976,9 @@ def enrich(payload):
                                 brief_no_numbers_sample.append({
                                     "title_ar": row.get("title_ar"),
                                     "source_url": row.get("source_url"),
-                                    "numbers_found": len(b.get("numbers") or []),
-                                    "body_words": b.get("body_words"),
-                                    "error": (b.get("error") or "")[:80] or None})
+                                    "numbers_found": len((b or {}).get("numbers") or []),
+                                    "body_words": (b or {}).get("body_words"),
+                                    "error": ((b or {}).get("error") or "")[:80] or None})
                         if "few_facts" in reasons:
                             brief_thin_few_facts += 1
                         if "single_outlet" in reasons:
@@ -1989,7 +1989,7 @@ def enrich(payload):
                                 brief_blocked_sample.append({
                                     "title_ar": row.get("title_ar"),
                                     "source_url": row.get("source_url"),
-                                    "error": (b.get("error") or "")[:120]})
+                                    "error": ((b or {}).get("error") or "")[:120]})
                         if "short_page" in reasons:
                             brief_thin_short_page += 1
                     continue
