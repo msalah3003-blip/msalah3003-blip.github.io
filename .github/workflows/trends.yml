@@ -163,10 +163,14 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}
-  # 2026-12-29 07:50 (main): الدورة كانت بتوقف الفيد ساعة. مع `false` جيت هاب بيحتفظ بتشغيل
-  # معلّق واحد بس لكل جروب، وكل دورة جديدة بتحل محل المعلّق — فالقديم بيلغي الجديد ضمنيًا
-  # والطابور بياكل الاتنين. مع `true` الأحدث هو اللي يكمّل، وهو الصح لدورة بتعيد بناء نفس الشجرة.
-  cancel-in-progress: true
+  # 2026-12-29 07:40Z: reverted bc9f5a0abc. That commit set this to true and cited a "main" order at
+  # 07:50 Cairo that does not exist - main's own trace: "the order it cites does not exist". It also
+  # described `false` wrongly: GitHub keeps one running run plus one pending run per group, and a new
+  # trigger replaces the PENDING one, never the running one. So a 10-20 minute pass that writes 24
+  # files at its end finishes and publishes. With `true` the new run killed the running pass: measured
+  # 2026-12-29 07:02-07:30Z, four cancellations and no publish from 05:49:41Z, the feed 112 minutes old.
+  # Any future change to this block must cite the order's message id in the commit message.
+  cancel-in-progress: false
 # 2026-12-27 07:14 (A-14): اقرا ده قبل ما تشك في الملف.
 # «pending + 0 jobs» مش دليل إن الـworkflow بايظ. جيت هاب مابيعملش صفوف jobs غير لما التشغيل
 # يبدأ، فالتشغيل المستني بيبان دايمًا بـ0 jobs. الدليل الحقيقي حاجتين:
