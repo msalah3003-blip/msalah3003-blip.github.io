@@ -1800,9 +1800,6 @@ def enrich(payload):
         # already taken out of routing were counted as ready, because the recompute above overwrites the
         # verdict the gate had written. A second field says what can actually be built, and the gate
         # keeps reading why_not until this one has proved itself in a live cycle.
-        it["publishable"] = bool(it["why_not"] == "ready"
-                                 and not str(it.get("route_to") or "").startswith("excluded")
-                                 and not it.get("needs_new_site"))
         # main, 26 Dec 17:38: a single-source row is labelled, not dropped. Measured on the 13:33Z and
         # 14:44Z feeds, the news search named a second outlet for 0 of 14 rows and the Arabic wires for
         # 1 of 9, so the two-source gate was not filtering weak stories - it was filtering all of them.
@@ -1811,6 +1808,12 @@ def enrich(payload):
         if it["why_not"] == "single-source":
             it["single_source"] = True
             it["why_not"] = "ready"
+        # 29 Dec 07:02: read after the flip above, not before it. why_not() answers "single-source" for a
+        # one-outlet row and the line below turns that into "ready", so computing publishable first
+        # marked 13 single-source rows unpublishable and counted them as rows the reader was promised.
+        it["publishable"] = bool(it["why_not"] == "ready"
+                                 and not str(it.get("route_to") or "").startswith("excluded")
+                                 and not it.get("needs_new_site"))
         note = dup_note(it)
         if note:
             it["dupcheck_note"] = note

@@ -201,6 +201,15 @@ def page_html(it, brief, index_rows):
     ld = {k: v for k, v in ld.items() if v}
     read_more = ('<p class="trend-readmore"><a href="%s">اقرأ التحقيق كامل</a></p>' % esc(article_rel)
                  if has_article else "")
+    # 2026-12-29 07:02 (main): the publisher's related block was in the feed and on no page. The field
+    # links the publisher computes - two in the same field and at most one from a neighbour - are the
+    # ones with a measured relationship, so they get their own section above the day's list.
+    related = ""
+    _rel = [l for l in (it.get("topic_links") or []) if l.get("url") and l.get("title")][:3]
+    if _rel:
+        related = ('<section class="trend-related"><h2>موضوعات ذات صلة</h2><ul>%s</ul></section>'
+                   % "".join('<li><a href="%s">%s</a></li>' % (esc(l["url"]), esc(l["title"]))
+                             for l in _rel))
     others = [r for r in index_rows if r["slug"] != slug][:10]
     more = "".join('<li><a href="../%s/">%s</a></li>' % (esc(r["slug"]), esc(r["title"]))
                    for r in others)
@@ -251,6 +260,7 @@ def page_html(it, brief, index_rows):
 %s
 </article>
 <nav class="trend-nav"><a href="../">كل الترندات</a></nav>
+%s
 <section class="trend-more"><h2>ترندات اليوم</h2><ul>%s</ul></section>
 </main>
 <footer class="trend-foot"><p>الصفحة دي جزء من فيد الترند اليومي. المصدر الأصلي مذكور فوق، والصف موسوم بحالته.</p></footer>
@@ -261,7 +271,7 @@ def page_html(it, brief, index_rows):
        json.dumps(ld, ensure_ascii=False),
        esc(title), esc(alt), label_html, (esc(pubs) + " · ") if pubs else "",
        (esc(str(outlets)) + " مصدر · ") if outlets else "", esc(field),
-       "\n".join(body), read_more, more)
+       "\n".join(body), read_more, related, more)
     if thin_card:
         # 2026-12-27 (main 17:00): a card with no summary and no source is a stored guess. It stays
         # reachable at 200 and leaves the index. A card that gains a brief flips back on the next
