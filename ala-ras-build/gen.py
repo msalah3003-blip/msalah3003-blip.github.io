@@ -3945,6 +3945,24 @@ def cmd_status(args):
             audit_stale = True
     else:
         audit_stale = True
+    # 2026-12-29 (main): كام كتابة على مسار مش ملك صاحبها النهاردة. الحارس بيسجّل ومش بيمنع،
+    # فالرقم ده هو اللي بيقول إن الملكية محتاجة إعادة توزيع.
+    gate_events_today = 0
+    try:
+        _gp = os.path.join(os.path.dirname(HERE), "gate-exits.jsonl")
+        _gday = dt.datetime.now(dt.timezone.utc).date().isoformat()
+        for _line in open(_gp, encoding="utf-8"):
+            _line = _line.strip()
+            if not _line:
+                continue
+            try:
+                _e = json.loads(_line)
+            except ValueError:
+                continue
+            if str(_e.get("at") or "")[:10] == _gday:
+                gate_events_today += 1
+    except OSError:
+        gate_events_today = 0
     audit_mismatched_rows = 0
     audit_mismatched_slugs = []
     try:
@@ -4064,6 +4082,7 @@ def cmd_status(args):
         "plates": PLATE_STATS,
         "records_since_audit": records_since_audit,
         "quotecheck_ran_at": quotecheck_ran_at,
+        "gate_events_today": gate_events_today,
         "audit_stale": audit_stale,
         "audit_changed_records": audit_changed_records,
         "audit_mismatched_rows": audit_mismatched_rows,
