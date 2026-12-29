@@ -39,7 +39,11 @@ on:
     # GitHub's scheduler is imprecise (a fire can arrive minutes late) and this repository has
     # measured schedule delivery failing for whole hours, which is why the workflow_run and push
     # triggers stay: they are what carries the clock when a cron fire is missed.
-    - cron: "*/20 * * * *"
+    # 2026-12-29 07:39 (main): the 20-minute cron was a claim the scheduler does not keep. Measured on
+    # this workflow's own runs: one event=schedule in the last thirty, every other run a push. A cron
+    # that fires once in thirty is not a clock. Six hours is what this repository actually delivers,
+    # and the clock is the push and workflow_run triggers below.
+    - cron: "0 */6 * * *"
 
   # --- the reasoning that removed the cron, kept because it was a real measurement and may hold again ---
   # There is no cron here, and that is a measurement rather than a preference. Between 2026-12-13T01:18Z
@@ -64,6 +68,14 @@ on:
   # pending run per group, so each new trigger took the pending slot and dropped
   # the one behind it: the work was not queued, it was thrown away. The hourly
   # cron below is the trigger that stays.
+  # 2026-12-29 07:39 (main): the clock is work, not time. A cycle costs about fourteen minutes, so a
+  # timer every twenty can only ever be a coin flip; a run started by another workflow's success always
+  # has something new to read. The freshness gate still decides whether the feed needs rebuilding, so a
+  # run triggered by a publish that changed nothing is skipped in seconds and costs a queue slot only.
+  workflow_run:
+    workflows: ["publishing", "sitemap daily", "today pages"]
+    types: [completed]
+    branches: [main]
   push:
     branches: [main]
     # 2026-12-13: a list of inputs instead of a list of exclusions. With paths-ignore, every push
@@ -186,7 +198,10 @@ jobs:
     # gap. At 15 minutes a trigger that arrives early is still skipped, but a trigger that arrives
     # late is not thrown away on top of the delay.
     env:
-      FRESH_MINUTES: "15"
+      # 2026-12-29 07:39 (main): 15 minutes held a whole cycle on a feed 13.4 minutes old. The feed is
+      # rebuilt every twenty at best, so a window of 8 still refuses a duplicate cycle and no longer
+      # throws one away.
+      FRESH_MINUTES: "8"
     outputs:
       go: ${{ steps.decide.outputs.go }}
     steps:
