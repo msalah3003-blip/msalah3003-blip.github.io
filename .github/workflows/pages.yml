@@ -484,9 +484,13 @@ jobs:
     if: needs.build.outputs.carries != 'false'
     runs-on: ubuntu-latest
     # 2026-12-28: النشر واحد في المرة، والأحدث يكسب. البناء فوق مش في أي group.
+    # 2026-12-29 08:25 (main): تجربة مقاسة — النشر اللي شغال يخلّص بدل ما يتحرق.
+    # `true` كان بيقتل الـrun الجاري مع كل trigger جديد (٥٤ cancelled من ١٠٠ في ساعتين).
+    # ملاحظة من الملف نفسه: `false` على مستوى الـworkflow (1ddb3d80) ما وقّفش الإلغاء، لأن
+    # GitHub بيحتفظ بـpending واحد لكل group. الفرق هنا إن الـrunning بيكمّل.
     concurrency:
       group: pages-deploy
-      cancel-in-progress: true
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
