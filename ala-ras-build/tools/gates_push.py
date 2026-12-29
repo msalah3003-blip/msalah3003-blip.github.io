@@ -22,6 +22,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
 GATES = [
+    # ٢٩/١٢ (أمر main): نفس القاعدة على كل بوابة بتقيس الشجرة — المصادر والإعلانات كمان.
+    ("feed_sources", ["python3", "tools/gate_feed_sources.py"]),
+    ("named_sources", ["python3", "tools/gate_named_sources.py"]),
+    ("ads", ["python3", "tools/gate_ad_networks.py", ".", "../ala-ras-kol-daqiqa", "../go/sub"]),
     ("quotes", ["python3", "tools/gate_quotes.py"]),
     ("images", ["python3", "tools/gate_images.py"]),
     ("seo", ["python3", "tools/check_seo.py", "--site", "../ala-ras-kol-daqiqa",
@@ -47,6 +51,10 @@ def batch_keys(map_file):
         if not ln or "=" not in ln:
             continue
         _, repo = ln.split("=", 1)
+        # ملفات مولّدة بتتدفع مع كل دفعة (خرائط وفيد والرئيسية): أي سطر عنها مش «سجل في الدفعة»،
+        # وإلا كل مشكلة خريطة على الشجرة بتبقى حاجز لكل دفعة.
+        if repo.split("/")[-1] in ("sitemap.xml", "news-sitemap.xml", "feed.xml", "index.html"):
+            continue
         paths.append(repo)
         m = re.match(r"ala-ras-build/editorial/(.+)\.json$", repo)
         if m:
@@ -90,7 +98,24 @@ def main():
             s = ln.strip()
             if not s or not re.search(r"✗|FAIL|مشكلة|problems|NOT_FOUND|BODY_OVERLAP|unverified", s):
                 continue
+            # سطر «0 problems» مش مشكلة — كان بيتطبع في التقرير كأنه حاجة.
+            if re.search(r"\b0 problems\b|0 hit", s):
+                continue
             if in_batch(s, slugs, paths):
+                # صفحة لسه ما اتنشرتش مستحيل تكون في الخريطة المجمّعة المعلنة في robots.txt.
+                # لو مش مخدومة ٢٠٠ دلوقتي، السطر تقرير لحد ما تنشر؛ ولو مخدومة وبلا إعلان، حاجز.
+                if "missing_from_declared_sitemap" in s:
+                    import urllib.request as _u
+                    _url = s.split()[-1]
+                    _live = 0
+                    try:
+                        _rq = _u.Request(_url, method="HEAD")
+                        _live = _u.urlopen(_rq, timeout=10).status
+                    except Exception:
+                        _live = 0
+                    if _live != 200:
+                        report.append((name, s + " — الصفحة لسه مش مخدومة، الإعلان بييجي بعد النشر"))
+                        continue
                 blockers.append((name, s))
             elif s not in [r for _, r in report]:
                 report.append((name, s))

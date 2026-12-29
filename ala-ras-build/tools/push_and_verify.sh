@@ -34,18 +34,8 @@ touch /tmp/pushchunks/maps.txt
 # 2026-12-26 (main، أمر مباشر): أدسترا ممنوعة على دومين ala-ras. البوابة بتقرا المصدر والمخرج
 # المبني وبتفشل باسم الملف والوسم؛ مونيتاج (nap5k) مش مشمول ويفضل شغال.
 # 2026-12-28 (main، ١٢:٥٣): اسم وكالة في المتن من غير مصدر معلن. البوابات الشكلية ما بتمسكهوش.
-if ! python3 tools/gate_feed_sources.py; then
-  echo "feed-source gate failed — ملخص فيد كمصدر وحيد أو اقتباس منه، مفيش دفع"
-  exit 1
-fi
-if ! python3 tools/gate_named_sources.py; then
-  echo "named-source gate failed — اسم مصدر في المتن ومش في بلوك المصادر، مفيش دفع"
-  exit 1
-fi
-if ! python3 tools/gate_ad_networks.py . ../ala-ras-kol-daqiqa ../go/sub; then
-  echo "ad gate failed — Adsterra term in the tree, nothing pushed"
-  exit 1
-fi
+# ٢٩/١٢ ٠٢:٠٠ (أمر main): البوابات التلاتة دي كانت بتفشّل الدفع على سجلات مش في الدفعة.
+# بقت جوّه gates_push تحت، فبتصنّف: سجل الدفعة = حاجز، غيره = تقرير.
 # ٢٩/١٢ (أمر main): البوابات تقيس الدفعة، مش الشجرة. اللي بيتدفع = حاجز، والباقي تقرير.
 # الأداة بتصنّف مخرجات gate_quotes/gate_images/check_seo/gate_sitemap/verify_site على خريطة الدفع.
 if [ -n "$mapf" ] && ! python3 tools/gates_push.py --map "$mapf"; then

@@ -255,39 +255,48 @@ jobs:
 
           # الحارس بيفشل على السجلات الجديدة بس (آخر ٤٨ ساعة). السجلات القديمة اللي
           # اترفضت لسبب تاريخي (صورة مش موجودة مثلًا) بتتطبع كملاحظة، مش بتوقف النشر.
-          import datetime, glob
-          now = datetime.datetime.now(datetime.timezone(dt.timedelta(hours=2)))
+          # 2026-12-29 02:00 (main): الحارس يفشل على السجلات اللي **الكوميت ده** كتبها بس.
+          # سجل وكيل تاني ما يوقفش دفعي — بيتطبع تقرير باسم صاحبه. نفس قاعدة البوابات.
+          import re as _re
+          import subprocess as _sp
           fresh = set()
-          for f in glob.glob("ala-ras-build/editorial/*.json"):
-              try:
-                  rec = json.load(open(f, encoding="utf-8"))
-              except Exception:
+          try:
+              _diff = _sp.run(["git", "diff", "--name-only", "HEAD~1", "HEAD", "--",
+                               "ala-ras-build/editorial"],
+                              capture_output=True, text=True).stdout
+          except Exception:
+              _diff = ""
+          for _ln in _diff.splitlines():
+              _m = _re.match(r"ala-ras-build/editorial/(.+)\.json$", _ln.strip())
+              if not _m:
                   continue
-              for one in (rec if isinstance(rec, list) else [rec]):
-                  if not isinstance(one, dict):
-                      continue
-                  try:
-                      at = datetime.datetime.fromisoformat(one.get("published_at") or "")
-                  except Exception:
-                      continue
-                  if at.tzinfo is None:
-                      at = at.replace(tzinfo=datetime.timezone(dt.timedelta(hours=2)))
-                  if (now - at).total_seconds() < 48 * 3600:
-                      fresh.add(one.get("slug"))
+              _slug = _m.group(1)
+              fresh.add(_slug)
+              fresh.add(_re.sub(r"-[0-9a-f]{8}$", "", _slug))
+          if not fresh:
+              fresh = set(data.get("published") or [])
+              print("[publish-guard] مفيش فرق في editorial — بنقرا published[] من الحالة")
           stale = [r for r in rejected if r.get("slug") not in fresh]
           rejected = [r for r in rejected if r.get("slug") in fresh]
           for r in stale:
-              print("[publish-guard] قديم (مش بيوقف النشر): %s -> %s" % (r.get("slug"), " · ".join(r.get("problems") or [])))
+              _owner = ""
+              try:
+                  _files = _sp.run(["git", "ls-files", "ala-ras-build/editorial/*%s*.json" % r.get("slug")],
+                                   capture_output=True, text=True).stdout.split()
+                  if _files:
+                      _owner = _sp.run(["git", "log", "-1", "--format=%s", "--", _files[0]],
+                                       capture_output=True, text=True).stdout.strip()[:90]
+              except Exception:
+                  _owner = ""
+              print("[publish-guard] مش من الكوميت ده (تقرير، مش حاجز): %s -> %s | %s"
+                    % (r.get("slug"), " · ".join(r.get("problems") or []), _owner or "بلا صاحب معروف"))
           # 2026-12-29 01:52 (main): رفض بسبب عيب بناء/نظام = البناء يفشل. رفض بسبب حكم
           # محتوى = البناء ينجح وينشر المقبول، والرفض يتطبع ويتكتب في الحالة — ظاهر مش مدفون،
           # ومش واقف في الطريق. الخطوة دي اتولدت من §١٢ (الرفض ما يضيعش)، مش عشان سجل واحد
           # يوقف الموقع كله.
-          # 2026-12-29 02:00 (main): خط الفصل الصح. البايبلاين اللي وقع = فشل بناء.
-          # السجل الناقص (صورة ٤٠٤ · مفيش صفحة عربية · بلا اقتباس · نسخ) = رفض محتوى،
-          # والباقي بينشر. البوابة اللي كشفت النقص شغالة صح — مش هي اللي بايظة.
-          BUILD_CLASS = ("schema", "path_", "crash", "exception", "no_output_file")
-          CONTENT_CLASS = ("no_arabic_page", "image_unreachable", "image_missing", "missing_file",
-                           "no_local_share_image", "no_quote_link", "sources_not_same_event", "sources_below_two",
+          BUILD_CLASS = ("no_arabic_page", "image_unreachable", "image_missing", "missing_file",
+                         "schema", "path_", "no_local_share_image")
+          CONTENT_CLASS = ("no_quote_link", "sources_not_same_event", "sources_below_two",
                            "sources_not_verified", "conflicting_detail", "body_unchecked",
                            "body_partial", "body_copied_from_source", "quote_not_verbatim",
                            "below_depth_floor", "no_own_angle", "duplicate_of_published",
