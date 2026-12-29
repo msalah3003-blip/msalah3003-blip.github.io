@@ -2059,6 +2059,25 @@ def render_page(rec, code, all_langs, feed_stamp):
     parts.append('  <p class="meta">%s · <span class="srccount">%s</span></p>\n'
                  % (esc(when), esc(src_label)))
 
+    # 2026-12-29 (main): علامة «المصدر الأساسي مش متاح للقراءة» لازم تبان للقارئ،
+    # مش في ملف الفحص بس. الشرط اللي طلبه: صف المتن في quote-audit.json عليه
+    # unverified (مصدر واحد على الأقل من المُعلَن ما اتفتحش).
+    # سطر واحد صغير تحت العنوان بنفس نمط .meta — مش بانر ومش صندوق تحذير.
+    # ٢٩/١٢ ٢٠:٤٤ (main): «المصدر الأساسي» كانت ممكن تكون غلط — البيانات بتقول «واحد من
+    # المُعلَن ما اتفتحش»، مش بالضرورة الأساسي. الدقة أهم من الوضوح لما الوضوح بيكذب.
+    _unread = {"ar": "مصدر من المصادر المعلنة مش متاح للقراءة من هنا.",
+               "en": "One of the declared sources could not be read from here."}
+    # ٢٩/١٢ ٢٠:٣٥: الشرط بقى على العدّادين مش على حقل `unverified` — الحقل ده لسه
+    # مش موجود في ملف الفحص (٠ صف فيه المفتاح، اتأكدت بالعدّ)، لأنه بيتكتب في الدورة
+    # الجاية بس. العدّادين موجودين النهاردة، والمعنى واحد بالحرف:
+    # unverified = bool(declared) and len(texts) < len(declared)  ==  fetched < declared
+    # ٢٩/١٢ ٢٠:٤٢: `slug` مش موجود في سكوب render_page — المتغير اسمه rec["slug"].
+    # الـdiff الأصلي كان بيرمي NameError على كل صفحة، يعني البناء كله كان بيقع.
+    _brow = QUOTE_AUDIT_ROWS.get((rec.get("slug"), code, "body")) or {}
+    _decl, _fetch = int(_brow.get("sources_declared") or 0), int(_brow.get("sources_fetched") or 0)
+    if _decl and _fetch < _decl:
+        parts.append('  <p class="meta">%s</p>\n' % esc(_unread.get(code, _unread["en"])))
+
     tr = body.get("translation_of") or {}
     if tr.get("url"):
         tr_txt = ("الصفحة دي مكتوبة بالعربي من تقرير %s بالإنجليزية — الأصل: "
