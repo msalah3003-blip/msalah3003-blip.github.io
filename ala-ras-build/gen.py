@@ -298,6 +298,23 @@ def same_event_pair(a, b):
     ta, tb = _pub_ts(a), _pub_ts(b)
     if ta is not None and tb is not None and abs(ta - tb) > EVENT_MAX_DAYS * 86400:
         return False
+    # ٢٩/١٢ ٢٢:٠٨ (main): إصدار إحصائي واحد بيتغطّى بعناوين مختلفة على أسبوع. القاعدة التالتة:
+    # نفس الإصدار مسمّى بالاسم في المصدرين + رقم أساسي متطابق = نفس الحدث، مهما اختلف العنوان.
+    # بتحل مشكلة CAPMAS من غير ما تفتح الباب: الرقم لوحده مش كفاية (إصدار مختلف = False)،
+    # واسم الإصدار لوحده مش كفاية (رقمين مختلفين = False).
+    _ra = (a.get("release") or "").strip()
+    _rb = (b.get("release") or "").strip()
+    # إصدارين مسمّيين بالاسم ومختلفين = حدثين، حتى لو العنوانين متشابهين (نفس الرقم في إصدار تاني).
+    if _ra and _rb and _ra != _rb:
+        return False
+    if _ra and _ra == _rb:
+        # الرقم لازم يتطابق بالحرف: 40.2% و40% رقمين مختلفين، ومطابقة «40» جوه «40.2»
+        # كانت بتخلي إصدار واحد برقمين مختلفين يعدّي — وده بالظبط اللي الاختبار التالت بيمنعه.
+        def _nums(x):
+            return set(re.findall(r"\d+(?:[.,]\d+)?", (x.get("title") or "") + " "
+                                  + (x.get("headline_number") or "")))
+        if _nums(a) & _nums(b):
+            return True
     sa, sb = entity_sig(a.get("title") or ""), entity_sig(b.get("title") or "")
     sh = sa & sb
     if not sh:
@@ -577,6 +594,40 @@ SAME_EVENT_CASES = [
         {"title": "Liveblog: Wohnhaus in Leverkusen eingestürzt – elf Vermisste",
          "url": "https://rp-online.de/nrw/staedte/leverkusen/liveblog-wohnhaus-in-leverkusen-eingestuerzt-elf-vermisste_aid-160658973",
          "published_at": "2026-12-28"},
+    ], False),
+]
+
+
+SAME_EVENT_CASES += [
+    # ٢٩/١٢ ٢٢:٠٨ — القاعدة التالتة (إصدار إحصائي + رقم أساسي)
+    ("نفس الإصدار ونفس الرقم، عناوين مختلفة (CAPMAS 40.2%)", [
+        {"title": "الغذاء يلتهم 40% من إنفاق الأسرة المصرية والصحة والتعليم تحت الضغط",
+         "url": "https://www.vetogate.com/5796763", "published_at": "2026-12-22T15:06:17+02:00",
+         "release": "بحث الدخل والإنفاق والاستهلاك 2023/2024"},
+        {"title": "الفقر يرتفع والغذاء يلتهم 40% من دخل الأسر",
+         "url": "https://www.almasryalyoum.com/news/details/4446489", "published_at": "2026-12-23T18:58:18+02:00",
+         "release": "بحث الدخل والإنفاق والاستهلاك 2023/2024"},
+    ], True),
+    ("نفس الرقم من إصدارين مختلفين → مرفوض", [
+        {"title": "الغذاء 40.2% من إنفاق الأسرة في 2023/2024",
+         "url": "https://www.vetogate.com/5796763", "published_at": "2026-12-22T15:06:17+02:00",
+         "release": "بحث الدخل والإنفاق والاستهلاك 2023/2024"},
+        {"title": "موازنة 2024/2025: الغذاء يستحوذ على 40.2% من إنفاق الأسر",
+         "url": "https://www.banker.news/170196", "published_at": "2026-12-23T22:00:00+02:00",
+         "release": "موازنة الأسرة المصرية 2024/2025"},
+    ], False),
+    ("نفس الإصدار ورقمين مختلفين → مرفوض", [
+        {"title": "الغذاء 40.2% من إنفاق الأسرة",
+         "url": "https://www.vetogate.com/5796763", "published_at": "2026-12-22T15:06:17+02:00",
+         "release": "بحث الدخل والإنفاق والاستهلاك 2023/2024"},
+        {"title": "الفقر 36.6% والغذاء يلتهم 40% من دخل الأسر",
+         "url": "https://www.almasryalyoum.com/news/details/4446489", "published_at": "2026-12-23T18:58:18+02:00",
+         "release": "بحث الدخل والإنفاق والاستهلاك 2023/2024"},
+    ], False),
+    ("مصدر واحد بس بنفس الإصدار → مرفوض", [
+        {"title": "الطعام والشراب 40.2% من إنفاق الأسرة",
+         "url": "https://www.vetogate.com/5796763", "published_at": "2026-12-22T15:06:17+02:00",
+         "release": "بحث الدخل والإنفاق والاستهلاك 2023/2024"},
     ], False),
 ]
 
