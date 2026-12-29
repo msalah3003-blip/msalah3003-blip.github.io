@@ -10,6 +10,18 @@ on:
   # the same generator whenever a publish workflow finishes, so the data moves without waiting
   # for a cron slot. The cron above stays as the second line, not a replacement: if the heartbeat
   # never fires, the hour still does. Two clocks, one owner, one output.
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+jobs:
+  build:
+    # Our own commit lands in "Deploy to GitHub Pages" too. Skip the run that our own commit
+    # caused, or the heartbeat feeds itself: commit -> pages -> today pages -> commit.
+    if: "github.event_name != 'workflow_run' || !startsWith(github.event.workflow_run.head_commit.message, 'today pages: rebuilt')"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
