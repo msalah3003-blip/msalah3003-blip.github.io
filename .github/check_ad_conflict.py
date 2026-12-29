@@ -19,8 +19,6 @@ ROOT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '_site')
 
 ADSENSE = re.compile(r'adsbygoogle|pagead2\.googlesyndication|ca-pub-\d+', re.I)
 NETWORK = re.compile(r'nap5k|bauval|atOptions|highperformanceformat|effectivegatecpm|monetag|adsterra', re.I)
-# 2026-12-29: الشبكة بتتدوّر في كود السكربت بس (وسم script أو src)، مش في نص الصفحة.
-SCRIPT = re.compile(r'<script\b[^>]*>.*?</script>|<script\b[^>]*/>', re.I | re.S)
 
 bad = []
 pages = 0
@@ -28,8 +26,7 @@ for f in sorted(ROOT.rglob('*.html')):
     s = f.read_text(encoding='utf-8', errors='surrogateescape')
     pages += 1
     a = ADSENSE.search(s)
-    code = ' '.join(SCRIPT.findall(s))
-    n = NETWORK.search(code)
+    n = NETWORK.search(s)
     if a and n:
         bad.append((str(f), a.group(0)[:40], n.group(0)[:40]))
 
