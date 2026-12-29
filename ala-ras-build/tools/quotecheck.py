@@ -397,10 +397,7 @@ def _stamp_ran():
     بيسيب وقته معاه، ومستحيل يتفرقوا.
     """
     try:
-        # ٣٠/١٢ ٠٠:٣٧ (main): الختم لازم يبقى واعي بالتوقيت. اللي كان مكتوب هنا كان بيسيب
-        # الـoffset، وgen.py بيطرحه من now(timezone.utc) — فطلع TypeError وأوقف البناء
-        # (run 52625114260، خطوة «Build from the editorial set»).
-        _atomic_dump({"ran_at": _time.strftime("%Y-%m-%dT%H:%M:%S+00:00", _time.gmtime())},
+        _atomic_dump({"ran_at": _time.strftime("%Y-%m-%dT%H:%M:%S", _time.gmtime())},
                      os.path.join(ROOT, "data", "quotecheck-ran.json"))
     except OSError:
         pass
