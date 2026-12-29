@@ -612,6 +612,12 @@ jobs:
           print('sitemap: added %d indexable pages the generator skipped' % len(missing))
           PY
 
+      - name: sitemap — one file, byte for byte
+        # 2026-12-29 17:46 (main): الخطوة اللي فوق بتضيف على sitemap.xml لوحده، بعد ما الملفين
+        # كانوا اتكتبوا متطابقين — فالخريطتين بيفترقوا، وrobots.txt بيسمّي sitemap.xml بينما
+        # القواعد بتتحكم في sitemap-all.xml. مصدر حقيقتين. الاتنين يتكتبوا من نفس الناتج.
+        run: cp _site/sitemap.xml _site/sitemap-all.xml
+
       - name: ad-conflict-before-publish
         # main, 2026-12-26 13:18: one page may carry AdSense or a third-party network, never both —
         # Google closes an AdSense account that shares a page with a paying network. This checks
