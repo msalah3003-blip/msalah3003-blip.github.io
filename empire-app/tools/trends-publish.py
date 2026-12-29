@@ -1695,8 +1695,14 @@ def enrich(payload):
     # all seven ready rows went to blogs - the code doing the opposite of what the comment says.
     # Readiness first (publishable, standing ok, source loaded), score second: same candidates, same
     # cap, only the order changes.
+    # 2026-12-29 18:50: `publishable` is set at line 1926, after this block, so asking for it here
+    # answered False for every row and the order never changed - the first cycle printed
+    # "taking 5 (0 ready first)" on a feed that ended with eight ready rows. Readiness is computed
+    # here from the same three inputs publishable is built from, plus the standing and the source.
     def _ready(it):
-        return 1 if (it.get("publishable") is True
+        return 1 if (it.get("why_not") == "ready"
+                     and not str(it.get("route_to") or "").startswith("excluded")
+                     and not it.get("needs_new_site")
                      and (it.get("standing") or {}).get("ok") is True
                      and it.get("source_verdict") == "loaded") else 0
     _cands.sort(key=lambda it: (-_ready(it), -float(it.get("score") or 0)))
