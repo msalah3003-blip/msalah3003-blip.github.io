@@ -284,8 +284,8 @@ def full_index(base, sections):
         rows.append('</ol>')
     out = ('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
            '<meta name="viewport" content="width=device-width, initial-scale=1">'
-           '<title>كل صفحات الموقع (%d)</title>'
-           '<meta name="description" content="فهرس كامل لكل صفحة على الموقع: %d صفحة في %d قسمًا.">'
+           '<title>كل صفحات الموقع</title>'
+           '<meta name="description" content="فهرس كامل لكل صفحة على الموقع، مرتبة في %d قسمًا.">'
            '<meta name="robots" content="noindex,follow">'
            '<link rel="canonical" href="https://msalah3003-blip.github.io/all-pages.html">'
            '<style>body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;margin:0 auto;max-width:60rem;'
@@ -293,9 +293,8 @@ def full_index(base, sections):
            'border-bottom:1px solid #ddd;padding-bottom:.2rem}h2 .n{color:#777;font-weight:400;font-size:.85em}'
            'ol{margin:.2rem 0;padding-inline-start:1.4rem}a{color:#0b57a4;text-decoration:none}'
            'a:hover{text-decoration:underline}</style></head><body>'
-           '<h1>كل صفحات الموقع (%d)</h1><p>%d صفحة في %d قسمًا، مرتبة بالأقسام.</p>%s</body></html>'
-           % (len(pages), len(pages), len(groups), len(pages), len(pages), len(groups),
-              '\n'.join(rows)))
+           '<h1>كل صفحات الموقع</h1><p>مرتبة في %d قسمًا.</p>%s</body></html>'
+           % (len(groups), len(groups), '\n'.join(rows)))
     open(os.path.join(base, 'all-pages.html'), 'w', encoding='utf-8').write(out)
     return len(pages)
 
@@ -312,7 +311,7 @@ def add_footer_link(base, total):
     link = ('%s<div class="allpages-foot" style="margin:0;padding:14px 16px;text-align:center;'
             'font-size:13px;line-height:1.6;direction:rtl">'
             '<a href="/all-pages.html" style="color:inherit;text-decoration:underline">'
-            'كل صفحات الموقع (%d)</a></div>' % (FOOT_MARK, total))
+            'كل صفحات الموقع</a></div>' % (FOOT_MARK,))
     skip = re.compile(r'^(all-pages(-\d+)?|index-all|page-\d+)\.html$')
     changed = 0
     for dirpath, dirnames, filenames in os.walk(base):
