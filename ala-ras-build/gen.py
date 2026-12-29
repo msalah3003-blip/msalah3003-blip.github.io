@@ -881,6 +881,22 @@ def ar_title_ok(row, editorial_title=None):
     return False, "machine_translation" if "machine" in src else "missing"
 
 
+AR_STOP_SHORT = set("""في من على إلى عن مع بعد قبل بين حتى أن إن لا ما هو هي التي الذي هذا هذه ذلك تلك
+وقد وكان كانت لكن أو ثم كما منذ خلال حول دون غير بين أي كل بعض نحو ضد لدى عند""".split())
+
+
+def short_query(title, n=4):
+    """كلمات مفتاحية للبحث بدل العنوان الكامل (main ٢٩/١٢ ١٥:٠٤).
+
+    البحث بالعنوان كامل بيرجع نتيجة أو اتنين لأن كل نطاق بيكتب العنوان بصيغة مختلفة،
+    والعنصر بيتستبعد بـ«مصدر مقروء واحد» وهو عنده ٢٠ نطاق. الكلمات المفتاحية بترجع
+    نفس الحدث من نطاقات أكتر — والشرط بعدها ما اتغيّرش: نطاقين مقروءين على الأقل.
+    """
+    ws = [w for w in (title or "").replace("|", " ").replace("—", " ").split()
+          if w not in AR_STOP_SHORT and len(w) > 2]
+    return " ".join(ws[:n])
+
+
 def bing_news(query, lang, count=12):
     setlang, cc = BING_LOCALE.get(lang, ("en", "us"))
     q = urllib.parse.quote(query)
@@ -1285,6 +1301,28 @@ def cmd_sources(args):
         langs_ok = [code for code, _, _ in LANGS
                     if len({s["domain"] for s in (found.get(code, {}).get("sources") or [])}) >= 2]
         if "ar" not in langs_ok:
+            # ٢٩/١٢ (main ١٥:٠٤): نعيد البحث بكلمات مفتاحية أقصر قبل الاستبعاد.
+            # السبب المقاس: العنوان الكامل بيرجع ١-٢ نتيجة، فالخبر اللي عنده ٢٣ نطاق
+            # كان بيتستبعد بـ«مصدر مقروء واحد». الشرط ما اتغيّرش: نطاقين مقروءين.
+            _q2 = short_query(row.get("title_ar") or row.get("title") or "")
+            _cur = (found.get("ar") or {}).get("query") or ""
+            if _q2 and _q2 != _cur:
+                try:
+                    _extra = pick_sources(bing_news(_q2, "ar")[0],
+                                          set(norm_words(_q2, "ar")), "ar", min_overlap=1)
+                except Exception:
+                    _extra = []
+                _seen = {(x.get("domain"), x.get("url")) for x in (found.get("ar", {}).get("sources") or [])}
+                _merged = list(found.get("ar", {}).get("sources") or [])
+                for x in _extra:
+                    k = (x.get("domain"), x.get("url"))
+                    if k not in _seen:
+                        _seen.add(k)
+                        _merged.append(x)
+                found.setdefault("ar", {})["sources"] = _merged
+                if len({x.get("domain") for x in _merged if x.get("domain")}) >= 2:
+                    langs_ok.append("ar")
+        if "ar" not in langs_ok:
             drop("ar_sources_below_two")
             continue
         stats["queue"].append({
@@ -1372,6 +1410,20 @@ def cmd_sources(args):
             drop("demand_duplicate_event")
             continue
         found = {"ar": {"query": q_ar, "sources": pick_sources(bing_news(q_ar, "ar")[0], set(norm_words(q_ar, "ar")), "ar", min_overlap=2)}}
+        if len({s["domain"] for s in found["ar"]["sources"]}) < 2:
+            # نفس إصلاح المسار الأساسي (main ٢٩/١٢ ١٥:٠٤): بحث بكلمات أقصر قبل الاستبعاد.
+            _q2d = short_query(row.get("title_ar") or row.get("title") or "")
+            if _q2d and _q2d != q_ar:
+                try:
+                    _ex = pick_sources(bing_news(_q2d, "ar")[0], set(norm_words(_q2d, "ar")), "ar", min_overlap=1)
+                except Exception:
+                    _ex = []
+                _seen2 = {(x.get("domain"), x.get("url")) for x in found["ar"]["sources"]}
+                for x in _ex:
+                    k = (x.get("domain"), x.get("url"))
+                    if k not in _seen2:
+                        _seen2.add(k)
+                        found["ar"]["sources"].append(x)
         if len({s["domain"] for s in found["ar"]["sources"]}) < 2:
             drop("demand_ar_sources_below_two")
             continue
