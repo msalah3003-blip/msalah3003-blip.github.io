@@ -156,10 +156,28 @@ def main():
     # مش على السجل، عشان يلقط أي حد كتب فوق الصفحة بعدنا.
     # كان بيتحسب في الإجمالي ومش بيتطبع — يعني مشكلة بالسكوت. دلوقتي بيتجمع قبل الطباعة.
     rows.extend(credit_without_picture())
-    for slug, why, extra in rows:
+    # أمر main ٢٩/١٢ ١٨:١٣: «اللي في الدفعة = حاجز، والباقي = تقرير باسم صاحبه».
+    # ٣٧ مشكلة في صفحات ترند قديمة كانت بتوقف دورة بتاعة حاجة تانية خالص.
+    # الدفعة = السجلات اللي لسه ملهاش صفحة على الشجرة (اللي الدورة دي هتنشرها)،
+    # أو الأسماء اللي في ALA_BATCH_SLUGS لو حد مرّرها.
+    batch_env = (os.environ.get("ALA_BATCH_SLUGS") or "").strip()
+    if batch_env:
+        batch = {x.strip() for x in batch_env.split(",") if x.strip()}
+    else:
+        site_dir = os.path.join(ROOT, "site")
+        batch = {r.get("slug") for r in recs
+                 if r.get("slug") and not os.path.isdir(os.path.join(site_dir, r["slug"]))}
+    blockers = [r for r in rows if r[0] in batch]
+    legacy = [r for r in rows if r[0] not in batch]
+    for slug, why, extra in blockers:
         print("  ✗ %-18s %-46s %s" % (why, slug[:46], extra))
-    print("  · %d سجل مفحوص · %d مشكلة" % (len(recs), len(rows)))
-    return 1 if rows else 0
+    if legacy:
+        print("  · %d مشكلة في سجلات مش في الدفعة دي (تقرير، مش حاجز): %s%s"
+              % (len(legacy), ", ".join(sorted({r[0] for r in legacy})[:8]),
+                 " …" if len({r[0] for r in legacy}) > 8 else ""))
+    print("  · %d سجل مفحوص · %d حاجز في الدفعة · %d تقرير على الشجرة"
+          % (len(recs), len(blockers), len(legacy)))
+    return 1 if blockers else 0
 
 
 if __name__ == "__main__":

@@ -156,6 +156,11 @@ def main():
                                 "tail": "\n".join(out.strip().splitlines()[-14:])})
         state = "✓" if code == 0 else "✗"
         print(f"{state} {name} ({took:.1f}ث) · الحكم: {verdict}")
+        # أمر main ٢٩/١٢ ١٨:١٣: أي خطوة تعدّي ٢٠ ثانية تقول ليه.
+        if took > 20:
+            _why = (f"عدّت سقف {timeout}ث" if code == TIMEOUT_CODE
+                    else next((l.strip() for l in reversed(out.strip().splitlines()) if l.strip()), "مفيش مخرجات"))
+            print(f"    ↳ ليه {took:.0f}ث: {_why[:160]}")
         for line in out.strip().splitlines()[-6:]:
             print("    " + line)
         if code != 0:
