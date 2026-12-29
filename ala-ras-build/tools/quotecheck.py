@@ -380,6 +380,17 @@ def check_all():
                              "longest_run": n, "snippet": snippet, "found_in": url,
                              "sources_fetched": len(texts),
                              "sources_declared": len(declared)})
+    # 2026-12-29 09:58 (main): السجل اللي موجود مرتين (ملف خاص + جوّه _legacy-*.json) كان
+    # بيطلع صفّين لنفس (slug, lang, kind). العدّاد بيعدّ صفوف، فسجل واحد نضيف كان بيتحسب
+    # تداخل مرتين — apple صفّه القديم BODY_OVERLAP ١٣ والجديد body_clean ٠ في نفس الملف.
+    # اللي بيفضل هو الأخير (الملف الخاص بيتقرا بعد الـlegacy)، والباقي بيتشال قبل الكتابة.
+    _uniq = {}
+    for _r in rows:
+        _uniq[(_r.get("slug"), _r.get("lang"), _r.get("kind") or "quote")] = _r
+    if len(_uniq) < len(rows):
+        print("quotecheck: %d صف مكرر لنفس السجل اتشال (سجل موجود في ملفه وفي الأرشيف)"
+              % (len(rows) - len(_uniq)))
+        rows = list(_uniq.values())
     out = os.path.join(ROOT, "data", "quote-audit.json")
     # الحكم المتحقّق ما بيتكتبش عليه بحكم «مش قادر أفتح الصفحة» من بيئة تانية.
     # الـrunner بتاع جيت هاب بياخد 403 من مواقع كتير، فكان بيحوّل 28 اقتباس متحقّق
