@@ -419,8 +419,8 @@ jobs:
             python3 ala-ras-build/gen.py status --feed data/trends/latest.json --outdir ala-ras-kol-daqiqa > /tmp/status.rebuild.out 2>&1 || true
             # 2026-12-29 01:30 (main): الأربع صفحات اليومية بتتولّد من gen_today_pages.py
             # (today-pages.yml)، والبناء ده بيرسمهم كمان بقالبه العام فبيمسح وقت القراءة من
-            # العنوان. الاستثناء مش جوه gen.py لأنه محروس بـgen_guard (بيرجّعه لنسخة مالكه،
-            # فالتعديل جوّاه بيتمسح في ٣ دقايق — حصل فعلًا مع 635fe88). هنا: بنرجّع الملفات
+            # العنوان. الاستثناء هنا مش جوه gen.py: gen_guard اتشال من الشغل ٢٩/١٢ ٠٨:٥٦
+            # بأمر main، فمفيش حارس بيرجّع gen.py لنسخة مالكه دلوقتي. هنا: بنرجّع الملفات
             # لنسخة HEAD اللي مولّدها كتبها قبل الـadd، فالتعديل اللي البناء عمله عليها
             # مابيدخلش الكوميت. مفيش حذف، ومفيش لمس لأي ملف محروس.
             git checkout -- ala-ras-kol-daqiqa/al-taqs-fi-al-qahira ala-ras-kol-daqiqa/al-dollar-bkam-al-yom ala-ras-kol-daqiqa/al-ahly-heylab-emta ala-ras-kol-daqiqa/akhbar-misr-al-yom || true
@@ -435,8 +435,8 @@ jobs:
 
           # 2026-12-29 01:30 (main): الأربع صفحات اليومية بتتولّد من gen_today_pages.py
           # (today-pages.yml)، والبناء ده بيرسمهم كمان بقالبه العام فبيمسح وقت القراءة من
-          # العنوان. الاستثناء مش جوه gen.py لأنه محروس بـgen_guard (بيرجّعه لنسخة مالكه،
-          # فالتعديل جوّاه بيتمسح في ٣ دقايق — حصل فعلًا مع 635fe88). هنا: بنرجّع الملفات
+          # العنوان. الاستثناء هنا مش جوه gen.py: gen_guard اتشال من الشغل ٢٩/١٢ ٠٨:٥٦
+          # بأمر main، فمفيش حارس بيرجّع gen.py لنسخة مالكه دلوقتي. هنا: بنرجّع الملفات
           # لنسخة HEAD اللي مولّدها كتبها قبل الـadd، فالتعديل اللي البناء عمله عليها
           # مابيدخلش الكوميت. مفيش حذف، ومفيش لمس لأي ملف محروس.
           git checkout -- ala-ras-kol-daqiqa/al-taqs-fi-al-qahira ala-ras-kol-daqiqa/al-dollar-bkam-al-yom ala-ras-kol-daqiqa/al-ahly-heylab-emta ala-ras-kol-daqiqa/akhbar-misr-al-yom || true
