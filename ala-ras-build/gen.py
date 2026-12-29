@@ -4338,8 +4338,36 @@ def cmd_status(args):
             last_page_dt = dt.datetime.fromisoformat(last_page)
         except Exception:
             last_page_dt = None
-    today = now.date().isoformat()
-    pages_today = sum(1 for r in pages if (r.get("published_at") or "")[:10] == today)
+    # 2026-12-30 02:00 (main): العدّاد كان بيقارن تاريخ UTC بتاريخ السجلات المختوم بتوقيت
+    # القاهرة (+02:00)، فأي صفحة تنشر بعد ٢٢:٠٠Z بتقع من العدّاد: الحالة قالت ١٤ وفيه
+    # صفحتين جداد مرخّمين ٢٠٢٦-١٢-٣٠ (depth.json: ٢ يوم ٣٠ و١٦ يوم ٢٩). العدّاد بقى على
+    # تاريخ القاهرة، وبيعدّ كل سجل بتاريخه هو، والسجل اللي مالوش تاريخ بيتعدّ لوحده.
+    _cairo = dt.timezone(dt.timedelta(hours=2))
+    today = now.astimezone(_cairo).date().isoformat()
+    pages_today = 0
+    pages_undated = 0
+    for _r in pages:
+        _pa = _r.get("published_at") or ""
+        if not _pa:
+            pages_undated += 1
+            continue
+        try:
+            _d = dt.datetime.fromisoformat(_pa)
+            if _d.tzinfo is None:
+                _d = _d.replace(tzinfo=_cairo)
+            if _d.astimezone(_cairo).date().isoformat() == today:
+                pages_today += 1
+        except ValueError:
+            pages_undated += 1
+    # سجل موجود ومفيش له صفحة على القرص: بيدخل pages_total وبيغيب عن الموقع (قاس ٣٠/١٢:
+    # ٢ سجل بـ404). بيتعدّ بالاسم بدل ما الرقم يبقى أكبر من اللي بيتخدم.
+    records_without_page = 0
+    try:
+        for _r in pages:
+            if not os.path.isdir(os.path.join(HERE, OUTDIR, str(_r.get("slug") or ""))):
+                records_without_page += 1
+    except OSError:
+        records_without_page = 0
 
     EXPECTED_INTERVAL = 90
     STALE_AFTER = 240          # two missed cycles
@@ -4388,6 +4416,8 @@ def cmd_status(args):
         "last_page_at": last_page or None,
         "pages_total": len(pages),
         "pages_today": pages_today,
+        "pages_undated": pages_undated,
+        "records_without_page": records_without_page,
         "rejected_total": rejected_total,
         "body_checked": body_checked,
         "body_unchecked": body_unchecked,
