@@ -250,123 +250,125 @@ def check_all():
         if _time.time() - _START > DEADLINE:
             print("ALARM: quotecheck عدّى المهلة (%d ثانية) قبل ما يخلص — الفحص ناقص ومش حكم" % DEADLINE)
             sys.exit(2)
-        rec = json.load(open(fn, encoding="utf-8"))
-        if _only and isinstance(rec, dict) and rec.get("slug") not in _only:
-            continue
-        if not isinstance(rec, dict):
-            # أرشيف قديم على شكل قايمة (editorial/_legacy-*.json) كان بيوقّع الفاحص بـAttributeError،
-            # والوقوع ده كان بيعدّي من البوّابة كأنه «صفر مشاكل». مش سجل، فبيتخطّى.
-            continue
-        if str(rec.get("kind") or "").startswith("example"):
-            continue          # shape examples are documentation, not pages
-        for code, body in (rec.get("langs") or {}).items():
-            q = body.get("quote") or {}
-            if not q.get("text") or not q.get("url"):
-                rows.append({"slug": rec["slug"], "lang": code, "status": "no_quote",
-                             "quote": q.get("text", "")[:60]})
+        _loaded = json.load(open(fn, encoding="utf-8"))
+        # 2026-12-29 08:27 (main): أرشيف قديم على شكل قايمة (editorial/_legacy-*.json) كان
+        # بيتخطى هنا وهو فيه سجلات حقيقية — نفس غلطة العدّاد اللي عدّ ملفات مش سجلات.
+        # النتيجة: ١١ سجل حيّ بلا حكم متن، والبوابة بتحجبهم للأبد (body_missing_judgment = ١١).
+        # بيتفكّ لسجلاته، والـexample بيتخطى زي أي مكان تاني.
+        _items = _loaded if isinstance(_loaded, list) else [_loaded]
+        for rec in _items:
+            if not isinstance(rec, dict):
                 continue
-            if q.get("translated"):
-                rows.append({"slug": rec["slug"], "lang": code, "status": "translated_skip",
-                             "quote": q.get("text", "")[:60]})
+            if str(rec.get("kind") or "").startswith("example"):
                 continue
-            nq = norm(q["text"])
-            found_in = None
-            urls = [q["url"]] + [s.get("url") for s in (body.get("sources") or []) if s.get("url")][:2]
-            src_text = fetch_text(q["url"], lang=_quote_lang(q.get("text") or ""))
-            primary_ok = len(src_text) >= 2500
-            # 2026-12-27: النص اللي بيتجلب بلغة الاقتباس كان بيُستخدم في سؤال واحد بس
-            # («الصفحة مقروءة؟»)، والبحث نفسه كان بيدور في نسخة بلا لغة — وصفحة جوجل
-            # بتتعرب تلقائيًا بترجع نسخة مترجمة مش فيها الجملة الإنجليزية، فاقتباس حقيقي
-            # في مصدر حقيقي كان بيرجع NOT_FOUND للأبد. القياس: 30008 حرف بالعربي من غير
-            # الجملة، 31703 بالإنجليزي والجملة موجودة. فالبحث بيبدأ من نسخة لغة الاقتباس.
-            if primary_ok and nq and nq in norm(src_text):
-                found_in = q["url"]
-            for u in urls:
-                if found_in:
-                    break
-                t = fetch_text(u)
-                if len(t) < 2500:
+            for code, body in (rec.get("langs") or {}).items():
+                q = body.get("quote") or {}
+                if not q.get("text") or not q.get("url"):
+                    rows.append({"slug": rec["slug"], "lang": code, "status": "no_quote",
+                                 "quote": q.get("text", "")[:60]})
                     continue
-                if nq and nq in norm(t):
-                    found_in = u
-                    break
-            manual = q.get("manual_verified") or None
-            # الدليل لازم يكون متخزّن مع السجل، ويتفحص في كل جولة — مش إعفاء في رسالة.
-            if manual:
-                ev = evidence_text(rec["slug"], q.get("url") or "")
-                if ev and nq and nq in norm(ev):
-                    found_in = (q.get("url") or "") + " (evidence)"
-                    manual = manual
-            if found_in and found_in.endswith("(evidence)"):
-                status = "verbatim_evidence"
-            elif found_in:
-                status = "verbatim"
-            elif not primary_ok and manual:
-                status = "verbatim_manual"
-            elif not primary_ok:
-                status = "unverified_fetch"
-            else:
-                status = "NOT_FOUND"
-            # الحكم مربوط بنص الاقتباس نفسه: لو النص اتغير بعد التحقق، البصمة بتتغير والحكم
-            # القديم ما ينفعش يفضل معلّق عليه.
-            qhash = hashlib.sha1(norm(q.get("text", "")).encode()).hexdigest()[:16]
-            rows.append({"slug": rec["slug"], "lang": code, "status": status,
-                         "quote": q.get("text")[:70], "quote_hash": qhash,
-                         "speaker": q.get("speaker"),
-                         "outlet": q.get("outlet"), "found_in": found_in,
-                         # كام حرف اتقرأ فعلاً من صفحة الاقتباس، وليه الجلب فشل لو فشل:
-                         # «متأكدش» من غير الرقمين دول شهادة مش قياس.
-                         "captured": len(src_text),
-                         "fetch_error": FETCH_ERRORS.get(q["url"], "")})
-        for code, body in (rec.get("langs") or {}).items():
-            texts = []
-            declared = [s.get("url") for s in (body.get("sources") or []) if s.get("url")]
-            for u in declared:
-                t = fetch_text(u)
-                if len(t) >= 2500:
-                    texts.append((u, t))
-            n, snippet, url = body_overlap(rec, body, texts)
-            # مفيش نص مصدر اتفتح = مفيش مقارنة. «صفر تداخل» هنا معناه إننا ما قارنّاش،
-            # مش إن المتن نظيف. الحالة بتتقال باسمها وما بتتحسبش نجاح.
-            # ونص المقارنة = مقارنة ناقصة كمان: ست صفحات كانت بتقرأ «نظيف» وهي
-            # اتقارنت بمصدر واحد من تلاتة. الجزئي بيتسمّى جزئي وما بيتحسبش نجاح.
-            # 2026-12-29 06:55 (main): التداخل بيتقاس الأول. مصدر ما اتفتحش مش دليل براءة —
-            # كان صف فيه ٦٥ كلمة متصلة بيتكتب body_partial لمجرد إن مصدر تالت رجّع 403،
-            # والبوابة بتعدّي partial. دليل النقل ما بيضعفش لأن مصدر تاني مقروءش.
-            if n >= NGRAM:
-                status = "BODY_OVERLAP"
-            elif not texts:
-                status = "body_unchecked"
-            elif len(texts) < len(declared):
-                status = "body_partial"
-            else:
-                status = "body_clean"
-            # 2026-12-29 (main): الحكم القديم بيتاخد لو السجل ما اتغيّرش والجلب الجديد فشل.
-            # الفحص في بيئة نضيفة أقوى دليل من فحص في بيئة بترجع 403؛ والسجل زي ما هو،
-            # فالحكم القديم لسه صحيح. سجل اتغيّر = فحص جديد، من غير أي توريث.
-            _bsha = hashlib.sha1(((body.get("title") or "") + "\n"
-                                  + "\n".join(body.get("body") or [])).encode("utf-8")).hexdigest()[:16]
-            if status in ("body_partial", "body_unchecked"):
-                _prev = PREV_BODY.get((rec["slug"], code)) or {}
-                if (_prev.get("status") == "BODY_OVERLAP"
-                        and _prev.get("body_sha1") == _bsha):
+                if q.get("translated"):
+                    rows.append({"slug": rec["slug"], "lang": code, "status": "translated_skip",
+                                 "quote": q.get("text", "")[:60]})
+                    continue
+                nq = norm(q["text"])
+                found_in = None
+                urls = [q["url"]] + [s.get("url") for s in (body.get("sources") or []) if s.get("url")][:2]
+                src_text = fetch_text(q["url"], lang=_quote_lang(q.get("text") or ""))
+                primary_ok = len(src_text) >= 2500
+                # 2026-12-27: النص اللي بيتجلب بلغة الاقتباس كان بيُستخدم في سؤال واحد بس
+                # («الصفحة مقروءة؟»)، والبحث نفسه كان بيدور في نسخة بلا لغة — وصفحة جوجل
+                # بتتعرب تلقائيًا بترجع نسخة مترجمة مش فيها الجملة الإنجليزية، فاقتباس حقيقي
+                # في مصدر حقيقي كان بيرجع NOT_FOUND للأبد. القياس: 30008 حرف بالعربي من غير
+                # الجملة، 31703 بالإنجليزي والجملة موجودة. فالبحث بيبدأ من نسخة لغة الاقتباس.
+                if primary_ok and nq and nq in norm(src_text):
+                    found_in = q["url"]
+                for u in urls:
+                    if found_in:
+                        break
+                    t = fetch_text(u)
+                    if len(t) < 2500:
+                        continue
+                    if nq and nq in norm(t):
+                        found_in = u
+                        break
+                manual = q.get("manual_verified") or None
+                # الدليل لازم يكون متخزّن مع السجل، ويتفحص في كل جولة — مش إعفاء في رسالة.
+                if manual:
+                    ev = evidence_text(rec["slug"], q.get("url") or "")
+                    if ev and nq and nq in norm(ev):
+                        found_in = (q.get("url") or "") + " (evidence)"
+                        manual = manual
+                if found_in and found_in.endswith("(evidence)"):
+                    status = "verbatim_evidence"
+                elif found_in:
+                    status = "verbatim"
+                elif not primary_ok and manual:
+                    status = "verbatim_manual"
+                elif not primary_ok:
+                    status = "unverified_fetch"
+                else:
+                    status = "NOT_FOUND"
+                # الحكم مربوط بنص الاقتباس نفسه: لو النص اتغير بعد التحقق، البصمة بتتغير والحكم
+                # القديم ما ينفعش يفضل معلّق عليه.
+                qhash = hashlib.sha1(norm(q.get("text", "")).encode()).hexdigest()[:16]
+                rows.append({"slug": rec["slug"], "lang": code, "status": status,
+                             "quote": q.get("text")[:70], "quote_hash": qhash,
+                             "speaker": q.get("speaker"),
+                             "outlet": q.get("outlet"), "found_in": found_in,
+                             # كام حرف اتقرأ فعلاً من صفحة الاقتباس، وليه الجلب فشل لو فشل:
+                             # «متأكدش» من غير الرقمين دول شهادة مش قياس.
+                             "captured": len(src_text),
+                             "fetch_error": FETCH_ERRORS.get(q["url"], "")})
+            for code, body in (rec.get("langs") or {}).items():
+                texts = []
+                declared = [s.get("url") for s in (body.get("sources") or []) if s.get("url")]
+                for u in declared:
+                    t = fetch_text(u)
+                    if len(t) >= 2500:
+                        texts.append((u, t))
+                n, snippet, url = body_overlap(rec, body, texts)
+                # مفيش نص مصدر اتفتح = مفيش مقارنة. «صفر تداخل» هنا معناه إننا ما قارنّاش،
+                # مش إن المتن نظيف. الحالة بتتقال باسمها وما بتتحسبش نجاح.
+                # ونص المقارنة = مقارنة ناقصة كمان: ست صفحات كانت بتقرأ «نظيف» وهي
+                # اتقارنت بمصدر واحد من تلاتة. الجزئي بيتسمّى جزئي وما بيتحسبش نجاح.
+                # 2026-12-29 06:55 (main): التداخل بيتقاس الأول. مصدر ما اتفتحش مش دليل براءة —
+                # كان صف فيه ٦٥ كلمة متصلة بيتكتب body_partial لمجرد إن مصدر تالت رجّع 403،
+                # والبوابة بتعدّي partial. دليل النقل ما بيضعفش لأن مصدر تاني مقروءش.
+                if n >= NGRAM:
                     status = "BODY_OVERLAP"
-                    REUSED[0] += 1
-                    rows.append({"slug": rec["slug"], "lang": code, "kind": "body",
-                                 "status": status, "body_sha1": _bsha,
-                                 "longest_run": _prev.get("longest_run", n),
-                                 "snippet": _prev.get("snippet", snippet),
-                                 "found_in": _prev.get("found_in", url),
-                                 "sources_fetched": len(texts),
-                                 "sources_declared": len(declared),
-                                 "reused_from_previous_run": True,
-                                 "reused_at": _prev.get("at", "")})
-                    continue
-            rows.append({"slug": rec["slug"], "lang": code, "kind": "body",
-                         "status": status, "body_sha1": _bsha,
-                         "longest_run": n, "snippet": snippet, "found_in": url,
-                         "sources_fetched": len(texts),
-                         "sources_declared": len(declared)})
+                elif not texts:
+                    status = "body_unchecked"
+                elif len(texts) < len(declared):
+                    status = "body_partial"
+                else:
+                    status = "body_clean"
+                # 2026-12-29 (main): الحكم القديم بيتاخد لو السجل ما اتغيّرش والجلب الجديد فشل.
+                # الفحص في بيئة نضيفة أقوى دليل من فحص في بيئة بترجع 403؛ والسجل زي ما هو،
+                # فالحكم القديم لسه صحيح. سجل اتغيّر = فحص جديد، من غير أي توريث.
+                _bsha = hashlib.sha1(((body.get("title") or "") + "\n"
+                                      + "\n".join(body.get("body") or [])).encode("utf-8")).hexdigest()[:16]
+                if status in ("body_partial", "body_unchecked"):
+                    _prev = PREV_BODY.get((rec["slug"], code)) or {}
+                    if (_prev.get("status") == "BODY_OVERLAP"
+                            and _prev.get("body_sha1") == _bsha):
+                        status = "BODY_OVERLAP"
+                        REUSED[0] += 1
+                        rows.append({"slug": rec["slug"], "lang": code, "kind": "body",
+                                     "status": status, "body_sha1": _bsha,
+                                     "longest_run": _prev.get("longest_run", n),
+                                     "snippet": _prev.get("snippet", snippet),
+                                     "found_in": _prev.get("found_in", url),
+                                     "sources_fetched": len(texts),
+                                     "sources_declared": len(declared),
+                                     "reused_from_previous_run": True,
+                                     "reused_at": _prev.get("at", "")})
+                        continue
+                rows.append({"slug": rec["slug"], "lang": code, "kind": "body",
+                             "status": status, "body_sha1": _bsha,
+                             "longest_run": n, "snippet": snippet, "found_in": url,
+                             "sources_fetched": len(texts),
+                             "sources_declared": len(declared)})
     out = os.path.join(ROOT, "data", "quote-audit.json")
     # الحكم المتحقّق ما بيتكتبش عليه بحكم «مش قادر أفتح الصفحة» من بيئة تانية.
     # الـrunner بتاع جيت هاب بياخد 403 من مواقع كتير، فكان بيحوّل 28 اقتباس متحقّق
