@@ -1322,6 +1322,7 @@ def enrich(payload):
     # --- a story's date is read from the page, and the older date wins ---------------------------------
     STALE_HOURS = float(os.environ.get("FEED_STALE_HOURS") or 12)
     stale_story = []
+    stale_unverified_rows = []
     stale_checked = 0
     stale_unverified = 0
     _dated = [it for it in items
@@ -1344,7 +1345,16 @@ def enrich(payload):
                 feed_date = parse_dt(it.get("first_public_at")) or parse_dt(it.get("published_at"))
                 older = min([d for d in (src_date, feed_date) if d], default=None)
                 if not older:
+                    # 2026-12-29 02:13 (main): unverified is not a pass. A story whose every source is
+                    # a social post or a 403 has an unknown age, and an unknown age does not go out as
+                    # breaking news: silence about a story beats a story of unknown age. Seven of the
+                    # thirty-five rows on the 23:50Z feed were in this state.
                     stale_unverified += 1
+                    it["why_not"] = "stale_unverified"
+                    it["route_to"] = "excluded_stale_unverified"
+                    it["needs_new_site"] = False
+                    stale_unverified_rows.append({"title_ar": (it.get("title_ar") or "")[:60],
+                                                  "source_url": it.get("source_url")})
                     continue
                 it["source_published_at"] = iso(src_date) if src_date else None
                 it["age_hours"] = round((NOW - older).total_seconds() / 3600.0, 1)
@@ -2159,6 +2169,7 @@ def enrich(payload):
                       "stale_story_sample": stale_story[:6],
                       "stale_checked": stale_checked,
                       "stale_unverified": stale_unverified,
+                      "stale_unverified_sample": stale_unverified_rows[:6],
                       "site_top_n": SITE_TOP_N,
                       "site_taken": site_taken,
                       # What the move cost each property, so the trade is a number and not a claim.
