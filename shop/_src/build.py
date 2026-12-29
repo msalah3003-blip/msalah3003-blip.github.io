@@ -65,6 +65,12 @@ def credit_line(p):
     if not m: return '<p class="credit">%s</p>' % e(S["art"])
     return '<p class="credit">%s %s %s, %s <a rel="noopener" href="%s">%s</a></p>' % (e(S["photo"]), e(S["credit_by"]), bdi(m["author"]), bdi(m["license"]), e(m["page"]), e(S["credit_lic"]))
 
+def verjs():
+    """Same for the script: its own hash, so a change to app.js reaches a returning visitor."""
+    import hashlib
+    with open(os.path.join(ROOT, "assets", "app.js"), "rb") as f:
+        return hashlib.sha1(f.read()).hexdigest()[:8]
+
 PROTECT = ('rel="canonical"', 'rel="alternate"', 'class="ow-lang"', 'i18n.js',
            'id="ow-network"')
 # ملاحظة 15 ديسمبر: JSON-LD بقى المولّد هو اللي بيكتبه بالكامل (Product/Offer/Breadcrumb)،
@@ -144,7 +150,7 @@ def shell(title, desc, body, path, bodyclass="", ld=None, crumbs=None, head_extr
 <p class="ow-property" style="margin:14px 0;text-align:center"><a href="https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/">على رأس كل دقيقة — آخر الأخبار مشروحة بالعربي</a></p>
 </body>
 </html>
-""" % (cfg["lang"], cfg["dir"], e(title), e(desc), head_extra, BASE, path, e(title), e(desc), ver(), ver(), ldj, bodyclass, e(cfg["name"]), nav, body,
+""" % (cfg["lang"], cfg["dir"], e(title), e(desc), head_extra, BASE, path, e(title), e(desc), ver(), verjs(), ldj, bodyclass, e(cfg["name"]), nav, body,
        e(cfg["tagline"]), e(S["updated"]), e(UPDATED), e(S["about"]), e(S["how"]), e(S["disclosure"]), e(S["privacy"]), e(S["credits"]), e(S["all_sites"]), e(S["about"]))
 
     # رابط النسخة العربية في شريط التنقّل، زي الصفحة المنشورة
