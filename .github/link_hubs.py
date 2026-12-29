@@ -12,12 +12,76 @@ section. For each section that has a hub, it makes sure the section's front page
 it, adding a line before </body> when the link is missing. Generators come and go; this does not
 depend on one.
 """
+import json
 import pathlib
 import re
 import sys
 
 LINK = '<p class="allpages"><a href="/%s/all.html">كل صفحات القسم</a></p>'
 NOINDEX = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\'][^"\']*noindex', re.I)
+
+# main, 2026-12-29 08:11: a topic hub earns its place only if every member page points up to it and
+# the hub points to every member. Both directions come from ONE map file (data/hubs/<id>.json) and
+# this step, which already runs at every deploy on the built tree - so the links cannot be erased by
+# a rebuild, and nothing is written into a generated page by hand.
+# Each member gets the up-link (one box, above the text) and its 3 nearest siblings by date.
+HUB_DIR = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'hubs'
+HUB_MARK = re.compile(r'(?s)<!--hub:([a-z0-9-]+)-->.*?<!--/hub:\1-->\n?')
+HUB_BOX = ('<a href="%s" style="display:block;border:1px solid #d8cfc0;border-radius:10px;'
+           'padding:10px 14px;text-decoration:none;font-size:15px"><b>ملف:</b> %s — %d صفحة '
+           'عن نفس التحوّل ›</a>')
+
+
+def _hub_rel(site, page_dir, url):
+    return pathlib.Path(url.strip('/')).as_posix() and (
+        '../' * len(page_dir.relative_to(site).parts)
+        + pathlib.Path(url.strip('/')).as_posix() + '/')
+
+
+def _hub_block(site, page_dir, hub, siblings):
+    up = _hub_rel(site, page_dir, hub['url'])
+    out = ['<!--hub:%s-->' % hub['id'], '<p class="hubup" style="margin:0 0 18px">',
+           HUB_BOX % (up, hub['title'], len(hub['members'])), '</p>']
+    if siblings:
+        items = ''.join('<li style="margin:2px 0"><a href="%s">%s</a></li>'
+                        % (_hub_rel(site, page_dir, s['url']), s['title']) for s in siblings)
+        out.append('<div class="hubsib" style="margin:0 0 18px;font-size:14px">'
+                   '<b>صفحات في نفس الملف</b><ul style="margin:6px 0 0;padding-inline-start:18px">'
+                   + items + '</ul></div>')
+    out.append('<!--/hub:%s-->' % hub['id'])
+    return ''.join(out) + '\n'
+
+
+def link_hub_members(site):
+    """Put the up-link and the 3 nearest siblings into every member page. Idempotent."""
+    if not HUB_DIR.is_dir():
+        return 'no data/hubs'
+    done = []
+    for f in sorted(HUB_DIR.glob('*.json')):
+        hub = json.loads(f.read_text(encoding='utf-8'))
+        members = sorted(hub['members'], key=lambda m: (m.get('date') or '', m['url']))
+        n = miss = 0
+        for i, m in enumerate(members):
+            page = site / m['url'].strip('/') / 'index.html'
+            if not page.exists():
+                miss += 1
+                continue
+            text = HUB_MARK.sub('', page.read_text(encoding='utf-8', errors='surrogateescape'))
+            order = sorted(range(len(members)), key=lambda j: (abs(j - i), j))
+            block = _hub_block(site, page.parent, hub,
+                               [members[j] for j in order if j != i][:3])
+            if '<div class="prose">' in text:
+                text = text.replace('<div class="prose">', '<div class="prose">' + block, 1)
+            elif '</h1>' in text:
+                text = text.replace('</h1>', '</h1>\n' + block, 1)
+            else:
+                miss += 1
+                continue
+            page.write_text(text, encoding='utf-8', errors='surrogateescape')
+            n += 1
+        done.append('%s %d/%d%s' % (hub['id'], n, len(members),
+                                    (' (%d not found)' % miss) if miss else ''))
+    return ', '.join(done)
 
 
 def main():
@@ -63,6 +127,7 @@ def main():
         front.write_text(s2.replace('</body>', LINK % sec + '</body>', 1),
                          encoding='utf-8', errors='surrogateescape')
         added += 1
+    print('hub members linked up: %s' % link_hub_members(site))
     print('section fronts linked to their hub: %d added, %d already linked, %d section(s) with a hub '
           'and no front page' % (added, already, len(missing_hub)))
     for s in missing_hub[:10]:
