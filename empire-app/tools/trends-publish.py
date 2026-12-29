@@ -669,7 +669,10 @@ def topic_links(it, ledger, cap=3, need=2):
                      "title": e.get("page_title") or e.get("title_ar") or e.get("title"),
                      "published_at": e.get("page_published_at"),
                      "shared_subjects": sorted(shared)[:4]})
-    hits.sort(key=lambda h: (-len(h["shared_subjects"]), h.get("published_at") or ""))
+    # A page with a publication date first, then the newest: a link to a page we cannot date is the
+    # weakest link on the list, not the strongest.
+    hits.sort(key=lambda h: (-len(h["shared_subjects"]), 0 if h.get("published_at") else 1,
+                             h.get("published_at") or ""))
     return hits[:cap]
 
 

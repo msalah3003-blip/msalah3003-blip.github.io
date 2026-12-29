@@ -25,7 +25,7 @@ WANTED = ("title_tokens", "title_overlap", "published_corpus", "published_duplic
           "dup_overlap", "dup_blocking", "dup_note", "numbers_in", "material_new_fact",
           "update_verdict", "_same_figure", "_as_number", "property_is_dead", "property_urls",
           "brief_from_html", "number_details",
-          "property_languages", "is_arabic_language", "drop_non_arabic_targets", "topic_link",
+          "property_languages", "is_arabic_language", "drop_non_arabic_targets", "topic_links", "_subjects",
           "source_verdict", "latency_minutes", "source_host", "parse_dt")
 CONSTANTS = ("BRIEF_TIMEOUT", "BRIEF_FACTS", "BRIEF_SECTIONS", "_UNITS",
              "DEAD_STATUS", "PROPERTY_CHECK_TIMEOUT", "SOURCE_MIN_WORDS", "SPEED_TARGET_MINUTES",
@@ -273,21 +273,39 @@ def main():
         ("language: 'العربية' is Arabic", ns["is_arabic_language"]("العربية") is True),
     ]
     # 26 Dec, main's order: a new page links back to the earlier page on the same subject.
+    # 29 Dec, main: the link is the same SUBJECT, not the same story. The old test asserted that the
+    # ledger's page for the same topic_id is linked - a lookup that could only ever return None, because
+    # a topic_id IS the story and its page is its own page. A word key was measured at one correct link
+    # in four, so the key is now the Wikipedia subject, two shared at minimum, three links at most.
     _ledger = {
         "t1": {"page_slug": "old-page", "page_url": "https://x/old-page/", "page_title": "صفحة قديمة",
-               "page_published_at": "2026-12-20T10:00:00Z"},
-        "t2": {"page_slug": "its-own", "page_url": "https://x/its-own/"},
+               "page_published_at": "2026-12-20T10:00:00Z",
+               "wiki_titles": {"ar": "نادي الأهلي (مصر)", "en": "Al Ahly SC"}},
+        "t2": {"page_slug": "its-own", "page_url": "https://x/its-own/",
+               "wiki_titles": {"ar": "نادي الأهلي (مصر)", "en": "Al Ahly SC"}},
         "t3": {"runs": 3},
+        "t4": {"page_slug": "one-subject", "page_url": "https://x/one-subject/",
+               "wiki_titles": {"ar": "نادي الأهلي (مصر)"}},
     }
-    _lk = ns["topic_link"]
-    _l1 = _lk({"topic_id": "t1", "page_slug": "new-page"}, _ledger)
+    _lk = ns["topic_links"]
+    _l1 = _lk({"topic_id": "new", "page_slug": "new-page",
+               "wiki_titles": {"ar": "نادي الأهلي (مصر)", "en": "Al Ahly SC"}}, _ledger)
     topic_cases = [
-        ("topic: the earlier page is linked", (_l1 or {}).get("slug") == "old-page"),
-        ("topic: its address comes with it", (_l1 or {}).get("url") == "https://x/old-page/"),
-        ("topic: its title comes with it", (_l1 or {}).get("title") == "صفحة قديمة"),
-        ("topic: a story never links to its own page", _lk({"topic_id": "t2", "page_slug": "its-own"}, _ledger) is None),
-        ("topic: a topic with no page has no link", _lk({"topic_id": "t3"}, _ledger) is None),
-        ("topic: a story with no topic has no link", _lk({"page_slug": "x"}, _ledger) is None),
+        ("topic: two shared subjects make a link", bool(_l1) and _l1[0].get("slug") == "old-page"),
+        ("topic: its address comes with it", bool(_l1) and _l1[0].get("url") == "https://x/old-page/"),
+        ("topic: its title comes with it", bool(_l1) and _l1[0].get("title") == "صفحة قديمة"),
+        ("topic: a story never links to its own page",
+         all(h.get("slug") != "its-own" for h in _lk({"topic_id": "t2", "page_slug": "its-own",
+                                                      "wiki_titles": {"ar": "نادي الأهلي (مصر)",
+                                                                      "en": "Al Ahly SC"}}, _ledger))),
+        ("topic: one shared subject is not enough",
+         all(h.get("slug") != "one-subject" for h in _l1)),
+        ("topic: a story with no subjects has no link",
+         _lk({"topic_id": "t9", "page_slug": "x"}, _ledger) == []),
+        ("topic: three links at most",
+         len(_lk({"topic_id": "new2", "wiki_titles": {"a": "S1", "b": "S2"}},
+                 {"p%d" % i: {"page_slug": "s%d" % i, "wiki_titles": {"a": "S1", "b": "S2"}}
+                  for i in range(6)})) <= 3),
     ]
     # 26 Dec, main: the source itself is measured before the row is served - and speed is the metric.
     _sv = ns["source_verdict"]
