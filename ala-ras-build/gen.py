@@ -3344,17 +3344,7 @@ def cmd_build(args):
     # مش موجودة المعاينة والتحميل بيرجّعوا 404 — نفس عائلة الصندوق الفاضي. الخطوة بتتخطى بصوت عالي
     # لو Pillow مش موجودة على الـrunner، والكروت المكومتة بتفضل شغالة.
     _mk = os.path.join(HERE, "tools", "make-share-cards.py")
-    # أمر main ٢٩/١٢ ٠٨:١٥: المراحل اللي بتلف على كل الصفحات ما تشتغلش كل ساعة.
-    # كروت المشاركة بترسم ١٨٠+ صورة بـPillow، وبتاخد دقايق لما مفتاح الصفحة يتغيّر —
-    # وده اللي كان بيوقّف البناء (قاس ٢٩/١٢ ٠٨:١٥: ١١٥ ثانية بلا مخرج، والمراحل اللي
-    # بتطبع طلعت ٣ ثواني كلها). بقت incremental بالكامل في التدقيق اليومي (ALA_FULL_BUILD=1)،
-    # وفي الدورة الساعية بتتخطى بصوت عالي.
-    if os.path.exists(_mk) and (os.environ.get("ALA_FULL_BUILD") == "1" or not os.path.isdir(os.path.join(site_dir, "img", "share"))):
-        pass
-    elif os.path.exists(_mk):
-        print("share cards: اتخطّت في البناء الساعي — بتترسم كاملة في تدقيق ٠٤:٠٠ (ALA_FULL_BUILD=1)")
-        _mk = None
-    if _mk and os.path.exists(_mk):
+    if os.path.exists(_mk):
         try:
             import subprocess as _sp
             _r = _sp.run([sys.executable, _mk, "--site", site_dir, "--out", os.path.join(site_dir, "img", "share")],
