@@ -99,8 +99,18 @@ def main():
         if not os.path.exists(os.path.join(ROOT, cmd[1])):
             report.append((name, "البوابة مش موجودة: %s" % cmd[1]))
             continue
+        if name == "quotes" and not slugs:
+            # دفعة بلا سجلات (سجل دورة، خريطة، صورة): مفيش اقتباس جديد يتقاس، ولفّ الأرشيف هنا
+            # هو اللي كان بيعلّق الدفع بلا سبب.
+            report.append((name, "اتخطّت: الدفعة مالهاش سجلات — مفيش اقتباس جديد"))
+            continue
+        _env = dict(os.environ)
+        if name == "quotes":
+            # أمر main ٢٩/١٢ ٠٥:٢٤ — بوابة الاقتباس تقيس سجلات الدفعة بس، والأرشيف له تدقيق يومي.
+            _env["QUOTE_SLUGS"] = ",".join(sorted(slugs))
         try:
-            out = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=420).stdout
+            out = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True,
+                                 timeout=420, env=_env).stdout
         except subprocess.TimeoutExpired:
             blockers.append((name, "البوابة عدّت المهلة — قياس ناقص ومش حكم"))
             continue

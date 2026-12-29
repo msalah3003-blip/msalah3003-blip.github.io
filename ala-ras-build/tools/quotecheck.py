@@ -86,6 +86,32 @@ def _quote_lang(text):
     return "en" if latin > arabic else "ar"
 
 
+_ONLY_SLUGS = set()
+
+
+def _open_with_deadline(req, connect_timeout=20, deadline=25):
+    """جلب في thread بمهلة صلبة: urlopen timeout ما بيغطيش DNS، والإشارة ما بتقطعش CCall،
+    فمضيف بيبلع الاتصال كان بيعلّق البوابة كلها بلا نهاية (قاس ٢٩/١٢: >١٠٥ث، exit 124)."""
+    import threading
+    box = {}
+
+    def _work():
+        try:
+            with urllib.request.urlopen(req, timeout=connect_timeout) as r:
+                box["data"] = r.read()
+        except Exception as e:  # noqa: BLE001
+            box["err"] = e
+
+    t = threading.Thread(target=_work, daemon=True)
+    t.start()
+    t.join(deadline)
+    if t.is_alive():
+        raise TimeoutError("fetch deadline %ds" % deadline)
+    if "err" in box:
+        raise box["err"]
+    return box.get("data", b"")
+
+
 def fetch_text(url, lang=None):
     key = hashlib.sha1((url + "|" + (lang or "")).encode()).hexdigest()[:20] + ".txt"
     path = os.path.join(CACHE, key)
@@ -114,8 +140,7 @@ def fetch_text(url, lang=None):
             if lang:
                 hdrs["Accept-Language"] = "%s,%s;q=0.9,en;q=0.5" % (lang, lang)
             req = urllib.request.Request(url, headers=hdrs)
-            with urllib.request.urlopen(req, timeout=20) as r:
-                raw = r.read()
+            raw = _open_with_deadline(req, connect_timeout=20, deadline=25)
             if len(raw) > 500:
                 err = ""
                 break
@@ -201,12 +226,19 @@ def check_all():
     rec_paths = []
     for d in (os.path.join(ROOT, "src", "editorial"), os.path.join(ROOT, "editorial")):
         rec_paths += sorted(glob.glob(os.path.join(d, "*.json")))
+    global _ONLY_SLUGS
+    _only = set(x.strip() for x in (os.environ.get("QUOTE_SLUGS") or "").split(",") if x.strip())
+    _ONLY_SLUGS = _only
+    if _only:
+        print("فحص مقصور على %d سجل (دفعة الدفع)" % len(_only))
     for fn in rec_paths:
         # مهلة الفحص: لو عدّت DEADLINE، الفحص يخرج فشل (كود ٢) بصوت عالي، مش يعدّي بصمت.
         if _time.time() - _START > DEADLINE:
             print("ALARM: quotecheck عدّى المهلة (%d ثانية) قبل ما يخلص — الفحص ناقص ومش حكم" % DEADLINE)
             sys.exit(2)
         rec = json.load(open(fn, encoding="utf-8"))
+        if _only and isinstance(rec, dict) and rec.get("slug") not in _only:
+            continue
         if not isinstance(rec, dict):
             # أرشيف قديم على شكل قايمة (editorial/_legacy-*.json) كان بيوقّع الفاحص بـAttributeError،
             # والوقوع ده كان بيعدّي من البوّابة كأنه «صفر مشاكل». مش سجل، فبيتخطّى.
@@ -344,16 +376,27 @@ def check_all():
     # (77881c04, ٠٤:٢٢Z)، والبوابة قالت «٣ نضيف» عن ١٧٦ سجل. الفحص الناقص مش حكم،
     # وسكوت الملف القديم على الشجرة أسوأ من مفيش ملف: البوابة بتقرا الغياب نضافة.
     _recs_n = len(rec_paths)
+    if _ONLY_SLUGS:
+        _recs_n = len(_ONLY_SLUGS)  # وضع الدفعة: المقارنة بعدد سجلات الدفعة، والأرشيف مش جزء من الفحص
     _body_n = sum(1 for r in rows if r.get("kind") == "body")
     try:
         _prev_body = sum(1 for r in json.load(open(out, encoding="utf-8"))
                          if r.get("kind") == "body")
     except Exception:
         _prev_body = 0
-    if _recs_n and _body_n < _recs_n:
+    if _recs_n and _body_n < _recs_n and not _ONLY_SLUGS:
         print("ALARM: الفحص ده %d حكم متن لـ%d سجل — مش فحص كامل، والملف ما بيتكتبش (%d مخزّن)"
               % (_body_n, _recs_n, _prev_body))
         return rows
+    # فحص الدفعة ما بيمسحش حكم الأرشيف: بيدمج صفوف الدفعة فوق الملف القديم بنفس المفتاح.
+    if _ONLY_SLUGS:
+        try:
+            _old_rows = json.load(open(out, encoding="utf-8"))
+        except Exception:
+            _old_rows = []
+        _new_keys = {(r.get("slug"), r.get("lang"), r.get("kind") or "quote") for r in rows}
+        rows = [r for r in _old_rows
+                if (r.get("slug"), r.get("lang"), r.get("kind") or "quote") not in _new_keys] + rows
     json.dump(rows, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return rows
 
