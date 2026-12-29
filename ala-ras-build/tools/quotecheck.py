@@ -377,8 +377,14 @@ def check_all():
                     # قسناها على المتن الحالي والرقم الجديد هو الحكم — مفيش نقل، ومفيش داعي
                     # نحمل رقم على متن مش فيه. اللي ما اتقرأش هو اللي بياخد حكم الجولة اللي فاتت.
                     _prev_src = (_prev.get("found_in") or "").split(" ")[0]
-                    _seen_src = bool(_prev_src) and any(
-                        u == _prev_src or u.startswith(_prev_src) for u, _t in texts)
+                    # الروابط بتتخزن مرة مشفّرة ومرة عربية صريحة، والمقارنة الحرفية بينهم
+                    # بتفشل — والنتيجة إن الرقم القديم بيتنقل على صفحة اتقرأت فعلًا.
+                    from urllib.parse import unquote as _unq
+                    def _same_url(_a, _b):
+                        if not _a or not _b:
+                            return False
+                        return _unq(_a).rstrip("/") == _unq(_b).rstrip("/")
+                    _seen_src = any(_same_url(u, _prev_src) for u, _t in texts)
                     if _prev_run >= NGRAM and (_seen_src is False or
                                                (bool(_prev.get("body_sha1")) and _prev.get("body_sha1") == _bsha)):
                         _same = bool(_prev.get("body_sha1")) and _prev.get("body_sha1") == _bsha
