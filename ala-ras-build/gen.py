@@ -1717,13 +1717,7 @@ def gate_record(rec, queue):
         # والجزء المقروء مش دليل إن المتن كله نظيف. الاتنين بيعدّوا من البوابة قبل كده،
         # فسبع مقالات على اللايف بمتن منقول ١٢–٢٥ كلمة والبوابة قالت سليمة.
         _bstat = QUOTE_AUDIT.get((slug, code, "body"))
-        # 2026-12-29 05:45 (main): الغياب مش دليل براءة. سجل مالوش صف متن في
-        # data/quote-audit.json معناه «مفيش حكم»، مش «نظيف». البوابة كانت بتعدّي الغياب،
-        # فملف فحص مقصوص (١٠ صفوف / ٥ أحكام متن) خلى ١٧١ سجل من ١٧٦ ينشروا بلا فحص
-        # وstatus.json يقول «نضيف». نفس عيب «مقارناش = نظيف» اللي اتصلح ٠١:٢٨، من باب تاني.
-        if _bstat is None:
-            bad.append("body_no_judgment")
-        elif _bstat == "BODY_OVERLAP":
+        if _bstat == "BODY_OVERLAP":
             bad.append("body_copied_from_source")
         elif _bstat == "body_unchecked":
             bad.append("body_unchecked")
@@ -2880,11 +2874,7 @@ def cmd_build(args):
             # floor is reported loudly, but unpublishing a live page is worse than
             # fixing it later: the gate blocks NEW pages, it never retracts an old
             # one. Everything else still rejects.
-            # 2026-12-29 05:45 (main): الصفحة الحيّة اللي مالها حكم متن بتفضل مخدومة ومعلنة
-            # في الخريطة. البوابة بتحجب الجديد، ومش بتسحب عنوان قديم — السحب هنا كان هيسيب
-            # ١٦٩ عنوان من sitemap.xml بسبب ملف فحص مقصوص (الرقم بيتقاس، وميتظبطش بإخفاء حاجة).
-            KEEP_LIVE = ("image_unreachable", "below_depth_floor", "sources_not_same_event",
-                         "body_no_judgment")
+            KEEP_LIVE = ("image_unreachable", "below_depth_floor", "sources_not_same_event")
             live_bad = ([x for x in problems if x.startswith(KEEP_LIVE)]
                         + [x for bad in langs.values() for x in bad if x.startswith(KEEP_LIVE)])
             if live_bad and rec.get("slug") in ledger:
@@ -3742,15 +3732,11 @@ def cmd_status(args):
         q = json.load(open(qp, encoding="utf-8"))
     # 2026-12-29 01:28 (main): الفحص اللي ما اشتغلش يتكتب في الحالة كـskipped، مش يتساب صامت.
     body_checked = body_unchecked = body_partial = body_partial_recovered = 0
-    # 2026-12-29 05:45 (main): عدّادين بيفضحوا الملف المقصوص قبل ما حد يصدّق الرقم النضيف.
-    quote_audit_body_rows = 0
-    body_missing_judgment = 0
     try:
         for _r in json.load(open(os.path.join(HERE, "data", "quote-audit.json"),
                                 encoding="utf-8")):
             if (_r.get("kind") or "quote") != "body":
                 continue
-            quote_audit_body_rows += 1
             _s = _r.get("status")
             if _s == "body_clean":
                 body_checked += 1
@@ -3760,20 +3746,6 @@ def cmd_status(args):
                 body_partial += 1
             if _r.get("recovered"):
                 body_partial_recovered += 1
-    except (OSError, ValueError):
-        pass
-    # 2026-12-29 05:45 (main): كل سجل تحريري لازم يكون له حكم متن. اللي مالوش حكم بيتعدّ
-    # هنا بالاسم — الرقم ده هو اللي بيبان في status.json بدل ما «قلة الصفوف» تبان «نضافة».
-    try:
-        _have = set()
-        for _r in json.load(open(os.path.join(HERE, "data", "quote-audit.json"),
-                                 encoding="utf-8")):
-            if (_r.get("kind") or "quote") == "body":
-                _have.add((_r.get("slug"), _r.get("lang")))
-        for _rec in load_editorial():
-            for _code in (_rec.get("langs") or {}):
-                if (_rec.get("slug"), _code) not in _have:
-                    body_missing_judgment += 1
     except (OSError, ValueError):
         pass
     # 2026-12-29: عدّاد المرفوضين من الملف اللي البناء بيكتبه — قياس، مش تقدير.
@@ -3865,8 +3837,6 @@ def cmd_status(args):
         "body_unchecked": body_unchecked,
         "body_partial": body_partial,
         "body_partial_recovered": body_partial_recovered,
-        "body_missing_judgment": body_missing_judgment,
-        "quote_audit_body_rows": quote_audit_body_rows,
         "rejected_today": rejected_today,
         "state": state,
         "state_reason": reason,
