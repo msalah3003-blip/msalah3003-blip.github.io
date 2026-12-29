@@ -109,14 +109,65 @@ def title_of(path):
     return t[:80] or None
 
 
+# main, 2026-12-29 10:37: the home page linked to /adawatik/ and stopped there, so the calculators
+# and the price pages - the most useful pages on the site, built to answer a question in one screen -
+# had zero links from the front page. The adawatik pages live in their own repo and are served from
+# its own map, so the list is read from that map at build time, never stored here.
+ADW_MAP = 'https://msalah3003-blip.github.io/adawatik/sitemap.xml'
+ADW_SKIP = ('about', 'contact', 'privacy', 'disclosure', 'credits', 'how-we-pick', 'all', 'index')
+
+
+def adawatik_tools(limit=40):
+    """The adawatik pages a reader would want from the front page: tools and prices."""
+    import urllib.request
+    try:
+        req = urllib.request.Request(ADW_MAP, headers={'User-Agent': 'Mozilla/5.0 (internal_links)'})
+        xml = urllib.request.urlopen(req, timeout=20).read().decode('utf-8', 'replace')
+    except Exception as exc:  # noqa: BLE001 - a map that cannot be read adds nothing, and never fails the build
+        print('adawatik tools: the section map did not answer (%s), so the front page keeps the '
+              'section link only' % exc)
+        return []
+    out = []
+    for loc in re.findall(r'<loc>([^<]+)</loc>', xml):
+        path = loc.split('msalah3003-blip.github.io', 1)[-1].strip('/')
+        if not path.startswith('adawatik/') or not path.endswith('.html'):
+            continue
+        slug = path.rsplit('/', 1)[-1][:-len('.html')]
+        if slug in ADW_SKIP:
+            continue
+        if '/en/' in path or '/ar/' in path:
+            continue          # the translated twins of the same tool: one link each is enough
+        out.append(('/' + path, slug))
+    # Prices first: they answer a number today, which is what a front-page link is for. Then the
+    # tools a reader is most likely to want, by name, and only then the rest alphabetically - an
+    # alphabetical cut is how 'electricity-price' fell off the end of the list.
+    KEY = ('price-eur', 'price-sar', 'electricity-price', 'electricity-bill', 'gold', 'currency',
+           'bmi', 'bmr', 'pregnancy', 'loan', 'car-loan', 'net-salary', 'zakat', 'age', 'discount',
+           'vat', 'compound-interest', 'credit-card', 'salary', 'inheritance')
+
+    def rank(sl):
+        if sl.startswith('price-'):
+            return (0, sl)
+        if sl in KEY:
+            return (1, '%02d' % KEY.index(sl))
+        return (2, sl)
+    out.sort(key=lambda s: rank(s[1]))
+    return out[:limit]
+
+
 def section_list_block(sections, base):
     rows = []
+    tools = adawatik_tools()
     for name, count in sections:
         t = title_of(os.path.join(base, name, 'index.html')) or name
         label = t.split('—')[0].split('|')[0].strip() or name
         root = '/%s/' % html.escape(name) if os.path.isfile(os.path.join(base, name, 'index.html')) else '/%s/index-all.html' % html.escape(name)
         rows.append('<li><a href="%s">%s</a> <span class="n">%d</span></li>'
                     % (root, html.escape(label), count))
+        if name == 'adawatik' and tools:
+            sub = ''.join('<li><a href="%s">%s</a></li>' % (html.escape(h), html.escape(sl))
+                          for h, sl in tools)
+            rows.append('<li class="sub"><ul class="tools">%s</ul></li>' % sub)
     return (ROOT_MARK[0] + '\n<nav class="all-sections" aria-label="كل الأقسام">'
             '<h2>كل الأقسام (%d)</h2><ul>\n' % len(sections)
             + '\n'.join(rows) + '\n</ul></nav>\n' + ROOT_MARK[1])

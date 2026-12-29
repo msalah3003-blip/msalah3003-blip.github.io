@@ -110,6 +110,28 @@ def link_home_doors_en(site):
     return 'doors5 (English) injected above the channels section'
 
 
+# main, 2026-12-29 10:33: the home page draws its cards in JavaScript, so its markup carries very
+# few links: a crawler that reads the HTML finds almost nothing to follow. This block puts 30 real
+# <a href> links into the page itself - the ten sections, three indexes, seventeen tools - and it is
+# injected here with its own marker, so it is idempotent and no one edits index.html by hand.
+HOME_ALL = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'home' / 'hub-all.html'
+ALL_MARK = re.compile(r'(?s)<!--hub:all-->.*?<!--/hub:all-->\n?')
+
+
+def link_home_hub_all(site):
+    home = site / 'index.html'
+    if not (HOME_ALL.is_file() and home.exists()):
+        return 'no data/home/hub-all.html or no home page'
+    text = ALL_MARK.sub('', home.read_text(encoding='utf-8', errors='surrogateescape'))
+    if CATS not in text:
+        return 'no <nav class="cats"> on the home page'
+    block = ('<!--hub:all-->\n' + HOME_ALL.read_text(encoding='utf-8')
+             + '<!--/hub:all-->\n')
+    home.write_text(text.replace(CATS, block + CATS, 1),
+                    encoding='utf-8', errors='surrogateescape')
+    return 'hub:all injected above the categories nav (%d links)' % block.count('<a href')
+
+
 def link_hub_members(site):
     """Put the up-link and the 3 nearest siblings into every member page. Idempotent."""
     if not HUB_DIR.is_dir():
@@ -189,6 +211,7 @@ def main():
     print('hub members linked up: %s' % link_hub_members(site))
     print('home doors: %s' % link_home_doors(site))
     print('home doors (en): %s' % link_home_doors_en(site))
+    print('home hub:all: %s' % link_home_hub_all(site))
     print('section fronts linked to their hub: %d added, %d already linked, %d section(s) with a hub '
           'and no front page' % (added, already, len(missing_hub)))
     for s in missing_hub[:10]:
