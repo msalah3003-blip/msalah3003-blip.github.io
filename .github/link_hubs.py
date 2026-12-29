@@ -88,6 +88,28 @@ def link_home_doors(site):
     return 'doors5 injected above the categories nav'
 
 
+# main, 2026-12-29: the English home page is a separate page (hreflang), not a JS switch, so the
+# doors block needs a twin there. Same five pages, same links, English copy. It lives in
+# data/home/doors5-en.html and is injected at deploy, before the channels section: en/index.html is
+# a committed page with one owner, so nothing is edited by hand.
+HOME_BLOCK_EN = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'home' / 'doors5-en.html'
+EN_ANCHOR = '<section id="channels">'
+
+
+def link_home_doors_en(site):
+    home = site / 'en' / 'index.html'
+    if not (HOME_BLOCK_EN.is_file() and home.exists()):
+        return 'no data/home/doors5-en.html or no /en/ home page'
+    text = HOME_MARK.sub('', home.read_text(encoding='utf-8', errors='surrogateescape'))
+    if EN_ANCHOR not in text:
+        return 'no <section id="channels"> on the English home page'
+    block = ('<!--doors5-->\n' + HOME_BLOCK_EN.read_text(encoding='utf-8')
+             + '<!--/doors5-->\n')
+    home.write_text(text.replace(EN_ANCHOR, block + EN_ANCHOR, 1),
+                    encoding='utf-8', errors='surrogateescape')
+    return 'doors5 (English) injected above the channels section'
+
+
 def link_hub_members(site):
     """Put the up-link and the 3 nearest siblings into every member page. Idempotent."""
     if not HUB_DIR.is_dir():
@@ -166,6 +188,7 @@ def main():
         added += 1
     print('hub members linked up: %s' % link_hub_members(site))
     print('home doors: %s' % link_home_doors(site))
+    print('home doors (en): %s' % link_home_doors_en(site))
     print('section fronts linked to their hub: %d added, %d already linked, %d section(s) with a hub '
           'and no front page' % (added, already, len(missing_hub)))
     for s in missing_hub[:10]:

@@ -192,6 +192,80 @@ def channel_video_count(channel_id):
     return usable[0]
 
 
+def get_en(url, timeout=30):
+    """The same GET, asked in English so a channel page prints Latin digits.
+
+    The about page renders its figures in the requested language; Arabic numerals
+    in an Arabic page are not the digits this file parses. Asking in English keeps
+    the digits Latin whatever the visitor's language is.
+    """
+    req = urllib.request.Request(url, headers=dict(UA, **{"Accept-Language": "en-US,en;q=0.9"}))
+    return urllib.request.urlopen(req, timeout=timeout).read().decode("utf-8", "replace")
+
+
+ABOUT_URL = "https://www.youtube.com/%s/about"
+VIDEO_COUNT_RE = re.compile(r'videoCountText":"([^"]+)"')
+
+
+def channel_counts_live():
+    """Count every channel's public videos from the channel page YouTube serves.
+
+    2026-12-29 (main): the figure has to have an owner and a date, and the API read
+    in empire-app/data/channel-stats.json cannot be re-run from this line - the key
+    is not here. The channel page carries the same figure YouTube shows a visitor:
+    the number of public videos. It needs no key, so the figure can be counted on
+    every run instead of freezing at its last API read (16 December, 343).
+
+    Every channel must answer. A partial read is not a count: the caller falls back
+    to the app's read, which carries its own date, rather than printing a number
+    made of the channels that happened to answer.
+    """
+    with open(CHANNEL_FEED, encoding="utf-8") as fh:
+        feed = json.load(fh)
+    rows = feed["channels"]
+    total, counted, missing = 0, 0, []
+    for r in rows:
+        handle = r.get("handle")
+        if not handle:
+            missing.append(r.get("name", "?"))
+            continue
+        page = None
+        for attempt in (1, 2, 3):
+            try:
+                page = get_en(ABOUT_URL % handle)
+                break
+            except Exception as exc:
+                print("%s: the channel page did not answer on attempt %d (%s: %s)"
+                      % (handle, attempt, type(exc).__name__, exc))
+                if attempt < 3:
+                    time.sleep(3 * attempt)
+        m = VIDEO_COUNT_RE.search(page or "")
+        if not m:
+            missing.append(r.get("name") or handle)
+            continue
+        raw = m.group(1)
+        if re.search(r"[KMB]", raw.upper().replace("\u202f", "")):
+            # "1.2K videos" is rounded, so it is not a count
+            print("%s: the page prints a rounded figure (%s), which is not a count" % (handle, raw))
+            missing.append(r.get("name") or handle)
+            continue
+        digits = re.sub(r"[^0-9]", "", raw)
+        if not digits:
+            missing.append(r.get("name") or handle)
+            continue
+        n = int(digits)
+        total += n
+        counted += 1 if n > 0 else 0
+        time.sleep(1)  # one request a second: the site's own rule for reading a host
+    if missing:
+        print("the live channel read is not complete: %d of %d channels did not answer (%s)"
+              % (len(missing), len(rows), ", ".join(missing[:6])))
+        return None
+    if counted == 0:
+        return None
+    return counted, total, datetime.now(timezone(timedelta(hours=2)))
+
+
 def channel_reads():
     """The channel figures come from the app's own read of every channel.
 
@@ -268,7 +342,7 @@ def en_date(d):
                                  "October November December").split()[d.month - 1], d.year)
 
 
-COUNTER_KEYS = ("channels", "videos", "articles", "blogs", "pages", "sitearticles", "date")
+COUNTER_KEYS = ("channels", "videos", "articles", "blogs", "pages", "date")
 # The two front doors must always print the figures. The workflow puts their counter block back when a
 # rebuild drops it, so a front page with no block is a fault, not a page that never had figures.
 # 2026-12-26: index.html was rebuilt as a page that prints its own figures in the browser
@@ -313,10 +387,19 @@ def ensure_sources_read(text, read_stamp, ar):
     return text[:close] + label + text[close:]
 
 
+# main, 2026-12-29: a page that lost one marker must not stop the run. set_key used to raise
+# SystemExit on a missing marker, so one page missing one marker meant no page on the site got
+# updated at all - and a marker is exactly the kind of thing a page owner removes while editing the
+# sentence around it. Every key is skippable now: the page updates with the keys it still carries,
+# the skipped ones are named in the run output, and the run succeeds.
+SKIPPED = []
+
+
 def set_key(text, key, value):
     pat = re.compile(r"(<!--count:%s-->)(.*?)(<!--/count:%s-->)" % (key, key), re.S)
     if not pat.search(text):
-        raise SystemExit("marker missing from the page: count:%s" % key)
+        SKIPPED.append(key)
+        return text
     # every marker with this key gets the same value: the date appears in more than one sentence
     return pat.sub(lambda m: m.group(1) + value + m.group(3), text)
 
@@ -447,17 +530,35 @@ def main():
         wp = None
         errors.append("wordpress: %s" % e)
 
-    # channels and videos: one read per channel, written by the app
+    # channels and videos: read from the platform itself, on every run.
+    # 2026-12-29 (main): this figure had no owner and froze at its last API read
+    # (16 December, 343) while the channels kept publishing. The channel page needs
+    # no key, so the figure is counted here; the app's read stays as the fallback,
+    # and it carries its own date when it is used.
+    live = None
     try:
+        live = channel_counts_live()
+    except FileNotFoundError:
+        live = None
+    except Exception as e:  # noqa: BLE001 - a live read that fails is reported, not invented
+        errors.append("channels live: %s" % e)
+    if live:
+        n_channels, vids, channels_read = live
+        values["channels"] = str(n_channels)
+        values["videos"] = str(vids)
+        read_times.append(channels_read)
+        print("channels: counted live from the channel pages (%d channels, %d videos)" % (n_channels, vids))
+    else:
+      try:
         n_channels, vids, channels_read = channel_reads()
         values["channels"] = str(n_channels)
         values["videos"] = str(vids)
         read_times.append(channels_read)
-    except FileNotFoundError:
+      except FileNotFoundError:
         # the app's channel read is not in the tree at the moment. That is a missing
         # source, not a broken one: the figures hold where they are and the run says so.
         notes.append("channels: not_refreshed (source missing)")
-    except Exception as e:
+      except Exception as e:
         errors.append("channels: %s" % e)
 
     # static pages: every blog's own pages feed
@@ -507,7 +608,7 @@ def main():
         print("not updating: no source read time, so the page cannot be dated", file=sys.stderr)
         return 1
     measured = min(read_times).astimezone(timezone(timedelta(hours=2)))
-    run_at = datetime.now(timezone(timedelta(hours=2)))
+    newest = max(read_times).astimezone(timezone(timedelta(hours=2)))
 
     for path in figure_pages:
         ar = path in ("portfolio/index.html", "index.html") or path.endswith("-ar.html")
@@ -515,8 +616,22 @@ def main():
         text = ensure_sources_read(text, ar_date(measured) if ar else en_date(measured), ar)
         for k, v in values.items():
             text = set_key(text, k, v)
-        text = set_key(text, "date", ar_date(run_at) if ar else en_date(run_at))
+        # main, 29 Dec: the date beside a figure is the date the source was READ,
+        # never the date the script ran. A run date vouches for a count nobody
+        # recounted: "measured 28 December" sat beside a video figure read on 16
+        # December and an article figure read on 13 December. When the sources were
+        # read on different days the label prints the span, because one date cannot
+        # tell the truth about two reads.
+        if measured.date() == newest.date():
+            stamp = ar_date(measured) if ar else en_date(measured)
+        else:
+            stamp = ((ar_date(measured) + " – " + ar_date(newest)) if ar
+                     else (en_date(measured) + " – " + en_date(newest)))
+        text = set_key(text, "date", stamp)
         open(path, "w", encoding="utf-8").write(text)
+    if SKIPPED:
+        print("markers not on the page, so those keys were skipped: %s"
+              % ", ".join(sorted(set(SKIPPED))))
     print("updated: %s" % values)
 
     # The two CV PDFs are prints of these two pages, so they carry the same
