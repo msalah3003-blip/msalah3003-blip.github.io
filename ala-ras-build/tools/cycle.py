@@ -153,11 +153,14 @@ def main():
     # أي فحص بيلف على الشجرة كلها = required=False، ونتيجته بتتسجل باسمه في report["reports"]
     # وبتتصلح في تدقيق ٠٤:٠٠، مش في دورة النشر.
     # الدرس ده اتدفع تمنه تلات مرات في يوم واحد (images، ثم check_seo، ثم verify_site).
+    last = {"out": ""}
+
     def step(name, cmd, required=True, timeout=CAP_DEFAULT):
         # الاسم بيتطبع قبل التشغيل، مش بعده: خطوة بتعلّق لازم تسمّي نفسها في اللوج
         # وإنت بتقرا، مش تسيب سكوت ٩٠٠ ثانية.
         print(f"▶ {name} (سقف {timeout}ث)", flush=True)
         code, out, took = run(cmd, timeout=timeout)
+        last["out"] = out
         verdict = "timeout" if code == TIMEOUT_CODE else ("ok" if code == 0 else "fail")
         report["steps"].append({"name": name, "cmd": cmd, "code": code, "secs": round(took, 1),
                                 "verdict": verdict,
@@ -186,6 +189,11 @@ def main():
                 save(report, now, fails)
                 raise SystemExit(1)
         return code
+
+    # الدفعة = اللي كان ملهاش صفحة قبل الدورة دي. الباني بيرجع «published» لكل صفحة
+    # رسمها، وده بيشمل صفحات قديمة اتحدّثت — مش بتاعتنا في الدورة دي.
+    _site = os.path.join(ROOT, "site")
+    _before = {d for d in os.listdir(_site) if os.path.isdir(os.path.join(_site, d))} if os.path.isdir(_site) else set()
 
     if not args.verify_only:
         # §٢٦: السطر الأول قبل أول خطوة بناء، مش بعدها.
@@ -252,10 +260,12 @@ def main():
     if args.deploy and not fails:
         # ٢٩/١٢ ١٨:٣٣: deploy.sh مش موجود في الشجرة، فالفرع ده كان بيسجّل «مفيش deploy.sh»
         # والدورة ما بتنشرش أبدًا. الدفع الحقيقي هو push_and_verify.sh بخريطة من git status (STEP 17).
-        mp = write_push_map()
+        _slugs = [x for x in published_slugs_from(last["out"]) if x not in _before]
+        report["published_slugs"] = _slugs
+        mp = write_push_map(_slugs) if _slugs else ""
         if not mp:
-            print("· مفيش تغيير في الشجرة — مفيش حاجة تتنشر")
-            report["steps"].append({"name": "النشر", "verdict": "nothing_to_push"})
+            print("· مفيش صفحة عدّت البوابات في الدورة دي — مفيش نشر")
+            report["steps"].append({"name": "النشر", "verdict": "nothing_published"})
         else:
             step("النشر", f"ALA_TOKEN_FILE={os.environ.get('ALA_TOKEN_FILE','')} "
                           f"bash tools/push_and_verify.sh --message \"دورة {now.strftime('%H:%M')}\" "
@@ -275,7 +285,53 @@ def main():
     return 0
 
 
-def write_push_map(path="/tmp/cycle-map.txt"):
+def published_slugs_from(out):
+    """السجلات اللي الباني قال إنه نشرها في الدورة دي (من JSON بتاع gen.py build)."""
+    i = out.find("{")
+    if i < 0:
+        return []
+    try:
+        d = json.loads(out[i:])
+    except Exception:  # noqa: BLE001
+        return []
+    out_slugs = []
+    for x in d.get("published") or []:
+        out_slugs.append(x if isinstance(x, str) else (x.get("slug") or ""))
+    return [s for s in out_slugs if s]
+
+
+def write_push_map(slugs, path="/tmp/cycle-map.txt"):
+    """خريطة الدفع = صفحات الدفعة اللي اتنشرت في الدورة دي بس (main، ٢٩/١٢ ١٨:٣٧).
+
+    متدفعش صفحات مش بتاعتك: ٦٨٦ ملف في دفعة واحدة معناه إنك بتبعت شغل وكلاء تانيين
+    في اللحظة اللي انت اخترتها، وممكن تدفع حاجة بواباتهم ما شافتهاش.
+    """
+    lines = []
+    top = os.path.dirname(ROOT)
+    for slug in slugs:
+        page_dir = os.path.join(top, "ala-ras-kol-daqiqa", slug)
+        for dp, _dn, fn in os.walk(page_dir):
+            for f in fn:
+                full = os.path.join(dp, f)
+                rel = os.path.relpath(full, top).replace(os.sep, "/")
+                lines.append(f"{full}={rel}")
+        rec = os.path.join(ROOT, "editorial", slug + ".json")
+        if os.path.exists(rec):
+            lines.append(f"{rec}=ala-ras-build/editorial/{slug}.json")
+    for extra in ("sitemap.xml", "news-sitemap.xml", "feed.xml"):
+        full = os.path.join(top, "ala-ras-kol-daqiqa", extra)
+        rel = "ala-ras-kol-daqiqa/" + extra
+        code, tracked, _ = run(f"git -C {top} diff --quiet origin/main -- {rel}", cwd=top)
+        if code != 0:
+            lines.append(f"{full}={rel}")
+    if not lines:
+        return ""
+    open(path, "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    print(f"  خريطة الدفع: {len(lines)} ملف من {len(slugs)} صفحة → {path}")
+    return path
+
+
+def _unused_write_push_map_old(path="/tmp/cycle-map.txt"):
     """خريطة الدفع من git status (STEP 17). مسار محلي = مسار المستودع لكل ملف متغيّر.
 
     الصفحات والأصول بتتنسب لجذر المستودع، وملفات الباني بتتنسب لـala-ras-build/.
