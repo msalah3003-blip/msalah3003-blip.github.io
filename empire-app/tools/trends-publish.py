@@ -1161,23 +1161,36 @@ def source_probe(url, timeout=None):
     if not url:
         out["error"] = "no url"
         return out
-    try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (trend-engine source)"})
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            raw = r.read(600000).decode("utf-8", "replace")
-            out["status"] = r.status
-    except Exception as e:
-        code = getattr(e, "code", None)
-        out["status"] = code if isinstance(code, int) else "unreachable"
-        out["error"] = "%s: %s" % (type(e).__name__, str(e)[:80])
-        return out
-    try:
-        b = brief_from_html(raw, url)
-    except Exception:
-        b = {}
+    # 2026-12-29 13:04 (main): this used a bot-looking UA and took whatever came back. Measured on the
+    # space.com row: the cycle saw a 421-word page and extracted zero facts, and the same URL fetched by
+    # hand carries 1,844 words and five numbered sentences. A browser UA first, the phone UA when the
+    # body is short - a consent wall answers a bot and serves a reader - and a body under 600 words from
+    # a source that answered 200 is marked suspect instead of being counted as "no facts": a short body
+    # is not a measurement, it is a fetch that did not get the article.
+    raw, b = "", {}
+    for ua in (BROWSER_UA, MOBILE_UA):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": ua,
+                                                      "Accept": "text/html,application/xhtml+xml"})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                raw = r.read(600000).decode("utf-8", "replace")
+                out["status"] = r.status
+        except Exception as e:
+            code = getattr(e, "code", None)
+            out["status"] = code if isinstance(code, int) else "unreachable"
+            out["error"] = "%s: %s" % (type(e).__name__, str(e)[:80])
+            return out
+        try:
+            b = brief_from_html(raw, url)
+        except Exception:
+            b = {}
+        if int(b.get("body_words") or 0) >= 600:
+            break
+        out["ua_short"] = out.get("ua_short", 0) + 1
     facts = b.get("facts") or []
     out["words"] = int(b.get("body_words") or 0)
     out["ok"] = bool(raw) and out["words"] > 0
+    out["suspect"] = bool(out["ok"] and out["words"] < 600)
     for sent in facts:
         if number_details(sent):
             out["quote"] = sent.strip()
@@ -1377,6 +1390,11 @@ def enrich(payload):
         if pr:
             it["source_http"] = pr.get("status")
             it["source_verdict"] = verdict
+            # main, 29 Dec 13:04: a source that answered 200 with a body under 600 words is a fetch that
+            # did not get the article, not a page with no facts. It is labelled so the brief counter can
+            # say "not measured" instead of "no facts", which are different problems with different fixes.
+            if pr.get("suspect"):
+                it["fetch_suspect"] = True
             it["body_words"] = pr.get("words") if verdict in ("loaded", "thin") else None
             it["quote"] = pr.get("quote")
             it["quote_source"] = pr.get("quote_source")
@@ -2395,6 +2413,11 @@ def enrich(payload):
                       # numbers, it gave no quotable sentences, or only one outlet carried the row.
                       # The three are counted independently, so they need not sum to brief_thin.
                       "brief_no_facts_extracted": brief_no_facts_extracted,
+                      "fetch_suspect": sum(1 for i in items if i.get("fetch_suspect")),
+                      "fetch_suspect_sample": [{"title_ar": (i.get("title_ar") or "")[:60],
+                                                "source_url": i.get("source_url"),
+                                                "body_words": i.get("body_words")}
+                                               for i in items if i.get("fetch_suspect")][:5],
                       "brief_thin_few_facts": brief_thin_few_facts,
                       "brief_thin_single_outlet": brief_thin_single_outlet,
                       # and the two that say the brief never had a chance: the page refused us
