@@ -389,7 +389,11 @@ def live_section_counts(site):
 
 def is_plate(a):
     """لوحة مصممة؟ السجل بيقولها في الترخيص، ومحرك السجلات بيقولها في plate."""
-    return bool(a.get('plate')) or 'لوحة مصممة' in (a.get('license') or '')
+    lic = a.get('license') or ''
+    cap = a.get('caption') or ''
+    return (bool(a.get('plate')) or bool(a.get('fallback'))
+            or 'لوحة مصممة' in lic or 'من صنعنا' in lic or 'تصميم داخلي' in lic
+            or 'لوحة' in cap)
 
 
 def shot(a, prefix, site, ratio='r32', sizes='(max-width:760px) 100vw, 620px', loading='', widths=(400, 800, 1200)):
@@ -594,13 +598,22 @@ def en_page(site, a, stories, prefix='../'):
     q = a.get('quote') or {}
     quote = ''
     if q.get('text'):
+        # اقتباس أجنبي: الترجمة في البلوك، والأصل في سطر مختصر + details معلَّم إنه ترجمة.
+        _qt = q.get('text_ar') or q['text']
+        _mean = re.sub(r'^\s*(?:يعني\s*إيه|المعنى|يعني)\s*[:：]\s*', '', (q.get('meaning') or ''))
+        _tr = ''
+        if q.get('text_ar'):
+            _orig = (q.get('orig') or q.get('text') or '')
+            _tr = ('<p class="qtr"><span class="trlab">ترجمةً عن %s</span> · النص الأصلي: «%s»</p>'
+                   '<details class="qorig"><summary>الأصل الكامل</summary><p dir="ltr" lang="en">%s</p></details>'
+                   % (esc(q.get('outlet') or ''), esc(_orig), esc(_orig)))
         quote = ('<div class="pull"><span class="qmark">”</span><blockquote>%s</blockquote>'
-                 '<cite>%s%s</cite>%s</div>') % (
-            esc(q['text']), esc(q.get('speaker') or ''),
+                 '<cite>%s%s</cite>%s%s</div>') % (
+            esc(_qt), esc(q.get('speaker') or ''),
             (f' · <a href="{attr(q["url"])}" rel="noopener nofollow" target="_blank">{esc(q.get("outlet") or "")}</a>'
-             if q.get('url') else ''),
-            (f'<p class="mean"><b>{EN_CHROME["meaning"]}</b>{esc(q.get("meaning"))}</p>'
-             if q.get('meaning') else ''))
+             if q.get('url') else ''), _tr,
+            (f'<p class="mean"><b>{EN_CHROME["meaning"]}</b>{esc(_mean)}</p>'
+             if _mean else ''))
     srcs = ''.join(
         '<li><div><div class="t"><a href="%s" rel="noopener nofollow" target="_blank">%s</a></div>'
         '<div class="o">%s</div></div></li>' % (attr(s['url']), esc(s['title']), esc(s.get('outlet') or ''))

@@ -61,6 +61,8 @@ def to_story(rec):
         "update_of": ar.get("update_of") or None,
         "numbers": [[n.get("label", ""), n.get("value", "")] for n in (ar.get("numbers") or [])],
         "quote": ({"qlead": q.get("lead", ""), "text": q.get("text", ""),
+                   "text_ar": q.get("text_ar", ""),
+                   "orig": (q.get("translation_source_text") or q.get("text") or "").strip().strip("«»").strip(),
                    "cite_text": q.get("speaker", ""), "cite_outlet": q.get("outlet", ""),
                    "cite_url": q.get("url", ""), "qmean": q.get("meaning", "")}
                   if q.get("text") else None),
