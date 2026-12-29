@@ -64,7 +64,9 @@ jobs:
           set -e
           git config user.name "sitemap daily"
           git config user.email "actions@users.noreply.github.com"
-          git add sitemap-all.xml sitemap.xml sitemap_index.xml .github/dead_sitemap_paths.txt
+          # 2026-12-29 06:20 (main, coordination#1298): the map's own status rides with it, so the
+          # counters are readable from the tree instead of only from a run log.
+          git add sitemap-all.xml sitemap.xml sitemap_index.xml .github/dead_sitemap_paths.txt .github/status.json
           if git diff --cached --quiet; then
             echo "sitemap unchanged"
             exit 0
