@@ -3713,6 +3713,10 @@ def cmd_build(args):
             _old = (_rar.get("title") or _rd.get("title") or "").strip()
             _why = (_rd.get("retraction_reason") or _rd.get("retracted_reason") or "").strip()
             _when = _rd.get("retracted_at") or _rd.get("published_at") or ""
+            # ٢٩/١٢ ٢٢:١٤ (main): القالب كان بيكتب «سحب تحقيق» على كل سجل في editorial-retracted/،
+            # فصفحة سعر ماكينة اتسحبت كانت بتتقدّم للقارئ كتحقيق اتسحب. النوع بقى من السجل
+            # (`retracted_kind`)، والافتراضي «تحقيق» عشان سجلات التحقيق الحقيقية ما تتغيّرش.
+            _rkind = (_rd.get("retracted_kind") or "تحقيق").strip() or "تحقيق"
             _out = os.path.join(site_dir, _rs, "index.html")
             os.makedirs(os.path.dirname(_out), exist_ok=True)
             _html = """<!DOCTYPE html>
@@ -3720,7 +3724,7 @@ def cmd_build(args):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>تصحيح: سحب تحقيق · %(brand)s</title>
+<title>تصحيح: سحب %(kind)s · %(brand)s</title>
 <meta name="description" content="صفحة اتصححت: التحقيق اللي كان منشور هنا اتسحب. السبب مكتوب في الصفحة.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="%(base)s/%(slug)s/">
@@ -3731,7 +3735,7 @@ def cmd_build(args):
 <p class="crumbs"><a href="../index.html">الرئيسية</a> <span class="sl">›</span> <span>تصحيح</span></p>
 <header class="ahead">
 <span class="kick">تصحيح</span>
-<h1>سحب تحقيق</h1>
+<h1>سحب %(kind)s</h1>
 <p class="dek" style="text-align:right;margin:10px 0 0">الصفحة دي كانت منشورة باسم: «%(old)s». اتسحبت، والمتن الأصلي مش معروض هنا.</p>
 </header>
 <section class="artbody">
@@ -3743,8 +3747,9 @@ def cmd_build(args):
 </div></main>
 <footer class="bottom"><div class="wrap"><p><a href="../index.html">%(brand)s</a> · <a href="../about.html">عن الموقع</a></p></div></footer>
 </body></html>
-""" % {"brand": BRAND, "base": BASE, "slug": _rs, "old": _old,
-       "why": _why or "التحقيق اتسحب بعد مراجعة مصادره.",
+""" % {"brand": BRAND, "base": BASE, "slug": _rs, "old": _old, "kind": _rkind,
+       "why": _why or ("التحقيق اتسحب بعد مراجعة مصادره." if _rkind == "تحقيق"
+                       else "الصفحة اتسحبت بعد مراجعة مصادرها."),
        "when": _when or "غير مسجل"}
             open(_out, "w", encoding="utf-8").write(_html)
             _ret_n += 1
