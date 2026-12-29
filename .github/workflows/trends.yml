@@ -303,6 +303,13 @@ jobs:
       github.event_name == 'workflow_dispatch'
       || github.event_name == 'schedule'
       || ((github.event_name == 'push' || github.event_name == 'workflow_run') && needs.gate.outputs.go == 'true')
+    # 2026-12-29 03:00: job-level, because the briefs are built in more than one place. It was put on the
+    # engine step first, where nothing reads it, then on the publish step, and the feed still kept five
+    # facts: a cycle that loses the push race republishes inside the retry loop, a different step, and
+    # that call saw no setting. A brief carries eight source sentences, and only ones the source states -
+    # brief_from_html keeps one copy of a sentence and number_details drops a figure it has already seen.
+    env:
+      FEED_BRIEF_FACTS: "8"
     steps:
       - name: Checkout the hub
         uses: actions/checkout@v4
@@ -450,11 +457,6 @@ jobs:
           # takes its last minutes of log lines with it. Unbuffered, the stage and source lines are in
           # the log when the ceiling fires.
           PYTHONUNBUFFERED: "1"
-          # 2026-12-29 00:35 (main): a brief carried five source sentences, about 175 words of material,
-          # and the article target is 250. Eight sentences, and only sentences the source actually
-          # carries: brief_from_html keeps one copy of each sentence and number_details drops a figure
-          # it has already seen, so a shorter source gives fewer facts rather than repeated ones.
-          FEED_BRIEF_FACTS: "8"
         run: |
           cd .engine
           python3 arabic_run.py
