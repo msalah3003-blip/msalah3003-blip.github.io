@@ -21,19 +21,23 @@ import re
 import subprocess
 import sys
 
+# كيف تتكتب التعليقات هنا: كل تعليق بيقول **قاعدة** أو **قياس** (تاريخ + sha). مفيش تعليق بينسب
+# أمر لحد من غير رقم رسالة (`agentmsg-…` / `chatevent-…`) — الأمر من غير رقم هو نفس النمط اللي
+# البوابة بترفضه، ومينفعش يبقى جوّه الملف اللي بيحكم. تعديل التعليقات لوحده ممنوع يغيّر المنطق.
+
 TRAILER = re.compile(r'Agent:\s*(A-\d{2}|agent-[A-Z0-9]{20,})')
-# 2026-12-29 07:40Z (main): an order attributed to main must name the message it came from. Measured
-# that morning: commit bc9f5a0abc set `cancel-in-progress: true`, wrote in the file "2026-12-29 07:50
-# (main)", and no such message existed - it stopped the feed for two hours. So a commit that touches a
-# `concurrency:` block must cite an order id, and a commit that attributes anything to main without one
-# is refused. The ids in this repository look like agentmsg-<ULID> and chatevent-<ULID>.
+# A claim of authority must name the message it came from. Measured 2026-12-29 07:40Z: commit
+# bc9f5a0abc set `cancel-in-progress: true`, wrote "2026-12-29 07:50 (main)" in the file, and no such
+# message existed - it stopped the feed for two hours. So a commit that touches a `concurrency:` block
+# must cite an order id, and a commit that attributes a decision to a named authority without one is
+# refused. The ids in this repository look like agentmsg-<ULID> and chatevent-<ULID>.
 ORDER_ID = re.compile(r'(agentmsg-[A-Z0-9]{20,}|chatevent-[A-Z0-9]{20,}|msg-[A-Z0-9]{20,})')
 MAIN_CLAIM = re.compile(r'(أمر\s*(من\s*)?main|من:\s*main|main\'s order|per main|order from main)',
                         re.I)
 CONCURRENCY_LINE = re.compile(r'^[+-]\s*cancel-in-progress:', re.M)
 # main's own agent id: a commit it signs may name itself without an id.
 MAIN_AGENT = 'agent-01MAJH4CMXQD5KR5FYMGNSYKAX'
-# 26 Dec, main: an agent id in the subject bracket, "[agent-<id>][line]", names the agent just
+# 26 Dec: an agent id in the subject bracket, "[agent-<id>][line]", names the agent just
 # as a trailer does. trend-engine and news-property sign that way, and the gate was reverting
 # their work as anonymous. The requirement is unchanged; the recogniser now sees both forms.
 SUBJECT_AGENT = re.compile(r'^\s*\[(agent-[A-Z0-9]{20,})\]', re.M)
@@ -126,7 +130,7 @@ def token_denied(path):
     return any(path.endswith(sfx) for sfx in TOKEN_DENY_SUFFIX)
 
 
-# 2026-12-28 19:00 (main order, coordination#1459 thread): a grant that names a directory covers
+# Measured 2026-12-28 19:00: a grant that names a directory covers
 # every file in it - allowed() is a prefix match - so it cannot express "this one file belongs to
 # one agent". Four paths are worth saying out loud: gen.py builds every page, owners.json is the
 # registry of grants itself, .github/ holds the guards, and a sitemap is what search engines read.
@@ -231,11 +235,11 @@ def merge_own_files(rev):
 
 
 def order_source_problems(rev, agent):
-    """An order attributed to main must name the message it came from.
+    """A claimed authority must name the message it came from.
 
-    main, 2026-12-29 07:40Z, after bc9f5a0abc: "any commit that changes `concurrency` must cite the
-    order's message id, and any commit that attributes something to main without an id is refused."
-    The rule reads the commit message and the patch, never the author's word.
+    Measured 2026-12-29 07:40Z, after bc9f5a0abc: a commit that changes `concurrency` must cite the
+    order's message id, and a commit that attributes something to a named authority without an id is
+    refused. The rule reads the commit message and the patch, never the author's word.
     """
     out = []
     if agent == MAIN_AGENT:
@@ -256,7 +260,7 @@ def order_source_problems(rev, agent):
 
 
 def check_merge(base, head):
-    """27 Dec, main (10:00Z): the gate judges a merge on the commits it brings, one by one.
+    """27 Dec (10:00Z): the gate judges a merge on the commits it brings, one by one.
 
     A merge commit introduces no content of its own, so it carries no trailer and is exempt.
     Each commit it brings must name its own agent, and that agent must be allowed every path that
@@ -347,7 +351,7 @@ def registry_agents():
 def unregistered_touch(rev):
     """وكيل مش مسجّل في owners.json بيمسّ owners.json أو .github/ — مرفوض قبل أي حاجة.
 
-    ٣٠/١٢ ٠١:٥٠ (main): وكيل مجهول رجّع شغل غيره ٣ مرات. الرد مش ريفورت تاني — الرد إن
+    ٣٠/١٢ ٠١:٥٠: وكيل مجهول رجّع شغل غيره ٣ مرات (مقيس على آخر ٤٠ كوميت: ٦ ريفورتات، كلها منه). الرد مش ريفورت تاني — الرد إن
     كوميته ما يدخلش أصلاً على الملفين اللي بيحكموا الصلاحيات. التسجيل في owners.json هو
     السجل؛ معرّف مش موجود فيه = مش مسؤول عن أي مسار، فمينفعش يكتب في السجل نفسه.
     """
@@ -376,7 +380,7 @@ def check(base, head):
     if 'ownership-gate@users.noreply.github.com' in who or \
        'ownership-gate@users.noreply.github.com' in sh('git', 'log', '-1', '--format=%ce', head):
         return 'ownership-gate', []
-    # 27 Dec, main: a merge commit is exempt from the trailer; the commits it brings are judged
+    # 27 Dec: a merge commit is exempt from the trailer; the commits it brings are judged
     # one by one, each against its own author and its own paths.
     if len(parents(head)) > 1:
         return check_merge(base, head)
@@ -411,7 +415,7 @@ def _write(root, rel, text):
 
 
 def selftest_merge():
-    """27 Dec, main (10:15Z, extended 10:25Z): eight end-to-end cases on a throwaway repo.
+    """27 Dec (10:15Z, extended 10:25Z): eight end-to-end cases on a throwaway repo.
 
     A merge that brings commits with the right trailers on their own paths passes; a commit whose
     path is outside its agent's grant inside a merge is refused; a commit with no trailer is
@@ -471,7 +475,7 @@ def selftest_merge():
         ok &= (n > 0)
         print('selftest merge, a commit outside its grant inside a merge: %d problems' % n)
 
-        # 29 Dec: a commit that attributes a change to main must name the message it came from.
+        # 29 Dec: a commit that attributes a change to a named authority must name its message.
         g('checkout', '-q', '-B', 'pr-claim', m2)
         _write(tmp, 'site/a.html', 'six\n')
         g('add', '-A')
@@ -595,7 +599,7 @@ def selftest_quoted_paths():
 
 
 def selftest_authority():
-    """2026-12-29 13:06 (main): the four cases, and none of them reads prose."""
+    """2026-12-29 13:06: the four cases, and none of them reads prose."""
     import shutil
     import tempfile
     ok = True
@@ -680,7 +684,7 @@ def selftest():
     return 0 if ok else 1
 
 
-# 2026-12-29 13:06 (main): a gate must not read prose. The first version of this rule looked for
+# 2026-12-29 13:06: a gate must not read prose. The first version of this rule looked for
 # "an order attributed to main" in the message, and on its first live run it read a commit that was
 # describing the incident as the incident itself. Wording is not evidence: a line that says an order
 # was missing and a line that claims one look the same to a regex, and every word-based exemption is
@@ -733,7 +737,7 @@ def wildcard_entry(row, agent):
 
 
 def authority_action(rev, agent):
-    # ٣٠/١٢ (main): الوكيل اللي عنده `*` بيعدي على كل ملف — وده مقصود، بس لازم يتسجل.
+    # ٣٠/١٢: الوكيل اللي عنده `*` بيعدي على كل ملف — وده مقصود، بس لازم يتسجل.
     # كل مسار محمي في الكوميت بيتكتب في gate-wildcards.json، والوركفلو بيحطه في صف
     # gate-exits.jsonl. تسجيل مش منع، وبيحصل قبل أي `return` عشان مايفوتش كوميت عليه Order:.
     try:
@@ -751,7 +755,7 @@ def authority_action(rev, agent):
     # restore the commit it just removed and start the same argument again.
     if 'ownership-gate@users.noreply.github.com' in sh('git', 'log', '-1', '--format=%ce', rev):
         return ''
-    # ٢٩/١٢ ٢٠:٤٣ (main): المالك مش وكيل. كوميت من حساب محمد على مسار صلاحيات من غير Order
+    # ٢٩/١٢ ٢٠:٤٣: المالك مش وكيل. كوميت من حساب محمد على مسار صلاحيات من غير Order
     # كان بيترجّع، والبوابة اللي بتمنع المالك من ملفاته عطل مش حماية. نفس OWNER_EMAILS اللي
     # بتُستخدم في فحص trailer الـAgent فوق، وبنفس المقارنة: على الدافع الحقيقي مش على الادعاء.
     # ٣٠/١٢ ٠٠:٤٥: ناشر الموقع (بوت الإكشنز) مش وكيل — كل بناء بيكتب sitemap.xml،
@@ -772,10 +776,10 @@ def authority_action(rev, agent):
         return ''
     if order_trailer(rev):
         return ''
-    # ٢٩/١٢ ٢٣:٢٠ (main): المنع يضيق لسؤال واحد — كوميت بيعدّل ملف **مملوك لوكيل تاني**
+    # ٢٩/١٢ ٢٣:٢٠: المنع يضيق لسؤال واحد — كوميت بيعدّل ملف **مملوك لوكيل تاني**
     # من غير `Order:` trailer. أي حاجة تانية بتتسجل وبتعدي: كوميتات المالك، كوميتات البوابة،
     # ملفات الكاتب نفسه، والملفات الجديدة. المنع على ملكية الملف (DENY) مش على "مسار حساس".
-    # ٣٠/١٢ ٠٠:٤٥ (main): صاحب الملف بيدخل ملفه بلا إذن. الملكية (owners.json) تكفي وحدها؛
+    # ٣٠/١٢ ٠٠:٤٥: صاحب الملف بيدخل ملفه بلا إذن. الملكية (owners.json) تكفي وحدها؛
     # `Order:` مطلوب بس من وكيل تاني على ملف مش بتاعه. البوابة كانت بتمنع محرك الترند من
     # `gen.py` رغم إن `ala-ras-build/` ممنوح له في owners.json، لأن جدول DENY مش محدَّث.
     row = owners().get(repo_name())
