@@ -1047,7 +1047,12 @@ def article_page(site, a, stories):
 
     others = [x for x in stories if x['slug'] != a['slug']]
     same = [x for x in others if x['section'] == a['section']]
-    related = (same + [x for x in others if x['section'] != a['section']])[:3]
+    try:
+        from related_map import pick as _pick_related
+        _mapped = _pick_related(a['slug'], others)
+    except Exception:
+        _mapped = None
+    related = _mapped or (same + [x for x in others if x['section'] != a['section']])[:3]
     more = ''.join(f'<li><a href="{prefix}{x["slug"]}/index.html">{esc(x["title"])}'
                    f'<span class="s">{esc(x["section"])}</span></a></li>' for x in related)
 
