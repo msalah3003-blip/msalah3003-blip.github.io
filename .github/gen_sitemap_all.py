@@ -21,6 +21,10 @@ UA = 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'
 LOC = re.compile(r'<loc>\s*([^<\s]+)\s*</loc>')
 SKIP_REPOS = {'msalah3003-blip.github.io'}
 
+# 2026-12-29 06:20 (main, coordination#1298): a guard that starts deleting hundreds of pages is a
+# broken run, not a cleanup. Above this many rejected locs the map is not written at all.
+MAX_GUARD_DROPS = 200
+
 
 def fetch(url):
     try:
@@ -132,10 +136,65 @@ def section(urls_out, repo):
     return found
 
 
+def tree_page_paths():
+    """Every page this tree can serve: '/path/index.html' and its '/path/' form."""
+    out = set()
+    for f in subprocess.run(['git', '-c', 'core.quotePath=false', 'ls-files', '-z', '*.html'],
+                            capture_output=True, text=True).stdout.split('\0'):
+        if not f:
+            continue
+        out.add('/' + f)
+        if f.endswith('/index.html'):
+            out.add('/' + f[:-len('index.html')])
+    return out
+
+
+def guard_locs(urls, repos, generated, tree):
+    """A loc is a promise that a page exists. There are exactly three ways that is true.
+
+    2026-12-29 06:20 (main, coordination#1298): «الخريطة وعد للمحركات بصفحات موجودة. كل loc مش
+    موجود = إشارة سلبية للموقع كله، مش للصفحة بس.» The three ways:
+      1. a file in this tree - the tree is this site's own source;
+      2. a page a sibling repo serves under its own name - its own map is the reference, this tree
+         cannot see it (2,086 of the 3,310 locs measured on 2026-12-29 04:01Z);
+      3. a page the build writes and nothing commits - the /SECTION/all.html hubs and
+         all-articles.html, added above from gen_articles_hub.pages() (39 locs on that map).
+    A loc outside the three names a page nobody serves: it is rejected and printed by name.
+
+    Read this before widening the rule: "the file must exist in this tree" applied literally on that
+    map would have removed 2,125 locs - 64% of it - because adawatik, preipo, future-world and 17
+    more sections keep their pages in their own repos and are merged live from their own maps.
+    """
+    sibling = tuple('/' + r + '/' for r in repos)
+    kept, rejected = [], []
+    src = {'tree': 0, 'build': 0, 'sibling': 0}
+    for u in urls:
+        # Mohamed's rule removes the bare root later on. It is not a dead loc, and it is not this
+        # guard's business.
+        if u.rstrip('/') == HOST:
+            continue
+        path = urllib.parse.unquote('/' + u.split(HOST, 1)[-1].lstrip('/'))
+        if path in tree:
+            src['tree'] += 1
+        elif path in generated:
+            src['build'] += 1
+        elif sibling and path.startswith(sibling):
+            src['sibling'] += 1
+        else:
+            rejected.append(u)
+            continue
+        kept.append(u)
+    return kept, rejected, src
+
+
 def main():
     out = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else 'sitemap-all.xml'
     subprocess.run([sys.executable, '.github/gen_sitemap_tree.py', '--out', '/tmp/tree_only.xml'], check=True)
     urls = set(locs(open('/tmp/tree_only.xml').read()))
+    # main 2026-12-29 06:20: the tracked-sitemap merge below is the one source that adds a loc
+    # without checking that a page exists behind it. Count what it adds, so the size of that door
+    # is a number in .github/status.json instead of a guess.
+    tracked_only = set()
 
     lastmods = {}
     tracked = subprocess.run(['git', '-c', 'core.quotePath=false', 'ls-files', '-z', '*.xml'],
@@ -143,6 +202,7 @@ def main():
     for f in tracked:
         if 'sitemap' in f.lower() and f not in ('sitemap.xml', 'sitemap-all.xml'):
             text = open(f, encoding='utf-8', errors='ignore').read()
+            tracked_only |= set(locs(text))
             urls |= set(locs(text))
             for u, lm in pairs(text).items():
                 if lm and u not in lastmods:
@@ -299,6 +359,7 @@ def main():
     # that actually writes those pages - not copied: two rules for one page is how today's
     # counts drifted apart in the first place.
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    made = set()
     try:
         import gen_articles_hub as hub
         per = {}
@@ -323,6 +384,21 @@ def main():
         urls = fin.finalize(urls)
     except Exception as exc:
         print('sitemap_finalize not applied: %s' % exc)
+
+    # 2026-12-29 06:20 (main, coordination#1298): the one gate that closes this whole class. Every
+    # loc must be a page this tree has, a page the build writes, or a page a sibling repo serves.
+    generated_paths = ({u.split(HOST, 1)[-1] for u in made}
+                       | {'/all-articles.html'}
+                       | {u.split(HOST, 1)[-1] for u in ALWAYS})
+    urls, rejected, src = guard_locs(urls, repos, generated_paths, tree_page_paths())
+    for u in rejected:
+        print('guard drop (no page behind it): %s' % u)
+    if len(rejected) > MAX_GUARD_DROPS:
+        sys.exit('refusing to write: %d locs name a page this tree does not have and no sibling '
+                 'repo serves - first: %s' % (len(rejected), rejected[0]))
+    print('guard: %d kept (tree %d, build %d, sibling %d), %d rejected'
+          % (len(urls), src['tree'], src['build'], src['sibling'], len(rejected)))
+    tracked_norm = {norm(u) for u in tracked_only}
 
     # 2026-12-27 (A-14): a page in this repo gets the date of its last commit. Shallow checkouts
     # answer nothing, so the git dates only fill the gaps the section maps left.
@@ -413,6 +489,27 @@ def main():
                  + body + '</urlset>\n')
     print('repos checked: %d, with a sitemap: %d, urls written: %d, with lastmod: %d'
           % (len(repos), hit, len(urls), sum(1 for u in urls if u in lastmods)))
+    # main 2026-12-29 06:20: two numbers readable from outside the run log, so the size of the
+    # tracked-sitemap door is measured and not assumed. No timestamp on purpose: the file only
+    # changes when a number changes, so it does not add a commit every hour.
+    status = {
+        'schema': 'site.sitemap-status/1',
+        'what_ar': 'حالة الخريطة الأم: كام loc، ومن أنهي مصدر، وكام اترفض لأن مفيش صفحة وراه.',
+        'map': out,
+        'locs': len(urls),
+        'locs_from_tree': src['tree'],
+        'locs_from_build': src['build'],
+        'locs_from_sections': src['sibling'],
+        'locs_from_tracked_sitemaps': len(tracked_norm),
+        'locs_rejected': len(rejected),
+        'locs_rejected_from_tracked_sitemaps': len(set(rejected) & tracked_norm),
+        'with_lastmod': sum(1 for u in urls if u in lastmods),
+        'rejected_sample': rejected[:50],
+    }
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'status.json'), 'w',
+              encoding='utf-8') as fh:
+        json.dump(status, fh, ensure_ascii=False, indent=1)
+        fh.write('\n')
 
 
 if __name__ == '__main__':
