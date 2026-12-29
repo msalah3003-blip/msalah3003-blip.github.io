@@ -68,14 +68,12 @@ on:
   # pending run per group, so each new trigger took the pending slot and dropped
   # the one behind it: the work was not queued, it was thrown away. The hourly
   # cron below is the trigger that stays.
-  # 2026-12-29 07:39 (main): the clock is work, not time. A cycle costs about fourteen minutes, so a
-  # timer every twenty can only ever be a coin flip; a run started by another workflow's success always
-  # has something new to read. The freshness gate still decides whether the feed needs rebuilding, so a
-  # run triggered by a publish that changed nothing is skipped in seconds and costs a queue slot only.
-  workflow_run:
-    workflows: ["publishing", "sitemap daily", "today pages"]
-    types: [completed]
-    branches: [main]
+  # 2026-12-29 09:01: the workflow_run clock was measured and removed. Between 06:43Z and 07:00Z this
+  # workflow took 20 runs from those three workflows, 15 of them cancelled and 2 skipped, and the feed
+  # did not move for 79 minutes: a cycle takes fourteen minutes and the triggers arrived every thirty
+  # seconds, and GitHub keeps only one pending run per concurrency group, so every new trigger cancelled
+  # the run that was waiting to start. Work is still the right clock - it just has to arrive slower than
+  # a cycle. Until there is a trigger that fires once per cycle, the push trigger below is the clock.
   push:
     branches: [main]
     # 2026-12-13: a list of inputs instead of a list of exclusions. With paths-ignore, every push
