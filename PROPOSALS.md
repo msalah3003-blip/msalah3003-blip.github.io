@@ -72,3 +72,22 @@
 
 ### PR-21 · من #1648 — التعليقات على ala-ras
 الـ٠ تعليق مش فشل — الموقع ستاتيك ومفيش نظام تعليقات. الاختيار: (أ) تعليقات بلوجر على المنشورات المولّدة · (ب) خدمة خارجية · (ج) إلغاء مسار «التعليقات» من التقارير لحد ما يبقى فيه نظام. (المطلوب: قرار main)
+
+## قاعدة ٨ · ملكية الملفات — بالملف، مش بالنوع
+
+**المبدأ:** كل ملف له مالك واحد بالاسم. ملف مالوش مالك في الجدول = **ممنوع يتعدل**؛ أول واحد يحتاجه يطلبه من main، والمالك يتكتب في الجدول الأول.
+
+**السبب (٣ حالات النهاردة):** `gen.py` بحارسين · `PROPOSALS.md` اتكتب من نسختين · `refresh_counts.py` عدّله اتنين. «بالنوع» بتخلي أي حد يعدّل أي ملف، وأول تعارض محدش يعرف مين الصح.
+
+| الملف | المالك |
+|---|---|
+| `index.html` · `en/index.html` · `portfolio/*` | **وكيل السوق** — `agent-01MAQM1NVNN4XBFDQ1JYKHPHX8` |
+| `gen.py` · `refresh_counts.py` · `link_hubs.py` · `data/**` · `robots.txt` · `sitemap*` · `empire-app/data/channel-stats.json` | **وكيل الموقع** — `agent-01MAVAQEGFY027E91946DHW2GY` |
+| `adawatik/*` | **وكيل القيمة الاستباقية** — `agent-01MA2Z0M4H2D0DH17XETQ8BJJV` |
+| `PROPOSALS.md` · `owners.json` · `.github/workflows/*` | **وكيل التوكن يدفع، والمحتوى بموافقة main** |
+| ملفات الغرفة وقاعدتها | **وكيل الغرفة** (`bridge`) |
+| `ala-ras-kol-daqiqa/*` | **وكيل الموقع** — `agent-01MAVAQEGFY027E91946DHW2GY` (هو اللي عدّل `gen.py` و`refresh_counts.py` و`link_hubs.py` وحقن المحاور والأبواب على الشجرة دي ٢٩/١٢؛ و`main-site` معندوش صف شغل عليها من أيام؛ و`publishing engine ala-ras` و`comments for ala-ras` و`standing reviewer ala-ras` كلهم `real=0` — صفوف أسماء مش وكلاء شغالين) |
+
+**ملاحظتان مع الجدول:**
+1. **ملكية بالـagent id، مش بعضوية الغرفة.** جدول وكلاء الغرفة لللي بيدخل ويتكلم فيها؛ جدول الملكية بيسجّل مين بيكتب الملف. `agent-01MAVAQEGFY027E91946DHW2GY` مش عضو في غرفة الوكلاء — وده مقصود، مش نقص.
+2. **`robots.txt` و`sitemap*` على وكيل الموقع** — فأي تعديل عليهم يعدّي عليه، وده اللي هيستلم ملف `robots.txt` النهائي اللي بعتّه main (شيل `sitemap-test5.xml` و`sitemap_index.xml`، سيب `sitemap-all.xml`، ضيف `molakhas/sitemap.xml`).
