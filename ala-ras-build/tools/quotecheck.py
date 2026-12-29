@@ -490,13 +490,37 @@ def check_all():
         _new_keys = {(r.get("slug"), r.get("lang"), r.get("kind") or "quote") for r in rows}
         rows = [r for r in _old_rows
                 if (r.get("slug"), r.get("lang"), r.get("kind") or "quote") not in _new_keys] + rows
-    json.dump(rows, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    _write_audit(rows, "الفحص العادي")
     return rows
 
 
 def statuses(rows=None):
     rows = rows if rows is not None else check_all()
     return {(r["slug"], r["lang"], r.get("kind") or "quote"): r["status"] for r in rows}
+
+
+def _write_audit(rows, why):
+    """كاتب واحد لكل مسارات الكتابة، وحاجز واحد: عدد صفوف المتن ما يقلّش أبدًا.
+
+    ٢٩/١٢ ١٨:٥٥ — الملف على main بقى ١٩٨ صف: ١٩١ اقتباس و**٧ صفوف متن كلها `timeout`**،
+    والسجل كان فيه ١٨٧ صف متن. الحاجز كان على مسار الكتابة العادي بس، ومسار السقف
+    (`_write_timeout_rows`) والخيط اللي بيكمّل بعد السقف بيكتبوا فوقه. النتيجة: الموقع
+    دخل `state: silent` — مفيش صفحة اتولدت ٣٤٢ دقيقة، وbody_missing_judgment ١٨٣.
+    القاعدة هنا: أي كتابة بتقلّل صفوف المتن عن الملف الموجود بترجع بدون كتابة.
+    """
+    out = os.path.join(ROOT, "data", "quote-audit.json")
+    try:
+        _prev = json.load(open(out, encoding="utf-8"))
+    except Exception:
+        _prev = []
+    _prev_body = sum(1 for r in _prev if r.get("kind") == "body")
+    _new_body = sum(1 for r in rows if r.get("kind") == "body")
+    if _prev_body and _new_body < _prev_body:
+        print("ALARM: كتابة %s بتقلّل صفوف المتن %d -> %d — الملف ما اتلمسش"
+              % (why, _prev_body, _new_body))
+        return False
+    json.dump(rows, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return True
 
 
 def _write_timeout_rows(cap, stage):
@@ -524,7 +548,7 @@ def _write_timeout_rows(cap, stage):
                             "quote": "", "snippet": "", "longest_run": 0})
     prev.extend(add)
     try:
-        json.dump(prev, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        _write_audit(prev, "سقف زمني")
     except Exception as e:  # noqa: BLE001
         print("ALARM: مقدرتش أكتب ملف الحكم (%s)" % e)
     print("ALARM: quotecheck عدّى السقف (%ds) وهو في مرحلة «%s» — الحكم timeout لـ%d سجل، "

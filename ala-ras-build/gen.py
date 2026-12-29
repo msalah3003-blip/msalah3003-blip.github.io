@@ -1858,7 +1858,9 @@ def gate_record(rec, queue):
         # مش «مفيش فحص» — وده بالظبط حالة body_unchecked اللي بتنشر وتتسجّل.
         if _bstat is None and not any(is_arabic_source(x) for x in srcs):
             _bstat = "body_unchecked"
-        # ٢٩/١٢ ١٩:٠٠ (main): قايمة بيضا مش سودا. قبل كده كان بيتحجب على حالتين بس
+        # ٢٩/١٢ ١٩:٠٠ (main): قايمة بيضا مش سودا. القاعدة الدائمة: أي حالة جديدة تدخل
+        # `_bstat` بتتحجب **تلقائيًا** لحد ما حد يضيفها هنا بقرار — القايمة البيضا هي
+        # الافتراضي، مش الاستثناء. ده اللي منع التكرار ٨ مرات النهاردة. قبل كده كان بيتحجب على حالتين بس
         # (مفيش حكم / BODY_OVERLAP)، وأي حالة تانية — زي صفوف الـ`timeout` السبعة اللي
         # حلت محل ١٨٧ صف متن — كانت بتعدّي **نضيفة**. الحالة المجهولة مش نظافة.
         _BODY_JUDGED = ("body_clean", "body_clean_stored", "body_partial", "body_unchecked")
@@ -4006,6 +4008,10 @@ def cmd_status(args):
     quote_audit_body_rows = 0
     body_missing_judgment = 0
     body_overlap = 0
+    # ٢٩/١٢ ١٩:٠٥ (main): «فيه حكم مش مفهوم» حاجة تانية خالص عن «مفيش حكم». عدّاد مستقل،
+    # مش جوّه body_missing_judgment — لو خلطتهم، المرة الجاية مش هتعرف تميّز العطل ده من تاني.
+    body_status_unknown = 0
+    body_status_unknown_values = []
     body_overlap_slugs = []
     try:
         for _r in json.load(open(os.path.join(HERE, "data", "quote-audit.json"),
@@ -4024,6 +4030,12 @@ def cmd_status(args):
                 body_unchecked += 1
             elif _s == "body_partial":
                 body_partial += 1
+            elif _s not in ("body_clean", "body_clean_stored", "BODY_OVERLAP",
+                            "body_partial", "body_unchecked"):
+                # القايمة البيضا في البوابة؛ أي حالة برّاها بتتحجب. هنا بنعدّها بالاسم.
+                body_status_unknown += 1
+                if _s not in body_status_unknown_values:
+                    body_status_unknown_values.append(_s)
             if _r.get("recovered"):
                 body_partial_recovered += 1
     except (OSError, ValueError):
@@ -4273,6 +4285,8 @@ def cmd_status(args):
         "body_overlap": body_overlap,
         "body_overlap_slugs": body_overlap_slugs,
         "body_missing_judgment": body_missing_judgment,
+        "body_status_unknown": body_status_unknown,
+        "body_status_unknown_values": body_status_unknown_values,
         "quote_audit_body_rows": quote_audit_body_rows,
         "rejected_today": rejected_today,
         "state": state,
