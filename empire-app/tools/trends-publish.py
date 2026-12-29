@@ -1343,7 +1343,15 @@ def enrich(payload):
             for it, src_date in _ex.map(_one, _dated):
                 stale_checked += 1
                 feed_date = parse_dt(it.get("first_public_at")) or parse_dt(it.get("published_at"))
-                older = min([d for d in (src_date, feed_date) if d], default=None)
+                # 2026-12-29 03:02 (main): the feed's own date is not a substitute for the page's. A row
+                # whose page states no date - a social post, a 403, a page that simply carries none - has
+                # an unknown age, and an unknown age does not publish. Measured on the 00:14Z feed: of 35
+                # rows with a source, 26 state a date, 6 refuse the fetch, 2 state none and 1 is social,
+                # so six rows inside the window would stop under this rule and twenty-six still publish.
+                if src_date is None:
+                    older = None
+                else:
+                    older = min([d for d in (src_date, feed_date) if d])
                 if not older:
                     # 2026-12-29 02:13 (main): unverified is not a pass. A story whose every source is
                     # a social post or a 403 has an unknown age, and an unknown age does not go out as
