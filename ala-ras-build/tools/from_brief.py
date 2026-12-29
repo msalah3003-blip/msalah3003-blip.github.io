@@ -125,8 +125,24 @@ def main():
     args = ap.parse_args()
 
     feed = json.load(open(args.feed, encoding='utf-8'))
-    rows = (feed.get('shortlist') or [])[:args.limit]
     items = {i.get('topic_id'): i for i in (feed.get('items') or [])}
+    # main, 2026-12-29 17:52: the writer read shortlist[:5] and nothing else. A row the publisher
+    # routed to the site reached it only by accident - on the 15:10:12Z feed one of the seven ready
+    # rows was in the shortlist, and the site was taking rows whose standing was not ok. The site's own
+    # ready rows (route_to the site, publishable, standing ok, source loaded) now come first, then the
+    # shortlist as before. The cap stays five and no gate below is touched: a row that fails a gate is
+    # still rejected with its reason.
+    def _ready(it):
+        return (it.get('publishable') is True
+                and (it.get('standing') or {}).get('ok') is True
+                and (it.get('source_verdict') or '') == 'loaded')
+    _front = [it for it in (feed.get('items') or [])
+              if (it.get('route_to') or '') == 'ala-ras-kol-daqiqa' and _ready(it)]
+    _front_ids = {it.get('topic_id') for it in _front}
+    rows = (_front + [r for r in (feed.get('shortlist') or []) if r.get('topic_id') not in _front_ids]
+            )[:args.limit]
+    print('from_brief: %d صف موّجه للموقع وجاهز، %d في الشورت ليست، الاختيار %d'
+          % (len(_front), len(feed.get('shortlist') or []), len(rows)))
     out, counts = [], {'in': len(rows), 'needs_writer': 0, 'rejected': 0, 'written': 0}
     for row in rows:
         item = items.get(row.get('topic_id'), {})
