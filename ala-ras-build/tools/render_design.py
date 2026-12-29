@@ -764,6 +764,30 @@ def daily_services_block(prefix, section=None):
               f'gap:10px;margin:0;padding:0">' + items + '</ul></div></section>')
 
 
+def own_sites_block():
+    """٢٩/١٢ (main): تلات أقسام على مواقعها — اللينك في نص الصفحة مش في الفوتر.
+    المسارات مطلقة من الجذر لأن الموقع ده متفرّع تحت /ala-ras-kol-daqiqa/."""
+    rows = [
+        ('/molakhas/', 'ملخّص', 'ملخصات ودروس وبنك أسئلة لكل مادة وسنة دراسية، من الابتدائي للثانوي'),
+        ('/shop/', 'أوبن شيلف', 'منتجات بمواصفات المصنّع نفسه، مقارنة بالموديل والرقم'),
+        ('/eyadtek/', 'عيادتك', 'دليل العيادات والمراكز الطبية في مصر بالتخصص والمحافظة'),
+    ]
+    items = ''.join(
+        '<li style="list-style:none">'
+        f'<a href="{href}" style="display:block;padding:12px 14px;border:1px solid '
+        'rgba(128,128,128,.35);border-radius:10px;text-decoration:none">'
+        f'<b style="display:block;font-size:1.05rem">{esc(name)}</b>'
+        f'<span style="display:block;font-size:.85rem;opacity:.75;margin-top:4px">{esc(note)}</span>'
+        '</a></li>'
+        for href, name, note in rows)
+    return ('<section class="band tight"><div class="wrap">'
+            + sechead('أقسام بموقعها المستقل')
+            + '<p style="margin:0 0 12px;line-height:1.9">'
+              'تلات أقسام بتتحدّث على مواقعها، وكل واحد فيهم له صفحته الكاملة.</p>'
+            + '<ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));'
+              'gap:10px;margin:0;padding:0">' + items + '</ul></div></section>')
+
+
 def home_page(site, stories):
     global SENSITIVE_PAGE
     SENSITIVE_PAGE = False
@@ -780,6 +804,7 @@ def home_page(site, stories):
     # مشغّلنا اتشال من الرئيسية، وملف audio/daily-brief-…mp3 بيفضل، ومشغّلات المقالات زي ما هي.
     body = [bulletin_block(prefix), cover(lead, prefix, site), coverlines(side, prefix)]
     body.append(daily_services_block(prefix))
+    body.append(own_sites_block())
     body.append('<section class="band tight"><div class="wrap">'
                 + sechead('أحدث الصفحات', 'search.html', 'بحث في الموقع')
                 + card_grid(latest, prefix, site) + '</div></section>')
