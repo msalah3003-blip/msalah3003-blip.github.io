@@ -127,8 +127,8 @@ def shell(title, desc, body, path, bodyclass="", ld=None, crumbs=None, head_extr
 <link rel="icon" href="https://msalah3003-blip.github.io/assets/brand/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="https://msalah3003-blip.github.io/assets/brand/favicon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="https://msalah3003-blip.github.io/assets/brand/favicon-180.png"><meta property="og:image" content="https://msalah3003-blip.github.io/oneworld-explained/brand/8-og-1200x630-032cd484.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0F172A">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=%s">
-<script src="app.js?v=%s" defer></script>
+<link rel="stylesheet" href="style.%s.css">
+<script src="app.%s.js" defer></script>
 %s</head>
 <body class="%s">
 <header class="top"><div class="wrap bar">
@@ -574,6 +574,11 @@ if AD_NEW:
           % (len(AD_NEW), ", ".join(sorted(AD_NEW)[:6])))
 for f in ["style.css", "app.js", "favicon.svg"] + ["art-%s.svg" % k for k in CATS]:
     shutil.copy(os.path.join(ROOT, "assets", f), os.path.join(OUT, f))
+# 2026-12-29: the stylesheet and the script also ship under their own hash in the name, because a
+# query string is not a cache key here - GitHub Pages ignores it, so style.css?v=hash served the
+# previous file under the new name. A new path cannot be served from an old cache entry.
+for src, dst in (("style.css", "style.%s.css" % ver()), ("app.js", "app.%s.js" % verjs())):
+    shutil.copy(os.path.join(ROOT, "assets", src), os.path.join(OUT, dst))
 for p in products:
     m = IMG.get(p["slug"])
     if m: shutil.copy(os.path.join(ROOT, m["file"]), os.path.join(OUT, "img", os.path.basename(m["file"])))
