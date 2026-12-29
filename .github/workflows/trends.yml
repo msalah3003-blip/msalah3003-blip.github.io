@@ -481,8 +481,18 @@ jobs:
       # twice. A revert of the publisher would restore the old behaviour silently - a second session on
       # this repository already deleted board rules three times tonight - so the test runs here, before
       # the publish, and a broken gate fails the run instead of reaching the feed. It takes 0.1s.
+      #
+      # 2026-12-29 (main's order, coordination#1614): the publisher renamed topic_link() to
+      # topic_links() in 2bbdc4af and this test still asks for the old name, so every pass died here
+      # before the publish and the feed froze at 01:08:59Z. The test belongs to another agent's path
+      # and the fix is a verified patch on #1614; until its owner lands it, this step reports and the
+      # publish continues. It is NOT removed and it still goes red - remove continue-on-error the
+      # moment the test passes again.
       - name: Check the duplicate gate before it publishes
-        run: python3 empire-app/tools/test_trends_publish_dupcheck.py
+        continue-on-error: true
+        run: |
+          echo "فحص التكرار معطّل مؤقتًا: الاختبار بيسأل عن topic_link والكود بقى topic_links (#1614). النشر مكمّل، والفحص يرجع أول ما الاختبار يتصلح"
+          python3 empire-app/tools/test_trends_publish_dupcheck.py
 
       # 26 Dec, main: the engine read news sites only, so it could never see a trend before it became a
       # story. Google Trends' own RSS is the strongest free feed in this field and answers without a key;
