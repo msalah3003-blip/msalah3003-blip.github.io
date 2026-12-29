@@ -126,7 +126,7 @@ jobs:
                                                      "Accept": "application/vnd.github+json"})
           data = json.load(urllib.request.urlopen(req, timeout=25))
           files = [f.get("filename", "") for f in data.get("files", [])]
-          hit = any(f.endswith((".html", ".json", ".xml")) or f.startswith(("data/", "adawatik/"))
+          hit = any(f.endswith((".html", ".json", ".xml", ".txt")) or f.startswith(("data/", "adawatik/"))
                     for f in files)
           print("yes" if hit else "no")
           ')
