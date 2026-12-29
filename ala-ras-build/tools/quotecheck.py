@@ -273,7 +273,10 @@ def check_all():
                     continue
                 nq = norm(q["text"])
                 found_in = None
-                urls = [q["url"]] + [s.get("url") for s in (body.get("sources") or []) if s.get("url")][:2]
+                # البحث الاحتياطي في مصادر اتقرأت فعلًا بس — ملخص الفيد مش نص، ولينكه بيرجّع
+                # 403 بيكلّف ٥٠ ثانية لكل محاولة ويعلّق الفحص كله.
+                urls = [q["url"]] + [s.get("url") for s in (body.get("sources") or [])
+                                     if s.get("url") and (s.get("source_kind") or "") != "feed_summary"][:2]
                 src_text = fetch_text(q["url"], lang=_quote_lang(q.get("text") or ""))
                 primary_ok = len(src_text) >= 2500
                 # 2026-12-27: النص اللي بيتجلب بلغة الاقتباس كان بيُستخدم في سؤال واحد بس
@@ -322,7 +325,11 @@ def check_all():
                              "fetch_error": FETCH_ERRORS.get(q["url"], "")})
             for code, body in (rec.get("langs") or {}).items():
                 texts = []
-                declared = [s.get("url") for s in (body.get("sources") or []) if s.get("url")]
+                # ملخصات الفيد مش نص مقروء: مقارنة المتن بيها بتفتح لينكات بترجّع 403 وتعلّق
+                # الفحص (قاس ٢٩/١٢ ٠٩:٠٩: سجل بمصدرين 403 = >١١٠ ثانية بلا حكم). المقارنة
+                # بتتم على المصادر اللي اتقرأت فعلًا؛ الملخص بيتسجل كمصدر معلن مش كنص مقارنة.
+                declared = [s.get("url") for s in (body.get("sources") or [])
+                            if s.get("url") and (s.get("source_kind") or "") != "feed_summary"]
                 for u in declared:
                     t = fetch_text(u)
                     if len(t) >= 2500:
