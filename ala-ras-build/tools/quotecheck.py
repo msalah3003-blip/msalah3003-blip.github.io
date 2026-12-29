@@ -259,6 +259,8 @@ def check_all():
         for rec in _items:
             if not isinstance(rec, dict):
                 continue
+            if _only and rec.get("slug") not in _only:
+                continue   # وضع الدفعة: السجلات اللي مش في خريطة الدفع ما بتتفحصش
             if str(rec.get("kind") or "").startswith("example"):
                 continue
             for code, body in (rec.get("langs") or {}).items():
@@ -277,6 +279,7 @@ def check_all():
                 # 403 بيكلّف ٥٠ ثانية لكل محاولة ويعلّق الفحص كله.
                 urls = [q["url"]] + [s.get("url") for s in (body.get("sources") or [])
                                      if s.get("url") and (s.get("source_kind") or "") != "feed_summary"][:2]
+                os.environ["QUOTE_STAGE"] = "quote:" + rec["slug"][:40]
                 src_text = fetch_text(q["url"], lang=_quote_lang(q.get("text") or ""))
                 primary_ok = len(src_text) >= 2500
                 # 2026-12-27: النص اللي بيتجلب بلغة الاقتباس كان بيُستخدم في سؤال واحد بس
@@ -328,6 +331,7 @@ def check_all():
                 # ملخصات الفيد مش نص مقروء: مقارنة المتن بيها بتفتح لينكات بترجّع 403 وتعلّق
                 # الفحص (قاس ٢٩/١٢ ٠٩:٠٩: سجل بمصدرين 403 = >١١٠ ثانية بلا حكم). المقارنة
                 # بتتم على المصادر اللي اتقرأت فعلًا؛ الملخص بيتسجل كمصدر معلن مش كنص مقارنة.
+                os.environ["QUOTE_STAGE"] = "body:" + rec["slug"][:40]
                 declared = [s.get("url") for s in (body.get("sources") or [])
                             if s.get("url") and (s.get("source_kind") or "") != "feed_summary"]
                 for u in declared:
@@ -455,9 +459,65 @@ def statuses(rows=None):
     return {(r["slug"], r["lang"], r.get("kind") or "quote"): r["status"] for r in rows}
 
 
+def _write_timeout_rows(cap, stage):
+    """سقف زمني إجباري على الفحص كله (أمر main ٢٩/١٢ ٠٩:١٨).
+
+    لو الفحص عدّى السقف: كل سجل في الدفعة بياخد حكم صريح `timeout` باسم المرحلة،
+    والملف بيتكتب، والخروج 0 — يعني السجل ما ينشرش (gen.py بيحجب timeout) لكن الدورة
+    ما بتعلّقش. الفحص اللي ما بيخلصش مش بوابة، هو عطل في الفحص.
+    """
+    out = os.path.join(ROOT, "data", "quote-audit.json")
+    try:
+        prev = json.load(open(out, encoding="utf-8"))
+    except Exception:
+        prev = []
+    keys = {(r.get("slug"), r.get("lang"), r.get("kind") or "quote") for r in prev}
+    add = []
+    _slugs = _ONLY_SLUGS or {x.strip() for x in (os.environ.get("QUOTE_SLUGS") or "").split(",") if x.strip()}
+    for slug in sorted(_slugs):
+        for code in ("ar",):
+            for kind in ("quote", "body"):
+                if (slug, code, kind) in keys:
+                    continue
+                add.append({"slug": slug, "lang": code, "kind": kind, "status": "timeout",
+                            "stage": stage, "cap_s": cap,
+                            "quote": "", "snippet": "", "longest_run": 0})
+    prev.extend(add)
+    try:
+        json.dump(prev, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    except Exception as e:  # noqa: BLE001
+        print("ALARM: مقدرتش أكتب ملف الحكم (%s)" % e)
+    print("ALARM: quotecheck عدّى السقف (%ds) وهو في مرحلة «%s» — الحكم timeout لـ%d سجل، "
+          "والسجلات دي ما بتنشرش، والدورة ما بتتوقفش" % (cap, stage, len(add)))
+
+
 def main():
     strict = "--strict" in sys.argv
-    rows = check_all()
+    # سقف إجباري: ٢٥ ثانية للدفعة، و٣٠٠ للفحص الكامل (تدقيق ٠٤:٠٠).
+    # السقف من البيئة مش من _ONLY_SLUGS: المتغير ده بيتظبط جوه check_all اللي بيلف في thread،
+    # فقراءته هنا كانت بتدّي 300 دايما (قاس ٢٩/١٢: الدفعة قعدت ٦٠ ثانية بلا حكم).
+    _scoped = bool((os.environ.get("QUOTE_SLUGS") or "").strip())
+    _cap = int(os.environ.get("QUOTE_CAP", "25" if _scoped else "300"))
+    import threading
+    _box = {}
+
+    def _work():
+        try:
+            _box["rows"] = check_all()
+        except SystemExit as e:      # مهلة داخلية
+            _box["exit"] = e.code
+        except Exception as e:  # noqa: BLE001
+            _box["err"] = e
+
+    _t = threading.Thread(target=_work, daemon=True)
+    _t.start()
+    _t.join(_cap)
+    if _t.is_alive():
+        _write_timeout_rows(_cap, os.environ.get("QUOTE_STAGE", "unknown"))
+        raise SystemExit(0)
+    if "err" in _box:
+        raise _box["err"]
+    rows = _box.get("rows") or []
     bad = [r for r in rows if r["status"] in ("NOT_FOUND", "unverified_fetch", "BODY_OVERLAP")]
     for r in rows:
         if r.get("kind") == "body":
