@@ -85,6 +85,7 @@ def native_aside():
 SITE_NAME, TAGLINE, BASE, CAIRO = R.SITE_NAME, R.TAGLINE, R.BASE, R.CAIRO
 
 GEN_LABEL = 'صورة مولّدة بالذكاء الاصطناعي — ليست صورة للحدث'
+PLATE_LABEL = 'لوحة مصممة داخل التحرير — ليست صورة للحدث'  # اللوحة مش صورة مولّدة: الوصف الغلط في الكريدت أسوأ من مفيش كريدت
 
 MARK = ('<svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
         '<path class="arc" pathLength="1" d="M14.91 4.01A8.5 8.5 0 1 1 9.09 4.01" fill="none" '
@@ -870,8 +871,10 @@ def article_page(site, a, stories):
     credit_html = (f'<span class="credit">{esc(cap)}'
                    + (f' · <a href="{attr(cap_url)}" rel="noopener nofollow" target="_blank">صفحة المصدر</a>'
                       if cap_url else '') + '</span>')
-    if a.get('generated'):
+    if a.get('generated') and not is_plate(a):
         credit_html = f'<span class="credit gen">{esc(GEN_LABEL)}</span>'
+    elif is_plate(a):
+        credit_html = f'<span class="credit gen">{esc(PLATE_LABEL)}</span>'
     hero_img = img_tag(site, a, '(max-width:760px) 100vw, 720px', prefix, widths=(400, 800))
     hero_img = hero_img.replace('<img ', f'<img style="view-transition-name:vt-{a["slug"]}" ', 1)
     once = (not cap) or cap == (a.get('credit_text') or cap) or (cap in credit_html and len(cap) > 40)
@@ -970,6 +973,8 @@ def article_page(site, a, stories):
         _lead = esc(q.get('qlead') or '')
         _mean = esc(q.get('qmean') or '')
         _fold = ''
+        # «يعني إيه» كانت بتتطبع مرتين: مرة كلافتة ومرة في أول نص المعنى نفسه.
+        _mean = re.sub(r'^\s*(?:يعني\s*إيه|المعنى|يعني)\s*[:：]\s*', '', _mean)
         if _lead or _mean:
             _fold = ('<details class="qmore"><summary>'
                      'اقرأ السياق والمعنى</summary>'
@@ -980,9 +985,12 @@ def article_page(site, a, stories):
         _qt = q.get('text_ar') or q['text']
         _tr = ''
         if q.get('text_ar'):
+            _orig = q.get('orig') or ''
             _tr = ('<p class="qtr"><span class="trlab">ترجمةً عن %s</span>'
                    ' · النص الأصلي: «%s»</p>'
-                   % (esc(q.get('cite_outlet') or ''), esc(q.get('orig') or '')))
+                   '<details class="qorig"><summary>الأصل الكامل</summary>'
+                   '<p dir="ltr" lang="en">%s</p></details>'
+                   % (esc(q.get('cite_outlet') or ''), esc(_orig), esc(_orig)))
         pull = (f'<div class="pull"><span class="qmark">”</span>'
                 f'<blockquote>{esc(_qt)}</blockquote>'
                 f'<cite>{cite}</cite>' + _tr + _fold + '</div>')

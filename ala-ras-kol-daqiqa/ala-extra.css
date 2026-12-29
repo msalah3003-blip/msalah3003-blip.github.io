@@ -230,8 +230,15 @@ img{max-width:100%;height:auto}
 .srckind{display:inline-block;margin-inline-start:8px;padding:1px 6px;border-radius:3px;background:#f3efe6;color:#8a6d3b;font-size:11px;font-weight:700;vertical-align:middle}
 
 /* اقتباس مترجم: الترجمة في البلوك، والأصل الأجنبي في سطر صغير تحته معلَّم إنه ترجمة */
-.qtr{font-size:13.5px;line-height:1.9;color:#57534b;margin:10px 0 4px;
-  padding-inline-start:12px;border-inline-start:3px solid #ddd5c6;overflow-wrap:anywhere;
-  text-align:start;unicode-bidi:plaintext}
+.qtr{font-size:13.5px;line-height:1.9;color:#57534b;margin:10px 0 2px;
+  padding-inline-start:12px;border-inline-start:3px solid #ddd5c6;
+  text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .qtr .trlab{font-weight:700;color:#8a5a2b}
-@media (max-width:480px){.qtr{font-size:13px;line-height:1.9}}
+.qorig{margin:0 0 6px}
+.qorig summary{cursor:pointer;font-size:12.5px;color:#8a5a2b;list-style:none}
+.qorig summary::-webkit-details-marker{display:none}
+.qorig summary::before{content:"▸ ";}
+.qorig[open] summary::before{content:"▾ ";}
+.qorig p{direction:ltr;text-align:left;font-size:13px;line-height:1.75;color:#57534b;
+  margin:6px 0 0;padding-inline-start:12px;border-inline-start:3px solid #e6dfd2}
+@media (max-width:480px){.qtr{font-size:13px}.qorig p{font-size:12.5px}}
