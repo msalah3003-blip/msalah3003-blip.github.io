@@ -52,6 +52,19 @@ def _hub_block(site, page_dir, hub, siblings):
     return ''.join(out) + '\n'
 
 
+# main, 2026-12-29 08:35: the "related pages" block was measured today at 7 of 34 links being truly
+# related (21%), so on a hub member it is noise, not linking: it spreads the page's weight over 3-10
+# links that are mostly not related. On a member page it goes, and the hub block is the only lateral
+# linking. Removing is idempotent - a second run finds nothing to remove.
+REL_BLK = re.compile(r'(?s)<div class="blk"><h3>صفحات قريبة.*?</ul></div>\s*')
+REL_BAND = re.compile(r'(?s)<section class="band">.*?</section>\s*')
+REL_MORE = re.compile(r'(?s)<section class="trend-more">.*?</section>\s*')
+
+
+def strip_related(text):
+    return REL_MORE.sub('', REL_BAND.sub('', REL_BLK.sub('', text)))
+
+
 def link_hub_members(site):
     """Put the up-link and the 3 nearest siblings into every member page. Idempotent."""
     if not HUB_DIR.is_dir():
@@ -67,6 +80,7 @@ def link_hub_members(site):
                 miss += 1
                 continue
             text = HUB_MARK.sub('', page.read_text(encoding='utf-8', errors='surrogateescape'))
+            text = strip_related(text)
             order = sorted(range(len(members)), key=lambda j: (abs(j - i), j))
             block = _hub_block(site, page.parent, hub,
                                [members[j] for j in order if j != i][:3])
