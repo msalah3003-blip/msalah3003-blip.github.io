@@ -2160,7 +2160,10 @@ def enrich(payload):
     brief_no_url = 0
     brief_thin = 0
     # the three reasons behind a thin brief, counted separately so the next cycle can name the cause
-    brief_thin_no_numbers = 0
+    # 2026-12-29 13:02 (main): the name said «no numbers» and the measurement said «no fact sentence at
+    # all» - the extractor keeps only sentences that carry a number, so a body with no numeric sentence
+    # produces zero facts, not zero numbers. A reader of the old name fixes the wrong thing.
+    brief_no_facts_extracted = 0
     brief_thin_few_facts = 0
     brief_thin_single_outlet = 0
     brief_blocked = 0
@@ -2184,7 +2187,7 @@ def enrich(payload):
                     else:
                         brief_thin += 1
                         if "no_numbers" in reasons:
-                            brief_thin_no_numbers += 1
+                            brief_no_facts_extracted += 1
                             if len(brief_no_numbers_sample) < 5:
                                 brief_no_numbers_sample.append({
                                     "title_ar": row.get("title_ar"),
@@ -2391,7 +2394,7 @@ def enrich(payload):
                       # a thin brief has three causes and they need three fixes: the page gave no
                       # numbers, it gave no quotable sentences, or only one outlet carried the row.
                       # The three are counted independently, so they need not sum to brief_thin.
-                      "brief_thin_no_numbers": brief_thin_no_numbers,
+                      "brief_no_facts_extracted": brief_no_facts_extracted,
                       "brief_thin_few_facts": brief_thin_few_facts,
                       "brief_thin_single_outlet": brief_thin_single_outlet,
                       # and the two that say the brief never had a chance: the page refused us
