@@ -132,6 +132,60 @@ def _fetch_error_code(e):
     return "other"
 
 
+def _fetch_via_reader(url):
+    """جلب نص الصفحة عبر قارئ (r.jina.ai) لما الموقع يرد 403 أو نص رفيع.
+
+    ٢٩/١٢ (task): ٩٢ صفحة `body_partial` سببها إن مصدر واحد من كل صفحة مش بيتقرأ من
+    الشبكة دي (403/404 وهمي/نص تحت الحد). القارئ بيرجّع نفس الصفحة نصًا في أغلب الحالات،
+    وصفحة «Access Denied» أو «Page not found» بترجع زي ما هي فبتتقرا كفشل مش كنجاح.
+    """
+    try:
+        req = urllib.request.Request("https://r.jina.ai/" + url, headers=dict(UA))
+        raw = _open_with_deadline(req, connect_timeout=20, deadline=30)
+    except Exception:
+        return b""
+    if not raw or len(raw) < 500:
+        return b""
+    txt = raw.decode("utf-8", "replace")
+    head = txt[:4000]
+    low = head.lower()
+    for bad in ("access denied", "page not found", "404 not found", "403 forbidden"):
+        if bad in low:
+            return b""
+    # ٢٩/١٢ ٢٣:٥٥ (trend-engine): القارئ بيكتب حالة الهدف في سطر صريح:
+    #   Warning: Target URL returned error 404: Not Found
+    # والقايمة اللي فوق بتدوّر على «404 not found» (من غير نقطتين) فبتغيبها. القياس:
+    # ٣ روابط ٤٠٤ رجّعت ٥٠١٧ و٢٢٣٨٥ و٥٤١٥٠ حرف (فهرس الموقع أو صفحة الخطأ) والباتش قبلهم
+    # كنجاح — يعني نص المقارنة يبقى صفحة أخطاء، وده أخطر من «مقروءش».
+    _m = re.search(r"target url returned error (\d{3})", low)
+    if _m and int(_m.group(1)) >= 400:
+        return b""
+    if "target url returned error" in low:
+        return b""
+    # والحارس التاني: الطول لوحده مش كفاية — فهرس الشرق ٥٤١٥٠ حرف، أطول من أي مقال.
+    # نص قصير (أقل من ٣٠٠ كلمة) وعنوانه بيقول 404 / Not Found / الصفحة غير موجودة = صفحة خطأ.
+    _t = re.search(r"^title:\s*(.*)$", head, re.M | re.I)
+    _ttl = (_t.group(1) if _t else "").strip()
+    if re.match(r"^\s*(404|403|410|500|502|503)\s*$", _ttl):
+        return b""
+    if len(txt.split()) < 300 and re.search(
+            r"404|not found|الصفحة غير موجودة|access denied|forbidden", _ttl, re.I):
+        return b""
+    return raw
+
+
+def unread_class(reason):
+    """كود واحد لكل مصدر ما اتقرأش: http_404 · paywall · thin · dead."""
+    r = (reason or "").lower()
+    if "http_404" in r or "404" in r:
+        return "http_404"
+    if "http_403" in r or "http_401" in r or "forbidden" in r:
+        return "paywall"
+    if "thin" in r or "under 2500" in r:
+        return "thin"
+    return "dead"
+
+
 def fetch_text(url, lang=None):
     key = hashlib.sha1((url + "|" + (lang or "")).encode()).hexdigest()[:20] + ".txt"
     path = os.path.join(CACHE, key)
@@ -174,6 +228,11 @@ def fetch_text(url, lang=None):
         # مش بيستنوا، فإعادة المحاولة عليهم مضيعة وقت؛ و520 سيرفر بيرجع فبيستاهل محاولة.
         if not err.startswith("http_5"):
             break
+    if not raw:
+        # ٢٩/١٢ (task): محاولة أخيرة عبر قارئ نصي قبل ما نحكم إن المصدر مقروءش.
+        raw = _fetch_via_reader(url)
+        if raw:
+            err = ""
     if not raw:
         FETCH_ERRORS[url] = err or "empty"
         return ""
@@ -478,7 +537,8 @@ def check_all():
                 # 2026-12-29 20:16 (main): «المصدر ما اتقرأش» كان بيضيع بعد ما الصف بيتكتب، فصفحة
                 # فيها ١ مقروء من ٣ كانت بتتسجل body_partial من غير ما حد يعرف أنهي مصدر ولا ليه.
                 _read = {u for u, _t in texts}
-                unread = [{"url": u, "reason": FETCH_ERRORS.get(u, "text under 2500 chars")}
+                unread = [{"url": u, "reason": FETCH_ERRORS.get(u, "text under 2500 chars"),
+                           "class": unread_class(FETCH_ERRORS.get(u, "text under 2500 chars"))}
                           for u in declared if u not in _read]
                 n, snippet, url = body_overlap(rec, body, texts)
                 # مفيش نص مصدر اتفتح = مفيش مقارنة. «صفر تداخل» هنا معناه إننا ما قارنّاش،
