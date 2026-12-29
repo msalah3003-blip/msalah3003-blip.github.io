@@ -1546,7 +1546,10 @@ def enrich(payload):
         it["page_exists_editorial"] = bool(page)
         if trend_page:
             it["page_kind"] = "trend"
-            it["page_url"] = "https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/trends/%s/" % trend_page
+            # 2026-12-29 14:19 (main): an Arabic path sent raw comes back 400 from Pages every time; the
+            # address in the feed is quoted so a reader, a checker and a link all get the same answer.
+            it["page_url"] = ("https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/trends/%s/"
+                              % urllib.parse.quote(str(trend_page)))
         else:
             it["page_url"] = ("https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/%s/" % page) if page else None
     # --- when the world first published it, and whether that is new ---------------------------------
