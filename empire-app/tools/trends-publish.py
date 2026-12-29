@@ -1031,6 +1031,36 @@ def brief_from_page(url, timeout=None, ua=None):
         return {"source_url": url, "error": ("parse: %s" % str(e)[:100])}
 
 
+# 2026-12-29 02:12 (main): the feed's own date is not evidence. A cabinet Facebook post about 2,819 cars
+# at East Port Said carried first_public_at 28/12 while the Egyptian papers ran it on 20 Dec and the
+# newsroom copy was a republish - publishing that as new would break the site's own promise more than
+# being late does. A story's date is now read off the source page itself where the page states one, and
+# the OLDER date wins: a republish is not a date source, a social post is not a date source.
+_DATE_META = (
+    r'<meta[^>]+property=["\']article:published_time["\'][^>]+content=["\']([^"\']+)',
+    r'<meta[^>]+name=["\'](?:publish|pubdate|date|dc\.date|article:published_time)["\'][^>]+content=["\']([^"\']+)',
+    r'<meta[^>]+itemprop=["\']datePublished["\'][^>]+content=["\']([^"\']+)',
+    r'"datePublished"\s*:\s*"([^"]+)"',
+    r'<time[^>]+datetime=["\']([^"\']+)',
+)
+_SOCIAL_HOSTS = ("facebook.com", "twitter.com", "x.com", "instagram.com", "t.me", "youtube.com")
+
+
+def published_at_from_html(raw, url=""):
+    """The publication date the page itself states, or None. A social post states none we trust."""
+    host = urllib.parse.urlparse(url).netloc.lower()
+    if any(h in host for h in _SOCIAL_HOSTS):
+        return None
+    for pat in _DATE_META:
+        m = re.search(pat, raw or "", re.I)
+        if not m:
+            continue
+        d = parse_dt(m.group(1).strip())
+        if d and 2000 < d.year < 2100:
+            return d
+    return None
+
+
 def dup_overlap(it):
     """The measured title overlap behind the engine's duplicate verdict, or None when it carries none."""
     dc = it.get("dupcheck") or {}
@@ -1288,6 +1318,46 @@ def enrich(payload):
     # The story keeps its row and loses its target; see drop_non_arabic_targets. Nothing here can stop a
     # publish: it only removes a wrong target.
     drop_non_arabic_targets(items)
+
+    # --- a story's date is read from the page, and the older date wins ---------------------------------
+    STALE_HOURS = float(os.environ.get("FEED_STALE_HOURS") or 12)
+    stale_story = []
+    stale_checked = 0
+    stale_unverified = 0
+    _dated = [it for it in items
+              if it.get("source_url")
+              and (it.get("story_age_hours") is None or it.get("story_age_hours") <= STALE_HOURS)]
+    if _dated:
+        def _one(it):
+            try:
+                req = urllib.request.Request(it["source_url"], headers={
+                    "User-Agent": BROWSER_UA, "Accept": "text/html,application/xhtml+xml",
+                    "Accept-Language": "ar,en;q=0.6"})
+                with urllib.request.urlopen(req, timeout=SOURCE_TIMEOUT) as r:
+                    raw = r.read(300000).decode("utf-8", "replace")
+                return it, published_at_from_html(raw, it["source_url"])
+            except Exception:  # noqa: BLE001
+                return it, None
+        with ThreadPoolExecutor(max_workers=SOURCE_WORKERS) as _ex:
+            for it, src_date in _ex.map(_one, _dated):
+                stale_checked += 1
+                feed_date = parse_dt(it.get("first_public_at")) or parse_dt(it.get("published_at"))
+                older = min([d for d in (src_date, feed_date) if d], default=None)
+                if not older:
+                    stale_unverified += 1
+                    continue
+                it["source_published_at"] = iso(src_date) if src_date else None
+                it["age_hours"] = round((NOW - older).total_seconds() / 3600.0, 1)
+                if it["age_hours"] > STALE_HOURS:
+                    it["why_not"] = "stale_story"
+                    it["stale_hours"] = it["age_hours"]
+                    it["stale_from"] = "source_page" if (src_date and older == src_date) else "feed"
+                    it["route_to"] = "excluded_stale"
+                    it["needs_new_site"] = False
+                    stale_story.append({"title_ar": (it.get("title_ar") or "")[:60],
+                                        "age_hours": it["age_hours"], "from": it["stale_from"],
+                                        "source_url": it.get("source_url")})
+    print("stale gate: checked %d, stale %d, unverified %d" % (stale_checked, len(stale_story), stale_unverified))
 
     # --- our own site is a target too -----------------------------------------------------------------
     # main, 26 Dec: 28 cycles, 189 stories, 27 routing targets and not one story ever routed to
@@ -2084,6 +2154,11 @@ def enrich(payload):
                       # main, 25 Dec: log the spread of the five across the properties every cycle. A
                       # single property taking the majority for five cycles running is not a taste
                       # question, it is a routing skew, and it should be visible as a number.
+                      "stale_hours": STALE_HOURS,
+                      "stale_story": len(stale_story),
+                      "stale_story_sample": stale_story[:6],
+                      "stale_checked": stale_checked,
+                      "stale_unverified": stale_unverified,
                       "site_top_n": SITE_TOP_N,
                       "site_taken": site_taken,
                       # What the move cost each property, so the trade is a number and not a claim.
