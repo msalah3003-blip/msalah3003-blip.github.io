@@ -237,15 +237,14 @@ class Page:
             base = (self.h1 or cfg["site"]["name"]).strip()
             name = cfg["site"]["name"].strip()
             return base if base == name else f"{base} · {name}"
-        # عنوان المقال: أول جملة من العنوان لو طلعت معقولة، وإلا قص عند كلمة
-        head = self.headline
-        if len(head) <= 62:
-            return head
-        for sep in ("..", "…"):
-            j = head.find(sep)
-            if 25 <= j <= 62:
-                return head[:j].strip()
-        return trim_words(head, 60)
+        # 2026-12-29 (A-03): عنوان المقال كامل + اسم الموقع، من غير قص.
+        # القص عند ٦٠ حرف كان بيقطع العنوان في نص الكلمة ويرمي البراند،
+        # فالصفحة كانت بتظهر في جوجل وفي مشاركة اللينك بعنوان ناقص.
+        head = (self.headline or "").strip()
+        name = cfg["site"]["name"].strip()
+        if not head:
+            return name
+        return head if head == name else f"{head} · {name}"
 
     def seo_description(self, cfg):
         override = cfg["pages"].get(self.rel, {}).get("description")
