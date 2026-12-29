@@ -139,6 +139,26 @@ def deny_hit(path, agent):
     return ''
 
 
+def exact_holders(owner_row, path):
+    """الأخصّ بيغلب الأعم — على مستوى الملف بس.
+
+    2026-12-29 (main): مسار مسجّل صراحة لواحد بيقفل الملف ده على صاحبه، ومجلد أو نجمة ما
+    بياخدوهوش. السبب إن منحة المجلد ما تعرفش تستثني ملف واحد: `data/trends/` لوكيل الترند
+    و`data/trends/pages.json` لكاتبه — من غير القاعدة دي الملف له كاتبان.
+
+    القاعدة **مش** «المجلد بيغلب النجمة»: لو كانت كده، وكيلين عندهم `ala-ras-build/editorial/`
+    كانوا هيمنعوا أي وكيل تاني (وأنا منهم) من كتابة سجلات فيها، وده شغل عادي مش تصادم.
+    اللي بيغلب هو المسار المحدد، وبس.
+    """
+    holders = set()
+    for entry in owner_row.get('who_else_may_write') or []:
+        who, _, paths = entry.partition(':')
+        for pat in [x.strip() for x in paths.split(',') if x.strip()]:
+            if pat == path:
+                holders.add(who.strip())
+    return holders
+
+
 def allowed(owner_row, agent, path):
     if agent == 'github-actions[bot]':
         return not token_denied(path)
@@ -148,6 +168,9 @@ def allowed(owner_row, agent, path):
         return False
     if owner_row.get('owner_agent') == agent:
         return True
+    exact = exact_holders(owner_row, path)
+    if exact:
+        return agent in exact
     for entry in owner_row.get('who_else_may_write') or []:
         who, _, paths = entry.partition(':')
         if who.strip() != agent:
