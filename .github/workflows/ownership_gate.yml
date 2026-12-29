@@ -1,8 +1,10 @@
 name: ownership gate
 
-# main, 26 Dec: five checks on every push. A commit must name its agent, may only touch paths its
-# owner allows, may not delete a guard, and may not carry ad-network code. A violation reverts the
-# commit, opens a [CONFLICT] issue and fails the run.
+# 26 Dec: five checks on every push. A commit must name its agent, may only touch paths its owner
+# allows, may not delete a guard, and may not carry ad-network code.
+# 28 Dec 12:48 (main): the gate records, it does not block. A refusal is written to
+# gate-exits.jsonl and named in the rolling issue; nothing is reverted and the run does not fail.
+# 29 Dec (main): the record also goes to the room — a jsonl nobody opens is no gate at all.
 
 on:
   push:
@@ -20,7 +22,7 @@ permissions:
   issues: write
 
 concurrency:
-  # 27 Dec: the gate is not a writer. It reads a pushed range and reverts a bad commit; it never
+  # 27 Dec: the gate is not a writer. It reads a pushed range and records what it refuses; it never
   # competes for the tree. Putting it in `repo-writes` queued it behind every build, and a queued run
   # that gets superseded is cancelled - 4 of 6 runs cancelled between 04:30Z and 04:51Z, so four
   # commits went unjudged while the workflow looked present. One group per sha means nothing can
@@ -183,4 +185,69 @@ jobs:
             echo "::warning::gate-exits.jsonl could not be pushed; this exit is recorded in this run's log only"
           fi
           exit 0
+
+      - name: Say it in the room, not only in a file
+        # 2026-12-29 (main): a record nobody reads is no gate at all. Every refusal is named in one
+        # rolling issue so the write gets fixed in the open instead of repeating in a jsonl.
+        if: steps.check.outputs.rc == '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PUSHER: ${{ steps.why.outputs.pusher }}
+          AGENT: ${{ steps.why.outputs.agent }}
+        run: |
+          set -uo pipefail
+          python3 - "${AGENT:-unknown}" "${PUSHER:-unknown}" "${{ github.sha }}" <<'PY' > /tmp/room.md
+          import json, os, re, sys
+          agent, pusher, sha = sys.argv[1], sys.argv[2], sys.argv[3]
+          out = open('/tmp/gate.out', encoding='utf-8', errors='replace').read()
+          paths = []
+          for m in re.finditer(r'::error[^:]*::(.*)', out):
+              for tok in m.group(1).replace('`', ' ').split():
+                  tok = tok.strip('.,:;"')
+                  if '/' in tok and not tok.startswith('::'):
+                      paths.append(tok)
+          paths = sorted(set(paths)) or ['(unreported)']
+          try:
+              row = [r for r in json.load(open('owners.json', encoding='utf-8'))['repos']
+                     if r['repo'] == os.environ.get('GITHUB_REPOSITORY', '')]
+              grants = (row[0].get('who_else_may_write') or []) if row else []
+          except Exception:
+              grants = []
+          def owners_of(path):
+              specific, wildcard = [], []
+              for g in grants:
+                  who, _, pathspec = g.partition(':')
+                  if who == agent:
+                      continue
+                  for pref in pathspec.split(','):
+                      pref = pref.strip()
+                      if pref in ('*', ''):
+                          wildcard.append(who)
+                          break
+                      if path == pref or path.startswith(pref.rstrip('/') + '/') \
+                              or (pref.endswith('*') and path.startswith(pref[:-1])):
+                          specific.append(who)
+                          break
+              # a `*` grant is not an owner: it is everyone who may write anywhere. Name the path's
+              # own owner when there is one, and fall back to the wildcard holders only when not.
+              return sorted(set(specific)) or sorted(set(wildcard)) or ['(no single owner)']
+          for pth in paths:
+              print('**%s** كتب على `%s` اللي ملك %s — كوميت `%s`'
+                    % (agent, pth, ' و'.join(owners_of(pth)), sha))
+              print()
+          print('الدافع: %s · التشغيل: %s/%s/actions/runs/%s'
+                % (pusher, os.environ.get('GITHUB_SERVER_URL', ''),
+                   os.environ.get('GITHUB_REPOSITORY', ''), os.environ.get('GITHUB_RUN_ID', '')))
+          PY
+          n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 50 \
+                --search 'in:title "ownership: writes outside a path"' \
+                --json number --jq '.[0].number // empty' 2>/dev/null)
+          if [ -z "${n:-}" ]; then
+            gh issue create --repo "$GITHUB_REPOSITORY" \
+              --title "ownership: writes outside a path (rolling)" \
+              --body-file /tmp/room.md || echo "::warning::the room message could not be created"
+          else
+            gh issue comment "$n" --repo "$GITHUB_REPOSITORY" --body-file /tmp/room.md \
+              || echo "::warning::the room message could not be posted"
+          fi
 
