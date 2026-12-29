@@ -60,6 +60,23 @@ jobs:
           git ls-files '*quotecheck.py'
           test "$n" -eq 1 || { echo "::error::أكتر من quotecheck.py واحد في الشجرة ($n) — واحدة بس"; exit 1; }
 
+      - name: Chrome for the plate drawer
+        # 2026-12-29 (main, A-03): gen.py draws img/<slug>-1200.webp with tools/story_card.py when a
+        # record's local image file is missing. The runner image has no Chrome. If Chrome cannot be
+        # installed the build must fail loudly here: a silent pass would reject every such record
+        # later and show up only as a large `rejected` count with no obvious cause.
+        run: |
+          set -euo pipefail
+          if command -v google-chrome >/dev/null 2>&1; then
+            echo "chrome already present: $(google-chrome --version)"
+            exit 0
+          fi
+          curl -fsSL --retry 3 -o /tmp/chrome.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq /tmp/chrome.deb
+          command -v google-chrome >/dev/null 2>&1 || { echo "::error::Chrome install failed — the plate drawer cannot run"; exit 1; }
+          google-chrome --version
+
       - name: Layer dependencies
         # الطبقات (كروت المشاركة + إعادة كتابة الـhead) محتاجة bs4 وPillow.
         # صورة الـrunner مفيهاش الاتنين، والخطوة دي بتسيب gen.py وعقده زي ما هو.
