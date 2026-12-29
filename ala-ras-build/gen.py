@@ -3904,6 +3904,39 @@ def cmd_status(args):
                       open(_fp_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     except (OSError, ValueError):
         audit_stale = True
+    # 2026-12-29 06:57 (main): البصمة بتقارن آخر تشغيل باللي قبله، فمش شايفة صف قديم لو الفحص
+    # اتولد بعد تعديل السجل. الدليل المباشر إن الصف نفسه ما يطابقش السجل:
+    #   - عدد المصادر المعلنة في الصف ≠ عددها في السجل، أو
+    #   - المصدر اللي اتلقى فيه النص (found_in) مش من مصادر السجل الحالية.
+    # ده اللي كشف apple: الصف بيقول ١٣ كلمة من almashhad.news، والسجل بقى مصدرين (arageek
+    # وyoum7) والقياس الحقيقي ٠ — وaudit_stale كان بيقول false.
+    audit_mismatched_rows = 0
+    audit_mismatched_slugs = []
+    try:
+        _rows = {}
+        for _r in json.load(open(os.path.join(HERE, "data", "quote-audit.json"),
+                                 encoding="utf-8")):
+            if (_r.get("kind") or "quote") == "body":
+                _rows[(_r.get("slug"), _r.get("lang"))] = _r
+        for _rec in load_editorial():
+            _ar = (_rec.get("langs") or {}).get("ar") or {}
+            _r = _rows.get((_rec.get("slug"), "ar"))
+            if not _r:
+                continue
+            _decl = [x.get("url") for x in (_ar.get("sources") or []) if x.get("url")]
+            _why = ""
+            if (_r.get("sources_declared") is not None
+                    and int(_r.get("sources_declared") or 0) != len(_decl)):
+                _why = "sources_changed"
+            elif _r.get("found_in") and _r["found_in"] not in _decl:
+                _why = "found_in_not_declared"
+            if _why:
+                audit_mismatched_rows += 1
+                audit_mismatched_slugs.append({"slug": _rec.get("slug"), "why": _why})
+                if not audit_stale:
+                    audit_stale = True
+    except (OSError, ValueError):
+        pass
     # 2026-12-29: عدّاد المرفوضين من الملف اللي البناء بيكتبه — قياس، مش تقدير.
     rejected_total = rejected_today = 0
     try:
@@ -3997,6 +4030,8 @@ def cmd_status(args):
         "records_since_audit": records_since_audit,
         "audit_stale": audit_stale,
         "audit_changed_records": audit_changed_records,
+        "audit_mismatched_rows": audit_mismatched_rows,
+        "audit_mismatched_slugs": audit_mismatched_slugs,
         "body_overlap": body_overlap,
         "body_overlap_slugs": body_overlap_slugs,
         "body_missing_judgment": body_missing_judgment,
