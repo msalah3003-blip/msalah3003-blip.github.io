@@ -803,7 +803,12 @@ def home_page(site, stories):
 
 
 def listen_block(a, prefix='../'):
-    """مشغّل الصوت للمقالة — ماركب الخط الصوتي (ala-listen)، بيظهر بس للسجلات اللي ليها audio."""
+    """مشغّل الصوت للمقالة — ماركب الخط الصوتي (ala-listen)، بيظهر بس للسجلات اللي ليها audio.
+
+    الماركب (HTML) هنا. السلوك (تشغيل، سحب، سرعة، تحميل) في ala-ras-kol-daqiqa/app.js
+    في بلوك ala-listen — مش هنا، ومش جوه app.js كـHTML. اتلزق مرة جوه app.js وكسر الملف
+    كله (SyntaxError) ووقّف البحث والثيم على ٦٦٨ صفحة.
+    """
     au = a.get('audio') or {}
     src = (au.get('src') or '').strip()
     if not src:
