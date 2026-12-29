@@ -13,7 +13,7 @@ import argparse, datetime, hashlib, json, os, re, subprocess
 INCLUDE = ['R-01','R-02','R-03','R-04','R-05','R-06','R-07','R-08','R-09','R-10','R-11','R-12',
            'R-13','R-14','R-15','R-28','R-29','R-30','R-31','R-33','R-36','R-37','R-38','R-40',
            'R-42','R-43','R-44','R-47','R-48','R-49','R-50','R-51','R-56','R-57','R-58','R-59',
-           'R-60','R-61','R-62','R-63','R-64','R-70']
+           'R-60','R-61','R-62','R-63','R-64','R-70','R-134','R-135']
 
 TAGS = ['BOARD','RULES','WORK','PROBLEM','PROPOSAL','DECISION','AUDIT','LOCK','OWNERSHIP','REPLY']
 CANONICAL = 'https://msalah3003-blip.github.io/board/RULES.txt'
