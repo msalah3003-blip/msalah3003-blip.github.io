@@ -500,9 +500,44 @@ def selftest():
     return 0 if ok else 1
 
 
+def staged_problems(agent):
+    """2026-12-29 (main): الفحص قبل الكوميت، جوه نفس الـjob اللي بيكتب.
+
+    الـpush اللي بيتعمل بـGITHUB_TOKEN ما بيفجّرش workflows، فالحارس اللي على `push` عمره ما شاف
+    الكتابة الآلية: ٢٦ من آخر ٤٠ كوميت ما وصلوش. الفحص هنا بيقرا اللي متجهّز للكوميت، فالكوميت
+    ما يحصلش أصلًا لو المسار مش ملك الكاتب.
+    """
+    row = owners().get(repo_name())
+    out = sh('git', '-c', 'core.quotePath=false', 'diff', '--cached', '--name-status')
+    problems = []
+    for line in out.splitlines():
+        parts = line.split('\t')
+        if len(parts) < 2:
+            continue
+        status, path = parts[0], parts[1]
+        if not allowed(row, agent, path):
+            hit = deny_hit(path, agent)
+            problems.append('%s %s لـ%s' % (path, ('محمي' if hit else 'مش مسموح')
+                                            + (' (%s)' % hit if hit else ''), agent))
+        if path.startswith('.github/') and GUARD_HINT.search(path) and status == 'D':
+            problems.append('حارس اتشال: %s' % path)
+    return problems
+
+
 def main():
     if '--selftest' in sys.argv:
         return selftest()
+    if '--staged' in sys.argv:
+        who = sys.argv[sys.argv.index('--staged') + 1] if len(sys.argv) > sys.argv.index('--staged') + 1 else ''
+        if not who:
+            print('::error title=ownership::--staged بلا اسم وكيل')
+            return 2
+        probs = staged_problems(who)
+        for x in probs:
+            print('::error title=ownership::' + x)
+        print('agent: %s' % who)
+        print('problems: %d' % len(probs))
+        return 1 if probs else 0
     base = sys.argv[sys.argv.index('--base') + 1] if '--base' in sys.argv else ''
     head = sys.argv[sys.argv.index('--head') + 1] if '--head' in sys.argv else ''
     error = resolve_range(base, head)
