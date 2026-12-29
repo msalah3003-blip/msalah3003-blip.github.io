@@ -117,8 +117,8 @@ SEARCH_ICON = ('<a class="icon" href="{p}search.html" aria-label="بحث في ا
 # الدومين مش بتاعنا. فالماركب اللي الخط التاني كتبه بيفضل زي ما هو، بس ما بيتولدش في الصفحة.
 # اللي عايز يشغّلها: يحط ADSENSE_LOADER (مسار السكربت) ويخلي ADSENSE_SERVING_OK = True، وساعتها
 # بوابة gen.py هتسمح بالـadslot، وصفحة الخصوصية تتعدل في نفس الدفعة.
-ADSENSE_LOADER = ""          # مسار adsbygoogle.js في القالب — فاضي = مفيش لودر
-ADSENSE_SERVING_OK = False   # True لما يبقى فيه مسار خدمة فعلي (دومين وads.txt على جذره)
+ADSENSE_LOADER = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"  # 2026-12-29: مفعّل — ads.txt مخدوم على الجذر (200)
+ADSENSE_SERVING_OK = True    # 2026-12-29: ads.txt موجود ومخدوم على https://msalah3003-blip.github.io/ads.txt (200)
 
 
 def adsense_live():
