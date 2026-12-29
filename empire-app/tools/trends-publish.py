@@ -1690,8 +1690,18 @@ def enrich(payload):
               if (it.get("route_to") or "").strip().lower() not in ("", "needs a new property")
               and (it.get("route_to") or "") != ROUTE_SITE
               and not str(it.get("route_to") or "").startswith("excluded")]
-    _cands.sort(key=lambda it: -(float(it.get("score") or 0)))
-    print("site routing: %d candidates, taking %d" % (len(_cands), min(SITE_TOP_N, len(_cands))))
+    # main, 2026-12-29 17:47: the rule says the site takes the cycle's strongest story to build the
+    # site's authority. Sorting by score alone gave the site four rows whose standing was not ok while
+    # all seven ready rows went to blogs - the code doing the opposite of what the comment says.
+    # Readiness first (publishable, standing ok, source loaded), score second: same candidates, same
+    # cap, only the order changes.
+    def _ready(it):
+        return 1 if (it.get("publishable") is True
+                     and (it.get("standing") or {}).get("ok") is True
+                     and it.get("source_verdict") == "loaded") else 0
+    _cands.sort(key=lambda it: (-_ready(it), -float(it.get("score") or 0)))
+    print("site routing: %d candidates, taking %d (%d ready first)"
+          % (len(_cands), min(SITE_TOP_N, len(_cands)), sum(1 for it in _cands if _ready(it))))
     for it in _cands[:SITE_TOP_N]:
         was = it.get("route_to")
         it["route_taken_from"] = was

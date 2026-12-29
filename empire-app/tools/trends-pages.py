@@ -34,6 +34,22 @@ FEED = os.path.join(ROOT, "data", "trends", "latest.json")
 OUTDIR = os.path.join(ROOT, "ala-ras-kol-daqiqa", "trends")
 SITE = "https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/trends/"
 
+# main, 2026-12-29 17:47: a trend page under 200 words is not an article, it is a thin page - and the
+# same site took 318 thin pages out of the index today. A page that cannot say 200 words of its own
+# does not get born here; the row stays in the feed and on its blog, and the editorial line (200-935
+# words) is where a full article comes from. Measured on the 15:10:12Z feed: the eight pages this
+# builder wrote carry 88-131 words in their article block.
+MIN_ARTICLE_WORDS = int(os.environ.get("TREND_MIN_ARTICLE_WORDS") or 200)
+
+
+def article_words(html_text):
+    """Words in the page's own article block - the text a reader lands on, not the chrome."""
+    m = re.search(r"(?is)<article[^>]*>(.*?)</article>", html_text)
+    box = m.group(1) if m else html_text
+    box = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", box)
+    box = re.sub(r"(?s)<[^>]+>", " ", box)
+    return len(html_mod.unescape(box).split())
+
 # 2026-12-28 (A-14): <loc> carried the Arabic slug raw, and the host answers a request with raw
 # Arabic 400 before it ever looks for the file - so the section map pointed at addresses nobody
 # could fetch. Same encoder as the main map (.github/sitemap_finalize.py), not a second copy of
@@ -666,6 +682,7 @@ def main():
     rows, made, skipped, queued = [], 0, 0, 0
     skipped_thin = 0
     noquote = 0
+    thin_born = 0
     for it in feed.get("items") or []:
         fr = it.get("freshness")
         if it.get("why_not") != "ready" or fr not in ("new", "followup"):
@@ -729,9 +746,15 @@ def main():
             noquote += 1
             print("trends-pages: من غير اقتباس — مش هتتنشر %s" % slug)
             continue
+        _want = page_html(it, _brief, rows)
+        _words = article_words(_want)
+        if _words < MIN_ARTICLE_WORDS:
+            thin_born += 1
+            print("trends-pages: %d كلمة — مش هتتنشر صفحة على الموقع %s" % (_words, slug))
+            continue
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
-            f.write(page_html(it, _brief, rows))
+            f.write(_want)
         # A listing gets its page and leaves the index; it is not dropped, because a 404 is a broken
         # link and a 200 with noindex is a correction.
         if is_deal(it.get("title_ar")):
@@ -801,9 +824,9 @@ def main():
     print("trends-pages: على الديسك %d غنية · %d رقيقة · تخطّي النسخة الأرقّ في التشغيل ده: %d · "
           "من غير اقتباس ومتنشرتش: %d" % (_rich, _thin_n, skipped_thin, noquote))
     print("trends-pages: %d eligible rows, %d pages written, %d already there, "
-          "%d single-source queued, cards %s -> %s"
-          % (len(rows), made, skipped, queued, "on" if draw_card else "OFF (no pillow)",
-             os.path.relpath(OUTDIR, ROOT)))
+          "%d single-source queued, %d under %d words refused, cards %s -> %s"
+          % (len(rows), made, skipped, queued, thin_born, MIN_ARTICLE_WORDS,
+             "on" if draw_card else "OFF (no pillow)", os.path.relpath(OUTDIR, ROOT)))
     return 0
 
 
