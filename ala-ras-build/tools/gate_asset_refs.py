@@ -22,8 +22,11 @@ def git_tracked(repo):
     # (HEAD المحلي بيبقى قديم بعد أي دفع، فالبوابة كانت هتوقف دفع سليم).
     subprocess.run(["git", "-C", repo, "fetch", "-q", "origin"], capture_output=True)
     for ref in ("origin/main", "HEAD"):
-        out = subprocess.run(["git", "-C", repo, "ls-tree", "-r", "--name-only", ref],
-                             capture_output=True, text=True).stdout
+        # core.quotePath=false: git بيهرّب أسماء الملفات العربية (\331\205..) افتراضيًا،
+        # فكل أصل عربي كان بيتحسب «مش في git» وهو موجود (قاسها ٢٩/١٢ ١٨:٣٦: ls-tree خام
+        # بيسيب الاسم مقتبس، والملف اللي البوابة بتدور عليه مش موجود بالنص ده).
+        out = subprocess.run(["git", "-c", "core.quotePath=false", "-C", repo, "ls-tree", "-r",
+                              "--name-only", ref], capture_output=True, text=True).stdout
         if out.strip():
             return set(out.splitlines())
     return set()
@@ -52,8 +55,12 @@ def main():
             if ref.startswith("img/og/"):
                 continue
             checked += 1
-            target = "ala-ras-kol-daqiqa/" + ref
-            if target not in tracked:
+            # ٢٩/١٢ ١٨:٣٦: أسماء الصور العربية بتتكتب في الصفحة مُرمّزة (%D8..) والملف في git
+            # باسمه الخام — فالبوابة كانت بتقول «أصل مش مدفوع» عن ملف موجود فعلًا (قاسها الدفع:
+            # files=0 commit=none على نفس الملفين). نفس درس gate_sitemap.
+            from urllib.parse import unquote as _unq
+            target = "ala-ras-kol-daqiqa/" + _unq(ref)
+            if target not in tracked and ("ala-ras-kol-daqiqa/" + ref) not in tracked:
                 missing.append((repo_path, ref))
     if missing:
         print("gate_asset_refs: %d أصل مش في git (من %d مرجع)" % (len(missing), checked))

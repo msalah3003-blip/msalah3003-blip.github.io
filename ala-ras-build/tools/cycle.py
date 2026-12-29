@@ -250,11 +250,16 @@ def main():
         fails.append("فحص محلي")
 
     if args.deploy and not fails:
-        if not os.path.exists(os.path.join(ROOT, "tools", "deploy.sh")):
-            print("✗ مفيش tools/deploy.sh")
-            fails.append("النشر")
+        # ٢٩/١٢ ١٨:٣٣: deploy.sh مش موجود في الشجرة، فالفرع ده كان بيسجّل «مفيش deploy.sh»
+        # والدورة ما بتنشرش أبدًا. الدفع الحقيقي هو push_and_verify.sh بخريطة من git status (STEP 17).
+        mp = write_push_map()
+        if not mp:
+            print("· مفيش تغيير في الشجرة — مفيش حاجة تتنشر")
+            report["steps"].append({"name": "النشر", "verdict": "nothing_to_push"})
         else:
-            step("النشر", "bash tools/deploy.sh")
+            step("النشر", f"ALA_TOKEN_FILE={os.environ.get('ALA_TOKEN_FILE','')} "
+                          f"bash tools/push_and_verify.sh --message \"دورة {now.strftime('%H:%M')}\" "
+                          f"--map-file {mp}", timeout=CAP_DEFAULT)
 
     report["ok"] = not fails
     report["fails"] = fails
@@ -268,6 +273,35 @@ def main():
         return 1
     print("\n✓ الجولة خلصت: 0 حاجز في الدفعة · البصمة مطابقة · الصفحات بتتخدم.")
     return 0
+
+
+def write_push_map(path="/tmp/cycle-map.txt"):
+    """خريطة الدفع من git status (STEP 17). مسار محلي = مسار المستودع لكل ملف متغيّر.
+
+    الصفحات والأصول بتتنسب لجذر المستودع، وملفات الباني بتتنسب لـala-ras-build/.
+    """
+    code, out, _ = run("git status --short -uall", cwd=os.path.dirname(ROOT))
+    if code != 0 or not out.strip():
+        return ""
+    top = os.path.dirname(ROOT)
+    lines = []
+    for row in out.splitlines():
+        row = row[3:].strip()
+        if " -> " in row:                      # rename
+            row = row.split(" -> ", 1)[1].strip()
+        if not row or row.endswith("/"):
+            continue
+        if row.startswith("ala-ras-build/"):
+            local = os.path.join(ROOT, row[len("ala-ras-build/"):])
+        else:
+            local = os.path.join(top, row)
+        if os.path.exists(local):
+            lines.append(f"{local}={row}")
+    if not lines:
+        return ""
+    open(path, "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    print(f"  خريطة الدفع: {len(lines)} ملف → {path}")
+    return path
 
 
 def autopark(stage, out, cycle_ts):
