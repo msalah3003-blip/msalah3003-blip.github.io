@@ -359,6 +359,21 @@ def check_all():
                 # فالحكم القديم لسه صحيح. سجل اتغيّر = فحص جديد، من غير أي توريث.
                 _bsha = hashlib.sha1(((body.get("title") or "") + "\n"
                                       + "\n".join(body.get("body") or [])).encode("utf-8")).hexdigest()[:16]
+                # 2026-12-29 14:30 (main): a source that answers 403 this round is not proof of
+                # innocence. A record measured with a ten-word run last round, and measured short this
+                # round only because one of its sources did not open, keeps the run it had: the body did
+                # not change, so the evidence did not weaken - only our fetch did. The stored value is
+                # carried forward and the record stays BODY_OVERLAP, which the gate already blocks.
+                if status in ("body_partial", "body_unchecked"):
+                    _prev0 = PREV_BODY.get((rec["slug"], code)) or {}
+                    _prev_run0 = int(_prev0.get("longest_run") or 0)
+                    if (_prev_run0 >= NGRAM and _prev0.get("body_sha1") == _bsha
+                            and _prev0.get("status") != "BODY_OVERLAP"):
+                        status = "BODY_OVERLAP"
+                        n = _prev_run0
+                        snippet = _prev0.get("snippet", snippet)
+                        url = _prev0.get("found_in", url)
+                        REUSED[0] += 1
                 if status in ("body_partial", "body_unchecked"):
                     _prev = PREV_BODY.get((rec["slug"], code)) or {}
                     if (_prev.get("status") == "BODY_OVERLAP"
