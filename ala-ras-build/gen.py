@@ -3807,6 +3807,40 @@ def cmd_status(args):
                     body_missing_judgment += 1
     except (OSError, ValueError):
         pass
+    # 2026-12-29 06:10 (main): الفحص ملف مشتق من السجلات. لو السجل اتغيّر والفحص ما اتغيّرش،
+    # الفحص بيكدب — وكل رقم فوقه قديم. الفرق بيتقاس بالبصمة مش بالتاريخ: في CI كل الملفات
+    # بتتكتب في نفس الثانية، فmtime بيقول «مفيش فرق» وهو فيه. البصمة = محتوى المتن + العنوان
+    # لكل سجل، مربوطة ببصمة ملف الفحص نفسه؛ لو الفحص اتولد من جديد البصمة بتتحدث معاه.
+    audit_stale = None
+    audit_changed_records = 0
+    try:
+        _ap = os.path.join(HERE, "data", "quote-audit.json")
+        _fp_path = os.path.join(HERE, "data", "audit-fingerprint.json")
+        _a_hash = hashlib.sha1(open(_ap, "rb").read()).hexdigest() if os.path.exists(_ap) else ""
+        _bodies = {}
+        for _rec in load_editorial():
+            _ar = (_rec.get("langs") or {}).get("ar") or {}
+            _bodies[_rec.get("slug")] = hashlib.sha1(
+                ("\n".join(_ar.get("body") or []) + "\n" + (_ar.get("title") or "")
+                 ).encode("utf-8")).hexdigest()
+        _fp = {}
+        if os.path.exists(_fp_path):
+            _fp = json.load(open(_fp_path, encoding="utf-8")) or {}
+        if not _fp.get("audit_sha1"):
+            # أول مرة: مفيش بصمة، فمفيش دليل إن الفحص على المتن الحالي. بتتكتب وتعلن مرة واحدة.
+            audit_stale = True
+        elif _fp.get("audit_sha1") != _a_hash:
+            audit_stale = False          # الفحص نفسه اتولد من جديد، فالبصمة بتتحدث عليه
+        else:
+            _old = _fp.get("bodies") or {}
+            audit_changed_records = len([1 for _s, _h in _bodies.items() if _old.get(_s) != _h])
+            audit_stale = bool(audit_changed_records)
+        if audit_stale is False or not _fp.get("audit_sha1"):
+            json.dump({"audit_sha1": _a_hash, "bodies": _bodies,
+                       "at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")},
+                      open(_fp_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    except (OSError, ValueError):
+        audit_stale = True
     # 2026-12-29: عدّاد المرفوضين من الملف اللي البناء بيكتبه — قياس، مش تقدير.
     rejected_total = rejected_today = 0
     try:
@@ -3896,6 +3930,8 @@ def cmd_status(args):
         "body_unchecked": body_unchecked,
         "body_partial": body_partial,
         "body_partial_recovered": body_partial_recovered,
+        "audit_stale": audit_stale,
+        "audit_changed_records": audit_changed_records,
         "body_overlap": body_overlap,
         "body_overlap_slugs": body_overlap_slugs,
         "body_missing_judgment": body_missing_judgment,
