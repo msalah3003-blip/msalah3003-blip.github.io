@@ -20,7 +20,25 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 ED = os.path.join(ROOT, "ala-ras-build", "editorial")
 INDEX = os.path.join(ROOT, "ala-ras-kol-daqiqa", "index.html")
+REJECTED = os.path.join(ROOT, "ala-ras-build", "data", "rejected.json")
 N = 5
+
+
+def rejected_slugs():
+    """Records the pipeline dropped at the gate, with the reason written down.
+
+    29 Dec (#1652): two published records (fake-citations-27-papers,
+    dripwriter-fake-edit-history) were dropped as body_source_unreachable:body_partial,
+    their pages 404, and the guard kept failing on them and dispatching rebuilds that
+    could not bring them back. A record that is logged as dropped is not a homepage gap.
+    """
+    try:
+        with open(REJECTED, encoding="utf-8") as f:
+            data = json.load(f)
+    except (OSError, ValueError):
+        return set()
+    rows = data.get("rows") if isinstance(data, dict) else data
+    return {r.get("slug") for r in (rows or []) if isinstance(r, dict) and r.get("slug")}
 
 
 def main():
@@ -48,8 +66,12 @@ def main():
     with open(INDEX, encoding="utf-8") as f:
         html = f.read()
 
-    missing = [slug for _, slug in newest if slug and slug not in html]
+    rejected = rejected_slugs()
+    missing = [slug for _, slug in newest if slug and slug not in html and slug not in rejected]
+    logged = [slug for _, slug in newest if slug and slug not in html and slug in rejected]
     print("newest %d records: %s" % (len(newest), ", ".join(s for _, s in newest)))
+    if logged:
+        print("dropped at the gate, logged in rejected.json (not a homepage gap): %s" % ", ".join(logged))
     if missing:
         for slug in missing:
             print("::error::سجل منشور ومش ظاهر على الرئيسية: %s" % slug)
