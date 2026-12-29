@@ -84,6 +84,16 @@ def main():
     if not slugs and not paths:
         print("gates_push: خريطة الدفعة فاضية — مفيش حاجة تتقاس، ومفيش دفعة أصلاً")
         return 1
+    # البوابات بتحل الصور من خلال symlink اسمه site؛ وخريطة الدفع بتتبني بعد شيله،
+    # فكانت gate_images بتقول missing_file لكل صورة. بنعمله هنا ونشيله بعدين لو إحنا اللي عملناه.
+    _site = os.path.join(ROOT, "site")
+    _made_link = False
+    if not os.path.exists(_site):
+        try:
+            os.symlink("../ala-ras-kol-daqiqa", _site)
+            _made_link = True
+        except Exception:
+            pass
     blockers, report = [], []
     for name, cmd in GATES:
         if not os.path.exists(os.path.join(ROOT, cmd[1])):
@@ -130,6 +140,11 @@ def main():
             print("  [%s] %s" % (n, s[:180]))
         if len(report) > a.max_report:
             print("  … و%d سطر كمان" % (len(report) - a.max_report))
+    if _made_link:
+        try:
+            os.unlink(_site)
+        except Exception:
+            pass
     if blockers:
         print("\ngates_push: %d حاجز في الدفعة — مفيش دفع" % len(blockers))
         return 1
