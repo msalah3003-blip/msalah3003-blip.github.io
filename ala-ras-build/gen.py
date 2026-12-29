@@ -1782,8 +1782,15 @@ def gate_record(rec, queue):
         # 2026-12-28 (main، 08:08): مفيش خبر من غير مصدر عربي — شرط منفصل عن
         # عدّ المصادر وعن same_event. سجل مصادره أجنبية بس بيترفض هنا حتى لو
         # التأكيد الأجنبي عدّى.
+        # ٢٩/١٢ (main ١٦:٠٦): «مفيش مصدر عربي» حقيقة في الخبر مش مانع للنشر.
+        # خبر زي كوسبي مش موجود بالعربي = سبق مش عيب. الشرط: مصدرين مقروءين بأي لغة
+        # + سطر في المتن يقول إن التغطية العربية ما تناولتش الخبر (الحقيقة تتقال مش تتخفي).
         if not any(is_arabic_source(s) for s in srcs):
-            bad.append("no_arabic_source")
+            _body_txt = " ".join(body.get("body") or [])
+            _disclosed = bool(re.search(r"لم يصدر تعليق عربي|التغطية العربية لم تتناول|"
+                                        r"لم تتناول التغطية العربية|لم تنشر تغطية عربية", _body_txt))
+            if not (_disclosed and len(pubs) >= 2):
+                bad.append("single_accessible_source" if len(pubs) < 2 else "no_arabic_source")
         # 2026-12-27 (main): an official statement carried by two outlets is normal newsroom
         # sourcing, and refusing it would block most Egyptian news. What the gate refuses is the
         # same statement dressed as independent verification. So two outlets count when the record
@@ -1798,7 +1805,13 @@ def gate_record(rec, queue):
             bad.append("sources_below_two")
         if len(srcs) >= 2 and disclosed_same and claims_independent:
             bad.append("claims_independence_but_same_statement")
-        if len(srcs) >= 2 and not same_event_ok(body.get("title") or "", srcs):
+        # ٢٩/١٢ (main ١٦:٠٦): سجل بمصادر أجنبية وعنوان عربي — مقارنة العنوان العربي
+        # بنصوص إنجليزية بترجع صفر دايمًا. لو السجل معاه title_en بنقارن بيه.
+        _te = body.get("title_en") or ""
+        _se_ok = len(srcs) < 2 or same_event_ok(body.get("title") or "", srcs)
+        if not _se_ok and _te and not any(is_arabic_source(x) for x in srcs):
+            _se_ok = same_event_ok(_te, srcs)
+        if not _se_ok:
             bad.append("sources_not_same_event")
         if q:
             def _u(u):
@@ -1840,6 +1853,11 @@ def gate_record(rec, queue):
         #   partial/unchecked = المصدر مش بيتفتح     → ينشر، ويتعدّ، ويتسجل بالمصدر وسببه
         # «مش عارف» ≠ «وحش»: حجب صفحة لأن موقع تاني بيرجّع 403 تعطيل مش حماية، والغياب
         # (صف مش موجود) حاجة تانية خالص — ده اللي يتحجب.
+        # ٢٩/١٢ (main ١٦:٠٦): سجل بلا مصدر عربي (مسموح بالشرط الجديد) مش بيتقارن
+        # متنُه بأي مصدر عربي، فمفيش صف body خالص. الغياب هنا معناه «مفيش مصدر عربي نقارن بيه»
+        # مش «مفيش فحص» — وده بالظبط حالة body_unchecked اللي بتنشر وتتسجّل.
+        if _bstat is None and not any(is_arabic_source(x) for x in srcs):
+            _bstat = "body_unchecked"
         if _bstat is None:
             bad.append("body_no_judgment")
         elif _bstat == "BODY_OVERLAP":
