@@ -710,6 +710,20 @@ _FIELD_NEIGHBOURS = {
 }
 
 
+def _related_titles(a, b, subj_a=None, subj_b=None):
+    """Two titles are about the same thing when they share a name or two content words.
+
+    main, 29 Dec 08:05: the field alone produced three random links at the foot of every page - «نيك
+    كانون وديون ضريبية» linked to Dubai sports investment, because both sit in the money field. Google
+    reads that as noise and the reader leaves. A link is added only when the two titles share two
+    content words after folding the Arabic spelling, or share a Wikipedia subject. No relation, no link.
+    """
+    ta, tb = title_tokens(a), title_tokens(b)
+    if len(ta & tb) >= 2:
+        return True
+    return bool(set(subj_a or ()) & set(subj_b or ()))
+
+
 def _field_links(it, ledger, cap=3, taken=(), fields=None):
     """Pages in the same field, newest first, and at most one from a neighbouring field.
 
@@ -722,6 +736,7 @@ def _field_links(it, ledger, cap=3, taken=(), fields=None):
     if not field:
         return []
     me = it.get("page_slug")
+    mine = it.get("title_ar") or it.get("title") or ""
     seen = set(taken or ())
     def pick(wanted, kind, limit):
         out = []
@@ -732,19 +747,25 @@ def _field_links(it, ledger, cap=3, taken=(), fields=None):
         for e in pool:
             if len(out) >= limit:
                 break
+            # the same page can sit under two ledger keys: check inside the loop, not only on the pool
+            if e.get("page_slug") in seen:
+                continue
+            title = e.get("page_title") or e.get("title_ar") or e.get("title")
+            if not _related_titles(mine, title, _subjects(it), _subjects(e)):
+                continue
             seen.add(e.get("page_slug"))
             out.append({"slug": e.get("page_slug"), "url": e.get("page_url"),
-                        "title": e.get("page_title") or e.get("title_ar") or e.get("title"),
+                        "title": title,
                         "published_at": e.get("page_published_at"),
-                        "shared_subjects": [], "field": e.get("field"), "source": kind})
+                        "shared_subjects": sorted(title_tokens(mine) & title_tokens(title))[:3],
+                        "field": e.get("field"), "source": kind})
         return out
     near = [f for f in (fields or _FIELD_NEIGHBOURS.get(field, ())) if f]
-    same = pick((field,), "field", max(0, cap - (1 if near else 0)))
-    room = cap - len(same)
-    # The neighbour is the third link, never a substitute for a thin field: main asked for a small
-    # share of cross-field links, and one in three is the most this block ever gives it.
-    if room > 0 and len(same) >= 2:
-        return same + pick(set(near), "field-adjacent", room)
+    same = pick((field,), "field", cap)
+    # main, 29 Dec 08:05: the neighbouring field is the last resort and one link at most, and only when
+    # the same field gave nothing. It was the second link on every page before this.
+    if not same and near:
+        same = pick(set(near), "field-adjacent", 1)
     return same
 
 
@@ -767,8 +788,9 @@ def topic_links(it, ledger, cap=3, need=1, generic=None, siblings=None):
     blocked |= {sub for sub in _subjects(it) if _GENERIC_SUBJECT_RE.match(sub)}
     mine = _subjects(it) - blocked
     if len(mine) < need:
-        # No subject to go on at all: the field is the whole block.
-        return _field_links(it, ledger, cap)
+        # No subject to go on at all: the field is the whole block, under the same two-link floor.
+        _f = _field_links(it, ledger, cap)
+        return _f if len(_f) >= 2 else []
     hits = []
     pool = [(tid, e, "ledger") for tid, e in (ledger or {}).items()]
     if siblings:
@@ -798,7 +820,9 @@ def topic_links(it, ledger, cap=3, need=1, generic=None, siblings=None):
         # No shared subject, or not enough of them: the field fills the rest of the block.
         hits += _field_links(it, ledger, cap - len(hits),
                              taken=[h.get("slug") for h in hits])
-    return hits
+    # main, 29 Dec 08:05: a page with one weak link gets no section at all. A block added to look busy
+    # is worse than no block: the reader learns that the links at the foot of the page mean nothing.
+    return hits if len(hits) >= 2 else []
 
 
 def drop_non_arabic_targets(items, path="empire-app/tools/properties.json"):

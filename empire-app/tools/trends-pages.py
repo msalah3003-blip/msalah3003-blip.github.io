@@ -447,9 +447,11 @@ def patch_related_pass(limit=None, dry=False):
       - batches, with a count of patched and skipped out of eligible.
     """
     feed = json.load(open(FEED, encoding="utf-8"))
-    rows = [r for r in (feed.get("items") or []) if related_block(r)]
-    eligible = len(rows)
-    done = skipped = 0
+    # every row, not only the ones that carry links: a page whose links no longer pass the publisher's
+    # relatedness test has to lose the section, or the first version stays forever.
+    rows = [r for r in (feed.get("items") or []) if slugify(r)]
+    eligible = len([r for r in rows if related_block(r)])
+    done = skipped = removed = 0
     reasons = {}
     for it in rows:
         if limit is not None and done >= limit:
@@ -460,10 +462,32 @@ def patch_related_pass(limit=None, dry=False):
             skipped += 1; reasons["no_page"] = reasons.get("no_page", 0) + 1
             continue
         have = open(path, encoding="utf-8").read()
-        if 'class="trend-related"' in have:
+        block = related_block(it)
+        _old = re.search(r'<section class="trend-related">.*?</section>', have, re.S)
+        if _old and _old.group(0) == block:
             skipped += 1; reasons["already"] = reasons.get("already", 0) + 1
             continue
-        block = related_block(it)
+        if _old and not block:
+            # the row no longer has two related pages: take the section back out, changing nothing else
+            want = have.replace(_old.group(0), "", 1)
+            if want + _old.group(0) != have:
+                skipped += 1; reasons["not_pure_remove"] = reasons.get("not_pure_remove", 0) + 1
+                continue
+            if not dry:
+                open(path, "w", encoding="utf-8").write(want)
+            removed += 1
+            continue
+        if _old and block:
+            base = have.replace(_old.group(0), "", 1)
+            _anchor = '<section class="trend-more">' if '<section class="trend-more">' in base else "</main>"
+            want = base.replace(_anchor, block + _anchor, 1)
+            if want.replace(block, "", 1) != base:
+                skipped += 1; reasons["not_pure"] = reasons.get("not_pure", 0) + 1
+                continue
+            if not dry:
+                open(path, "w", encoding="utf-8").write(want)
+            done += 1
+            continue
         anchor = '<section class="trend-more">' if '<section class="trend-more">' in have else "</main>"
         if anchor not in have:
             skipped += 1; reasons["no_anchor"] = reasons.get("no_anchor", 0) + 1
@@ -476,8 +500,8 @@ def patch_related_pass(limit=None, dry=False):
         if not dry:
             open(path, "w", encoding="utf-8").write(want)
         done += 1
-    print("trends-pages related: patched %d of %d eligible, skipped %d %s"
-          % (done, eligible, skipped, reasons or ""))
+    print("trends-pages related: patched %d of %d eligible, removed %d, skipped %d %s"
+          % (done, eligible, removed, skipped, reasons or ""))
     return done
 
 
