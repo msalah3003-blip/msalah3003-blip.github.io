@@ -614,12 +614,15 @@ jobs:
           # fresher to a reader than one pushed hourly; it is a rebuild the crawler keeps missing. At
           # most one feed push per hour; the payload still advances in the working tree every cycle and
           # the next hourly window carries the newest one.
-          last=$(git log -1 --format=%ct origin/main -- data/trends/latest.json 2>/dev/null || echo 0)
-          now=$(date -u +%s)
-          if [ "${last:-0}" != "0" ] && [ $((now - last)) -lt 3600 ]; then
-            echo "feed: last push $(( (now - last) / 60 )) min ago; the feed pushes at most once an hour"
+          # 2026-12-30 15:15 (main): an hourly window that skipped a changed payload left the feed on
+          # the 12:30Z payload while this run had 24 enriched rows ready. The rule is now "push when the
+          # payload is new", not "push once an hour": a cycle that found the same payload pushes nothing,
+          # and a cycle that found a new one pushes in seconds instead of waiting for a window.
+          git show origin/main:data/trends/latest.json > /tmp/committed.json 2>/dev/null || echo '{}' > /tmp/committed.json
+          python3 -c "import json,sys; a=json.load(open('/tmp/committed.json',encoding='utf-8')).get('generated_at'); b=json.load(open('data/trends/latest.json',encoding='utf-8')).get('generated_at'); print('feed: committed %s, this run %s' % (a,b)); sys.exit(0 if b and b!=a else 1)" || {
+            echo "feed: the payload on main is already this run's payload; nothing to push"
             exit 0
-          fi
+          }
           # 2026-12-30 13:14 (main): the first early push carried a payload the publisher had not
           # finished enriching - 35 rows, every one with source_verdict None and publishable false -
           # because it went out before the source probes had written their answers. A payload with no
@@ -789,11 +792,10 @@ jobs:
           # letting it carry the payload made the hourly rule meaningless and the feed late. Inside the
           # hour this step keeps the committed payload and commits only the pages; the next hourly window
           # pushes the newest payload from the early step.
-          last_feed=$(git log -1 --format=%ct origin/main -- data/trends/latest.json 2>/dev/null || echo 0)
-          if [ "${last_feed:-0}" != "0" ] && [ $(( $(date -u +%s) - last_feed )) -lt 3600 ]; then
-            echo "feed: the hourly window has not opened; this commit carries the pages only"
-            git checkout origin/main -- data/trends/latest.json 2>/dev/null || true
-          fi
+          # 2026-12-30 15:15 (main): the feed is the early step's job, always. This step carries the
+          # pages; it never writes the payload, because its rebuild path runs the whole build again and
+          # was killed at its 300s cap with python still working (13:01Z), taking the feed with it.
+          git checkout origin/main -- data/trends/latest.json 2>/dev/null || true
           git add data/trends empire-app/data trends/index.html $( [ -d ala-ras-kol-daqiqa/trends ] && echo ala-ras-kol-daqiqa/trends ) || { echo "::error::git add failed: $(git status --porcelain | head -5)"; exit 1; }
           if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
           git commit -m "trends: publish $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "::error::git commit failed: $(git status --porcelain | head -5)"; exit 1; }
