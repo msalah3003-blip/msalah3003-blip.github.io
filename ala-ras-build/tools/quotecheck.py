@@ -36,6 +36,9 @@ CACHE = os.environ.get("QUOTE_CACHE") or (_DURABLE if os.path.isdir("/workspace"
                                            os.path.join("/tmp/ala-quote-cache", "ala-ras-shared"))
 MAX_AGE = int(os.environ.get("QUOTE_MAX_AGE", "21600"))  # ٦ ساعات
 DEADLINE = int(os.environ.get("QUOTE_DEADLINE", "300"))  # مهلة الفحص بالثواني
+# ٣٠/١٢ ٠٣:٠٤ (main): نسخة طريقة الجلب — جزء من مفتاح الكاش. ارفعها أي مرة الهيدرز أو
+# ترتيب الجلب يتغيّر، عشان نتائج الجولات القديمة ما تفضلش صالحة.
+FETCH_VERSION = "v3-browser-headers-no-gzip-no-reader-cache"
 _START = _time.time()
 
 # الهيدرز اللي الفاحص بيقرا بيها. كانت UA مستخدمة في الطلب ومش معرّفة في الملف خالص،
@@ -240,7 +243,10 @@ def unread_class(reason):
 
 
 def fetch_text(url, lang=None, allow_reader=True):
-    key = hashlib.sha1((url + "|" + (lang or "")).encode()).hexdigest()[:20] + ".txt"
+    # ٣٠/١٢ ٠٣:٠٤ (main): إصدار طريقة الجلب جزء من مفتاح الكاش. لما الهيدرز أو الترتيب
+    # يتغيّر، المفتاح يتغيّر والنتيجة القديمة تبقى غير صالحة تلقائيًا. كاش بيفتكر فشل جلب
+    # بعد ما الطريقة اتغيّرت = فشل أبدي.
+    key = hashlib.sha1((url + "|" + (lang or "") + "|" + FETCH_VERSION).encode()).hexdigest()[:20] + ".txt"
     path = os.path.join(CACHE, key)
     if os.path.exists(path):
         with open(path, encoding="utf-8") as f:
@@ -334,7 +340,9 @@ def fetch_text(url, lang=None, allow_reader=True):
     if _error_title(_ttl):
         FETCH_ERRORS[url] = "http_404"
         return ""
-    if not _via_reader:
+    # ٣٠/١٢ ٠٣:٠٤ (main): الفشل ما بيتخزّنش. نص قصير/صفحة خطأ/قراءة قارئ = مفيش كاش،
+    # عشان الجولة الجاية تحاول تاني. اللي بيتخزّن هو نص مقروء وكامل بس.
+    if not _via_reader and len(text) >= 2500:
         os.makedirs(CACHE, exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
             f.write("#fetched url=%s sha1=%s at=%s\n" % (url, hashlib.sha1(raw).hexdigest()[:16],
