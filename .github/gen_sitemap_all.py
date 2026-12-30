@@ -506,6 +506,11 @@ def main():
     # a publication: robots.txt points Google at this map, and the root was its first entry. Every
     # subpath is fine; only the root page is excluded, and the public directory of sections is
     # /sections/ (93 section links, index,follow). Count: 3462 -> 3461 locs.
+    #
+    # 2026-12-30 03:15 (main): ده قرار محمد من ٢٧/١٢ — **مش عيب**. الجذر المجرد مش في أي
+    # خريطة بالقصد، و`loc` في خريطة = نشر. أي وكيل بيلاقي `/` برة الخريطة **ما يبلّغش عنها
+    # كفجوة وما يطلبش إضافتها**. اتطلب عكس القاعدة مرتين في ليلة واحدة، والسبب إن السطر
+    # ده مش مقروء من بره. القاعدة تتغير بأمر محمد بس.
     urls = [u for u in urls if u.rstrip('/') != HOST]
 
     def entry(u):
