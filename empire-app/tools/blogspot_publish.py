@@ -18,6 +18,7 @@ import argparse
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -117,6 +118,92 @@ def record_path(property_name, slug):
     return os.path.join(ROOT, RECORD_DIR, str(property_name), "%s.json" % slug)
 
 
+def ledger_read():
+    if not os.path.exists(LEDGER):
+        return {}
+    try:
+        return json.load(open(LEDGER, encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def record_published_url(rec):
+    """الـURL لو السجل ده اتنشر قبل كده — من السجل نفسه أو من الledger. None = لسه ما اتنشرش."""
+    u = (rec.get("blogger_url") or rec.get("page_url") or "").strip()
+    if u:
+        return u
+    row = ledger_read().get(rec.get("slug") or "") or {}
+    return (row.get("url") or "").strip() or None
+
+
+def record_mark_published(path, rec, res):
+    """بيكتب الـURL اللي رجع من Blogger في السجل نفسه، عشان التشغيل اللي بعده يعرفه published."""
+    rec = dict(rec)
+    rec["blogger_url"] = res.get("url")
+    rec["blogger_post_id"] = res.get("post_id")
+    rec["blogger_published_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(rec, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    return rec
+
+
+def iter_records(only=None):
+    """كل السجلات على القرص، خاصية واحدة أو الكل.
+
+    2026-12-30 18:30 (main): الفيد بيدور كل ٢٤ ساعة والسجل بيفضل. ستة سجلات جاهزة مالهاش
+    صف في الفيد دلوقتي، فمسار بيقرا الفيد بس مش هينشرهم أبدًا. الوحدة اللي تستحق النشر
+    هي السجل، مش الصف اللي صادف إنه في الفيد النهاردة.
+    """
+    base = os.path.join(ROOT, RECORD_DIR)
+    if not os.path.isdir(base):
+        return
+    for prop in sorted(os.listdir(base)):
+        if only and prop not in only:
+            continue
+        d = os.path.join(base, prop)
+        if not os.path.isdir(d):
+            continue
+        for fn in sorted(os.listdir(d)):
+            if not fn.endswith(".json"):
+                continue
+            p = os.path.join(d, fn)
+            try:
+                rec = json.load(open(p, encoding="utf-8"))
+            except Exception:
+                continue
+            yield prop, p, rec
+
+
+def publish_pending(only=None, token=None, publish=False, limit=None):
+    """ينشر السجلات اللي لسه مالها URL — واحد واحد، وبيرجع نتيجة كل واحد.
+
+    أي فشل بيوقف الدفعة: main طلب ما نكتشفش سبع فشل في الآخر. والخاصية لازم تكون
+    مسمّاة في `only` — من غير تسمية مفيش نشر، عشان «واحد واحد» تبقى هي الافتراضي.
+    """
+    out = []
+    if not only:
+        return [{"status": "refused", "reason": "محتاج --only <خاصية> — مفيش نشر لكل السجلات مرة واحدة"}]
+    published = 0
+    for prop, path, rec in iter_records(only):
+        url = record_published_url(rec)
+        if url:
+            out.append({"property": prop, "slug": rec.get("slug"), "status": "already", "url": url})
+            continue
+        res = publish_one(rec, prop, token, publish=publish)
+        res.update({"property": prop, "slug": rec.get("slug"), "record": path})
+        if res.get("status") == "published" and res.get("url"):
+            record_mark_published(path, rec, res)
+        out.append(res)
+        if res.get("status") in ("error", "refused"):
+            break
+        if res.get("status") == "published":
+            published += 1
+            if limit and published >= limit:
+                break
+    return out
+
+
 def publish_one(rec, host, token, publish=False):
     """Returns {status, url, post_id, reason}. status: published | dry_run | refused | error."""
     host = host or rec.get("property") or ""
@@ -155,6 +242,11 @@ def main():
     ap.add_argument("--resolve", action="store_true", help="only resolve the blog id, no post")
     ap.add_argument("--publish", action="store_true", help="actually post; default is dry run")
     ap.add_argument("--dry-run", action="store_true", help="explicit dry run (the default)")
+    ap.add_argument("--pending", action="store_true",
+                    help="كل السجلات اللي لسه مالها URL للخاصية اللي في --only")
+    ap.add_argument("--only", default="",
+                    help="اسم خاصية واحدة (إلزامي مع --pending)")
+    ap.add_argument("--limit", type=int, default=0, help="أقصى عدد بوستات في الدفعة")
     a = ap.parse_args()
     token = os.environ.get("BLOGGER_ACCESS_TOKEN")
     if a.resolve:
@@ -164,6 +256,15 @@ def main():
             print("مفيش BLOGGER_ACCESS_TOKEN — مش هقدر أستعلم", file=sys.stderr); return 3
         print(json.dumps({"host": a.host, "blog_id": blog_id_for(a.host, token)}, ensure_ascii=False))
         return 0
+    if a.pending:
+        only = [x.strip() for x in (a.only or "").split(",") if x.strip()]
+        if not only:
+            print("--pending محتاج --only <خاصية>", file=sys.stderr)
+            return 2
+        res = publish_pending(only, token, publish=a.publish, limit=(a.limit or None))
+        for r in res:
+            print(json.dumps(r, ensure_ascii=False))
+        return 0 if all(r.get("status") in ("dry_run", "published", "already") for r in res) else 1
     if not (a.record and a.host):
         print("محتاج --record و--host (أو --resolve --host)", file=sys.stderr); return 2
     rec = json.load(open(a.record, encoding="utf-8"))

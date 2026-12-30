@@ -988,6 +988,37 @@ def topic_links(it, ledger, cap=3, need=1, generic=None, siblings=None):
     return hits if len(hits) >= 2 else []
 
 
+def drop_video_targets(items, path="empire-app/tools/properties.json"):
+    """خاصية `kind=video` ما تاخدش صف نصّي أبدًا — بترجّع عدد اللي اترفع.
+
+    2026-12-30 18:45 (main): إعلان وظائف اتوجّه لقناة يوتيوب عن الماء لأن `match_terms` بتاعتها
+    فيها «المياه». دي مطابقة سطحية هتتكرر، مش غلطة صف واحد. الصف بيفضل زي ما هو وبيفقد الهدف بس،
+    وبعدها بوابات الموقع هي اللي تقرر — مش إحنا.
+    """
+    try:
+        props = json.load(open(path, encoding="utf-8")).get("properties") or []
+    except Exception:
+        return 0
+    kinds = {p.get("slug"): (p.get("kind") or "") for p in props if p.get("slug")}
+    dropped = 0
+    for it in items:
+        _hit = False
+        for key in ("route_to", "target_blog"):
+            slug = (it.get(key) or "").strip()
+            if slug and kinds.get(slug) == "video":
+                it["video_block"] = {"slug": slug, "field": key,
+                                     "why": "خاصية فيديو مش هدف لصف نصّي"}
+                it[key] = ""
+                # needs_new_site بيتحط بس لما الصف يبقى بلا هدف خالص. صف ليه route_to سليم
+                # وtarget_blog فيديو مش صف بلا هدف — بس الهدف التاني اتشال.
+                if key == "route_to":
+                    it["needs_new_site"] = True
+                _hit = True
+        if _hit:
+            dropped += 1
+    return dropped
+
+
 def drop_non_arabic_targets(items, path="empire-app/tools/properties.json"):
     """Remove a target whose property is registered in another language; return how many were removed.
 
@@ -1775,6 +1806,10 @@ def enrich(payload):
     # **مقفول افتراضيًا**: من غير BLOGSPOT_PUBLISH=1 مفيش بوست بيتنشر.
     _bs_on = (os.environ.get("BLOGSPOT_PUBLISH") or "").strip() == "1"
     _bs_token = os.environ.get("BLOGGER_ACCESS_TOKEN")
+    # 2026-12-30 18:32 (main): المفتاح بيتفتح خاصية واحدة كل مرة. BLOGSPOT_PUBLISH_ONLY لستة
+    # أسماء خصائص مفصولة بفاصلة — أي خاصية مش فيها ما بتتنشرش حتى لو المفتاح العام مفتوح.
+    # من غيرها السلوك زي ما كان بالظبط.
+    _bs_only = [s.strip() for s in (os.environ.get("BLOGSPOT_PUBLISH_ONLY") or "").split(",") if s.strip()]
     try:
         from blogspot_publish import publish_one as _bs_publish, record_path as _bs_record_path
     except Exception as _e:
@@ -1784,6 +1819,9 @@ def enrich(payload):
         for it in items:
             _route = (it.get("route_to") or "").strip()
             if _route not in _BLOG_HOSTS or it.get("page_url") or not it.get("page_slug"):
+                continue
+            if _bs_only and _route not in _bs_only:
+                it["blogspot_status"] = "not_selected"
                 continue
             _rec_path = _bs_record_path(_route, it.get("page_slug"))
             if not os.path.exists(_rec_path):
@@ -1826,6 +1864,8 @@ def enrich(payload):
     # The story keeps its row and loses its target; see drop_non_arabic_targets. Nothing here can stop a
     # publish: it only removes a wrong target.
     drop_non_arabic_targets(items)
+    # نفس المكان ونفس المنطق: الهدف الغلط بيتشال قبل بوابات الموقع، عشان الصف يبقى متاح لها.
+    print("video targets dropped: %d" % drop_video_targets(items))
 
     # --- a story's date is read from the page, and the older date wins ---------------------------------
     STALE_HOURS = float(os.environ.get("FEED_STALE_HOURS") or 12)

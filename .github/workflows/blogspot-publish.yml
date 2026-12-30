@@ -1,0 +1,57 @@
+name: blogspot-publish
+
+# coordination · site agent 119 · main 2026-12-30 18:35
+# نشر بوست واحد على خاصية واحدة، يدوي بالكامل.
+#
+# ليه الملف ده: السجلات في empire-app/data/blogspot-records/<property>/ بيفضلوا، والفيد بيدور كل
+# ٢٤ ساعة. المسار اللي بيقرا الفيد مش هينشر سجل مش في الفيد النهاردة (مقاس: ٦ من ٦ بره الفيد).
+# الملف ده بيقرا السجلات نفسها، وبينشر خاصية واحدة بس كل تشغيل.
+#
+# آمن بالتصميم:
+#   * `publish` الافتراضي dry-run. مفيش نشر غير لما تتكتب publish بالنص.
+#   * `--limit 1` — بوست واحد في التشغيل، حتى لو الخاصية عندها أكتر من سجل.
+#   * `--only` إلزامي في السكربت نفسه؛ من غير خاصية مسمّاة بيرفض وينزل بكود ٢.
+#   * السجل اللي اتنشر بيتكتب فيه blogger_url، فالتشغيل اللي بعده بيعدّيه كـalready.
+on:
+  workflow_dispatch:
+    inputs:
+      property:
+        description: "اسم الخاصية الواحدة (arabeytak / hekayat-alnojoom / ...)"
+        required: true
+      publish:
+        description: "اكتب publish للنشر الفعلي. أي حاجة تانية = dry run"
+        required: true
+        default: "dry-run"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: publish one pending record for one property
+        env:
+          BLOGGER_ACCESS_TOKEN: ${{ secrets.BLOGGER_ACCESS_TOKEN }}
+        run: |
+          set -euo pipefail
+          FLAG=""
+          if [ "${{ inputs.publish }}" = "publish" ]; then FLAG="--publish"; fi
+          python3 empire-app/tools/blogspot_publish.py \
+            --pending --only "${{ inputs.property }}" --limit 1 $FLAG
+
+      - name: commit the returned URL back into the record
+        if: ${{ inputs.publish == 'publish' }}
+        run: |
+          set -euo pipefail
+          git config user.name "instinct-agent"
+          git config user.email "agent@users.noreply.github.com"
+          git add empire-app/data/blogspot-records empire-app/data/blogger.json
+          if git diff --cached --quiet; then
+            echo "مفيش تغيير — السجل كان منشور أو النشر ما رجعش URL"
+            exit 0
+          fi
+          git commit -m "blogspot: publish ${{ inputs.property }} (Agent: site agent 119)"
+          git push
