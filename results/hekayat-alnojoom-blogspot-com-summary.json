@@ -1,24 +1,24 @@
 {
  "url": "https://hekayat-alnojoom.blogspot.com",
- "checked_at": "2026-12-30T14:20:01+0000",
- "measured_at": "2026-12-30T14:20:01+0000",
+ "checked_at": "2026-12-30T17:42:38+0000",
+ "measured_at": "2026-12-30T17:42:38+0000",
  "checker_version": "1.10.13",
  "confirmed_unchanged_at": null,
  "unchanged_runs": null,
- "pages_checked": 27,
- "pages_discovered": 27,
+ "pages_checked": 28,
+ "pages_discovered": 29,
  "crawl": {
-  "found": 0,
+  "found": 2,
   "cut": false,
-  "seconds": 22.5,
+  "seconds": 3.1,
   "budget_s": 90,
   "depth": 3
  },
  "gate": {
   "articles": {
-   "pages": 2,
-   "eligible": 0,
-   "pct": 0.0
+   "pages": 28,
+   "eligible": 2,
+   "pct": 7.1
   },
   "index_pages": {
    "pages": 0,
@@ -26,19 +26,10 @@
    "pct": null
   },
   "by_type": {
-   "blocked": {
-    "pages": 25,
-    "pass": 0,
-    "fail": 25,
-    "not_measured": 0,
-    "unclassified": 0,
-    "type_conflicts": 0,
-    "note": "pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."
-   },
    "article": {
-    "pages": 2,
-    "pass": 0,
-    "fail": 2,
+    "pages": 28,
+    "pass": 2,
+    "fail": 26,
     "not_measured": 0,
     "unclassified": 0,
     "type_conflicts": 0,
@@ -46,24 +37,24 @@
    }
   },
   "service_pages": 0,
-  "blocked_pages": 25
+  "blocked_pages": 0
  },
  "overqualified": {
-  "pages": 2,
+  "pages": 28,
   "scope": "مقالات بس (type=article)",
-  "pages_all12": 0,
-  "pct": 0.0,
-  "pages_all12_confirmed": 0,
-  "pages_all12_any_operator": 0,
-  "pct_any_operator": 0.0,
+  "pages_all12": 1,
+  "pct": 3.6,
+  "pages_all12_confirmed": 1,
+  "pages_all12_any_operator": 1,
+  "pct_any_operator": 3.6,
   "note": "all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."
  },
  "site_items": [
   {
    "id": "1.1",
    "title": "الموقع يعمل دون أخطاء",
-   "status": "not measured",
-   "evidence": "الرئيسية 200 · الصفحات [429, 429, 429, 429, 429, 429, 429, 429, 200, 429, 429, 429, 200, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429] · 25 صفحة محجوبة 429 من جوجل: مش متقاسة مش فاشلة"
+   "status": "pass",
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200]"
   },
   {
    "id": "1.2",
@@ -74,14 +65,14 @@
   {
    "id": "1.4",
    "title": "روابط HTTP تحول إلى HTTPS",
-   "status": "not measured",
-   "evidence": "http -> 429 http://www.google.com/sorry/index?continue=http://hekayat-alnojoom.blogspot.com/&q=EgQUQDHaGIqh1NkGIi2Ygthlukjtz_MBfInOCmukIK4FYereRi52cDhOXl1Hfxl8dL25VpE013Yb30gyAnJSWgFDYOT0iOC7xeC35QE"
+   "status": "pass",
+   "evidence": "http -> 200 https://hekayat-alnojoom.blogspot.com/"
   },
   {
    "id": "1.7",
    "title": "الصفحات المهمة تعيد 200",
-   "status": "not measured",
-   "evidence": "الرئيسية 200 · الصفحات [429, 429, 429, 429, 429, 429, 429, 429, 200, 429, 429, 429, 200, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429] · sitemap ok"
+   "status": "pass",
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200] · sitemap ok"
   },
   {
    "id": "1.8",
@@ -93,7 +84,7 @@
    "id": "2.2",
    "title": "Robots.txt لا يمنع الصفحات المهمة",
    "status": "pass",
-   "evidence": "Disallow=لا شيء"
+   "evidence": "Disallow=['Disallow: /search']"
   },
   {
    "id": "2.4",
@@ -104,27 +95,50 @@
   {
    "id": "2.5",
    "title": "Googlebot يصل إلى المحتوى الأساسي",
-   "status": "fail",
-   "evidence": "Googlebot status=429 bytes=3079 من 162895"
+   "status": "pass",
+   "evidence": "Googlebot status=200 bytes=164899 من 164899"
   },
   {
    "id": "2.6",
    "title": "المحتوى الأساسي يظهر لمحرك البحث",
    "status": "pass",
-   "evidence": "كلمات HTML الخام=18093 (لو الصفحة SPA يبقى محتاج تنفيذ JS)"
+   "evidence": "كلمات HTML الخام=18248 (لو الصفحة SPA يبقى محتاج تنفيذ JS)"
   }
  ],
  "top_failing": [
   {
    "id": "oq.1",
+   "articles": 25
+  },
+  {
+   "id": "oq.11",
+   "articles": 5
+  },
+  {
+   "id": "oq.2",
+   "articles": 3
+  },
+  {
+   "id": "oq.6",
    "articles": 2
   },
   {
-   "id": "2.5",
-   "articles": 2
+   "id": "oq.3",
+   "articles": 1
+  },
+  {
+   "id": "oq.4",
+   "articles": 1
+  },
+  {
+   "id": "oq.7",
+   "articles": 1
   }
  ],
- "no_failing_item_pages": [],
- "no_failing_item_total": 0,
+ "no_failing_item_pages": [
+  "https://hekayat-alnojoom.blogspot.com/2026/12/celestial-navigation-stars.html",
+  "https://hekayat-alnojoom.blogspot.com/2026/12/2026.html"
+ ],
+ "no_failing_item_total": 2,
  "no_failing_item_scope": "مقالات بس"
 }
