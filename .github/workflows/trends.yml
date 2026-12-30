@@ -598,7 +598,7 @@ jobs:
       # not move. This pushes the payload the moment it exists, so a later cancellation costs the pages,
       # not the news. Failure here is a warning on purpose: the commit step below still carries it.
       - name: Push the feed the moment it exists
-        timeout-minutes: 5
+        timeout-minutes: 10
         env:
           GIT_TERMINAL_PROMPT: "0"
           GIT_ASKPASS: /bin/true
@@ -792,10 +792,16 @@ jobs:
           # letting it carry the payload made the hourly rule meaningless and the feed late. Inside the
           # hour this step keeps the committed payload and commits only the pages; the next hourly window
           # pushes the newest payload from the early step.
-          # 2026-12-30 15:15 (main): the feed is the early step's job, always. This step carries the
-          # pages; it never writes the payload, because its rebuild path runs the whole build again and
-          # was killed at its 300s cap with python still working (13:01Z), taking the feed with it.
-          git checkout origin/main -- data/trends/latest.json 2>/dev/null || true
+          # 2026-12-30 15:15 (main): the feed is the early step's job and it runs first. If it landed,
+          # origin/main already carries this payload and this step keeps it. If it did not, this step
+          # carries it - a rejected early push is a delay, not a lost cycle. The step's cap is ten
+          # minutes now, because its rebuild path runs the whole build again.
+          if git show origin/main:data/trends/latest.json 2>/dev/null | grep -q "$(python3 -c "import json;print(json.load(open('data/trends/latest.json',encoding='utf-8')).get('generated_at') or '')")"; then
+            echo "feed: the early step already landed this payload; this commit carries the pages"
+            git checkout origin/main -- data/trends/latest.json 2>/dev/null || true
+          else
+            echo "feed: the early step did not land this payload; this commit carries it"
+          fi
           git add data/trends empire-app/data trends/index.html $( [ -d ala-ras-kol-daqiqa/trends ] && echo ala-ras-kol-daqiqa/trends ) || { echo "::error::git add failed: $(git status --porcelain | head -5)"; exit 1; }
           if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
           git commit -m "trends: publish $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "::error::git commit failed: $(git status --porcelain | head -5)"; exit 1; }
