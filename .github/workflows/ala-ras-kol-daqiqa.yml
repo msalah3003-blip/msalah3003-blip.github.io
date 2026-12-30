@@ -181,6 +181,13 @@ jobs:
       # by name in owners.json), so the guard protects against a risk that no longer exists.
       # .github/gen_guard.py stays in the repo as a record; nothing calls it.
 
+      - name: Alt fetcher for three blocked source domains
+        # 2026-12-30 20:45 (main): alarabiya.net · alaraby.co.uk · skynewsarabia.com بترفض
+        # طلب urllib (403 / قشرة JS) وترد على جالب بيقتبس بصمة TLS بتاعة كروم. quotecheck
+        # بيستعمله للنطاقات التلاتة بس، بكاش وسقف ١٠ روابط في الدورة. لو الحزمة مش موجودة،
+        # quotecheck بيسجّل curl_cffi_missing وبيفضل الحكم زي ما هو — مش بيكسر البناء.
+        run: python3 -m pip install --quiet --disable-pip-version-check curl_cffi
+
       - name: Build from the editorial set the cycle wrote
         # «all» كان بيشغّل sources الأول، فالمصنّف بيعيد بناء قايمة المرشحين من الفيد ويبني منها،
         # وبيسيب صفحات قديمة على الشجرة. دلوقتي البناء بيقرا editorial/ — اللي الدورة كتبته —
