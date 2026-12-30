@@ -781,7 +781,7 @@ jobs:
           # rebuild inside each attempt took minutes and lost the race anyway; with the step capped at
           # five minutes, a second rebuild cannot fit, so the loop retries once on the cheap
           # rebase-replay path and fails loudly if that is rejected too.
-          for delay in 5 15; do
+          for delay in 5 15 30 60; do
             attempt=$((attempt + 1))
             sleep "$delay"
             git fetch -q origin main
