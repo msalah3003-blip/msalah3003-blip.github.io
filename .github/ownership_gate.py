@@ -490,7 +490,12 @@ def check(base, head):
     if len(parents(head)) > 1:
         return check_merge(base, head)
     agent = agent_of(head)
-    if not agent:
+    # 2026-12-30 (main): the owner's own GitHub account has no agent id to sign with, and the merge
+    # path already exempts it by OWNER_EMAILS. This is the same exemption on the path a direct push
+    # takes. Nothing else changes: `agent` stays None, so no path, order or identity check is
+    # loosened, and a commit from anyone else with no trailer is still refused.
+    owner_push = not agent and any(e in who for e in OWNER_EMAILS)
+    if not agent and not owner_push:
         problems.append('مفيش trailer `Agent: A-XX` في رسالة الكوميت — الدافع: %s' % who)
     unreg = unregistered_touch(head)
     if unreg:
