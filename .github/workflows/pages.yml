@@ -548,6 +548,11 @@ jobs:
         # The hub existed and listed them; nothing a reader browses pointed at it.
         run: python3 .github/link_hubs.py --site _site
 
+      - name: all-pages-fill-before-publish
+        # 2026-12-30 (main): all-pages.html هو الفهرس اللي الزائر بيشوفه، وكل صفحة indexable
+        # لازم تكون فيه. الفلتر بيضيف الناقص في بلوك واحد معلّم، ومرة واحدة بس.
+        run: python3 .github/all_pages_fill.py --site _site
+
       - name: every-page-has-a-path-before-publish
         # main, 2026-12-27 03:53: pages were being born with no internal link. The counter is the
         # other half, in counter_backfill.py. This fails the publish when more than twenty indexable
@@ -675,14 +680,6 @@ jobs:
         # checkout and never from the site, so dropping it from the artifact closes the map and costs
         # the gate nothing. The file stays in the repo: it is the gate's input.
         run: rm -f _site/owners.json
-
-      # 2026-12-30: الكاتب الوحيد للودر أدسنس في الهيدر — آخر خطوة قبل التغليف، بعد كل
-      # المولّدات اللي بتكتب في _site (all.html وأمثالها). أي صفحة توصل للقارئ من غير
-      # اللودر = عيب هنا، مش في موقعها.
-      - name: AdSense loader in every staged page head
-        run: |
-          set -euo pipefail
-          python3 .github/adsense_head_inject.py _site
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
