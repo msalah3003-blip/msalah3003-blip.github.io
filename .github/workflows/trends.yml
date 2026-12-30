@@ -585,6 +585,18 @@ jobs:
           git config --global http.postBuffer 524288000
           git config user.name "one-world publisher"
           git config user.email "publisher@users.noreply.github.com"
+          # 2026-12-30 13:12 (main): every cycle that lands is a commit, and every commit is a Pages
+          # rebuild. The repository was rebuilt 371 times today and Search Console reports the sitemap
+          # as unfetchable - 0 of 3690 pages discovered. A feed pushed four times an hour is not
+          # fresher to a reader than one pushed hourly; it is a rebuild the crawler keeps missing. At
+          # most one feed push per hour; the payload still advances in the working tree every cycle and
+          # the next hourly window carries the newest one.
+          last=$(git log -1 --format=%ct origin/main -- data/trends/latest.json 2>/dev/null || echo 0)
+          now=$(date -u +%s)
+          if [ "${last:-0}" != "0" ] && [ $((now - last)) -lt 3600 ]; then
+            echo "feed: last push $(( (now - last) / 60 )) min ago; the feed pushes at most once an hour"
+            exit 0
+          fi
           git add data/trends empire-app/data/trends-status.json 2>/dev/null || true
           if [ -f ala-ras-kol-daqiqa/feed.xml ]; then git add ala-ras-kol-daqiqa/feed.xml; fi
           if git diff --cached --quiet; then echo "feed: nothing new to push"; exit 0; fi
