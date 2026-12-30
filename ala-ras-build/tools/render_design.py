@@ -1212,7 +1212,37 @@ def all_page(site, stories):
         blocks.append(f'<section class="allsec"><h2>{esc(name)} <span class="n">{len(groups[name])}</span>'
                       f'<a class="more" href="{prefix}qism/{key}/">صفحة القسم</a></h2>'
                       f'<ol class="alllist">{items}</ol></section>')
-    total = len(seen)
+    # ٣٠/١٢ ١٤:٠٦ (#1754 بند ٣ — «تلات أرقام لحاجة واحدة»): الفهرس كان بيعدّ السجلات (١٧٧)
+    # والعدّاد في الهيدر بيعدّ الشجرة (٢١٥)، فالصفحة الواحدة بتقول رقمين. المصدر بقى الشجرة
+    # (live_pages) — نفس اللي الخريطة بتعدّه — وأي صفحة موجودة ومش في السجلات بتتضاف في قسم
+    # أخير بعنوانها من `<h1>` بتاعها، عشان الرقم والمحتوى يتفقوا.
+    _keep = {'qism', 'author', 'img', 'fonts', 'share', 'tools', 'data', 'editorial', 'docs',
+             'assets', 'screenshots', 'preview', 'blogger', 'trends', 'all', 'en'}
+    _extra = []
+    try:
+        for _n in sorted(os.listdir(site or '.')):
+            _full = os.path.join(site or '.', _n)
+            if (not os.path.isdir(_full) or _n in _keep or _n.startswith('.')
+                    or _n.startswith('trend-') or _n in seen):
+                continue
+            _idx = os.path.join(_full, 'index.html')
+            if not os.path.exists(_idx):
+                continue
+            try:
+                _h = open(_idx, encoding='utf-8').read(4000)
+                _m = re.search(r'<h1[^>]*>(.*?)</h1>', _h, re.S)
+                _t = re.sub(r'<[^>]+>', '', _m.group(1)).strip() if _m else _n
+            except OSError:
+                _t = _n
+            _extra.append((_n, _t))
+    except OSError:
+        _extra = []
+    if _extra:
+        items = ''.join('<li><a href="%s%s/">%s</a></li>' % (prefix, esc(n), esc(t))
+                        for n, t in _extra)
+        blocks.append('<section class="allsec"><h2>صفحات أخرى <span class="n">%d</span></h2>'
+                      '<ol class="alllist">%s</ol></section>' % (len(_extra), items))
+    total = live_pages(site) or (len(seen) + len(_extra))
     now = datetime.now(CAIRO)
     body = (f'<main id="main"><div class="wrap">'
             f'<p class="crumbs"><a href="{prefix}index.html">الرئيسية</a>'
