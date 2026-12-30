@@ -88,6 +88,8 @@ img{display:block;max-width:100%}
 .sr input{width:100%;padding:9px 34px 9px 13px;border-radius:999px;border:1px solid rgba(240,201,121,.32);background:rgba(255,253,248,.08);color:var(--cream);font-family:inherit;font-size:13px;outline:none}
 .sr input::placeholder{color:rgba(247,241,227,.55)}
 .sr svg{position:absolute;inset-inline-start:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:rgba(240,201,121,.85)}
+#siteSearch{flex:1 1 0%;min-width:150px;max-width:702px;margin:0 0 0 12px}
+#siteSearch .owsearch-panel{top:calc(100% + 8px)}
 .hero{position:relative;height:230px;overflow:hidden;background:var(--g3)}
 .wall{position:absolute;inset:-16% 0 -16% 0;columns:4;column-gap:4px;will-change:transform}
 .wall img{width:100%;margin-bottom:4px;border-radius:4px;display:block;filter:saturate(.85) brightness(.8);background:#0a2a23}
@@ -170,9 +172,8 @@ footer{max-width:880px;margin:0 auto;padding:16px;border-top:1px solid rgba(240,
   <span style="color:#9FB0BE"> · </span>
   <a href="/about/" style="color:#E9EEF3;text-decoration:none">من نحن</a>
 </div>
-<header class="hdr"><div class="hin">
+<header class="hdr"><div class="hin wrap">
 <a class="brand" href="#"><span class="mk">م</span><span>لوحة عالم واحد</span></a>
-<div class="sr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg><input id="q" type="search" placeholder="ابحث في اللي مفتوح…" aria-label="بحث"></div>
 </div></header>
 <section class="hero"><div class="wall" id="wall"></div><div class="veil"></div>
 <div class="hcopy">
@@ -306,7 +307,7 @@ cats.addEventListener("mouseleave",function(){if(!hoverable||!state.preview)retu
 pvEl.addEventListener("click",function(e){var b=e.target.closest("[data-commit]");if(!b)return;commit(b.dataset.commit);});
 doors.addEventListener("click",function(e){var b=e.target.closest(".door");if(!b)return;state.type=state.type===b.dataset.type?null:b.dataset.type;render();
   if(state.type) window.scrollTo({top:document.querySelector(".panel").offsetTop-70,behavior:"smooth"});});
-qEl.addEventListener("input",function(){state.q=qEl.value;render();});
+if(qEl)qEl.addEventListener("input",function(){state.q=qEl.value;render();});
 window.addEventListener("scroll",function(){var y=window.scrollY;if(wall)wall.style.transform="translateY("+(y*0.22)+"px)";},{passive:true});
 render();
 </script><script src="/assets/search.js" defer></script>
