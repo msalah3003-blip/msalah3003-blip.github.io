@@ -5086,6 +5086,14 @@ def cmd_status(args):
         except Exception:
             feed_at = None
     feed_age = round((now - feed_at).total_seconds() / 60.0) if feed_at else None
+    # 2026-12-30 16:10 (main): الفيد بيتولد من غير بناء، فأي عمر متخزّن في status.json بيقدم
+    # من نفسه والقارئ بياخده كأنه دلوقتي. المقيس 16:05: البناء 13:33Z قال ٦٣ دقيقة (صح وقتها)
+    # والفيد الحقيقي كان ١٣ دقيقة. القرار (main): الرقم ده يتشال من الملف خالص — القارئ يحسب
+    # من feed_generated_at. feed_age هنا بيتحسب للـstate بس، ومش بيتنشر.
+    if feed_age is not None and prev.get("feed_generated_at") \
+            and prev.get("feed_generated_at") != feed.get("generated_at"):
+        print("status: الفيد اتولد من جديد بعد آخر بناء (%s -> %s) — العمر المنشور مش رقم مخزّن"
+              % (prev.get("feed_generated_at"), feed.get("generated_at")))
 
     pages = load_editorial()
     # 2026-12-30 07:30 (main): سجلين بيتكلموا عن نفس الواقعة من نفس رابط المصدر = زوج محتمل
@@ -5506,7 +5514,9 @@ def cmd_status(args):
                         "at": r.get("published_at")} for r in roundup_pages[-1:]],
         },
         "feed_generated_at": feed.get("generated_at"),
-        "feed_age_minutes": feed_age,
+        # 2026-12-30 16:10 (main): مفيش feed_age_minutes. أي رقم عمر متخزّن بيفقد معناه مع الوقت.
+        "feed_age_measured_at": (now.isoformat(timespec="seconds") if feed_age is not None else None),
+        "feed_age_hint": "العمر = دلوقتي − feed_generated_at، مش الرقم المخزّن",
         "expected_interval_minutes": EXPECTED_INTERVAL,
         "stale_after_minutes": STALE_AFTER,
         "silent_after_minutes": SILENT_AFTER,
@@ -5521,6 +5531,7 @@ def cmd_status(args):
             "pages_in_editorial": "سجلات load_editorial — بيستثني kind يبدأ بـexample أو hub",
             "pages_without_page": "سجل مالوش مجلد صفحة على القرص (بيستثني kind يبدأ بـexample)",
             "pages_without_record": "مجلد صفحة حيّة مالوش سجل — بيستثني صفحات الهَب والمسحوبة",
+            "feed_age_measured_at": "وقت قياس عمر الفيد = وقت البناء. مفيش عمر مخزّن: العمر الحقيقي = دلوقتي − feed_generated_at.",
             "quote_audit_body_rows": "صفوف kind=body في data/quote-audit.json من غير اللي عليها flag orphan",
             "orphan_rows": "صفوف kind=body في data/quote-audit.json اللي عليها flag orphan — منفصلة عن العدّ الأساسي، ومش بتتشال من الملف",
             "same_source_pairs": "عدد روابط المصدر المشتركة بين أكتر من سجل، بعد فلترة الروابط المبتورة — إشارة مراجعة مش حكم تكرار",
