@@ -657,10 +657,11 @@ def _outlet_key(name):
     s = re.sub(r"[\u0649\u064a]", "\u064a", s)
     s = s.replace("\u0629", "\u0647")
     s = re.sub(r"[\u064b-\u0652\u0640]", "", s)
-    for w in OUTLET_NAME_NOISE:
-        s = s.replace(w, " ")
     s = re.sub(r"[^\w\s]", " ", s)
-    return " ".join(s.split())
+    # whole words only: "اخبار" inside "اخبارنا" is the outlet's name, not a noise word. Stripping it
+    # as a substring turned "صحيفة اخبارنا" into "صحيفه نا" and cost the match it was meant to win.
+    words = [w for w in s.split() if w not in OUTLET_NAME_NOISE]
+    return " ".join(words)
 
 
 def _load_outlet_map(path=None):
@@ -814,6 +815,58 @@ def _story_queries(title):
             seen.add(q)
             uniq.append(q)
     return uniq
+
+
+BING_NEWS_RSS = "https://www.bing.com/news/search?q=%s&format=RSS"
+BING_RELEVANCE = 0.55      # a Bing item counts only when its title is this close to ours
+
+
+def bing_corroboration(title, timeout=None, limit=4):
+    """A second news index, resolved to the publisher's own domain.
+
+    2026-12-31 (main): one index is one opinion, and Google News answers the quoted Arabic headline
+    with a single source. Bing's news RSS carries the publisher's article behind its own redirect,
+    so following the redirect gives the real host - measured on the 21:38Z rows: argaam.com,
+    aawsat.com, youm7.com, almasryalyoum.com, almalnews.com. Relevance is our own title overlap at
+    0.55, not the index's idea of a match.
+    """
+    timeout = BRIEF_TIMEOUT if timeout is None else timeout
+    t = (title or "").strip()
+    if not t:
+        return []
+    url = BING_NEWS_RSS % urllib.parse.quote(t)
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": BROWSER_UA})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            raw = r.read(400000).decode("utf-8", "replace")
+    except Exception:
+        return []
+    out = []
+    seen = set()
+    for m in re.finditer(r"(?is)<item>(.*?)</item>", raw):
+        if len(out) >= limit:
+            break
+        it_title = re.search(r"(?is)<title>(.*?)</title>", m.group(1))
+        link = re.search(r"(?is)<link>(.*?)</link>", m.group(1))
+        if not it_title or not link:
+            continue
+        tt = html_mod.unescape(re.sub(r"(?s)<[^>]+>", "", it_title.group(1))).strip()
+        if not tt or title_overlap(t, tt) < BING_RELEVANCE:
+            continue
+        target = html_mod.unescape(link.group(1).strip())
+        try:
+            with urllib.request.urlopen(urllib.request.Request(target, headers={"User-Agent": BROWSER_UA}),
+                                        timeout=timeout) as r:
+                final = r.geturl()
+        except Exception:
+            continue
+        dom = _outlet_domain(final)
+        if not dom or dom in seen or _outlet_excluded(dom, tt):
+            continue
+        seen.add(dom)
+        out.append({"name": dom, "url": "https://" + dom + "/", "domain": dom, "article_url": final})
+        _remember_outlet(dom, dom)
+    return out
 
 
 def news_corroboration(title, timeout=None, limit=6):
@@ -2973,6 +3026,7 @@ def enrich(payload):
     # entry into {name, url, domain, article_url}, drops the video sites, aggregators, messengers and
     # republishes that were being counted as separate outlets, and keeps the engine's own number in
     # outlet_count_engine so the record loses nothing.
+    _bing_used = 0
     _linked = {}
     for it in items:
         for raw in it.get("outlets") or []:
@@ -2980,8 +3034,12 @@ def enrich(payload):
             if e and e.get("url"):
                 _linked.setdefault(e["name"], (e["url"], e["domain"]))
     for it in items:
+        title = it.get("title_ar") or it.get("title") or ""
         engine_count = it.get("outlet_count")
         rows, seen, dropped = [], set(), []
+        _google_hit = bool(it.get("news_outlets"))
+        _bing_hit = False
+        _map_hit = False
         for raw in it.get("outlets") or []:
             e = _outlet_entry(raw)
             if not e:
@@ -2994,6 +3052,7 @@ def enrich(payload):
                 # 2026-12-31 (main): the name -> domain map, exact key then 0.8 similarity. Without
                 # it the link reached 11 of 97 entries; the engine's names never match Google's.
                 e["domain"] = _outlet_domain_for(e["name"])
+                _map_hit = _map_hit or bool(e["domain"])
             if e["domain"] and not e["url"]:
                 e["url"] = "https://" + e["domain"] + "/"
             if _outlet_excluded(e["domain"], e["name"]):
@@ -3004,8 +3063,35 @@ def enrich(payload):
                 continue
             seen.add(key)
             rows.append(e)
+        # 2026-12-31 (main): a row that still has fewer than two verified domains is asked of the
+        # second index. Only those rows, so a cycle does not spend the budget on rows that already
+        # pass; the measured effect is one extra row in eighteen, which is the honest size of it.
+        if len({r["domain"] for r in rows if r["domain"]}) < 2:
+            for extra in bing_corroboration(title):
+                if extra["domain"] in {r["domain"] for r in rows}:
+                    continue
+                rows.append(extra)
+                _bing_used += 1
+                _bing_hit = True
         if not rows and not dropped:
             continue
+        # 2026-12-31 (main): a row that ends with one verified outlet has to say so by name, and a
+        # row that fails the outlets gate is not publishable. Measured on the 21:38Z feed: five
+        # single-source rows, all five carried why_not="ready" and three of them said
+        # publishable=true while page_gates.outlets was false - the reason existed nowhere.
+        _verified = sorted({r["domain"] for r in rows if r["domain"]})
+        if len(_verified) < 2:
+            it["single_source"] = True
+            it["single_source_reason"] = "%d verified outlet%s%s; google news %s, bing %s, map %s" % (
+                len(_verified), "" if len(_verified) == 1 else "s",
+                (" (" + ", ".join(_verified) + ")") if _verified else "",
+                "found" if _google_hit else "none",
+                "found" if _bing_hit else "none",
+                "hit" if _map_hit else "miss")
+            if not it.get("why_not") or it.get("why_not") == "ready":
+                it["why_not"] = "single-source"
+            if (it.get("page_gates") or {}).get("outlets") is False:
+                it["publishable"] = False
         it["outlets"] = rows
         it["outlet_count_engine"] = engine_count
         it["outlet_count"] = len(rows)
@@ -3038,6 +3124,7 @@ def enrich(payload):
             "with_url": sum(1 for o in _all_outlets if o.get("url")),
             "with_domain": sum(1 for o in _all_outlets if o.get("domain")),
             "excluded_entries": sum(len(it.get("outlets_excluded") or []) for it in items),
+            "from_bing": _bing_used,
             "rows_with_2plus": sum(1 for it in items if int(it.get("outlet_count") or 0) >= 2),
             "note": ("every outlet carries a link and a domain; video sites, aggregators, messengers "
                      "and republishes are dropped from the count, not counted as sources"),
