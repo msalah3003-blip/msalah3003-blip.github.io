@@ -4159,13 +4159,27 @@ def duplicate_pairs_live(root):
 
     الفلتر: الطرفين index,follow · مش بديلين بـhreflang متبادل · نفس اللغة.
     «مصدر مشترك واحد مش دليل تكرار» — صفحة سليمة ما تتضربش بسبب رابط واحد.
+
+    ٣٠/١٢ ٠٣:٠٢ (main): الوركفلو بينفّذ `python3 ala-ras-build/gen.py status` من جذر الريبو،
+    فـ`from tools.duplicate_pairs import …` بيرمي ImportError (مفيش `tools` في الـsys.path
+    من الجذر)، و`import duplicate_pairs` كمان بيرمي — فالاستثناء اللي برّه بيحوّله **صفر**،
+    والحقل في status.json بيقول `0` وهو ما قاسش حاجة. القياس على نفس الشجرة كان ٦.
+    الإصلاح: تحميل الملف بمساره، و**ما نكتبش صفرًا مش مقيس** — بنرجّع None والحقل يبقى null.
     """
+    import glob as _glob
+    import importlib.util as _ilu
+    _p = os.path.join(HERE, 'tools', 'duplicate_pairs.py')
+    if not os.path.exists(_p):
+        return None, {}
     try:
-        from tools.duplicate_pairs import duplicate_pairs_live as _f
-    except ImportError:
-        import duplicate_pairs as _m
-        _f = _m.duplicate_pairs_live
-    return _f(root)
+        _spec = _ilu.spec_from_file_location('duplicate_pairs', _p)
+        _m = _ilu.module_from_spec(_spec)
+        _spec.loader.exec_module(_m)
+    except Exception:  # noqa: BLE001
+        return None, {}
+    if not _glob.glob(os.path.join(root, '**', 'index.html'), recursive=True):
+        return None, {}          # مسح صفر صفحات ≠ صفر تكرار
+    return _m.duplicate_pairs_live(root)
 
 
 def cmd_status(args):
@@ -4273,10 +4287,13 @@ def cmd_status(args):
     except (OSError, ValueError):
         dead_source_links = 0
     # ٣٠/١٢ ٠٢:٤٧ (main): أزواج الصفحات الحيّة اللي بتشترك في مصدر — تكرار حي بلا hreflang.
-    duplicate_pairs_live_n, duplicate_pairs_live_list = 0, {}
+    duplicate_pairs_live_n, duplicate_pairs_live_list = None, {}
     try:
         duplicate_pairs_live_n, duplicate_pairs_live_list = duplicate_pairs_live(_site_dir)
+        if duplicate_pairs_live_n is None:
+            print("::warning::duplicate_pairs_live ما اتقاسش (ملف مش موجود أو صفر صفحات) — الحقل null مش 0")
     except Exception as _e:  # noqa: BLE001
+        duplicate_pairs_live_n = None
         print("::warning::duplicate_pairs_live مش اشتغلت: %s" % type(_e).__name__)
     # ٣٠/١٢ ٠٢:٣٧ (main): سجل موجود في مكانين. لو اتنين، أي تعديل في واحد بيضيع بصمت.
     # العدّ بالـslug: editorial/ (اللي load_editorial بيقراه) مقابل data/drafts/.
