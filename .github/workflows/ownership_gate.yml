@@ -271,7 +271,7 @@ jobs:
             echo "::warning::gate-exits.jsonl could not be pushed; this exit is recorded in this run's log only"
           fi
           exit 0
-      - name: Report a commit that touches a permission path with no Order trailer (never revert)
+      - name: Report a refused commit and the reason it was refused (never revert)
         # 2026-12-30 11:54 (main): the gate does not delete anyone's work. A silent revert means a
         # paid commit disappears and nobody knows - that happened to 52d5ac6b, reverted by 2fa542e6d,
         # and alexandria-ai-heritage-forum.json came back with it. From now on the gate fails the run
@@ -281,10 +281,28 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -uo pipefail
-          reverts=$(awk '/^authority-action: revert /{print $3}' /tmp/gate.out 2>/dev/null | tr '\n' ' ')
-          if [ -z "${reverts}" ]; then exit 0; fi
-          for sha in $reverts; do
-            echo "::error title=ownership::commit touches a permission path with no Order trailer: ${sha} (NOT reverted - reported only)"
+          # 2026-12-30 (main): الرسالة بتقول السبب مش الحالة. «مالوش Order trailer» كانت
+          # بتتبعت حتى لما السطر موجود والرقم مش مسجل، أو لما السبب أصلاً الهوية — فاللي
+          # بيقراها كان بيدوّر في المكان الغلط. البوابة بقت تطبع reason=<code> مع كل ريفورت.
+          pairs=$(awk '/^authority-action: revert /{print $3, $4}' /tmp/gate.out 2>/dev/null)
+          if [ -z "${pairs}" ]; then exit 0; fi
+          echo "${pairs}" | while read -r sha kv; do
+            reason="${kv#reason=}"
+            case "$reason" in
+              no-order-trailer)
+                why="الكوميت مالوش Order: trailer — الحقنة مش شغالة: الكوميت اتعمل من غير push_and_verify.sh، أو ORDER_ID مكانش ممرر" ;;
+              orders-file-empty)
+                why="السطر موجود بس board/orders.txt فاضي عند الـbase — مفيش أمر يتسجل، فالمسار ده مقفول على الكل" ;;
+              order-not-registered)
+                why="الرقم اللي في السطر مش مسجل في board/orders.txt عند الـbase" ;;
+              agent-not-registered)
+                why="الوكيل مش مسجل في owners.json" ;;
+              automation-on-permission-path)
+                why="أتمتة على مسار صلاحيات" ;;
+              *)
+                why="سبب مش معروف (${reason:-none}) — البوابة ما بترجعش كوميت بلا سبب" ;;
+            esac
+            echo "::error title=ownership::${why}: ${sha} (NOT reverted - reported only)"
           done
           exit 1
 
