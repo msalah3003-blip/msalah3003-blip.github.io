@@ -670,9 +670,19 @@ jobs:
         # 2026-12-30 12:20 (main): a push that waits on a lock is not work. The step is capped at five
         # minutes, each push at 300s, and the loop retries once instead of ten times. Measured before
         # this change: 620s in this step on run 52722881450 before it was cancelled by hand.
+        #
+        # 2026-12-30 12:31 (main): a push can also wait on a credential prompt that nothing answers,
+        # and a prompt is invisible in the log. No terminal prompt, no askpass, and the token sits in
+        # the remote URL rather than in a helper that can decide to ask.
         timeout-minutes: 5
+        env:
+          GIT_TERMINAL_PROMPT: "0"
+          GIT_ASKPASS: /bin/true
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -x
+          git config --global http.postBuffer 524288000
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git config user.name "one-world publisher"
           git config user.email "publisher@users.noreply.github.com"
           # The status file is written on the happy path too. Writing it only in the retry loop meant the
