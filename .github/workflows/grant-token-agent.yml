@@ -33,4 +33,4 @@ jobs:
           git add owners.json
           MSG=$(printf '%s\n' "owners: let the token agent write, and take al-aqeedah back from the image agent" "" "The token agent's commits were reverted in under a minute because it is not in who_else_may_write; the edit could not go through the web editor, which truncates a 9.7 KB file at 2000 characters. agent-01MAV3WBGARPRT2A82EDW88SJY keeps assets/img/ and loses al-aqeedah/, which agent-01MAVAQEGFY027E91946DHW2GY already holds." "" "Agent: agent-01MAVAQEGFY027E91946DHW2GY")
           git commit -m "$MSG" || echo nothing
-          git push
+          git push || { echo "PUSH FAILED"; exit 1; }
