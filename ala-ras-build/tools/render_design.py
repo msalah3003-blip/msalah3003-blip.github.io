@@ -202,6 +202,10 @@ def nav(prefix, active='', present=None):
     # 2026-12-25: لينك الفهرس في الهيدر على كل صفحة: جوجل مبتجيبش الخريطة من الهوست،
     # فالاكتشاف بيبقى باللينكات واللينك ده هو الباب.
     links.append(f'<a class="s idx" href="{prefix}all/">كل الصفحات</a>')
+    # 2026-12-30 (مسار ١٠، وكيل ١٢٤): الفهرس المولّد فوق بيتبني من live_pages() وبيغطي 187 من 463
+    # صفحة في القسم. الصفحة الستاتيك دي بتسرد الـ463 كلهم، واللينك هنا بيخليها توصل لكل صفحة.
+    # اللينك هنا مش في index.html المولّد: الهَب بيتولد من جديد مع كل نشر، فأي تعديل عليه بيتمسح.
+    links.append(f'<a class="s idx" href="{prefix}all-pages.html">الفهرس الكامل</a>')
     return (f'<nav aria-label="الأقسام" class="nav"><div class="wrap">' + ''.join(links)
             + f'<span class="grow">{THEME_BTN}{SEARCH_ICON.format(p=prefix)}</span></div></nav>')
 
