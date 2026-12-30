@@ -503,6 +503,26 @@ def _stamp_ran():
         pass
 
 
+def _current_record_slugs():
+    """أسماء السجلات الحالية — الملفات الفردية وقوايم `_legacy-*.json` مع بعض."""
+    out = set()
+    for d in (os.path.join(ROOT, "src", "editorial"), os.path.join(ROOT, "editorial")):
+        if not os.path.isdir(d):
+            continue
+        for fn in sorted(os.listdir(d)):
+            if not fn.endswith(".json"):
+                continue
+            try:
+                d0 = json.load(open(os.path.join(d, fn), encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            for r in (d0 if isinstance(d0, list) else [d0]):
+                if isinstance(r, dict) and r.get("slug") and \
+                        not str(r.get("kind") or "").startswith("example"):
+                    out.add(r["slug"])
+    return out
+
+
 def _write_audit(rows, source):
     """الكاتب الوحيد لملف الفحص — كل مسار كتابة بيمرّ من هنا، ومفيش مسار تاني.
 
@@ -544,6 +564,22 @@ def _write_audit(rows, source):
     if prev_judged > new_judged:
         print("ALARM: [%s] الحكم الأضعف بيتكتب: %d حكم مخزّن، %d بعد الكتابة — تنبيه مش منع"
               % (source, prev_judged, new_judged))
+    # 2026-12-30 07:00 (main): الدفاتر الجانبية مش بتتشذب مع السجلات، فصفوف بتفضل لسجل اتمسح
+    # أو اتغيّر اسمه — وبتتعدّ في الأرقام. مش بنمسحها (الحذف بيروح في التاريخ)، بنعلّمها
+    # `orphan: true` عشان العدّ الأساسي يستبعدها ويبقى لها عدّاد لوحده.
+    try:
+        _slugs = _current_record_slugs()
+        _orphans = 0
+        for _r in merged:
+            if _r.get("slug") not in _slugs:
+                _r["orphan"] = True
+                _orphans += 1
+            else:
+                _r.pop("orphan", None)
+        if _orphans:
+            print("quotecheck: [%s] %d صف يتيم (سجله مش موجود في editorial/)" % (source, _orphans))
+    except OSError:
+        pass
     _atomic_dump(merged, out)
     _stamp_ran()
     try:
