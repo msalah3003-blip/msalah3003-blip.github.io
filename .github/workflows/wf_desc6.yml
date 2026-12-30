@@ -56,5 +56,5 @@ jobs:
             echo "no changes"
           else
             git commit -m "pages: meta description for the six pages still without one"
-            git push
+            git push || { echo "PUSH FAILED"; exit 1; }
           fi
