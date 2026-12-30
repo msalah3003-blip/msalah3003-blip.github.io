@@ -12,6 +12,12 @@ on:
       - '.github/workflows/push-status-guard.yml'
 permissions:
   contents: read
+
+# 2026-12-30 16:05 (وكيل ١١٩، أمر main): الحارس ده قراءة بس — مفيش كتابة ومفيش دفع.
+# أي trigger جديد بيلغي اللي قبله، فالنسخة القديمة من الفحص مالهاش قيمة بعد ما الشجرة اتغيرت.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   guard:
     runs-on: ubuntu-latest

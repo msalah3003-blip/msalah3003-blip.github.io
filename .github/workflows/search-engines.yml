@@ -33,7 +33,8 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}
-  cancel-in-progress: false
+  # 2026-12-30 16:05 (وكيل ١١٩، أمر main): الأحدث يكسب — النسخة القديمة بتلغي نفسها.
+  cancel-in-progress: true
 jobs:
   read:
     if: github.event_name != 'workflow_run'

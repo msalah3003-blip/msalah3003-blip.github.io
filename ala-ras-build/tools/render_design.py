@@ -146,6 +146,64 @@ def adsense_unit(lazy=False):
             '{rootMargin:"250px"});o.observe(e);}else{go();}})();</script>')
 
 
+PRO_MOTION_CSS = (
+    # ٣٠/١٢ ١٥:٤٠ (محمد عبر main): «أي صفحة تتعمل تبقى بروفيشنال… الجرافيك والانيميشن».
+    # الحركة على الرئيسية وصفحات الأقسام بس (الثمانية المفهرسين). كلها transform/opacity،
+    # فمفيش layout shift والـCLS يفضل ٠. لو الجافاسكريبت ما اشتغلش، الكلاس ala-mo بيتشال
+    # بعد ٤ ثواني فالمحتوى بيظهر — مفيش صفحة بتفضل مخفية.
+    '<style>'
+    'html.ala-mo .secblk,html.ala-mo .sec-list>li{opacity:0;transform:translate3d(0,14px,0)}'
+    'html.ala-mo .secblk.in,html.ala-mo .sec-list>li.in{opacity:1;transform:none;'
+    'transition:opacity .34s cubic-bezier(.19,.9,.24,1),transform .34s cubic-bezier(.19,.9,.24,1);'
+    'transition-delay:calc(var(--i,0)*55ms)}'
+    '.secblk .sec-list a,.sec-list a{transition:color .18s ease,background-color .18s ease}'
+    '.secblk .sec-list a:hover,.sec-list a:hover{background-color:var(--paper-3,#efe9dc)}'
+    '.secblk .sec-list a:focus-visible,.sec-list a:focus-visible{'
+    'outline:2px solid var(--accent,#d9503f);outline-offset:3px;border-radius:2px}'
+    '[data-count]{font-variant-numeric:tabular-nums;display:inline-block;min-width:2ch;text-align:center}'
+    '@media (max-width:380px){.secblk .top{grid-template-columns:1fr}'
+    '.secblk h3{flex-wrap:wrap;gap:4px 10px}.secblk h3 a.m{margin-inline-start:0}}'
+    '@media (prefers-reduced-motion:reduce){html.ala-mo .secblk,html.ala-mo .sec-list>li{'
+    'opacity:1;transform:none;transition:none}}'
+    '</style>'
+    '<script>(function(){var d=document.documentElement;'
+    'd.className+=(d.className?" ":"")+"ala-mo";'
+    'setTimeout(function(){if(!window.__alaMo)d.classList.remove("ala-mo")},4000)})();</script>'
+)
+
+PRO_MOTION_JS = (
+    '<script>(function(){'
+    'var d=document.documentElement;'
+    'if(!("IntersectionObserver" in window)){d.classList.remove("ala-mo");return}'
+    'var rm=false;try{rm=window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}'
+    'if(rm){d.classList.remove("ala-mo");return}'
+    'window.__alaMo=1;'
+    'var els=[];'
+    '[].slice.call(document.querySelectorAll(".secblk")).forEach(function(b){'
+    'els.push(b);'
+    '[].slice.call(b.querySelectorAll(".sec-list>li")).forEach(function(li,i){'
+    'li.style.setProperty("--i",String(Math.min(i,8)));els.push(li)})});'
+    '[].slice.call(document.querySelectorAll("main .sec-list")).forEach(function(u){'
+    'if(u.closest&&u.closest(".secblk"))return;'
+    '[].slice.call(u.children).forEach(function(li,i){'
+    'li.style.setProperty("--i",String(Math.min(i,8)));els.push(li)})});'
+    'var io=new IntersectionObserver(function(es){es.forEach(function(e){'
+    'if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},'
+    '{rootMargin:"0px 0px -6% 0px",threshold:0.05});'
+    'els.forEach(function(el){io.observe(el)});'
+    'var AR="\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669";'
+    'function ar(n){return String(n).replace(/[0-9]/g,function(c){return AR.charAt(+c)})}'
+    '[].slice.call(document.querySelectorAll("[data-count]")).forEach(function(el){'
+    'var t=parseInt(el.getAttribute("data-count"),10);if(isNaN(t)||t<2)return;'
+    'var s=null;el.textContent=ar(0);'
+    'function step(ts){if(s===null)s=ts;var p=(ts-s)/650;if(p>1)p=1;'
+    'var v=Math.round(t*(1-Math.pow(1-p,3)));el.textContent=ar(v);'
+    'if(p<1)requestAnimationFrame(step);else el.textContent=ar(t)}'
+    'requestAnimationFrame(step)});'
+    '})();</script>'
+)
+
+
 def head(prefix, title, desc, ld=None, extra=''):
     # 2026-12-25 (main): اللودر اتشال من الهيد. سكربت جوجل بيتحمّل على كل صفحة وما بيخدمش حاجة =
     # وزن على كل قارئ وطلب لجوجل من كل زائر مقابل صفر. اللودر بيرجع بنفس الشرطين بتوع الوحدة
@@ -831,12 +889,12 @@ def home_page(site, stories):
     body.append('<section class="band"><div class="wrap">'
                 + sechead('الأقسام', '', '') + river(stories, prefix, site) + '</div></section>')
     title = f'{SITE_NAME} — آخر الأخبار المشروحة بالعربي'
-    return (head(prefix, title, TAGLINE) + '</head>\n<body>\n'
+    return (head(prefix, title, TAGLINE, extra=PRO_MOTION_CSS) + '</head>\n<body>\n'
             + f'<a class="skip" href="#main">تخطى إلى المحتوى</a>'
             + top(prefix, datetime.now(CAIRO))
             + mast(prefix, datetime.now(CAIRO), live_pages(site) or len(stories))
             + nav(prefix, '', present)
-            + '<main id="main">' + ''.join(body) + footer(prefix, present))
+            + '<main id="main">' + ''.join(body) + PRO_MOTION_JS + footer(prefix, present))
 
 
 def listen_block(a, prefix='../'):
@@ -1386,7 +1444,7 @@ def qism_page(site, name, key, stories):
         for a in rest)
     _ad = ad_aside()
     title = f'{name} · {SITE_NAME}'
-    return (head(prefix, title, SECINTRO.get(name, '')) + '</head>\n<body>\n'
+    return (head(prefix, title, SECINTRO.get(name, ''), extra=PRO_MOTION_CSS) + '</head>\n<body>\n'
             + f'<a class="skip" href="#main">تخطى إلى المحتوى</a>'
             + top(prefix, datetime.now(CAIRO))
             + mast(prefix, datetime.now(CAIRO), live_pages(site) or len(stories), small=True)
@@ -1394,7 +1452,7 @@ def qism_page(site, name, key, stories):
             + f'<main id="main"><div class="wrap"><header class="sechero">'
               f'<h1>{name}</h1>'
               f'<p class="sub"><span>{SECINTRO.get(name, "")}</span>'
-              f'<span>·</span><b>{R.count_ar(live_section_counts(site).get(key, 0))}</b></p></header>'
+              f'<span>·</span><b data-count="{live_section_counts(site).get(key, 0)}">{R.count_ar(live_section_counts(site).get(key, 0))}</b></p></header>'
               f'<div class="sec-lead"><div><h2><a href="{prefix}{lead["slug"]}/index.html">'
               f'{esc(lead["title"])}</a></h2><p class="dek">{esc(lead["dek"])}</p>'
               f'<div class="meta"><time datetime="{attr(lead["published"])}">{date_ar(dt(lead))}</time>'
@@ -1406,6 +1464,7 @@ def qism_page(site, name, key, stories):
             + _cross_block(prefix, key, stories)
             + daily_services_block(prefix, name)
             + '</div>'
+            + PRO_MOTION_JS
             + footer(prefix, present))
 
 

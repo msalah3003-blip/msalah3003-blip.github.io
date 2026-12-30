@@ -5468,6 +5468,34 @@ def cmd_status(args):
     roundup_pages = [r for r in pages if r.get("kind") == ROUNDUP_KIND]
     depth_rows = depth_ledger(story_pages)
     live_slugs = {r.get("slug") for r in story_pages if r.get("slug")}
+    # 2026-12-30 16:03 (main): أرقام بوابة الفلتر بتيجي من data/trends/gate.json اللي بيكتبه
+    # فلتر trends-pages في **جذر الريبو** (مش جوه ala-ras-build). الملف مش بتاعي ومش بعدّله؛
+    # بقروه هنا وبينزلوا في status.json عشان أي حد يشوف الحالة يعرف إن التوقف بسبب البوابة مش
+    # عطل. و`generated_at: null` معناه رقم محلي مش رقم build — وده بيعلن نفسه في الحقل، مش
+    # بيتقال إنه صفر. لو الملف مش موجود الحقل بيبقى null (مش مقروء).
+    def _gate_counts():
+        for _p in (os.path.join(os.path.dirname(HERE), "data", "trends", "gate.json"),
+                   os.path.join(HERE, "data", "trends", "gate.json")):
+            if not os.path.isfile(_p):
+                continue
+            try:
+                with open(_p, encoding="utf-8") as _gf:
+                    _g = json.load(_gf)
+            except Exception as _e:
+                return {"error": str(_e), "path": _p}
+            _is_build = bool(_g.get("generated_at"))
+            return {
+                "eligible": _g.get("eligible"),
+                "refused_clean_words": _g.get("refused_clean_words"),
+                "refused_facts": _g.get("refused_facts"),
+                "refused_fetch": _g.get("refused_fetch"),
+                "refused_total": _g.get("refused_total"),
+                "generated_at": _g.get("generated_at"),
+                "is_build": _is_build,
+                "measured_by": _g.get("measured_by"),
+                "source": "data/trends/gate.json",
+            }
+        return None
     status = {
         "updated_at": now.isoformat(timespec="seconds"),
         "depth": depth_summary(depth_rows, today, live=live_slugs),
@@ -5482,6 +5510,7 @@ def cmd_status(args):
         "expected_interval_minutes": EXPECTED_INTERVAL,
         "stale_after_minutes": STALE_AFTER,
         "silent_after_minutes": SILENT_AFTER,
+        "gate": _gate_counts(),
         "last_page_at": last_page or None,
         "pages_total": pages_total,
         # 2026-12-30 (main): ستة عدّادات اتغيّر معناها النهاردة، وكل واحد فيهم ضيّع ساعة
