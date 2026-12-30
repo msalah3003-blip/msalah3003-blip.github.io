@@ -87,5 +87,5 @@ jobs:
             echo "no changes"
           else
             git commit -m "sitemaps: drop entries whose page is a redirect stub"
-            git push
+            git push || { echo "PUSH FAILED"; exit 1; }
           fi
