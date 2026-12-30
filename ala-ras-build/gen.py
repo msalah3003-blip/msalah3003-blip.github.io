@@ -4905,7 +4905,11 @@ def cmd_status(args):
             # عن قصد. اللي بيتحسب في `quote_empty_rows` هو اللي **لسه معلّق**: مفيش اقتباس
             # ومفيش تعليم. الاتنين بيتعلنوا بالاسم.
             if _st == "no_quote":
-                if _ar.get("no_quote"):
+                # ٣٠/١٢ ١١:٥٩: `no_quote` لوحده مش بيفضل في السجل — السجل بيتكتب من المحرك
+                # وبيرجع `quote: null` + `quote_removed` (سبب الإزالة) من غير الفلاج، وده اللي
+                # رجّع `alexandria-ai-heritage-forum` للعدّاد الفاضي في بناء 09:53:14Z (١→٠→١).
+                # فالحالتين بيتقروا إعلان صريح: الفلاج، أو سبب الإزالة المكتوب في السجل نفسه.
+                if _ar.get("no_quote") or _ar.get("quote_removed"):
                     quote_intentional_rows += 1
                     quote_intentional_slugs.append(_slug)
                 else:
