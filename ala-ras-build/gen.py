@@ -3076,6 +3076,50 @@ def _reject(rec, problems, langs, rejected):
     rejected.append(row)
 
 
+# ٣٠/١٢ ٠٣:٢٦ (main): وقت البناء كان رقم واحد من الـAPI (الدورة ٩:٥٢–١٧:٢٨، والخطوة ١١ لوحدها
+# ٧:٠٧–١٠:٣٣) — إجمالي من غير تفصيل. من غير تفصيل بالمرحلة، أي قرار عن مهلة الـ٢٠ دقيقة تخمين.
+# كل مرحلة بتقفل اللي قبلها وبتطبع ثوانيها في اللوج، وبتتكتب في data/build-stages.json،
+# و`gen.py status` بينشرها كـ`stage_seconds` عشان تتقارن من غير ما حد يفتح لوج.
+_BUILD_STAGES = []
+_BUILD_STAGE_T0 = [None, None]          # [monotonic, name]
+
+
+def stage(name):
+    """Close the running stage and open `name`. Prints the closed one's seconds."""
+    now = time.monotonic()
+    if _BUILD_STAGE_T0[0] is not None:
+        secs = round(now - _BUILD_STAGE_T0[0], 2)
+        _BUILD_STAGES.append({"name": _BUILD_STAGE_T0[1], "seconds": secs})
+        print("stage %-22s %8.2fs" % (_BUILD_STAGE_T0[1], secs), flush=True)
+    _BUILD_STAGE_T0[0], _BUILD_STAGE_T0[1] = now, name
+
+
+def stage_dump():
+    """Write the measured stages where status can read them. Total = the sum of the parts."""
+    rows = list(_BUILD_STAGES)
+    total = round(sum(r["seconds"] for r in rows), 2)
+    out = {"updated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+           "total_seconds": total, "stages": rows}
+    try:
+        _p = os.path.join(HERE, "data", "build-stages.json")
+        os.makedirs(os.path.dirname(_p), exist_ok=True)
+        with open(_p, "w", encoding="utf-8") as _fh:
+            json.dump(out, _fh, ensure_ascii=False, indent=1)
+    except OSError as _e:
+        print("build-stages not written:", _e)
+    print("build stages: total %.1fs | %s" % (total, ", ".join(
+        "%s=%.1fs" % (r["name"], r["seconds"]) for r in rows)), flush=True)
+
+
+def _stage_seconds():
+    """Per-stage seconds from the last build, for status.json."""
+    try:
+        _d = json.load(open(os.path.join(HERE, "data", "build-stages.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return {str(r.get("name")): r.get("seconds") for r in (_d.get("stages") or []) if r.get("name")}
+
+
 def cmd_build(args):
     global OUTDIR, TEMPLATE, PREVIEW
     OUTDIR = getattr(args, "outdir", "") or ""
@@ -3084,6 +3128,7 @@ def cmd_build(args):
     # فحص الاقتباس ما بيتشغّلش جوه البناء: البناء بيقرا الملف اللي الدورة كتبته في بيئة
     # بتعرف تفتح المصادر. تشغيله هنا كان بيمسح الأحكام المتحقّقة ويكتب مكانها
     # unverified_fetch، لأن الـrunner بياخد 403 من مواقع كتير.
+    stage("quote-audit")
     if not getattr(args, "no_quotecheck", False):
         aud = load_quote_audit(run=bool(getattr(args, "quotecheck", False)))
         if aud:
@@ -3094,6 +3139,7 @@ def cmd_build(args):
                       for k in bad)) if bad else ""))
     else:
         load_quote_audit(run=False)
+    stage("feed+editorial")
     feed = load_feed(args.feed)
     queue = {}
     qp = os.path.join(HERE, "data", "queue.json")
@@ -3137,6 +3183,7 @@ def cmd_build(args):
     # 2026-12-29 02:02 (main): الفحص كان بيقيس img/<slug>-1200.webp قبل ما _localize_image
     # تولّده، فبيرجّع 404 ويترفض السجل (cuba وputin). الفحص هنا للروابط الخارجية بس؛
     # الصورة المحلية دليلها إن _localize_image كتبتها على القرص.
+    stage("gates")
     check_images([((r.get("image") or {}).get("src") or "") for r in all_recs
                   if str(((r.get("image") or {}).get("src") or "")).startswith("http")])
     bad_img = [u for u, c in IMAGE_CHECK.items() if not c.get("ok")]
@@ -3253,6 +3300,7 @@ def cmd_build(args):
     # ------------------------------------------------------------------
     # الرسم: المحرك الجديد بيرسم المقال والرئيسية والأقسام والبحث والـfeed.
     # اللغات غير العربية بتفضل على الرسّام القديم لحد ما تتنقل.
+    stage("images")
     site_dir = os.path.join(HERE, OUTDIR)
     # 2026-12-25: صفحة من غير صورة محلية = مفيش img/og = طبقة seo بتفشل وبتوقف نشر الموقع
     # كله. الحارس بيعزل الصفحة المخالفة ويكمّل، مش يوقف النشر. اتقاس: ١٢ سجل مسترجع
@@ -3329,6 +3377,7 @@ def cmd_build(args):
         print("render_new unavailable (%s) — falling back to the old renderer" % e)
         render_new = None
 
+    stage("sections")
     # 2026-12-28 18:38/18:48: data_page is rendered inside write_pages, so the section map must
     # exist before that call. It also has to cover three kinds of page the record list alone misses:
     # the four daily service pages (their own generator, section in daily-services.json), the English
@@ -3390,6 +3439,7 @@ def cmd_build(args):
         print("page-sections: %d صفحة مصنّفة" % len(_sec_map))
     except Exception as _e:  # noqa: BLE001
         print("page-sections: اتخطى (%s)" % _e)
+    stage("render")
     if render_new is not None:
         render_new.write_pages(
             published, site_dir, write,
@@ -3417,6 +3467,7 @@ def cmd_build(args):
                 path = (rec["slug"] + "/index.html") if code == "ar" else (rec["slug"] + "/" + code + "/index.html")
                 write(path, html_text)
 
+    stage("update-log")
     # UPDATE log (main، ٢٦/١٢): كل تحديث لحدث متدحرج بيتسجل بالرقم الجديد ومصدره — عشان يبقى
     # مقروء بعدين ليه الصفحة دي اتنشرت وهي بتغطي حدث قديم.
     _upd_rows = []
@@ -3442,6 +3493,7 @@ def cmd_build(args):
                 _fh.write(json.dumps(_row, ensure_ascii=False) + "\n")
         print("update pages: %d تحديث لصفحة سابقة" % len(_upd_rows))
 
+    stage("home+docs")
     stats = {
         "candidates_in": queue.get("candidates_in"),
         "passed_ar": queue.get("passed_ar"),
@@ -3501,6 +3553,7 @@ def cmd_build(args):
     # 2026-12-28 20:55 (main 19:48، باتش ١٩-س): الترند يرجع للخلاصة بسقف ٣٠٪.
     # الخلاصة كانت بتشيل كل الترند، والترند منتج حقيقي للقراء. السقف على اللي بيظهر فعلاً:
     # ٩ من ٣٠. لو الفيد قل عن ٣٠، السقف بيتحسب على اللي ظهر مش على ٣٠ ثابت.
+    stage("feed")
     _feed_all = sorted(published,
                        key=lambda r: str(r.get('published') or r.get('published_at') or ''),
                        reverse=True)
@@ -3518,6 +3571,7 @@ def cmd_build(args):
     write("feed.xml", render_feed(_feed_recs))
     # ٣٠/١٢ ٠٢:٠٥ (main): صفحة robots بتاعها noindex مش بتتعلن في خريطة القسم كمان،
     # مش في الرئيسية بس. الصفحة اللي إشارتها index,follow وهي متشالة من خريطة = تعارض.
+    stage("sitemap")
     _seo_map = _seo_pages_cfg()
     _noindex_slugs = {_rel[:-len("index.html")].strip("/") for _rel, _cfg in _seo_map.items()
                       if isinstance(_cfg, dict)
@@ -3530,16 +3584,19 @@ def cmd_build(args):
     # الأكشن بيبعت --outdir في كل بناء، فمعناه إن السيو والخريطة والبوابات ما اشتغلوش
     # في الأكشن ولا مرة: الخريطة كانت بترجع لنسخة gen.py (الرئيسية + المقالات بس)
     # والبوابات كانت بتشتغل عندي محليًا بس. الشرط بقى على «بناء حقيقي» مش على العلم.
+    stage("layers")
     if OUTDIR and not PREVIEW:
         run_layers(os.path.join(HERE, OUTDIR), [r.get("slug") for r in published])
     # main 2026-12-29 08:11: hub links go in LAST, after every layer has finished rewriting the
     # pages - a layer that rewrites a page would drop a block inserted before it.
+    stage("hub-links")
     if OUTDIR and not PREVIEW:
         try:
             hub_apply(os.path.join(HERE, OUTDIR), os.path.join(HERE, "..", "data", "hubs"))
         except Exception as _hub_e:
             print("[hub] links not injected: %s" % _hub_e)
 
+    stage("guards")
     # حارس البوبندر: main منعه في 24 ديسمبر 2026. الفحص على المخرَج نفسه مش على نيّة الكود،
     # لأن اللي حصل إنه رجع في كوميت من وكيل تاني بعد ما اتشال، والحارس نفسه اتشال في 8657d3e.
     # لو أي صفحة مبنيّة فيها دومين البوبندر، البناء بيوقع بكود خطأ: مفيش نشر ومفيش تقرير «تم».
@@ -3590,6 +3647,7 @@ def cmd_build(args):
     # كروت المشاركة: img/share/<slug>.jpg (١٠٨٠×١٣٥٠) و<slug>-1200x630.jpg. الشيت بيعرضها، ولو
     # مش موجودة المعاينة والتحميل بيرجّعوا 404 — نفس عائلة الصندوق الفاضي. الخطوة بتتخطى بصوت عالي
     # لو Pillow مش موجودة على الـrunner، والكروت المكومتة بتفضل شغالة.
+    stage("share-cards")
     _mk = os.path.join(HERE, "tools", "make-share-cards.py")
     # كروت المشاركة مسح كامل: بيتشغّل في البناء الكامل بس (ALA_FULL_BUILD=1).
     # في البناء الساعي كان بيعمل subprocess بمهلة ٩٠٠ ثانية وبيعلّق الدورة كلها.
@@ -3967,6 +4025,7 @@ def cmd_build(args):
     # 2026-12-29 01:25 (main): الحالة المخدومة لازم تقول كام سجل مرفوض. الحارس بيطبع العدد
     # وبس، و`gen.py status` مش شايفه. بنحفظ المرفوضين في data/rejected.json (آخر ٧ أيام)
     # عشان الحالة تقرا عدّاد حقيقي بدل ما تخمّن.
+    stage("rejected-log")
     try:
         _rj = os.path.join(HERE, "data", "rejected.json")
         _now = dt.datetime.now(dt.timezone.utc)
@@ -4004,6 +4063,8 @@ def cmd_build(args):
                       _fh, ensure_ascii=False, indent=1)
     except Exception as _e:  # noqa: BLE001
         print("rejected.json not written:", _e)
+    stage("end")
+    stage_dump()
     print(json.dumps({"published": [r["slug"] for r in published], "rejected": rejected,
                       "skipped_trend": [r["slug"] for r in SKIPPED_TREND],
                       "stats": stats}, ensure_ascii=False, indent=1))
@@ -4631,6 +4692,7 @@ def cmd_status(args):
         "silent_after_minutes": SILENT_AFTER,
         "last_page_at": last_page or None,
         "pages_total": pages_total,
+        "stage_seconds": _stage_seconds(),
         "pages_in_editorial": len(pages),
         "pages_without_page": pages_without_page,
         "pages_without_record": pages_without_record,
