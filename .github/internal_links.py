@@ -635,7 +635,7 @@ def _git_dates():
     return dates
 
 
-def newest_on_section_home(base, section='ala-ras-kol-daqiqa', limit=14):
+def newest_on_section_home(base, section='ala-ras-kol-daqiqa', limit=48):
     sec = os.path.join(base, section)
     home = os.path.join(sec, 'index.html')
     if not os.path.isfile(home):
@@ -662,11 +662,18 @@ def newest_on_section_home(base, section='ala-ras-kol-daqiqa', limit=14):
     items = '\n'.join('<li><a href="%s/%s/">%s</a> <span class="n">%s</span></li>'
                       % ('/%s' % section, html.escape(n), html.escape(t[:90]), html.escape(w[:10]))
                       for w, n, t in rows[:limit])
+    # 2026-12-30 (A-119, main 10:14): the hub listed 14 articles of 211 and called the block
+    # "أحدث الصفحات (211)" - a number it never showed. Measured on the served hub 10:10: 193
+    # hrefs, 94 unique targets, 19 ala-ras articles. Now 48 in the block, the heading says how
+    # many of how many, and the archive link is the way to the rest.
+    head = ('أحدث الصفحات (%d من %d)' % (min(limit, len(rows)), len(rows))
+            if len(rows) > limit else 'أحدث الصفحات (%d)' % len(rows))
     block = (RECENT_MARK[0] + '\n<section class="band tight"><div class="wrap">'
-             '<h2>أحدث الصفحات (%d)</h2><ol class="ala-recent">%s</ol>'
-             '<p class="ala-recent-all"><a href="/%s/index-all.html">كل صفحات الموقع (%d مدخل)</a></p>'
+             '<h2>%s</h2><ol class="ala-recent">%s</ol>'
+             '<p class="ala-recent-all"><a href="/%s/index-all.html">كل صفحات القسم (%d مدخل)</a>'
+             ' · <a href="/%s/all/">الأرشيف الكامل</a></p>'
              '</div></section>\n'
-             % (len(rows), items, section, len(rows)) + RECENT_MARK[1])
+             % (head, items, section, len(rows), section) + RECENT_MARK[1])
     s = open(home, encoding='utf-8', errors='ignore').read()
     if RECENT_MARK[0] in s:
         s = re.sub(re.escape(RECENT_MARK[0]) + r'.*?' + re.escape(RECENT_MARK[1]), block, s, flags=re.S)
@@ -844,8 +851,11 @@ def main():
         if not os.path.isfile(idx):
             continue  # no root page: the home page links this folder's list directly
         s = open(idx, encoding='utf-8', errors='ignore').read()
+        # 2026-12-30 (A-119): the label said «كل صفحات الموقع» on a list that holds one section's
+        # pages - 501 entries on a 211-page section reads as the whole site. It is the section's
+        # list, and it says so.
         link = ('<p class="allpages-link"><a href="/%s/index-all.html">'
-                'كل صفحات الموقع (%d مدخل)</a></p>' % (name, len(files) + 1))
+                'كل صفحات القسم (%d مدخل)</a></p>' % (name, len(files) + 1))
         if 'index-all.html' not in s:
             for anchor in ('</main>', '<footer', '</body>'):
                 j = s.find(anchor)
