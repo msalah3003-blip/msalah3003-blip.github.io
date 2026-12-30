@@ -26,11 +26,6 @@ done
 if [ -n "$mapf" ] && [ -f data/quote-audit.json ] && ! grep -q "quote-audit.json" "$mapf"; then
   echo "data/quote-audit.json=ala-ras-build/data/quote-audit.json" >> "$mapf"
 fi
-# ٣٠/١٢ ٠٤:١٥ (أمر main): مخزن طوابع الصفحات بيتدفع مع كل دفعة. من غيره البناء الجاي بيبدأ
-# من غير ذاكرة، فكل صفحة بتاخد طابع جديد = نفس العيب اللي اتصلح النهاردة يرجع.
-if [ -n "$mapf" ] && [ -f data/page-stamps.json ] && ! grep -q "page-stamps.json" "$mapf"; then
-  echo "data/page-stamps.json=ala-ras-build/data/page-stamps.json" >> "$mapf"
-fi
 # الترتيب هنا مش تفضيل: الصفحات الأول، والسايتماب آخر حاجة. السايتماب بيعِد الزائر
 # بصفحة، فلو نزل قبلها الموقع بيعلن لينك 404 — وده الحاجة الوحيدة اللي القارئ بيشوفها
 # بنفسه. والتقسيم بيحترم حد جيت هاب (~50 ملف في الدفعة)، ولو الدفعة وقعت مرتين على
