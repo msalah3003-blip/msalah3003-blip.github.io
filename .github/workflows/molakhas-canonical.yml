@@ -30,7 +30,7 @@ jobs:
           git commit -m "molakhas: every page canonicalises to itself" \
                     -m "1,121 pages told Google the wrong address: 225 pointed at their twin under science-sci, 479 used the /index.html form the sitemap does not list, 417 had none. Only the canonical line changed in each file." \
                     -m "Agent: agent-01MAVAQEGFY027E91946DHW2GY"
-          git push
+          git push || { echo "PUSH FAILED"; exit 1; }
           echo "changed=true" >> "$GITHUB_OUTPUT"
       - name: Ask for one deploy so the fix reaches readers
         if: steps.commit.outputs.changed == 'true'
