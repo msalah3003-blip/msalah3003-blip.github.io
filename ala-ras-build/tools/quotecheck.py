@@ -239,9 +239,6 @@ def unread_class(reason):
     «ما قسناش»، مش «الموقع رافض».
     """
     r = (reason or "").lower()
-    # القارئ مقفول بالحصة: مفيش حكم على المصدر، مش ميت.
-    if "reader_off" in r:
-        return "unverified_blocked"
     if "http_404" in r or "404" in r:
         return "http_404"
     if "http_403" in r or "http_401" in r or "http_429" in r or "forbidden" in r:
@@ -355,13 +352,6 @@ def fetch_text(url, lang=None, allow_reader=True):
             err = ""
             _via_reader = True
     if not raw:
-        # ٣٠/١٢ ٠٩:٣٠ (main، وكيل ١١٤): «القارئ اتقفل» ≠ «المصدر ميت».
-        # مقيس على ١٢ رابط مسجّل http_404 في الأوديت: ٩ منهم حيّين — rtarabic ٢٠٣٥٧ حرف،
-        # theregister ٢٢٦٤٠، alquds ٣٠٤٩٧، nhk ٢٠٢٥ — والقارئ كان بيقفل بالحصة (_READER_OFF)
-        # فالجولة كلها بعد كده بتكتب dead على مصادر شغالة. الحكم بيتقال باسمه:
-        # القارئ ما اشتغلش = unverified_blocked، والقارئ اشتغل وردّ صفحة خطأ = dead.
-        if _READER_OFF[0] and err in ("http_403", "http_404", "http_401", "http_429"):
-            err = "reader_off:" + err
         FETCH_ERRORS[url] = err or "empty"
         return ""
     FETCH_ERRORS.pop(url, None)
