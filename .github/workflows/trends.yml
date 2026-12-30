@@ -157,6 +157,10 @@ on:
 
 permissions:
   contents: write
+  # 2026-12-30 (main): السؤال كان «هل الـAction يقدر يولّد نص من غير مفتاح API؟». GitHub Models
+  # بيقبل GITHUB_TOKEN نفسه مع الصلاحية دي، ومفيش أي مفتاح موديل في الـsecrets (متحقق: كل ملفات
+  # الـworkflow بتستخدم secrets.GITHUB_TOKEN بس). الوظيفة model-probe تحت هي الاختبار.
+  models: read
   # 25 Dec: this file dispatches the Pages deploy itself (see the last step), because a commit made
   # with GITHUB_TOKEN starts no workflow and the feed commit was waking nothing.
   actions: write
@@ -993,3 +997,30 @@ jobs:
             exit 1
           fi
           echo "deploy dispatched for the feed published in this run"
+
+  model-probe:
+    # 2026-12-30 (main): طلب واحد للموديل، والرد هو الدليل - نص عربي أو خطأ صريح. بيشتغل على
+    # workflow_dispatch بس عشان ميكلّفش حاجة على الفايرات المجدولة.
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ask one model one question and print the answer
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -u
+          code=$(curl -sS -m 90 -o /tmp/m.json -w '%{http_code}' \
+            https://models.github.ai/inference/chat/completions \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "Content-Type: application/json" \
+            -d '{"model":"openai/gpt-4o-mini","messages":[{"role":"user","content":"اكتب جملة عربية واحدة عن مباراة كرة قدم انتهت 2-1."}],"max_tokens":80}')
+          echo "http=$code"
+          echo "--- body:"
+          head -c 3000 /tmp/m.json || true
+          echo
+          if [ "$code" != "200" ]; then
+            echo "::error title=Model probe::HTTP $code - GitHub Models غير متاح للتشغيل ده"
+            exit 1
+          fi
+          echo "::notice title=Model probe::رد 200 - شوف المتن فوق"
