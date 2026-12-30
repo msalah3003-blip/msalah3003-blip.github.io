@@ -5419,27 +5419,29 @@ def cmd_status(args):
     if audit_age_seconds is None or audit_age_seconds > _QC_FULL_MAX_AGE_H * 3600:
         audit_stale = True
 
+    # 2026-12-30 (main + وكيل ١١٦): feed_age عمر ملف الفيد، والملف بيتعاد توليده في كل بناء
+    # حتى لو مفيش مقال جديد — المقيس: 12:21Z feed_age ٢١٢ وآخر مقال 09:15Z، وبعد بناءين
+    # 13:22Z بقى feed_age ٥٢ وآخر مقال زي ما هو. فالرقم اللي يهم هو عمر آخر صفحة، والحدود
+    # على الفاصل المتوقع: ok ≤ ١× · lagging ≤ ٢× · stale > ٢× · silent > SILENT_AFTER.
+    content_age = ((now - last_page_dt).total_seconds() / 60.0) if last_page_dt else None
     state, reason = "ok", "الفيد جديد وفي صفحات بتتنشر"
-    # 2026-12-30 (main, وكيل ١١٦): الحالة كانت بتفضل ok لحد STALE_AFTER (٢٤٠) رغم إن
-    # الفاصل المتوقع ٩٠ دقيقة. المقيس: feed_age ٢١٢ دقيقة وstate=ok وسببه «الفيد جديد».
-    # الحالة بقت تنزل على حدود الفاصل المتوقع، وSTALE_AFTER فضل سقف نهائي.
     if feed_age is not None and feed_age > STALE_AFTER:
         state = "feed_stale"
         reason = "الفيد نفسه متوقف: آخر نسخة عمرها %d دقيقة" % feed_age
-    elif feed_age is not None and feed_age > 2 * EXPECTED_INTERVAL:
-        state = "stale"
-        reason = ("الفيد متأخر: آخر نسخة عمرها %d دقيقة مقابل فاصل متوقع %d — أكتر من الضعف"
-                  % (feed_age, EXPECTED_INTERVAL))
-    elif feed_age is not None and feed_age > EXPECTED_INTERVAL:
-        state = "lagging"
-        reason = ("الفيد أبطأ من المتوقع: آخر نسخة عمرها %d دقيقة مقابل فاصل متوقع %d"
-                  % (feed_age, EXPECTED_INTERVAL))
-    elif last_page_dt and (now - last_page_dt).total_seconds() / 60.0 > SILENT_AFTER:
-        state = "silent"
-        reason = "الفيد شغال بس مفيش صفحة اتولدت من %d دقيقة" % round((now - last_page_dt).total_seconds() / 60.0)
     elif not last_page_dt:
         state = "silent"
         reason = "مفيش أي صفحة منشورة"
+    elif content_age > SILENT_AFTER:
+        state = "silent"
+        reason = "الفيد شغال بس مفيش صفحة اتولدت من %d دقيقة" % round(content_age)
+    elif content_age > 2 * EXPECTED_INTERVAL:
+        state = "stale"
+        reason = ("مفيش صفحة جديدة من %d دقيقة مقابل فاصل متوقع %d — أكتر من الضعف"
+                  % (round(content_age), EXPECTED_INTERVAL))
+    elif content_age > EXPECTED_INTERVAL:
+        state = "lagging"
+        reason = ("مفيش صفحة جديدة من %d دقيقة مقابل فاصل متوقع %d"
+                  % (round(content_age), EXPECTED_INTERVAL))
 
     if state == "ok" and audit_stale:
         state = "degraded"
