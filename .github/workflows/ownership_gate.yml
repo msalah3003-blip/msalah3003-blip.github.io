@@ -38,7 +38,19 @@ jobs:
           fetch-depth: 0
 
       - name: Prove the gate refuses what it must
-        run: python3 .github/ownership_gate.py --selftest
+        # ٣٠/١٢ ٠٢:٠٣ (main): البوابة اللي بتحكم هي اللي في `$base`، مش اللي في الكوميت المدفوع.
+        # كوميت بيستبدل `.github/ownership_gate.py` كان بيشغّل نسخته هو، فبيعطّل الحارس في نفس
+        # الدفع — ده اللي خلّى v9 وv10 يترجعوا في دقيقة. مفيش نسخة في `$base` = بنقف بخطأ واضح.
+        env:
+          BASE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          if [ -z "${BASE:-}" ] || ! git cat-file -e "${BASE}:.github/ownership_gate.py" 2>/dev/null; then
+            echo "::error title=ownership::مفيش نسخة من البوابة في base='${BASE:-}' — مش بشغّل نسخة الكوميت المدفوع"
+            exit 1
+          fi
+          git show "${BASE}:.github/ownership_gate.py" > /tmp/gate_base.py
+          python3 /tmp/gate_base.py --selftest
 
       - name: Check the pushed range
         id: check
@@ -51,7 +63,14 @@ jobs:
         run: |
           set +e
           base="${EVENT_BEFORE:-$MANUAL_BASE}"
-          python3 .github/ownership_gate.py --base "$base" --head "${{ github.sha }}" > /tmp/gate.out 2>&1
+          # ٣٠/١٢ ٠٢:٠٣ (main): نفس السبب — الحكم بيتنفّذ من نسخة `$base`.
+          if [ -z "$base" ] || ! git cat-file -e "${base}:.github/ownership_gate.py" 2>/dev/null; then
+            echo "cannot judge: no gate file at base='${base}'"
+            echo "rc=2" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+          git show "${base}:.github/ownership_gate.py" > /tmp/gate_base.py
+          python3 /tmp/gate_base.py --base "$base" --head "${{ github.sha }}" > /tmp/gate.out 2>&1
           rc=$?
           set -e
           cat /tmp/gate.out
@@ -212,9 +231,11 @@ jobs:
           for i in 1 2 3; do
             git fetch origin main -q || true
             git reset --hard -q origin/main
-            python3 - "$sha" "${pusher:-none}" "${agent:-none}" "$sha_author" <<'PY'
+            trailer=$(git log -1 --format=%B "$sha" 2>/dev/null | sed -n 's/^Agent:[[:space:]]*//p' | head -1 || true)
+            python3 - "$sha" "${pusher:-none}" "${agent:-none}" "$sha_author" "${trailer:-none}" <<'PY'
           import datetime, json, re, sys
-          sha, pusher, agent, author = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
+          sha, pusher, agent, author, trailer = (sys.argv[1], sys.argv[2], sys.argv[3],
+                                                 sys.argv[4], sys.argv[5])
           out = open('/tmp/gate.out', encoding='utf-8', errors='replace').read()
           paths = []
           for m in re.finditer(r'::error[^:]*::(.*)', out):
@@ -229,11 +250,17 @@ jobs:
           now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat().replace('+00:00', 'Z')
           with open('gate-exits.jsonl', 'a', encoding='utf-8') as f:
               for pth in paths:
-                  f.write(json.dumps({'at': now, 'sha': sha, 'pusher': pusher, 'agent': agent,
-                                      'author': author, 'path': pth, 'mode': 'log-only'}, ensure_ascii=False) + '\n')
+                  # ٣٠/١٢ ٠٢:٠٣ (main): اللي حسبته البوابة بيتكتب هنا في حقل منفصل، ومش بيتكتب
+                  # أبدًا في رسالة كوميت حد. `trailer` هو اللي كان مكتوب فعلاً، و`computed_agent`
+                  # هو اللي البوابة استنتجته — الاتنين ظاهرين عشان الفرق يبان.
+                  f.write(json.dumps({'at': now, 'sha': sha, 'judged_sha': sha,
+                                      'pusher': pusher, 'agent': agent, 'judged_agent': agent,
+                                      'author': author, 'trailer': trailer,
+                                      'computed_agent': agent,
+                                      'path': pth, 'mode': 'log-only'}, ensure_ascii=False) + '\n')
           PY
             git add gate-exits.jsonl
-            if git commit -q -m "gate-exits: $sha (log-only)" -m "Agent: ${sha_author:-unknown}"; then
+            if git commit -q -m "gate-exits: $sha (log-only)" -m "Agent: ownership-gate"; then
               if git push -q origin HEAD:main; then ok=1; echo "logged on attempt $i"; break; fi
             fi
             sleep 5
