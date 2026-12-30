@@ -21,6 +21,7 @@ What it does
 
 Usage:  python3 .github/internal_links.py _site [--report]
 """
+import datetime
 import html
 import os
 import re
@@ -593,6 +594,10 @@ RECENT_MARK = ('<!-- ala-recent:start -->', '<!-- ala-recent:end -->')
 RECENT_SKIP = {'qism', 'trends', 'live', 'assets', 'en', 'img', 'audio'}
 
 
+_NOW = datetime.datetime.now(datetime.timezone.utc)
+FUTURE_STAMPS = []          # (page, stamp) pairs whose <time> is in the future
+
+
 def _published_of(path):
     """When the page went up on this site.
 
@@ -607,7 +612,25 @@ def _published_of(path):
         return None
     stamps = re.findall(r'<time[^>]*datetime="([^"]+)"', h)
     if stamps:
-        return max(stamps)
+        # 2026-12-30 (A-119, main 10:16): a fixtures page ("مواعيد مباريات الأهلي القادمة") carries
+        # the dates of matches not played yet. Its newest <time> was 2027-01-16, so it sorted above
+        # every article that actually published today. A stamp after now is an event date, not a
+        # publish date: it does not order the list, and it is logged by name.
+        keep = []
+        for st in stamps:
+            try:
+                d = datetime.datetime.fromisoformat(st.replace('Z', '+00:00'))
+            except ValueError:
+                keep.append(st)
+                continue
+            if d.tzinfo is None:
+                d = d.replace(tzinfo=_NOW.tzinfo)
+            if d > _NOW:
+                FUTURE_STAMPS.append((path, st))
+            else:
+                keep.append(st)
+        if keep:
+            return max(keep)
     m = re.search(r'"datePublished"\s*:\s*"([^"]+)"', h)
     return m.group(1) if m else None
 
@@ -898,6 +921,11 @@ def main():
             print('section home: %d articles listed, newest first' % _n)
     except Exception as _e:
         print('section home recent block skipped: %s' % _e)
+    # a future <time> never orders a list; it is named here so the record gets fixed, not the page
+    if FUTURE_STAMPS:
+        print('future <time> ignored for ordering: %d' % len(FUTURE_STAMPS))
+        for _p, _st in sorted(set(FUTURE_STAMPS)):
+            print('  %s  %s' % (_p, _st))
     return 0
 
 
