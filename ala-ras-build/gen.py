@@ -4594,6 +4594,15 @@ def cmd_status(args):
         (("tel-aviv-29-arrests-ayalon-netanyahu-supporters-eisenkot",
           "tel-aviv-protests-123-injured-eisenkot-netanyahu-camps"),
          "معتقلين ≠ إصابات"),
+        (("fca-ai-agents-bank-data-warning",
+          "trends/بريطانيا-تحذر-هل-تشارك-بيانات-مصرفية-مع-وكلاء-الذكاء-الاصطنا"),
+         "خبر خام ≠ زاوية: fca-ai-agents-bank-data-warning 35٬303 · trends/بريطانيا-تحذر-هل-تشارك-بيانات-مصرفية-مع-وكلاء-الذكاء-الاصطنا 13٬671 — الخبر الأساسي مقابل تحليل بيانات البنوك (١ من ٨ مستعد يفوّض وكيل)، مش نسخة"),
+        (("trends/بريطانيا-تحذر-هل-تشارك-بيانات-مصرفية-مع-وكلاء-الذكاء-الاصطنا",
+          "uk-fca-ai-agents-bank-passwords"),
+         "خبر خام ≠ زاوية: trends/بريطانيا-تحذر-هل-تشارك-بيانات-مصرفية-مع-وكلاء-الذكاء-الاصطنا 13٬671 · uk-fca-ai-agents-bank-passwords 37٬071 — الخبر الأساسي مقابل زاوية كلمات المرور و٣٢٪، مش نسخة"),
+        (("trend-egypt-fertility-2-3-first-time",
+          "trends/لأول-مرة-في-تاريخ-مصر-وزير-الصحة-يعلن-تراجع-معدل-الإنجاب-إلى"),
+         "خبر خام ≠ زاوية: trend-egypt-fertility-2-3-first-time 43٬726 · trends/لأول-مرة-في-تاريخ-مصر-وزير-الصحة-يعلن-تراجع-معدل-الإنجاب-إلى 12٬338 — الخبر الأساسي مقابل تفصيل ١.٤٦ شمال وصعيد، مش نسخة"),
     ]
     duplicate_pairs_confirmed = None
     duplicate_pairs_excluded = []
