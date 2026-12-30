@@ -802,6 +802,20 @@ def home_page(site, stories):
             + '<main id="main">' + ''.join(body) + footer(prefix, present))
 
 
+def _audio_present(src):
+    """الملف الصوتي موجود فعلًا؟ مشغّل على ملف مش موجود = رابط ميت على الصفحة.
+
+    لو مجلد الصوت نفسه مش موجود في الشيك أوت، منغيّرش السلوك (منرجّع True).
+    """
+    here = os.path.dirname(os.path.abspath(__file__))
+    root = os.path.dirname(here)
+    dirs = [os.path.join(root, os.path.dirname(src)),
+            os.path.join(os.path.dirname(root), 'ala-ras-kol-daqiqa', os.path.dirname(src))]
+    if not any(os.path.isdir(d) for d in dirs):
+        return True
+    return any(os.path.exists(os.path.join(d, os.path.basename(src))) for d in dirs)
+
+
 def listen_block(a, prefix='../'):
     """مشغّل الصوت للمقالة — ماركب الخط الصوتي (ala-listen)، بيظهر بس للسجلات اللي ليها audio.
 
@@ -812,6 +826,8 @@ def listen_block(a, prefix='../'):
     au = a.get('audio') or {}
     src = (au.get('src') or '').strip()
     if not src:
+        return ''
+    if not _audio_present(src):
         return ''
     dur = int(au.get('duration') or 0)
     mm, ss = divmod(dur, 60)

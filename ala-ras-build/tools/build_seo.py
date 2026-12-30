@@ -542,7 +542,7 @@ def rebase_rel(html, src_depth, tgt_depth):
 
     def fix(m):
         attr, value = m.group(1), m.group(2)
-        if value.startswith(("http", "//", "#", "mailto:", "tel:", "data:", "javascript:")):
+        if value.startswith(("http", "//", "/", "#", "mailto:", "tel:", "data:", "javascript:")):
             return m.group(0)
         v = value
         for _ in range(src_depth):
