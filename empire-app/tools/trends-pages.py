@@ -142,6 +142,32 @@ def clean_facts(it):
     return res
 
 
+_WRITER_STATE = ""  # "off" once the writer has said why it cannot run
+
+
+def written_article_for(it, facts):
+    """One written article per row when a writer key is configured. None = the page falls back to the
+    fact card it writes today, which is a smaller page, never a wrong one."""
+    global _WRITER_STATE
+    if _WRITER_STATE == "off":
+        return None
+    try:
+        from trends_writer import write_article, WriterUnavailable, WriterFailed
+    except Exception as e:
+        _WRITER_STATE = "off"
+        print("trends-pages: writer module not importable (%s)" % e)
+        return None
+    try:
+        return write_article(it, facts)
+    except WriterUnavailable as e:
+        _WRITER_STATE = "off"
+        print("trends-pages: مفيش مفتاح كتابة (%s) — الصفحات هتتكتب زي النهاردة" % e)
+        return None
+    except WriterFailed as e:
+        print("trends-pages: الكتابة فشلت لـ%s (%s)" % (it.get("slug"), e))
+        return None
+
+
 def article_words(html_text):
     """Words in the page's own article block - the text a reader lands on, not the chrome."""
     m = re.search(r"(?is)<article[^>]*>(.*?)</article>", html_text)
@@ -205,7 +231,7 @@ DEAL_PRICE = re.compile(r"(\d+(?:[.,]\d+)?\s?(?:دولار|جنيه|ريال|د�
 def is_deal(title):
     return bool(DEAL_PRICE.search(title or ""))
 
-def page_html(it, brief, index_rows):
+def page_html(it, brief, index_rows, article=None):
     title = (it.get("title_ar") or "").strip()
     quote = (it.get("quote") or "").strip()
     src = it.get("quote_source") or it.get("source_url") or ""
@@ -246,10 +272,17 @@ def page_html(it, brief, index_rows):
         desc = desc[:155].rsplit(" ", 1)[0]
     desc = desc.rstrip("،,;؛")
     body = []
-    if brief and brief.get("paragraphs"):
+    if article and article.get("paragraphs"):
+        # 2026-12-30 (main): متن مكتوب من الوقايع. الاقتباس بيتحول لسطر مصدر في آخر الصفحة، مش
+        # بلوك منسوخ - النسخ هو اللي خلّى الصفحة القديمة محتوى مكرر.
+        for p in article["paragraphs"][:12]:
+            body.append("<p>%s</p>" % esc(p))
+        if article.get("source_line"):
+            body.append('<p class="src">%s</p>' % esc(article["source_line"]))
+    elif brief and brief.get("paragraphs"):
         for p in brief["paragraphs"][:8]:
             body.append("<p>%s</p>" % esc(p))
-    if quote:
+    if quote and not (article and article.get("paragraphs")):
         body.append('<blockquote><p>%s</p><footer>المصدر: <a href="%s" rel="nofollow noopener" '
                     'target="_blank">%s</a></footer></blockquote>'
                     % (esc(quote), esc(src), esc(re.sub(r"^https?://(www\.)?", "", src)[:60])))
@@ -265,7 +298,7 @@ def page_html(it, brief, index_rows):
     # واحد، مش محتوى. الشرط القديم كان بيسرّب ١٨٧ صفحة للفهرس عشان فيهم سطر مقتبس.
     # والخريطة بتستثني أي `noindex` من نفس الصفحة (build_seo._html_noindex) — مصدر واحد
     # للحقيقة، مفيش شرط تاني ممكن يختلف عنه.
-    thin_card = not (brief and brief.get("paragraphs"))
+    thin_card = not (brief and brief.get("paragraphs")) and not (article and article.get("paragraphs"))
     if not body:
         body.append("<p>%s</p>" % esc(title))
 
@@ -879,6 +912,7 @@ def main():
     skipped_thin = 0
     noquote = 0
     unclean = 0
+    written = 0
     thin_born = 0
     for it in feed.get("items") or []:
         fr = it.get("freshness")
@@ -947,7 +981,10 @@ def main():
             unclean += 1
             print("trends-pages: مصدر غير نضيف — مش هتتنشر %s (%s)" % (slug, _clean["why"]))
             continue
-        _want = page_html(it, _brief, rows)
+        _article = written_article_for(it, _clean["facts"])
+        if _article:
+            written += 1
+        _want = page_html(it, _brief, rows, _article)
         _words = article_words(_want)
         if _words < MIN_ARTICLE_WORDS:
             thin_born += 1
@@ -1025,8 +1062,8 @@ def main():
     print("trends-pages: على الديسك %d غنية · %d رقيقة · تخطّي النسخة الأرقّ في التشغيل ده: %d · "
           "من غير اقتباس ومتنشرتش: %d" % (_rich, _thin_n, skipped_thin, noquote))
     print("trends-pages: %d eligible rows, %d pages written, %d already there, "
-          "%d single-source queued, %d under %d words refused, %d unclean source refused, cards %s -> %s"
-          % (len(rows), made, skipped, queued, thin_born, MIN_ARTICLE_WORDS, unclean,
+          "%d single-source queued, %d under %d words refused, %d unclean source refused, %d written from facts, cards %s -> %s"
+          % (len(rows), made, skipped, queued, thin_born, MIN_ARTICLE_WORDS, unclean, written,
              "on" if draw_card else "OFF (no pillow)", os.path.relpath(OUTDIR, ROOT)))
     return 0
 
