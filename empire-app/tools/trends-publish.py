@@ -1190,28 +1190,43 @@ def source_probe(url, timeout=None):
     # a source that answered 200 is marked suspect instead of being counted as "no facts": a short body
     # is not a measurement, it is a fetch that did not get the article.
     raw, b, best = "", {}, {}
-    for ua in (BROWSER_UA, MOBILE_UA):
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": ua,
-                                                      "Accept": "text/html,application/xhtml+xml"})
-            with urllib.request.urlopen(req, timeout=timeout) as r:
-                raw = r.read(600000).decode("utf-8", "replace")
-                out["status"] = r.status
-        except Exception as e:
-            code = getattr(e, "code", None)
-            out["status"] = code if isinstance(code, int) else "unreachable"
-            out["error"] = "%s: %s" % (type(e).__name__, str(e)[:80])
-            return out
-        try:
-            b = brief_from_html(raw, url)
-        except Exception:
-            b = {}
-        words_now = int(b.get("body_words") or 0)
-        if words_now > int(best.get("body_words") or 0):
-            best = b
-        if words_now >= 600:
+    # 2026-12-30 12:49 (main): an unreachable fetch was recorded on the first try and never tried again.
+    # Measured today on the 08:50:11Z feed: 4 of the 13 bodyless rows were marked unreachable, and the
+    # same URLs answered 200 with 335-1465 words when fetched again by hand with a browser UA. A failed
+    # load is not a refused source. Three attempts, ten seconds apart, and only then is it recorded. An
+    # HTTP code is never retried - the site answered, and asking again says the same thing.
+    for attempt in (1, 2, 3):
+        failed = None
+        for ua in (BROWSER_UA, MOBILE_UA):
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": ua,
+                                                          "Accept": "text/html,application/xhtml+xml"})
+                with urllib.request.urlopen(req, timeout=timeout) as r:
+                    raw = r.read(600000).decode("utf-8", "replace")
+                    out["status"] = r.status
+            except Exception as e:
+                code = getattr(e, "code", None)
+                out["status"] = code if isinstance(code, int) else "unreachable"
+                out["error"] = "%s: %s" % (type(e).__name__, str(e)[:80])
+                if isinstance(code, int):
+                    return out
+                failed = "unreachable"
+                break
+            failed = None
+            try:
+                b = brief_from_html(raw, url)
+            except Exception:
+                b = {}
+            words_now = int(b.get("body_words") or 0)
+            if words_now > int(best.get("body_words") or 0):
+                best = b
+            if words_now >= 600:
+                break
+            out["ua_short"] = out.get("ua_short", 0) + 1
+        if failed is None or attempt == 3:
             break
-        out["ua_short"] = out.get("ua_short", 0) + 1
+        out["fetch_attempts"] = attempt
+        time.sleep(10)
     b = best
     facts = b.get("facts") or []
     out["words"] = int(b.get("body_words") or 0)
@@ -1431,9 +1446,13 @@ def enrich(payload):
             it["quote_source"] = pr.get("quote_source")
             it["source_urls"] = [it.get("source_url")] if verdict == "loaded" else []
             it["source_domains"] = sorted({source_host(u) for u in it["source_urls"] if u})
-            if verdict == "drop":
+            # 2026-12-30 12:49 (main): a source that refused every attempt is not a row the reader can
+            # open, so it leaves the feed instead of staying in it marked unverified. The retry inside
+            # source_probe already spent three attempts, which is the point at which "we could not read
+            # it" stops being a guess about our fetch and becomes a fact about the source.
+            if verdict in ("drop", "unverified"):
                 dropped_no_body.append({"title_ar": it.get("title_ar"), "url": it.get("source_url"),
-                                        "status": pr.get("status")})
+                                        "status": pr.get("status"), "verdict": verdict})
                 continue
         kept.append(it)
     if dropped_no_body:
