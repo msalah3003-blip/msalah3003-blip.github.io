@@ -887,6 +887,9 @@ def selftest_authority():
         ok &= authority_action(commit('empire-app/data/site-registry.json', 'r\n\n'), '') == 'revert'
         # 9d. وكيل مش مسجّل على كود بهوية صالحة -> ريفورت
         ok &= authority_action(commit('ala-ras-build/gen.py', unreg_trailer), unreg) == 'revert'
+        # 11. معرّف وكيل مش في السجل -> ريفورت، حتى على مسار عادي (c1b697928e)
+        ghost = 'agent-01MA4NFW9T163YHP95C9502DNK'
+        ok &= authority_action(commit('index.html', 'ghost\n\nAgent: %s\n' % ghost), ghost) == 'revert'
         # 10. وسم العنوان بمعرّف كامل = إقرار صحيح (على مسار حكم مش مقفول)
         ok &= authority_action(commit('.github/workflows/q.yml',
                                       '[%s][gate] y\n\n' % me), me) == ''
@@ -1189,6 +1192,13 @@ def authority_action(rev, agent):
     # ٣٠/١٢ ٠٢:٠٣ (main): الريفورت بقى دفاع عن النفس بس. بيتفعّل على مسارات الحكم — `owners.json`،
     # `.github/ownership_gate.py`، `.github/workflows/` — ولسببين بس: كوميت بلا إقرار هوية صالح،
     # أو وكيل مش مسجّل في `owners.json`. أي مسار تاني، وأي سبب تاني، بيتسجل ومايتلمسش.
+    # 2026-12-30 (main, 13:35): التوقيع مش دليل هوية. `c1b697928e` اتوقّع بمعرّف مش موجود
+    # (`agent-01MA4NFW9T163YHP95C9502DNK`) وعدّى، لأنه كان بيتسجل مش بيترفض. من دلوقتي أي
+    # `Agent:` بمعرّف مش في السجل = رفض، على أي مسار — مش تسجيل.
+    _kind, _value = declared_identity(rev)
+    _reg = registry_agents()
+    if _reg and _kind == 'agent' and _value not in _reg:
+        return 'revert'
     paths = [p for _, p in commit_files(rev)]
     sd = [p for p in paths if self_defense_path(p)]
     code = [p for p in paths if code_path(p)]
