@@ -1069,14 +1069,19 @@ def apply_card_rules():
                 open(p, "w", encoding="utf-8").write(new)
                 fixed += 1
             continue
-        if not art:
+        # 2026-12-31 (A-119، main 01:01): «بلا مقال» لوحدها مش شرط كفاية — ٣ صفحات trends
+        # متنها ٦٠٩–٦٧٤ كلمة اتخدت noindex لأن مفيش ملف مقال منفصل بنفس الـslug. الشرط بقى
+        # على المتن نفسه وقت الرندر: أقل من MIN_ARTICLE_WORDS = صفحة رقيقة.
+        thin = article_words(h) < MIN_ARTICLE_WORDS
+        if not art and thin:
             if 'content="index,follow' in h:
                 new = h.replace('<meta name="robots" content="index,follow',
                                 _ARTLESS_MARK + '<meta name="robots" content="noindex,follow', 1)
                 open(p, "w", encoding="utf-8").write(new)
                 noindexed += 1
         elif _ARTLESS_MARK in h:
-            new = h.replace(_ARTLESS_MARK, "", 1).replace(
+            # العلامة بتتراكم لو الكارت دخل الدورة أكتر من مرة (٣ ثم ٤) — الاسترجاع بيمسحها كلها
+            new = h.replace(_ARTLESS_MARK, "").replace(
                 'content="noindex,follow', 'content="index,follow', 1)
             if new != h:
                 open(p, "w", encoding="utf-8").write(new)

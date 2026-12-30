@@ -17,6 +17,7 @@ NewsArticle JSON-LD، وسايت ماب وrobots.txt.
 
 import argparse
 import json
+import html as html_module
 import os
 import re
 import sys
@@ -172,8 +173,38 @@ def _twin_url(page, base):
     _t = _TWINS.get(page.rel[:-len("/index.html")])
     if not _t:
         return None
+    # 2026-12-31 (A-119، main 01:01): الخريطة بتتكتب وقت ولادة الكارت، والهدف ممكن ميتكتبش
+    # خالص — صفحة المكرر العربي طلعت بـcanonical على 404. الهدف لازم يكون على الديسك وقت
+    # الرندر، وإلا الصفحة بتشاور على نفسها (page.url) بدل عنوان مش موجود.
+    _root = page.path[:-len(page.rel)].rstrip("/") if page.path.endswith(page.rel) else ""
+    if not _root or not os.path.isfile(os.path.join(_root, _t, "index.html")):
+        return None
     _TWIN_HITS += 1
     return base + _t + "/"
+
+
+MIN_TREND_WORDS = 200
+
+
+def _body_words(html_text):
+    """كلمات متن الصفحة نفسها — نفس تعريف article_words في trends-pages.py."""
+    m = re.search(r"(?is)<article[^>]*>(.*?)</article>", html_text or "")
+    box = m.group(1) if m else (html_text or "")
+    box = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", box)
+    box = re.sub(r"(?s)<[^>]+>", " ", box)
+    return len(html_module.unescape(box).split())
+
+
+def _trend_has_article(page):
+    """هل فيه مقال كامل جنب الكارت: trend-<slug> أو <slug> — نفس قاعدة trends-pages.py."""
+    if not page.rel.endswith("/index.html"):
+        return False
+    slug = page.rel[:-len("/index.html")].split("/")[-1]
+    root = page.path[: -len(page.rel)].rstrip("/")
+    for name in ("trend-" + slug, slug):
+        if os.path.isfile(os.path.join(root, name, "index.html")):
+            return True
+    return False
 
 
 class Page:
@@ -327,6 +358,19 @@ def build_head(page, cfg, base):
     og = base + page.og_image(cfg)
     rel_prefix = "../" * page.depth
     robots = cfg["pages"].get(page.rel, {}).get("robots", "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1")
+    # 2026-12-31 (A-119، main 01:17): شرط الـnoindex لصفحات trends بيتحسب هنا، لأن ده آخر مكان
+    # بيكتب الوسم: apply_card_rules() في trends-pages.py بتحط noindex، والديبلوي بيكتب فوقه
+    # index,follow من الافتراضي — فالحالة كانت بتتقلب كل تشغيل وكل الصفحات بقت index.
+    # الشرط: كارت trends مفيش له مقال كامل على الديسك ومتنه أقل من ٢٠٠ كلمة → noindex,follow.
+    # الكارت اللي له مقال كامل بيبقى عنده canonical للمقال، فالـindex مش بيعمل تكرار.
+    # كارت الـredirect بيفضل noindex زي ما هو.
+    _rel_t = "/" + (page.rel or "").lstrip("/")
+    if ("/trends/" in _rel_t and "robots" not in cfg["pages"].get(page.rel, {})
+            and not str(robots).startswith("noindex")):
+        if re.search(r'http-equiv="refresh"', page.html or ""):
+            robots = "noindex,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+        elif not _trend_has_article(page) and _body_words(page.html) < MIN_TREND_WORDS:
+            robots = "noindex,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
     # 2026-12-29 01:24 (main): the section archive is a way in for a reader, not a page that
     # competes in the index. Set here because this file writes the robots tag last - the tag the
     # page itself carries was being overwritten with index,follow on every deploy.
