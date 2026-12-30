@@ -64,9 +64,25 @@ jobs:
 
           head = get('/commits/main')['sha']
           runs = get('/actions/workflows/pages.yml/runs?branch=main&per_page=50')['workflow_runs']
-          ok = [r for r in runs if r['conclusion'] == 'success']
+
+          def deployed(run):
+              # 30 Dec 06:00 (main): a pages run whose build and deploy jobs are both skipped
+              # still concludes success. Measured 03:29Z: this step printed "the site is current"
+              # for 911f991b while the served status.json was 41 minutes old (02:48:23Z to
+              # 03:29:20Z). A deploy is the job,
+              # not the conclusion.
+              if run.get('conclusion') != 'success':
+                  return False
+              try:
+                  jobs = get('/actions/runs/%s/jobs' % run['id']).get('jobs', [])
+              except Exception:
+                  return False
+              return any(j.get('name') == 'deploy' and j.get('conclusion') == 'success'
+                         for j in jobs)
+
+          ok = [r for r in runs[:10] if deployed(r)]
           print('head=%s' % head[:8])
-          print('last successful deploy=%s' % (ok[0]['head_sha'][:8] if ok else 'none'))
+          print('last real deploy=%s' % (ok[0]['head_sha'][:8] if ok else 'none'))
           if ok and ok[0]['head_sha'] == head:
               print('the site is current')
               sys.exit(0)
