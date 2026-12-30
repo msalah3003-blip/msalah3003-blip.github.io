@@ -333,6 +333,17 @@ def build_head(page, cfg, base):
     _rel = '/' + (page.rel or '').lstrip('/')
     if _rel.endswith('/all/index.html') or _rel.endswith('/all.html'):
         robots = 'noindex,follow'
+    # 2026-12-30 (A-119, main 14:09): a permanent article page is never noindex. Five articles were
+    # deduped against rotating trend pages - noindex on the article, canonical on the trend - so the
+    # durable URL disappeared while the page it pointed at rotates out of the feed. The direction is
+    # reversed: the article is the original and the trend page points at it. noindex stays for pages
+    # with no article body (privacy, standards, archives), for retraction notices, and for the
+    # rotating trend pages themselves.
+    _is_trend = _rel.startswith('/trends/') or '/trends/' in _rel or re.search(r'/trend-[^/]+/index\.html$', _rel)
+    _is_retraction = str(title).startswith('تصحيح:')
+    if str(robots).startswith('noindex') and page.is_article and not _is_trend and not _is_retraction:
+        print('robots: %s مقال مبيتعلّمش noindex — اتساب index,follow' % page.rel)
+        robots = 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'
 
 
     org = {
