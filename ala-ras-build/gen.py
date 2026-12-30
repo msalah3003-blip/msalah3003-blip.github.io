@@ -4876,7 +4876,11 @@ def cmd_status(args):
             if _found and _found not in _decl:
                 _mism.append({"slug": _slug, "why": "found_in_not_declared"})
                 continue
-            if _st and _st not in ("verbatim", "no_quote"):
+            # ٣٠/١٢ ٠٩:٤٩ (main): الحالتين دول سليمتين مش عيب — العدّاد يقيس العيب
+            # مش الوضع الطبيعي: verbatim_evidence (اقتباس متحقق بالإثبات) و
+            # translated_skip (ترجمة متخطية). بالتعريف القديم كانوا بيتحسبوا عدم تطابق
+            # (٤٠ من ٤٣)، والهدف «صفر» ما كانش قابل للوصول.
+            if _st and _st not in ("verbatim", "no_quote", "verbatim_evidence", "translated_skip"):
                 _mism.append({"slug": _slug, "why": "quote_" + _st})
                 continue
             if (_r.get("sources_declared") is not None
