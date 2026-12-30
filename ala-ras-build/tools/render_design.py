@@ -816,6 +816,10 @@ def home_page(site, stories):
     body.append('<section class="band tight"><div class="wrap">'
                 + sechead('أحدث الصفحات', 'search.html', 'بحث في الموقع')
                 + card_grid(latest, prefix, site) + '</div></section>')
+    # ٣٠/١٢ ١٥:٣٠ (وكيل ١١٩): الرئيسية من الثمانية المفهرسين، وكانت الوحيدة من غير بلوك
+    # «أحدث المقالات». اتقاس على المخدوم 15:26: ٧ من ٨ أقسام عندها البلوك، الرئيسية لأ.
+    body.append('<section class="band tight"><div class="wrap">'
+                + _latest_block(prefix, stories[:5]) + '</div></section>')
     _ad = ad_aside()
     if _ad:
         body.append('<section class="band tight"><div class="wrap">' + _ad + '</div></section>')
@@ -1292,27 +1296,46 @@ def all_page(site, stories):
 # every article that came back from noindex is named on three different section pages. A link from
 # a page Google already trusts is worth more than another request in Search Console.
 CROSS_LINKS = {
+    # ٣٠/١٢ ١٥:٣٠ (وكيل ١١٩): اللينك على صفحة مكررة (canonical على غيرها) مش بينفع الصفحة الأصلية.
+    # `leapmotor-spain-assembly-eu-tariffs` بتشاور canonical على `china-evs-…`، فشيلناها من كل قسم
+    # وحطينا الصفحة الأصلية. و`ai-cyberattacks-…` مكانتش موجودة خالص. اتقاس على المخدوم 15:26:
+    # ٢ من ٨ مقالات كان عندهم أقل من ٣ أقسام (ai-cyberattacks و china-evs، الاتنين ٢).
+    # science وsport مكانوش ليهم مدخل، فمكانوش بيوصّلوا لأي مقال من بره القسم.
     'world': ['hezbollah-confirms-commander-killed-funeral-airport-road',
               'egypt-household-food-share-40-percent-capmas',
               'nikkei-chip-rally-cuba-strike-shrug',
               'cuba-airspace-closed-faa-cuba-president-un-appeal',
-              'leapmotor-spain-assembly-eu-tariffs'],
+              'china-evs-spain-assembly-bypass-eu-tariffs'],
     'egypt': ['hezbollah-confirms-commander-killed-funeral-airport-road',
               'egypt-household-food-share-40-percent-capmas',
               'dar-alifta-ai-attribution',
-              'cuba-airspace-closed-faa-cuba-president-un-appeal'],
+              'cuba-airspace-closed-faa-cuba-president-un-appeal',
+              'china-evs-spain-assembly-bypass-eu-tariffs'],
     'culture': ['hezbollah-confirms-commander-killed-funeral-airport-road',
                 'ai-startup-collapse-2027-moritz-new-cloud-warning',
                 'dar-alifta-ai-attribution',
-                'cuba-airspace-closed-faa-cuba-president-un-appeal'],
+                'cuba-airspace-closed-faa-cuba-president-un-appeal',
+                'ai-cyberattacks-banks-q4-90-percent'],
     'money': ['egypt-household-food-share-40-percent-capmas',
               'ai-startup-collapse-2027-moritz-new-cloud-warning',
               'nikkei-chip-rally-cuba-strike-shrug',
-              'leapmotor-spain-assembly-eu-tariffs'],
+              'china-evs-spain-assembly-bypass-eu-tariffs',
+              'ai-cyberattacks-banks-q4-90-percent'],
     'tech': ['ai-startup-collapse-2027-moritz-new-cloud-warning',
              'dar-alifta-ai-attribution',
              'nikkei-chip-rally-cuba-strike-shrug',
-             'leapmotor-spain-assembly-eu-tariffs'],
+             'china-evs-spain-assembly-bypass-eu-tariffs',
+             'ai-cyberattacks-banks-q4-90-percent'],
+    'science': ['ai-cyberattacks-banks-q4-90-percent',
+                'ai-startup-collapse-2027-moritz-new-cloud-warning',
+                'nikkei-chip-rally-cuba-strike-shrug',
+                'egypt-household-food-share-40-percent-capmas',
+                'cuba-airspace-closed-faa-cuba-president-un-appeal'],
+    'sport': ['hezbollah-confirms-commander-killed-funeral-airport-road',
+              'cuba-airspace-closed-faa-cuba-president-un-appeal',
+              'nikkei-chip-rally-cuba-strike-shrug',
+              'egypt-household-food-share-40-percent-capmas',
+              'china-evs-spain-assembly-bypass-eu-tariffs'],
 }
 
 
