@@ -65,4 +65,4 @@ jobs:
           git add -A -- . ':(exclude)ala-ras-kol-daqiqa'
           git diff --cached --quiet || git commit -m "money screen: compact header, shorter tab labels, drop dead mbCard"
           git pull --rebase origin main || true
-          git push origin main
+          git push origin main || { echo "PUSH FAILED"; exit 1; }
