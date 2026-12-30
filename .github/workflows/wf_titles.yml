@@ -36,5 +36,5 @@ jobs:
             echo "no changes"
           else
             git commit -m "market/en: English brand in product page titles"
-            git push
+            git push || { echo "PUSH FAILED"; exit 1; }
           fi
