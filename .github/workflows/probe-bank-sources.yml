@@ -24,8 +24,13 @@ jobs:
           d = json.load(open('/tmp/probe.json', encoding='utf-8'))
           rows = d if isinstance(d, list) else d.get('sources', [])
           print(f"sources: {len(rows)}")
+          witness = next((r for r in rows if r.get('key') == 'cbe'), None)
+          ok = bool(witness and witness.get('usd_row'))
+          print(f"WITNESS cbe usd_row={witness.get('usd_row') if witness else None} -> {'PASS' if ok else 'FAIL'}")
+          if not ok:
+              raise SystemExit('الكاشف فشل على الشاهد — أي «لا» في الجدول مش دليل')
           for r in rows:
-              print(f"{r.get('name') or r.get('url')} | http={r.get('http')} | bytes={r.get('bytes')} | dollar_row={r.get('has_dollar_row')}")
+              print(f"{r.get('name') or r.get('url')} | http={r.get('http')} | bytes={r.get('bytes')} | dollar_row={r.get('usd_row')}")
           PY
       - uses: actions/upload-artifact@v4
         with:
