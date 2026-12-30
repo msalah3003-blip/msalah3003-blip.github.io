@@ -120,6 +120,34 @@ def from_tree(site):
     return rows
 
 
+NAV = re.compile(r'<a class="s idx" href="((?:\.\./)*)all/">كل الصفحات</a>')
+
+
+def ensure_nav(site):
+    """Put the index link in the section nav of every page that carries the nav.
+
+    The nav is written by the build (tools/render_design.py). Editing the builder is the other half
+    of this fix and it is not in this patch, so the link is added to the built pages here instead:
+    this step runs after every build, so the link cannot be lost by a rebuild. A page that already
+    has it is left alone; a page without the nav anchor is left alone too.
+    """
+    done = 0
+    for p in sorted(site.rglob('*.html')):
+        if p.name == OUT:
+            continue
+        s = p.read_text(encoding='utf-8', errors='surrogateescape')
+        if 'all-pages.html' in s:
+            continue
+        m = NAV.search(s)
+        if not m:
+            continue
+        link = m.group(0) + '<a class="s idx" href="%sall-pages.html">الفهرس الكامل</a>' % m.group(1)
+        p.write_text(s[:m.start()] + link + s[m.end():], encoding='utf-8', errors='surrogateescape')
+        done += 1
+    print('all-pages: nav link added to %d page(s)' % done)
+    return done
+
+
 def main():
     site = pathlib.Path(sys.argv[sys.argv.index('--site') + 1]).resolve()
     rows = from_sitemap(site)
@@ -140,6 +168,7 @@ def main():
     tmp.write_text(page, encoding='utf-8')
     tmp.replace(site / OUT)
     print('all-pages: wrote %d links from %s (%d sections + %d pages)' % (len(rows), src, len(hubs), len(arts)))
+    ensure_nav(site)
     return 0
 
 
