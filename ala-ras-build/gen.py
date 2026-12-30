@@ -5353,6 +5353,25 @@ def cmd_status(args):
 
     THIN_WORDS = 400
     thin_slugs = []
+    thin_unmeasured = []
+    # 2026-12-30 19:25 (main): الرقم كان بيقيس متن السجل (`langs.ar.body` = 167 كلمة) والقارئ
+    # بيشوف 550 على الصفحة المخدومة — رقمين لنفس الصفحة بمقياسين. العدّ بقى على **نص الصفحة
+    # المولّدة**: كلمات ما بين <main> و</main> (ولو مفيش <main>، <article>) بعد شيل الوسوم
+    # والسكربتات. ده اللي القارئ بيقراه فعلًا، مش مصدر السجل.
+    def _rendered_words(_slug):
+        _p = os.path.join(_site_dir, str(_slug or ""), "index.html")
+        try:
+            _h = open(_p, encoding="utf-8").read()
+        except OSError:
+            return None
+        _m = (re.search(r"<article[^>]*>(.*?)</article>", _h, re.S | re.I)
+              or re.search(r"<main[^>]*>(.*?)</main>", _h, re.S | re.I))
+        if not _m:
+            return None
+        _t = re.sub(r"<(script|style|noscript)[^>]*>.*?</\1>", " ", _m.group(1), flags=re.S | re.I)
+        _t = re.sub(r"<[^>]+>", " ", _t)
+        return len(_t.split())
+
     for _r in pages:
         _pa = _r.get("published_at") or ""
         if not _pa:
@@ -5364,11 +5383,10 @@ def cmd_status(args):
                 _d = _d.replace(tzinfo=_cairo)
             if _d.astimezone(_cairo).date().isoformat() == today:
                 pages_today += 1
-                _ar = ((_r.get("langs") or {}).get("ar") or {})
-                _body = _ar.get("body") or []
-                _w = (sum(len(str(_x).split()) for _x in _body)
-                      if isinstance(_body, list) else 0)
-                if _w < THIN_WORDS:
+                _w = _rendered_words(_r.get("slug"))
+                if _w is None:
+                    thin_unmeasured.append(_r.get("slug"))
+                elif _w < THIN_WORDS:
                     thin_slugs.append(_r.get("slug"))
         except ValueError:
             pages_undated += 1
@@ -5562,7 +5580,7 @@ def cmd_status(args):
             "pages_in_editorial": "سجلات load_editorial — بيستثني kind يبدأ بـexample أو hub",
             "pages_without_page": "سجل مالوش مجلد صفحة على القرص (بيستثني kind يبدأ بـexample)",
             "pages_without_record": "مجلد صفحة حيّة مالوش سجل — بيستثني صفحات الهَب والمسحوبة",
-            "thin_pages": "صفحات النهاردة اللي متنها أقل من ٤٠٠ كلمة. المتن = فقرات langs.ar.body اللي بتترندر في <div class=\"prose\"> — مش الـdek ولا الاقتباس ولا السياق ولا المصادر ولا الأسايد ولا التذييل. المقيس 30/12 16:31: المتن 231-334، <p> جوه <article> 358-503، الصفحة كلها 998-1314.",
+            "thin_pages": "صفحات النهاردة اللي نصها المخدوم أقل من ٤٠٠ كلمة. المقياس: كلمات ما بين <article> و</article> في ملف الصفحة المولّدة (أو <main> لو مفيش article) بعد شيل الوسوم والسكربتات — مش متن السجل. 30/12 19:25: تسلا كانت 167 كلمة في السجل و550 على الصفحة.",
             "thin_slugs": "أسماء صفحات النهاردة الرقيقة، بحد أقصى 20 (العدد الكامل في thin_pages).",
             "auto_canonical_pages": "صفحات اتحدد لها canonical تلقائيًا (تشابه عناوين >= 0.5 مع صفحة أحدث، من ala-ras-build/data/auto-canonical.json). التشابه 0.2-0.5 بلاغ مش تعديل، ومفيش مسح.",
             "feed_age_measured_at": "وقت قياس عمر الفيد = وقت البناء. مفيش عمر مخزّن: العمر الحقيقي = دلوقتي − feed_generated_at.",
@@ -5605,6 +5623,17 @@ def cmd_status(args):
         "auto_canonical_pages": _auto_canonical_pages,
         "thin_pages": len(thin_slugs),
         "thin_slugs": thin_slugs[:20],
+        "thin_unmeasured": thin_unmeasured[:20],
+        # 2026-12-30 19:25 (main): كل رقم جنبه مقياسه، عشان محدش يقارن رقمين بمقياسين.
+        "measures": {
+            "pages_total": "مجلدات فيها index.html على القرص (--outdir)، مش سجلات",
+            "pages_today": "سجلات published_at بتاريخ القاهرة النهاردة اللي ليها صفحة على القرص",
+            "thin_pages": "كلمات نص الصفحة المولّدة بين <article> و</article> (أو <main> لو مفيش article) بعد شيل الوسوم والسكربتات — الحد 400",
+            "records_without_page": "سجلات في editorial/ مالها مجلد صفحة على القرص",
+            "pages_without_record": "مجلدات صفحة حيّة مالهاش سجل في editorial/",
+            "auto_canonical_pages": "صفوف auto-canonical.json اللي action=auto",
+        },
+        "records_without_page": len(pages_without_page),
         "pages_undated": pages_undated,
         "rejected_total": rejected_total,
         "body_checked": body_checked,
