@@ -3115,6 +3115,21 @@ def stage_dump():
         print("build-stages not written:", _e)
     print("build stages: total %.1fs | %s" % (total, ", ".join(
         "%s=%.1fs" % (r["name"], r["seconds"]) for r in rows)), flush=True)
+    # ٣٠/١٢ ٠٤:٢١ (main): `state` بقى `degraded` كل دورة وسببه كود مش بيانات. `cmd_status` بيقرا
+    # data/quotecheck-validated.json وبيحاول يكتبه، لكنه بيكتبه بس لو `_QUOTE_INFO["ran"]` —
+    # والعلم ده ما بيتحطّش غير في عملية البناء. يعني الملف عمره ما بيتكتب، فحكم «الفحص قديم»
+    # ما بيتشالش أبدًا. الحقيقة معروفة هنا في البناء، فبنكتب الختم هنا.
+    if _QUOTE_INFO.get("ran") and not _QUOTE_INFO.get("timed_out"):
+        try:
+            _vp = os.path.join(HERE, "data", "quotecheck-validated.json")
+            os.makedirs(os.path.dirname(_vp), exist_ok=True)
+            with open(_vp, "w", encoding="utf-8") as _vf:
+                json.dump({"at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+                           "rows_returned": _QUOTE_INFO.get("rows_returned"),
+                           "seconds": _QUOTE_INFO.get("seconds"),
+                           "written_by": "build"}, _vf, ensure_ascii=False)
+        except OSError as _e:
+            print("quotecheck-validated not written:", _e)
 
 
 # ٣٠/١٢ ٠٣:٤٥ (main): الخطوة ١١ بتقيس 7:31 والأمرين اللي جواها اتقاسوا ٢.٩ ثانية. يعني الوقت
