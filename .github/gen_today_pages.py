@@ -244,6 +244,7 @@ def build_egypt(now, hours=72):
     recent_rows = [x for x in rows if (now - x[0]).total_seconds() / 3600.0 <= hours]
     archive_rows = [x for x in rows if hours < (now - x[0]).total_seconds() / 3600.0 <= ARCHIVE_HOURS]
     rows = recent_rows
+    _total = len(rows) + len(archive_rows)
     if not rows:
         items = ('<p class="lede">مفيش خبر مصري جديد اتنشر على الموقع في آخر %d ساعة. '
                  'الصفحة بتتحدّث لوحدها، ولو ظهر خبر هيتكتب هنا بوقته ومصدره.</p>' % hours)
@@ -280,7 +281,13 @@ def build_egypt(now, hours=72):
                 label = 'امبارح'
             else:
                 label = '%s %d %s' % (_WD[key.weekday()], key.day, _MO[key.month])
-            parts.append('<h4>%s</h4><ol class="todaylist">%s</ol>' % (label, ''.join(groups[key])))
+            # 2026-12-30 21:55 (main): «أول عنصر محتوى في <main> لازم يبقى خبر». مجموعة
+            # النهاردة بتطلع من غير عنوان فوقها (كل خبر ليه وقته في <time>)، فالصفحة
+            # بتفتح على أول خبر. باقي الأيام بتحتفظ بعنوانها.
+            if key == _today:
+                parts.append('<ol class="todaylist">%s</ol>' % ''.join(groups[key]))
+            else:
+                parts.append('<h4>%s</h4><ol class="todaylist">%s</ol>' % (label, ''.join(groups[key])))
         items = ''.join(parts)
         if archive_rows:
             _a = ''.join(_one(dt, r) for dt, r in archive_rows)
@@ -288,22 +295,24 @@ def build_egypt(now, hours=72):
                       '<p style="font-size:14px;color:#555">أخبار مصرية أقدم من ٧٢ ساعة وحديثة '
                       'عن أسبوعين — مكتوب عليها مداها عشان ما تتلبسش على إنها النهاردة.</p>'
                       '<ol class="todaylist">' + _a + '</ol>')
-        _total = len(rows) + len(archive_rows)
     main = ('<div class="wrap"><p class="crumbs"><a href="../index.html">الرئيسية</a>'
             '<span class="sl">›</span><span>أخبار مصر اليوم</span></p>'
             '<header class="ahead"><span class="kick">مصر</span>'
             '<h1>أخبار مصر اليوم</h1>'
-            '<div class="stand"><p class="dek">كل خبر مصري نشرناه في آخر %d ساعة، بوقت نشره '
-            'وباسم اللي نشره. مفيش رقم هنا من غير تاريخ، ومفيش خبر من غير مصدر.</p></div>'
-            '<div class="meta"><time>آخر تحديث للصفحة: {{UPDATED}} بتوقيت القاهرة</time></div></header>'
-            '</div><div class="wrap"><div class="abody"><div><div class="prose">%s'
-            '<h4>إزاي الصفحة دي بتتبني</h4><p>الصفحة بتتولّد من سجل التحرير بتاع الموقع نفسه، '
-            'مش مكتوبة بإيد: كل خبر ليه سطر في السجل فيه وقت النشر ومصادره، والصفحة بتقرا السجل '
-            'وترتّب الأخبار المصرية بالأحدث. عشان كده وقت كل خبر هو وقت نشره على الموقع، '
-            'والوقت اللي فوق هو وقت آخر بناء للصفحة.</p>'
+            '</header></div><div class="wrap"><div class="abody"><div><div class="prose">%s'
+            '</div></div>'
+            '<aside class="aside"><div class="sticky">'
+            '<div class="blk"><p class="dek" style="font-family:var(--body,inherit);font-size:15.5px;'
+            'line-height:1.85;color:var(--ink-2,#4a433a);margin:0 0 10px">كل خبر مصري نشرناه في آخر %d ساعة، بوقت نشره '
+            'وباسم اللي نشره. مفيش رقم هنا من غير تاريخ، ومفيش خبر من غير مصدر.</p>'
+            '<div class="meta"><time>آخر تحديث للصفحة: {{UPDATED}} بتوقيت القاهرة</time></div></div>'
+            '<div class="blk"><h3>إزاي الصفحة دي بتتبني</h3><p>الصفحة بتتولّد من سجل التحرير '
+            'بتاع الموقع نفسه، مش مكتوبة بإيد: كل خبر ليه سطر في السجل فيه وقت النشر ومصادره، '
+            'والصفحة بتقرا السجل وترتّب الأخبار المصرية بالأحدث. عشان كده وقت كل خبر هو وقت '
+            'نشره على الموقع، ووقت آخر بناء للصفحة مكتوب في البلوك ده.</p>'
             '<p>ترتيب الأخبار هنا مش ترتيب أهمية، هو ترتيب وقت. والخبر اللي مالوش مصدر مسجّل '
-            'مابيتنشرش على الموقع من الأصل.</p></div></div>'
-            '<aside class="aside"><div class="sticky"><div class="blk"><div class="figures">'
+            'مابيتنشرش على الموقع من الأصل.</p></div>'
+            '<div class="blk"><div class="figures">'
             '<div class="row"><span class="k">أخبار آخر ٧٢ ساعة</span><span class="v">%d</span></div>'
             '<div class="row"><span class="k">أرشيف أسبوعين</span><span class="v">%d</span></div>'
             '<div class="row"><span class="k">المدة</span><span class="v">آخر %d ساعة</span></div>'
@@ -313,7 +322,7 @@ def build_egypt(now, hours=72):
             '<li><a href="../qism/world/index.html">عالم<span class="s">عالم</span></a></li>'
             '<li><a href="../all/">كل الصفحات<span class="s">فهرس</span></a></li>'
             '</ul></div></div></aside></div></div>'
-            % (hours, items, len(rows), len(archive_rows), hours))
+            % (items, hours, len(rows), len(archive_rows), hours))
     css = ('<style>.todaylist{list-style:none;padding:0;margin:18px 0}'
            '.todaylist li{border-bottom:1px solid #e2dbcc;padding:12px 0}'
            '.todaylist time{display:block;font-size:12.5px;color:#7b7266;margin-bottom:3px}'
