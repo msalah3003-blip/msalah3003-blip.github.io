@@ -16,6 +16,7 @@ import os
 import re
 import sys
 import urllib.request
+import urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -256,9 +257,23 @@ def fetch_text(url, lang=None, allow_reader=True):
     err = ""
     for _attempt in range(2):
         try:
+            # ٣٠/١٢ ٠٢:٢٩ (main): هيدرز متصفح حقيقي قبل أي قارئ. مقيس على ٨٥ مصدر
+            # محجوب: ٦٢ منهم رجعوا ٢٠٠ بنص >= ٢٥٠٠ حرف بالهيدرز دي (١٦ لسه ٤٠٣، ٧ بقوا ٤٠٤).
+            # الـ403 كان على الـUA/الهيدرز مش على المحتوى، ومفيش حصة على المباشر.
+            # مفيش Accept-Encoding: urllib ما بيفكّش gzip، فالطلب المضغوط بيرجع نص تالف
+            # بطول كويس والاقتباس بيتحسب مش موجود (قاس ٣٠/١٢ ٠٢:٢٩ على سجل منوفية).
+            _p = urllib.parse.urlparse(url)
             hdrs = dict(UA)
-            if lang:
-                hdrs["Accept-Language"] = "%s,%s;q=0.9,en;q=0.5" % (lang, lang)
+            hdrs.update({
+                "Accept": ("text/html,application/xhtml+xml,application/xml;q=0.9,"
+                           "image/avif,image/webp,*/*;q=0.8"),
+                "Accept-Language": ("%s,%s;q=0.9,en;q=0.5" % (lang, lang)) if lang else "ar,en;q=0.8",
+                "Referer": _p.scheme + "://" + _p.netloc + "/",
+                "Upgrade-Insecure-Requests": "1",
+                "Sec-Fetch-Dest": "document",
+                "Sec-Fetch-Mode": "navigate",
+                "Sec-Fetch-Site": "none",
+            })
             req = urllib.request.Request(url, headers=hdrs)
             raw = _open_with_deadline(req, connect_timeout=20, deadline=25)
             if len(raw) > 500:
