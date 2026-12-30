@@ -226,7 +226,10 @@ def page_gates(it):
     return {
         "outlets": int(it.get("outlet_count") or 0) >= MIN_OUTLETS,
         "body": bool((it.get("quote") or "").strip()
-                     or (brief.get("paragraphs") if isinstance(brief, dict) else brief)),
+                     or (brief.get("paragraphs") if isinstance(brief, dict) else brief)
+                     # اقتباس اتشال لأنه مش عربي على عنوان عربي: المتن هييجي من الوقايع،
+                     # فغياب الاقتباس مش غياب متن.
+                     or it.get("quote_dropped") == "not-arabic"),
         "no_page": not it.get("page_exists"),
     }
 
@@ -1499,7 +1502,13 @@ def enrich(payload):
             # 2026-12-30 (main): اقتباس مالوش كلمة مشتركة مع عنوان الصف مش اقتباس الصف. بيتشال
             # بدل ما يظهر على الفيد، والصف بيسقط من publishable (شرطها body = quote موجود).
             if pr.get("quote") and not quote_matches_row(pr.get("quote"), it.get("title_ar")):
-                it["quote_dropped"] = "off-topic"
+                # 2026-12-30 (main): اقتباس إنجليزي على عنوان عربي = ترجمة ناقصة، مش صف غلط.
+                # الاقتباس بيتشال (مش هيطلع للقارئ العربي)، والصف بيفضل قابل للنشر.
+                _q = pr.get("quote") or ""
+                it["quote_dropped"] = ("not-arabic"
+                                       if not re.search(r"[\u0600-\u06FF]", _q)
+                                       and re.search(r"[\u0600-\u06FF]", it.get("title_ar") or "")
+                                       else "off-topic")
                 it["quote"] = None
             else:
                 it["quote"] = pr.get("quote")
@@ -1722,7 +1731,10 @@ def enrich(payload):
                     # thirty-five rows on the 23:50Z feed were in this state.
                     stale_unverified += 1
                     it["why_not"] = "stale_unverified"
-                    it["route_to"] = "excluded_stale_unverified"
+                    # 2026-12-30 (main): المكان مش حالة. الحالة تروح `exclusion`، والـroute_to
+                    # بيفضل فاضي - الصف ده مش بينشر أصلًا فمالوش مكان.
+                    it["exclusion"] = "stale_unverified"
+                    it["route_to"] = ""
                     it["needs_new_site"] = False
                     stale_unverified_rows.append({"title_ar": (it.get("title_ar") or "")[:60],
                                                   "source_url": it.get("source_url")})
@@ -1733,7 +1745,8 @@ def enrich(payload):
                     it["why_not"] = "stale_story"
                     it["stale_hours"] = it["age_hours"]
                     it["stale_from"] = "source_page" if (src_date and older == src_date) else "feed"
-                    it["route_to"] = "excluded_stale"
+                    it["exclusion"] = "stale"
+                    it["route_to"] = ""
                     it["needs_new_site"] = False
                     stale_story.append({"title_ar": (it.get("title_ar") or "")[:60],
                                         "age_hours": it["age_hours"], "from": it["stale_from"],
@@ -1763,6 +1776,8 @@ def enrich(payload):
     NO_PROPERTY = {"", "needs a new property"}
     routed_to_site = 0
     for it in items:
+        if it.get("exclusion"):
+            continue
         if (it.get("route_to") or "").strip().lower() not in NO_PROPERTY:
             continue
         section = ROUTE_SITE_FIELDS.get((it.get("field") or "").strip().lower())
@@ -1794,7 +1809,8 @@ def enrich(payload):
     _cands = [it for it in items
               if (it.get("route_to") or "").strip().lower() not in ("", "needs a new property")
               and (it.get("route_to") or "") != ROUTE_SITE
-              and not str(it.get("route_to") or "").startswith("excluded")]
+              and not str(it.get("route_to") or "").startswith("excluded")
+              and not it.get("exclusion")]
     # main, 2026-12-29 17:47: the rule says the site takes the cycle's strongest story to build the
     # site's authority. Sorting by score alone gave the site four rows whose standing was not ok while
     # all seven ready rows went to blogs - the code doing the opposite of what the comment says.
@@ -1810,6 +1826,7 @@ def enrich(payload):
         # Readiness here is what publishable will be built from minus the flag that does not exist yet:
         # standing ok, source loaded, not an excluded row, no new site needed.
         return 1 if (not str(it.get("route_to") or "").startswith("excluded")
+                     and not it.get("exclusion")
                      and not it.get("needs_new_site")
                      and (it.get("standing") or {}).get("ok") is True
                      and it.get("source_verdict") == "loaded") else 0
@@ -1842,6 +1859,8 @@ def enrich(payload):
     SITE_MIN_SCORE = float(os.environ.get("FEED_SITE_MIN_SCORE") or 40)
     site_unmatched_rejected = []
     for it in items:
+        if it.get("exclusion"):
+            continue
         if (it.get("route_to") or "").strip().lower() not in NO_PROPERTY:
             continue
         _t = it.get("title_ar") or ""
