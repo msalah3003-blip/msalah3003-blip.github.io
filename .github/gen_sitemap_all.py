@@ -11,6 +11,7 @@ import posixpath
 import re
 import subprocess
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -32,6 +33,20 @@ def fetch(url):
         return urllib.request.urlopen(req, timeout=12).read().decode('utf-8', 'ignore')
     except Exception:
         return ''
+
+
+def probe(url):
+    """HTTP status for a loc, or None when we cannot tell. HEAD first, GET as a fallback."""
+    for method in ('HEAD', 'GET'):
+        try:
+            req = urllib.request.Request(url, method=method, headers={'User-Agent': UA})
+            with urllib.request.urlopen(req, timeout=12) as r:
+                return r.status
+        except urllib.error.HTTPError as e:
+            return e.code
+        except Exception:
+            continue
+    return None
 
 
 def locs(text):
@@ -479,6 +494,31 @@ def main():
     if len(repos) < 5:
         sys.exit('refusing to write: repo listing returned %d repos (rate limit or API failure) - '
                  'the sibling sections would silently disappear from the map' % len(repos))
+
+    # 2026-12-30 (main, coordination#1599): «المولّد مش بيشيل رابط إلا لو الرابط رجع ٤٠٤ أو ٥٠٠
+    # في نفس اللحظة. أي رابط بيرجع ٢٠٠ يفضل في الخريطة، حتى لو مش لاقيه في الملفات.» التعداد
+    # بالملفات بيسقط صفحات بتتكتب في نفس اللحظة، فالخريطة كانت بترعش. بنسأل الرابط نفسه،
+    # وبنسأل بس اللي هنشيله — مش ٣٣٠٠ رابط في كل بناء. «مش قادر أقول» ≠ «ميت»: أي حالة غير
+    # 404/500 (200 · 403 · 429 · timeout · خطأ اتصال) بترجّع الرابط للخريطة.
+    if os.path.exists(out):
+        try:
+            old_locs = LOC.findall(open(out, encoding='utf-8').read())
+        except OSError:
+            old_locs = []
+        kept = set(urls)
+        dropped = [u for u in old_locs if u not in kept]
+        if dropped:
+            with ThreadPoolExecutor(max_workers=8) as pool:
+                statuses = list(pool.map(probe, dropped))
+            revived = 0
+            for loc, st in zip(dropped, statuses):
+                if st in (404, 500):
+                    print('drop  %s  %s' % (st, loc))
+                    continue
+                urls.append(loc)
+                revived += 1
+                print('keep  %s  %s' % (st if st is not None else 'no-answer', loc))
+            print('[map] probed %d dropped loc(s): %d dead, %d kept alive' % (len(dropped), len(dropped) - revived, revived))
 
     # The audit may drop dead urls, but a big drop is a broken run, not a cleanup.
     if os.path.exists(out):
