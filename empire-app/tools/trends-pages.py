@@ -231,11 +231,48 @@ def write_gate(counter):
 
 _WRITER_STATE = ""  # "off" once the writer has said why it cannot run
 
+_WRITTEN = None
+
+
+def _written_articles():
+    """مقالات مكتوبة بإيد، مفتاحها رابط المصدر اللي بترد عليه.
+
+    2026-12-30 18:30 (A-132): المقيس على فيد 16:09:06Z: ٦ صفوف مصدرها نضيف (≥٢٠٠ كلمة و≥٤ وقايع)،
+    واتنين منهم على مواقع شغالة، ووصلوا للمتن بـ٥٦ و٨٨ كلمة — الكاتب هو الحاجز مش المصدر. المقال
+    المكتوب بإيد كان بيتسلّم كمرفق ومحدش بيقراه: المولّد بيقرا briefs.json والموديل. الجسر ده
+    بيقرا `data/trends/written/<slug>.json` بمفتاح source_url، وبيستخدم فقراته كمتن الصفحة.
+    البوابات زي ما هي: صفحة تحت ٢٠٠ كلمة في المتن لسه مبتتولدش.
+    """
+    global _WRITTEN
+    if _WRITTEN is not None:
+        return _WRITTEN
+    _WRITTEN = {}
+    d = os.path.join(ROOT, "data", "trends", "written")
+    if os.path.isdir(d):
+        for name in sorted(os.listdir(d)):
+            if not name.endswith(".json"):
+                continue
+            try:
+                a = json.load(open(os.path.join(d, name), encoding="utf-8"))
+            except Exception as e:
+                print("trends-pages: written/%s مش مقروء (%s)" % (name, e))
+                continue
+            u = (a.get("source_url") or "").strip()
+            ps = [str(x).strip() for x in (a.get("paragraphs") or []) if str(x).strip()]
+            if u and ps:
+                _WRITTEN[u] = {"paragraphs": ps,
+                               "source_line": a.get("source_line") or "",
+                               "slug": a.get("slug") or name[:-5]}
+    return _WRITTEN
+
 
 def written_article_for(it, facts):
     """One written article per row when a writer key is configured. None = the page falls back to the
     fact card it writes today, which is a smaller page, never a wrong one."""
     global _WRITER_STATE
+    _w = _written_articles().get((it.get("source_url") or "").strip())
+    if _w:
+        return _w
     if _WRITER_STATE == "off":
         return None
     try:
@@ -475,8 +512,6 @@ def page_html(it, brief, index_rows, article=None):
 <meta name="twitter:image" content="%scard.png">
 <meta name="twitter:image:alt" content="%s">
 <link rel="stylesheet" href="../../style.css">
-<link rel="stylesheet" href="../../ala-share.css">
-<link rel="stylesheet" href="../../ala-extra.css">
 <style>
 /* The label has to be visible to a reader, not only present in the markup: the site's stylesheet does
    not know this class, and a label nobody sees is the same as no label. */
@@ -520,6 +555,12 @@ def page_html(it, brief, index_rows, article=None):
         out = out.replace(
             '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">',
             '<meta name="robots" content="noindex,follow,max-image-preview:large">')
+    # 2026-12-30 18:32 (A-132): الستايلين الزيادة بتوع ala-ras مش موجودين على الخصائص التانية
+    # (قياس 18:30: /akhbar/ala-share.css و/akhbar/ala-extra.css = 404، و/akhbar/style.css = 200)،
+    # وطلب 404 على كل صفحة ضوضاء مش ستايل.
+    if "ala-ras-kol-daqiqa" not in SITE:
+        out = out.replace('<link rel="stylesheet" href="../../ala-share.css">\n', "")
+        out = out.replace('<link rel="stylesheet" href="../../ala-extra.css">\n', "")
     return out
 
 

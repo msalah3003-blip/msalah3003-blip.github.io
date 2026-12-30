@@ -889,16 +889,9 @@ jobs:
             # path by path: inside the generated set our version wins, outside it the rebase is aborted
             # and the rebuild below runs instead. main, 29 Dec 06:43.
             rebased=0
-            # 2026-12-30 18:29 (main): الـrebase كان بيفشل فورًا و`conflict_paths` فاضي — يعني مش تعارض
-            # محتوى، ده شجرة متسخة: الباس بيكتب ملفات مولّدة (زي data/taxonomy.json) مش في قائمة
-            # `git add`، وgit بيرفض rebase على شجرة فيها تعديلات غير محفوظة. المقيس في #3135:
-            # `git rebase -q origin/main` → `conflict_paths=` (فاضي) → `rebase --abort` في كل محاولة،
-            # فالدفع التاني عمره ما اتنفّذ. `--autostash` بيحفظ التعديلات ويرجّعها بعد الـrebase.
-            # والخطأ بقى متطبع بدل ما يتخفى، عشان الفشل الجاي يتقرا من اللوج مش يتخمّن.
-            if rebase_err=$(git rebase -q --autostash origin/main 2>&1); then
+            if git rebase -q origin/main 2>/dev/null; then
               rebased=1
             else
-              echo "::warning::rebase failed: $(printf '%s' "$rebase_err" | head -3 | tr '\n' ' ')"
               conflict_paths="$(git diff --name-only --diff-filter=U)"
               ours_ok=1
               for cf in $conflict_paths; do

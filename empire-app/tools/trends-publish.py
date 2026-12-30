@@ -2214,17 +2214,28 @@ def enrich(payload):
         # 29 Dec 07:02: read after the flip above, not before it. why_not() answers "single-source" for a
         # one-outlet row and the line below turns that into "ready", so computing publishable first
         # marked 13 single-source rows unpublishable and counted them as rows the reader was promised.
-        # 2026-12-30 18:40 (A-132): route_to ممنوع يبقى فاضي (main، 18:21). المقيس على فيد
-        # 16:09:06Z: صف واحد route_to فاضي وtarget_blog = architecture-engineer، وكان publishable
-        # وليه page_url. الفراغ بيتملى من target_blog لو كان خاصية معروفة، والصف اللي مالوش
-        # الاتنين مبيعدّيش — والفراغ كان بيخلي المولّد يكتب الصف على موقع مش بتاعه.
-        if not str(it.get("route_to") or "").strip():
-            _tb = str(it.get("target_blog") or "").strip()
-            if _tb:
-                it["route_to"] = _tb
-                it["route_filled_from"] = "target_blog"
-            else:
-                it["route_gate"] = "route_to فاضي"
+        # 2026-12-30 18:50 (A-132): التوجيه بقى بحكم واحد. main 18:25: target_blog هو نية الكاتب
+        # (الموضوع → الخاصية)، وroute_to مجرد مسار يتبعه؛ لو اختلفوا، target_blog يكسب والـroute_to
+        # يتصحح، والتعارض بيتسجل في route_conflict عشان يبان في الفيد مش يتخبى. والصف اللي مالهوش
+        # route_to ولا target_blog مبيعدّيش (main 18:21).
+        # والمقيس 18:22 على الاستضافة: tarikh-hadarat وatlas-water وmostaqbal-alalam بيرجعوا 404 —
+        # صف عليهم بيتعلّم no_site ومبيتنشرش، ومبيتحولش لموقع تاني: رابط ميت أو محتوى في غير مكانه
+        # أسوأ من عدم النشر. القايمة دي محتاجة قياس جديد كل ما خاصية تتفتح.
+        _NO_SITE = ("tarikh-hadarat", "atlas-water", "mostaqbal-alalam")
+        _tb = str(it.get("target_blog") or "").strip()
+        _rt = str(it.get("route_to") or "").strip()
+        if _tb and _rt and _tb != _rt:
+            it["route_conflict"] = {"target_blog": _tb, "route_to": _rt, "resolved_by": "target_blog"}
+            it["route_to"] = _tb
+            _rt = _tb
+        elif not _rt and _tb:
+            it["route_to"] = _tb
+            it["route_filled_from"] = "target_blog"
+            _rt = _tb
+        elif not _rt:
+            it["route_gate"] = "route_to فاضي"
+        if _rt in _NO_SITE:
+            it["site_status"] = "no_site"
         _gates = page_gates(it)
         it["page_gates"] = _gates
         # 2026-12-30 12:47 (main): page_gates.body passes on a brief alone, so a row whose source
@@ -2235,6 +2246,7 @@ def enrich(payload):
         # loaded/thin carry a count, anything else carries None.)
         it["publishable"] = bool(it["why_not"] == "ready"
                                  and bool(str(it.get("route_to") or "").strip())
+                                 and it.get("site_status") != "no_site"
                                  and not str(it.get("route_to") or "").startswith("excluded")
                                  and not it.get("needs_new_site")
                                  # 2026-12-30 15:14 (main): the wrong field was this one. why_not()
