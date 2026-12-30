@@ -4247,6 +4247,17 @@ def cmd_status(args):
                     gate_failures_by_reason[_reason] = gate_failures_by_reason.get(_reason, 0) + 1
     except (OSError, ValueError):
         gate_failures_by_reason = {}
+    # ٣٠/١٢ ٠٢:٤٣ (main): لينك ٤٠٤ في سجل منشور = مصدر معلن مش موجود. ده يتشال من السجل،
+    # ومش زي المحجوب (٤٠٣/٤٢٩): المحجوب مصدره موجود، والميت مش موجود.
+    dead_source_links = 0
+    try:
+        for _r in json.load(open(os.path.join(HERE, "data", "quote-audit.json"), encoding="utf-8")):
+            for _u in (_r.get("unread_sources") or []):
+                _rs = str(_u.get("reason") or "") + " " + str(_u.get("class") or "")
+                if "http_404" in _rs or "http_410" in _rs:
+                    dead_source_links += 1
+    except (OSError, ValueError):
+        dead_source_links = 0
     # ٣٠/١٢ ٠٢:٣٧ (main): سجل موجود في مكانين. لو اتنين، أي تعديل في واحد بيضيع بصمت.
     # العدّ بالـslug: editorial/ (اللي load_editorial بيقراه) مقابل data/drafts/.
     records_in_two_places = []
@@ -4582,6 +4593,7 @@ def cmd_status(args):
         "gate_failures_by_reason": gate_failures_by_reason,
         "short_source_verified_pages": short_source_verified_pages,
         "sources_blocked": sources_blocked,
+        "dead_source_links": dead_source_links,
         "records_in_two_places": records_in_two_places,
         "pages_today": pages_today,
         "pages_undated": pages_undated,
