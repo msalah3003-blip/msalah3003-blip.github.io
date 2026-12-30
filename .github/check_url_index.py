@@ -19,6 +19,7 @@ generator that stopped listing a section.
 import pathlib
 import re
 import sys
+from datetime import date
 
 HREF = re.compile(r'<li><a href="([^"]+)">', re.I)
 NOINDEX = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\'][^"\']*noindex', re.I)
@@ -85,8 +86,13 @@ def main():
     if not linked_pages:
         print('::warning title=all-pages::all-pages.html مش موجود — مفيش حاجة أفحصها')
     elif missing_pages:
-        print('::warning title=all-pages::%d صفحة indexable مش في all-pages.html — الفلتر '
-              'بيصلحها، والتحذير ده بيتحول لفشل بعد ما يثبت' % len(missing_pages))
+        # 2026-12-30 (main): التاريخ مش «بعد كام بناء» — النية مش قاعدة. من 2027-01-01 الفحص
+        # بيفشل، وقبلها بتحذير، والفترة دي مكتوبة في الرسالة نفسها.
+        if date.today() >= date(2027, 1, 1):
+            sys.exit('refusing to publish: %d indexable page(s) are not in all-pages.html — the '
+                     'reader index must list every page the url index lists' % len(missing_pages))
+        print('::warning title=all-pages::%d صفحة indexable مش في all-pages.html — تحذير لحد '
+              '2027-01-01، وبعدها فشل' % len(missing_pages))
 
     per = {}
     for rel in missing:
