@@ -2834,6 +2834,60 @@ OUTDIR = ""          # set by --outdir: where the built pages go (the served tre
 PREVIEW = False      # set by --preview: noindex every page (staging only, never live)
 
 
+# ٣٠/١٢ ٠٤:١٥ (main، أمر مباشر): «آخر بناء» كان بيتغيّر في كل بناء، فكل صفحة بتقول لجوجل
+# «اتعدّلت» كل ساعة ومفيش حاجة اتعدّلت. الإشارة اللي بتكذب أسوأ من غيابها. القاعدة الجديدة:
+# الطابع الزمني بيتغيّر بس لما محتوى الصفحة يتغيّر فعلًا — بنقيس المحتوى ببصمة (من غير الطابع
+# ومن غير dateModified)، ولو البصمة زي ما هي بنرجّع الطابع القديم بالظبط.
+STAMP_RE = re.compile(r"(آخر (?:بناء|تحديث)\s*)(\d\d:\d\d)")
+MOD_RE = re.compile(r'"dateModified"\s*:\s*"[^"]*"')
+STAMPS_PATH = os.path.join(HERE, "data", "page-stamps.json")
+_STAMPS = None
+_STAMPS_DIRTY = False
+
+
+def _stamps():
+    global _STAMPS
+    if _STAMPS is None:
+        try:
+            _STAMPS = json.load(open(STAMPS_PATH, encoding="utf-8"))
+        except Exception:
+            _STAMPS = {}
+    return _STAMPS
+
+
+def save_stamps():
+    global _STAMPS_DIRTY
+    if not _STAMPS_DIRTY:
+        return
+    os.makedirs(os.path.dirname(STAMPS_PATH), exist_ok=True)
+    tmp = STAMPS_PATH + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(_stamps(), f, ensure_ascii=False, indent=0, sort_keys=True)
+    os.replace(tmp, STAMPS_PATH)
+    _STAMPS_DIRTY = False
+
+
+def stamp_text(path, text):
+    """بيرجّع النص وطابعه: نفس المحتوى = نفس الطابع، محتوى جديد = طابع جديد."""
+    global _STAMPS_DIRTY
+    if not path.endswith("index.html") or not STAMP_RE.search(text):
+        return text
+    norm = MOD_RE.sub('"dateModified":"__MOD__"', STAMP_RE.sub(r"\1__STAMP__", text))
+    h = hashlib.sha1(norm.encode("utf-8")).hexdigest()
+    store = _stamps()
+    prev = store.get(path) or {}
+    if prev.get("h") == h and prev.get("t"):
+        text = STAMP_RE.sub(lambda m: m.group(1) + prev["t"], text, count=1)
+        text = MOD_RE.sub(lambda m: '"dateModified":"%s"' % prev["iso"], text, count=1)
+        return text
+    now = dt.datetime.now(dt.timezone(dt.timedelta(hours=2)))
+    iso = now.isoformat(timespec="minutes")
+    store[path] = {"h": h, "t": now.strftime("%H:%M"), "iso": iso}
+    _STAMPS_DIRTY = True
+    text = MOD_RE.sub(lambda m: '"dateModified":"%s"' % iso, text, count=1)
+    return text
+
+
 def write(path, text):
     # كان هنا حارس «preview»: أي بناء بـ--outdir بيحوّل كل صفحة لـnoindex,nofollow.
     # الحارس ده اتحط لما --outdir كان معناه «معاينة». لما البناء بقى بيكتب في الشجرة
@@ -2846,6 +2900,7 @@ def write(path, text):
                             '<meta name="robots" content="noindex,nofollow">')
         if "<meta name=\"robots\"" not in text:
             text = text.replace("</title>", "</title>\n<meta name=\"robots\" content=\"noindex,nofollow\">", 1)
+    text = stamp_text(path, text)
     full = os.path.join(HERE, OUTDIR, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", encoding="utf-8") as f:
@@ -3113,6 +3168,7 @@ def stage_dump():
             json.dump(out, _fh, ensure_ascii=False, indent=1)
     except OSError as _e:
         print("build-stages not written:", _e)
+    save_stamps()   # ٣٠/١٢: مخزن الطوابع لازم يتكتب قبل نهاية البناء وإلا كل بناء بيبدأ من الصفر
     print("build stages: total %.1fs | %s" % (total, ", ".join(
         "%s=%.1fs" % (r["name"], r["seconds"]) for r in rows)), flush=True)
 
@@ -4485,33 +4541,6 @@ def cmd_status(args):
     except Exception as _e:  # noqa: BLE001
         duplicate_pairs_live_n = None
         print("::warning::duplicate_pairs_live مش اشتغلت: %s" % type(_e).__name__)
-    # ٣٠/١٢ ٠٤:١٢ (main): رقمين بمعنيين، مش رقم واحد بيتفسّر في الرسالة.
-    # `duplicate_pairs_live` = كل زوج حيّ (الطرفين index,follow وبيشتركوا مصدر).
-    # `duplicate_pairs_confirmed` = نفسه ناقص الأزواج اللي **اتأكد بالاسم** إنها حدثين
-    # مختلفين مش تكرار. الإقصاء هنا في الكود، مش في الكلام على الشات.
-    _DP_NOT_DUPLICATES = [
-        (("unicef-gaza-387-children-ceasefire-winter", "wfp-yemen-malnutrition-generation"),
-         "حدثين مختلفين: أطفال غزة (يونيسف) مقابل سوء التغذية في اليمن (WFP)"),
-        (("trends/تعليق-الرحلات-الجوية-في-مطار-بيروت-صباح-الأحد-عقب-إغلاق-أنصا",
-          "trends/مطار-بيروت-يستأنف-رحلاته-بعد-تعليق-أنصار-حزب-الله-قطع-الطرقا"),
-         "حدثين مختلفين: تعليق الرحلات صباح الأحد مقابل استئنافها بعده"),
-    ]
-    duplicate_pairs_confirmed = None
-    duplicate_pairs_excluded = []
-    if duplicate_pairs_live_n is not None:
-        _dp_keys = set()
-        try:
-            _dp_items = duplicate_pairs_live_list.items() if isinstance(duplicate_pairs_live_list, dict) \
-                else duplicate_pairs_live_list
-            for _k in _dp_items:
-                _dp_keys.add(tuple(sorted(str(x) for x in (_k[0] if isinstance(_k, tuple) and
-                                                           len(_k) == 2 and isinstance(_k[1], int) else _k))))
-        except (TypeError, IndexError):
-            _dp_keys = set()
-        for _pair, _why in _DP_NOT_DUPLICATES:
-            if tuple(sorted(_pair)) in _dp_keys:
-                duplicate_pairs_excluded.append({"pair": list(_pair), "why": _why})
-        duplicate_pairs_confirmed = duplicate_pairs_live_n - len(duplicate_pairs_excluded)
     # ٣٠/١٢ ٠٢:٣٧ (main): سجل موجود في مكانين. لو اتنين، أي تعديل في واحد بيضيع بصمت.
     # العدّ بالـslug: editorial/ (اللي load_editorial بيقراه) مقابل data/drafts/.
     records_in_two_places = []
@@ -4917,8 +4946,6 @@ def cmd_status(args):
         "records_in_two_places": records_in_two_places,
         "duplicate_pairs_live": duplicate_pairs_live_n,
         "duplicate_pairs_live_root": _dp_choice,
-        "duplicate_pairs_confirmed": duplicate_pairs_confirmed,
-        "duplicate_pairs_excluded": duplicate_pairs_excluded,
         "pages_today": pages_today,
         "pages_undated": pages_undated,
         "rejected_total": rejected_total,
