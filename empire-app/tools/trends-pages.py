@@ -202,8 +202,13 @@ def page_html(it, brief, index_rows):
         # is, rather than being called new or being dropped. The reader sees the age, not a label.
         h = it.get("age_hours_true")
         labels.append("متابعة — عمر الخبر %s ساعة" % (round(h) if isinstance(h, (int, float)) else "؟"))
+    # 2026-12-30 14:26 (main): a single-source page is published with a visible label instead of being
+    # held back. The two-source rule was taken to stop 318 thin pages, but thinness is length, and the
+    # 200-word floor below answers it directly. The count stays as a badge, not as a gate.
     if (it.get("outlet_count") or 0) < 2:
-        labels.append("مصدر واحد")
+        labels.append("مصدر واحد — الخبر لسه مش مؤكد من مصدر تاني")
+    else:
+        labels.append("مؤكد من أكثر من مصدر")
     if not (brief and brief.get("numbers")):
         labels.append("ملخص أولي من المصدر")
     label_html = "".join('<span class="trend-label">%s</span>' % esc(l) for l in labels)
@@ -785,14 +790,13 @@ def main():
             age = it.get("story_age_hours")
         if isinstance(age, (int, float)) and age > (MAX_AGE_HOURS if fr == "new" else FOLLOWUP_MAX_HOURS):
             continue
+        # 2026-12-30 14:26 (main): a one-outlet row is published, not queued, and never noindexed -
+        # a page search engines cannot see does not exist, and indexing is the fight this site is
+        # already losing (44 of 3686 indexed). The row carries its single-source label on the page
+        # itself; when a second outlet arrives the same page is rewritten with the corroboration
+        # badge rather than a second page being born. The 200-word floor below still refuses thin rows.
         if (it.get("outlet_count") or 0) < 2:
-            # Queued, not published: one outlet is not corroboration. If a page already exists for
-            # this row from before the rule, take it down - the feed row keeps the story visible.
             queued += 1
-            _p = os.path.join(OUTDIR, slugify(it), "index.html")
-            if os.path.isfile(_p) and _noindex_page(_p):
-                print("trends-pages: noindex single-source page %s" % slugify(it))
-            continue
         if len(rows) >= LIMIT:
             break
         slug = slugify(it)
