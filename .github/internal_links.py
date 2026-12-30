@@ -184,8 +184,16 @@ def section_list_block(sections, base):
             sub = ''.join('<li><a href="%s">%s</a></li>' % (html.escape(h), html.escape(sl))
                           for h, sl in tools)
             rows.append('<li class="sub"><ul class="tools">%s</ul></li>' % sub)
+    # 2026-12-30 (A-119): a mirrored section has no files in _site, so the loop above never sees it
+    # and the home page left it out of «كل الأقسام» entirely - mozakra, oneworld-explained,
+    # simple-science and thikaa: 204 pages served 200 with no link from the page Google shows.
+    # Link them at their root, with no count (a count here would be measured on an empty folder).
+    seen = {n for n, _ in sections}
+    extra = sorted(MIRRORED - seen)
+    for name in extra:
+        rows.append('<li><a href="/%s/">%s</a></li>' % (html.escape(name), html.escape(name)))
     return (ROOT_MARK[0] + '\n<nav class="all-sections" aria-label="كل الأقسام">'
-            '<h2>كل الأقسام (%d)</h2><ul>\n' % len(sections)
+            '<h2>كل الأقسام (%d)</h2><ul>\n' % (len(sections) + len(extra))
             + '\n'.join(rows) + '\n</ul></nav>\n' + ROOT_MARK[1])
 
 
