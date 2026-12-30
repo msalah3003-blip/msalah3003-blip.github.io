@@ -908,6 +908,12 @@ def listen_block(a, prefix='../'):
     src = (au.get('src') or '').strip()
     if not src:
         return ''
+    # ٣١/١٢: ٢٥ صفحة كانت بتطلع بمشغّل صوت وملفه ٤٠٤ — المشغّل بيعمل زرار وما بيسمعش حاجة،
+    # وده أسوأ من مفيش مشغّل. مايتركبش غير لما الملف يكون موجود فعلاً على القرص.
+    # لو مجلد الصوت نفسه مش موجود (بيئة مختلفة) السلوك القديم زي ما هو.
+    _audio_dir = os.path.join(HERE, '..', '..', 'ala-ras-kol-daqiqa', 'audio')
+    if os.path.isdir(_audio_dir) and not os.path.isfile(os.path.join(_audio_dir, src.rsplit('/', 1)[-1])):
+        return ''
     dur = int(au.get('duration') or 0)
     mm, ss = divmod(dur, 60)
     dl = au.get('download') or src.rsplit('/', 1)[-1]
