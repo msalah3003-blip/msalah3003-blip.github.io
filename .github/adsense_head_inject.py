@@ -22,6 +22,7 @@ root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.')
 changed = already = total = 0
 skipped_net = False
 skipped_noindex = 0
+skipped_no_head = 0
 for f in sorted(root.rglob('*.html')):
     # 2026-12-30 13:57: the root itself must not be matched against SKIP. Running on
     # _site made every path start with '_site', so every page was skipped and the step
@@ -41,12 +42,19 @@ for f in sorted(root.rglob('*.html')):
     if 'adsbygoogle.js?client=' in s:
         already += 1
         continue
-    if '</head>' not in s:
+    # 2026-12-30 14:09: some published pages never close the head - book/all-channels.html
+    # opens <head> and goes straight to <body>, and it was counted (total) and then dropped
+    # here with no trace. The loader goes in front of <body> instead of being lost.
+    if '</head>' in s:
+        s = s.replace('</head>', TAG + '</head>', 1)
+    elif re.search(r'<body', s, re.I):
+        s = re.sub(r'(<body)', TAG + r'\1', s, count=1, flags=re.I)
+    else:
+        skipped_no_head += 1
         continue
-    s = s.replace('</head>', TAG + '</head>', 1)
     f.write_text(s, encoding='utf-8', errors='surrogateescape')
     changed += 1
-print('total=%d changed=%d already=%d skipped_other_network=%s skipped_noindex_or_404=%d'
-      % (total, changed, already, skipped_net, skipped_noindex))
+print('total=%d changed=%d already=%d skipped_other_network=%s skipped_noindex_or_404=%d skipped_no_head=%d'
+      % (total, changed, already, skipped_net, skipped_noindex, skipped_no_head))
 if total == 0:
     print('::warning::no page found under %s - the injector did nothing' % root)
