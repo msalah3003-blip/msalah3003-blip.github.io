@@ -4454,6 +4454,36 @@ def cmd_status(args):
     except (OSError, ValueError):
         dead_source_links = 0
     # ٣٠/١٢ ٠٢:٤٧ (main): أزواج الصفحات الحيّة اللي بتشترك في مصدر — تكرار حي بلا hreflang.
+    # ٣٠/١٢ ٠٤:٣٨ (main): مصدرين للعدّادين بيقيسوا حاجة غلط.
+    #   - `editorial-retracted/` = سجلات اتسحبت وصفحاتها بقت إشعار سحب. مش «صفحة بلا سجل»،
+    #     ومصادرها مش دليل تكرار — الصفحة مش مقال حيّ.
+    #   - صفحات الخدمات اليومية والأقسام (`daily-services.json` + `en` + `trends`) صفحات
+    #     تنقّل عمرها ما كان لها سجل.
+    _RETRACTED_SLUGS = set()
+    _rd = os.path.join(HERE, "editorial-retracted")
+    if os.path.isdir(_rd):
+        try:
+            _rd_names = sorted(_n for _n in os.listdir(_rd) if _n.endswith(".json"))
+        except OSError:
+            _rd_names = []
+        for _n in _rd_names:
+            _RETRACTED_SLUGS.add(_n[:-5])
+            try:
+                _j = json.load(open(os.path.join(_rd, _n), encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            for _r in (_j if isinstance(_j, list) else [_j]):
+                if isinstance(_r, dict) and _r.get("slug"):
+                    _RETRACTED_SLUGS.add(str(_r["slug"]))
+    _HUB_SLUGS = {"en", "trends"}
+    try:
+        _ds = json.load(open(os.path.join(HERE, "data", "daily-services.json"), encoding="utf-8"))
+        for _p in (_ds.get("pages") or []):
+            if isinstance(_p, dict) and _p.get("slug"):
+                _HUB_SLUGS.add(str(_p["slug"]))
+    except (OSError, ValueError):
+        pass
+    duplicate_pairs_excluded_retracted = 0
     duplicate_pairs_live_n, duplicate_pairs_live_list = None, {}
     _dp_choice = {"resolved": None, "index_html": 0, "candidates": [],
                   "outdir_arg": getattr(args, "outdir", "") or ""}
@@ -4495,6 +4525,14 @@ def cmd_status(args):
                           "candidates": [{"path": _dp_root, "exists": os.path.isdir(_dp_root)}],
                           "outdir_arg": getattr(args, "outdir", "") or ""}
         duplicate_pairs_live_n, duplicate_pairs_live_list = duplicate_pairs_live(_dp_root)
+        # ٣٠/١٢ ٠٤:٣٨ (main): صفحة سجلها مسحوب مش مقال حيّ — مصادرها ما تعملش زوج تكرار.
+        if isinstance(duplicate_pairs_live_list, dict) and _RETRACTED_SLUGS:
+            for _k in [k for k in duplicate_pairs_live_list
+                       if any(str(x).strip('/').split('/')[-1] in _RETRACTED_SLUGS
+                              for x in (k if isinstance(k, tuple) else (k,)))]:
+                duplicate_pairs_live_list.pop(_k, None)
+                duplicate_pairs_excluded_retracted += 1
+            duplicate_pairs_live_n = len(duplicate_pairs_live_list)
         if duplicate_pairs_live_n is None:
             print("::warning::duplicate_pairs_live ما اتقاسش (ملف مش موجود أو صفر صفحات) — الحقل null مش 0")
     except Exception as _e:  # noqa: BLE001
@@ -4769,8 +4807,13 @@ def cmd_status(args):
                     _seen.add(_s)
                     pages_without_page.append(_s)
         _recset = {str(r.get("slug") or "") for r in pages}
+        # ٣٠/١٢ ٠٤:٣٨ (main): «صفحة حيّة بلا سجل» لازم تعني كده بالظبط. صفحات التنقّل
+        # (خدمات يومية/أقسام) والصفحات اللي سجلها مسحوب مش صفحات مقالات بلا سجل.
+        _pwr_hubs = sorted(d for d in _dirset if d not in _recset and d in _HUB_SLUGS)
+        _pwr_retracted = sorted(d for d in _dirset if d not in _recset and d in _RETRACTED_SLUGS)
         pages_without_record = sorted(d for d in _dirset
-                                      if d not in _recset and d not in _INFRA_DIRS)
+                                      if d not in _recset and d not in _INFRA_DIRS
+                                      and d not in _HUB_SLUGS and d not in _RETRACTED_SLUGS)
         # ٣٠/١٢ ٠٢:١٨ (main): مجلدات البنية (img, fonts, share, qism, audio, all, author,
         # blogger) ليها index.html بس مش صفحات محتوى — ما بتتعدّش في pages_total،
         # عشان الرقم يبقى صفحات محتوى مش مجلدات.
@@ -4924,6 +4967,8 @@ def cmd_status(args):
         "pages_in_editorial": len(pages),
         "pages_without_page": pages_without_page,
         "pages_without_record": pages_without_record,
+        "pages_without_record_excluded_hubs": _pwr_hubs,
+        "pages_without_record_excluded_retracted": _pwr_retracted,
         "canonical_mismatch_pages": canonical_mismatch_pages,
         "gate_failures_by_reason": gate_failures_by_reason,
         "short_source_verified_pages": short_source_verified_pages,
@@ -4934,6 +4979,7 @@ def cmd_status(args):
         "duplicate_pairs_live_root": _dp_choice,
         "duplicate_pairs_confirmed": duplicate_pairs_confirmed,
         "duplicate_pairs_excluded": duplicate_pairs_excluded,
+        "duplicate_pairs_excluded_retracted": duplicate_pairs_excluded_retracted,
         "pages_today": pages_today,
         "pages_undated": pages_undated,
         "rejected_total": rejected_total,
