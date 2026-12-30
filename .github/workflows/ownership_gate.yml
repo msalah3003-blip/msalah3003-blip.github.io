@@ -310,6 +310,8 @@ jobs:
                 why="الكوميت مالوش سطر أمر جديد في board/orders.txt — مفيش تسجيل يحصل" ;;
               agent-not-registered)
                 why="الوكيل مش مسجل في السجل — لا صف في owners.json ولا ملف في owners.d" ;;
+              outside-grant)
+                why="الوكيل كتب على مسار بره منحته — المسار ده مش في owners.d بتاعه ولا في صف owners.json" ;;
               automation-on-permission-path)
                 why="أتمتة على مسار صلاحيات" ;;
               *)
@@ -386,3 +388,4 @@ jobs:
             gh issue comment "$n" --repo "$GITHUB_REPOSITORY" --body-file /tmp/room.md \
               || echo "::warning::the room message could not be posted"
           fi
+
