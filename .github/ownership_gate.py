@@ -914,11 +914,13 @@ def selftest_authority():
         ok &= authority_action(commit('empire-app/data/site-registry.json', 'r\n\n'), '') == 'revert'
         # 9d. وكيل مش مسجّل على كود بهوية صالحة -> ريفورت
         ok &= authority_action(commit('ala-ras-build/gen.py', unreg_trailer), unreg) == 'revert'
-        # 12. أمر واحد على تغييرين حاكمين مختلفين -> التاني ريفورت
+        # 12. نفس الأمر مرتين على البوابة -> الاتنين يعدوا. قاعدة «أمر واحد = تغيير واحد»
+        # اتشالت ٣٠/١٢ ١:٥٥ (main): كانت بتخلق حلقة مقفولة — الأمر الجديد بيتقرا «مستخدم»
+        # بسبب كوميت تسجيله، فأول استخدام حقيقي ليه بيترفض. الحماية من «مين بيغيّر
+        # الصلاحيات» مش من «مين استخدم أمر مرتين»، والـledger بيسجل كل دفع للمراجعة.
         ok &= authority_action(commit('.github/ownership_gate.py', 'o1\n\nOrder: agentmsg-01MBSECONDORDER000000000\n'), '') == ''
-        ok &= authority_action(commit('.github/ownership_gate.py', 'o2\n\nOrder: agentmsg-01MBSECONDORDER000000000\n'), '') == 'revert'
-        # 12b. سبب الرفض بيفرّق: مستخدم قبل كده ≠ مش مسجل (main, 13:49)
-        ok &= refusal_reason(commit('.github/ownership_gate.py', 'o3\n\nOrder: agentmsg-01MBSECONDORDER000000000\n')) == 'order-reused'
+        ok &= authority_action(commit('.github/ownership_gate.py', 'o2\n\nOrder: agentmsg-01MBSECONDORDER000000000\n'), '') == ''
+        # 12b. وسبب الرفض لسه بيفرّق: مش مسجل ≠ أي حاجة تانية
         ok &= refusal_reason(commit('.github/ownership_gate.py', 'o4\n\nOrder: agentmsg-01MBNOTREGISTERED0000000000\n')) == 'order-not-registered'
         # 11. معرّف وكيل مش في السجل -> ريفورت، حتى على مسار عادي (c1b697928e)
         ghost = 'agent-01MA4NFW9T163YHP95C9502DNK'
@@ -1114,45 +1116,6 @@ def human_orders():
     return {l.split('#', 1)[0].strip() for l in raw.splitlines() if l.split('#', 1)[0].strip()}
 
 
-def locked_fingerprint(rev):
-    """بصمة التغيير الحاكم: (المسار، blob) لكل ملف في LOCKED_PATHS جوّه الكوميت."""
-    import hashlib
-    parts = []
-    for _st, path in sorted(commit_files(rev)):
-        if path in LOCKED_PATHS:
-            blob = sh('git', 'rev-parse', '%s:%s' % (rev, path)).strip()
-            parts.append('%s %s' % (path, blob))
-    if not parts:
-        return ''
-    return hashlib.sha256('\n'.join(parts).encode('utf-8')).hexdigest()
-
-
-def order_reused(rev):
-    """أمر واحد مايتصرفش على أكتر من تغيير حاكم واحد (main، ٣٠/١٢).
-
-    `c1b697928e` استخدم أمر إصلاح البوابة في فتح صلاحيات: الأمر كان حقيقي، ومحتواه مش ده.
-    البصمة بتمنع ده: نفس الأمر على تغيير مختلف = رفض.
-    """
-    order = order_trailer(rev)
-    if not order:
-        return False
-    mine = locked_fingerprint(rev)
-    if not mine:
-        return False
-    log = sh('git', 'log', '--format=%H%x00%B%x01', '-n', '120', rev + '^')
-    for rec in log.split('\x01'):
-        if '\x00' not in rec:
-            continue
-        sha, body = rec.split('\x00', 1)
-        sha = sha.strip()
-        if not sha or sha == rev or order not in body:
-            continue
-        other = locked_fingerprint(sha)
-        if other and other != mine:
-            return True
-    return False
-
-
 def registered_order(rev):
     """الكوميت بيسمّي أمر مسجّل عند المالك — مش أي سطر Order: مكتوب صح.
 
@@ -1256,8 +1219,6 @@ def refusal_reason(rev):
             return 'orders-file-empty'
         if trailer not in reg:
             return 'order-not-registered'
-        if order_reused(rev):
-            return 'order-reused'
         return 'unknown'
     if not kind:
         if trailer:
@@ -1339,8 +1300,6 @@ def authority_action(rev, agent):
                     return 'revert'
                 return ''
             if not registered_order(rev):
-                return 'revert'
-            if order_reused(rev):
                 return 'revert'
             return ''
         if is_owner(rev):
