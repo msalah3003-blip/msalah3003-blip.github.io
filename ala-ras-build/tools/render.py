@@ -358,7 +358,7 @@ def lead_block(a, prefix, site=None, sizes='(max-width:760px) 100vw, 620px'):
     return f'''<section class="lead">
 <div>
 <span class="kicker">{esc(a['section'])}</span>
-<h1><a href="{prefix}{a['slug']}/index.html">{esc(a['title'])}</a></h1>
+<h2><a href="{prefix}{a['slug']}/index.html">{esc(a['title'])}</a></h2>
 <p class="dek">{esc(a['dek'])}</p>
 <p class="meta"><span class="mi">{date_ar(dt(a))} · {time_ar(dt(a))}</span><span class="dot">·</span>
 <span class="mi src">{n_src(a)} مصادر</span><span class="dot">·</span><span class="mi">{read_time(a)} دقايق قراءة</span></p>
@@ -373,7 +373,12 @@ def home_page(site, stories):
     lead = stories[0]
     latest = stories[1:4]
 
-    blocks = [f'<main class="wrap" id="main">\n{lead_block(lead, prefix, site)}']
+    # 2026-12-30 (A-119, main): the home page's only <h1> was the lead story's headline, so the
+    # page title was today's news and og:image:alt inherited it. The section pages already carry
+    # <header class="sechero"><h1>SECTION</h1> and an <h2> lead; the home page now matches them.
+    hero = ('<header class="sechero"><h1>%s</h1><p class="sub"><span>%s</span></p></header>'
+            % (esc(SITE_NAME), esc(TAGLINE)))
+    blocks = [f'<main class="wrap" id="main">\n{hero}\n{lead_block(lead, prefix, site)}']
     blocks.append('<section class="section-block"><h2 class="sechead"><span>أحدث الصفحات</span>'
                   f'<a href="search.html">بحث في الموقع ←</a></h2>{card_grid(latest, prefix, site)}</section>')
 
