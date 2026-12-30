@@ -186,12 +186,29 @@ def _error_title(ttl):
                           ttl, re.I))
 
 
+# ٣٠/١٢ ٠٢:٢٥ (main): حصة القارئ حاجة واحدة للبناء كله. أول ٤٢٩/٤٠١ بيوقف استخدامه
+# لبقية الجولة وبيتسجل مرة واحدة — ٣٧ محاولة كل واحدة بتتحسب فشل = رقم كاذب عن الجودة
+# وهو في الحقيقة رقم عن حصة.
+_READER_OFF = [False]
+
+
+def reader_off():
+    return _READER_OFF[0]
+
+
 def _fetch_via_reader(url):
     """جلب نص الصفحة عبر قارئ (r.jina.ai) لما الموقع يرد 403 أو نص رفيع."""
+    if _READER_OFF[0]:
+        return b""
     try:
         req = urllib.request.Request("https://r.jina.ai/" + url, headers=dict(UA))
         raw = _open_with_deadline(req, connect_timeout=20, deadline=30)
-    except Exception:  # noqa: BLE001
+    except Exception as e:  # noqa: BLE001
+        _code = getattr(e, "code", None)
+        if _code in (401, 429):
+            _READER_OFF[0] = True
+            print("ALARM: reader_rate_limited (HTTP %s) — القارئ اتقفل لبقية البناء، "
+                  "والمصادر المحجوبة بتتسجل unverified_blocked مش فشل" % _code)
         return b""
     if not raw or len(raw) < 500:
         return b""

@@ -4228,6 +4228,17 @@ def cmd_status(args):
                     gate_failures_by_reason[_reason] = gate_failures_by_reason.get(_reason, 0) + 1
     except (OSError, ValueError):
         gate_failures_by_reason = {}
+    # ٣٠/١٢ ٠٢:٢٥ (main): مصدر محجوب (٤٠٣/٤٢٩) مش نقص في محتوى الصفحة — بيتسجل بعدد
+    # منفصل عشان ما يتخلطش بأرقام الجودة.
+    sources_blocked = 0
+    try:
+        for _r in json.load(open(os.path.join(HERE, "data", "quote-audit.json"), encoding="utf-8")):
+            for _u in (_r.get("unread_sources") or []):
+                _rs = str(_u.get("reason") or "") + " " + str(_u.get("class") or "")
+                if "http_403" in _rs or "http_429" in _rs or "paywall" in _rs:
+                    sources_blocked += 1
+    except (OSError, ValueError):
+        sources_blocked = 0
     # ٣٠/١٢ ٠٢:١٢ (main): اقتباس حرفي اتأكد من صفحة أقصر من ٢٥٠٠ حرف — استثناء مكتوب
     # ومعدود. لو الرقم بيكبر يبقى السقف نفسه محتاج مراجعة.
     short_source_verified_pages = 0
@@ -4532,6 +4543,7 @@ def cmd_status(args):
         "canonical_mismatch_pages": canonical_mismatch_pages,
         "gate_failures_by_reason": gate_failures_by_reason,
         "short_source_verified_pages": short_source_verified_pages,
+        "sources_blocked": sources_blocked,
         "pages_today": pages_today,
         "pages_undated": pages_undated,
         "rejected_total": rejected_total,
