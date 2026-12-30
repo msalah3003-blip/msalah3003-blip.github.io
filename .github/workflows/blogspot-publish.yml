@@ -54,4 +54,13 @@ jobs:
             exit 0
           fi
           git commit -m "blogspot: publish ${{ inputs.property }} (Agent: site agent 119)"
-          git push
+          # 2026-12-30 (push status guard, red since 17:20Z): a bare `git push` reports success
+          # whatever the remote answered, so a rejected push passed as a published record. Retry
+          # the same way trends.yml does, and fail the job when every attempt is rejected.
+          for delay in 5 15 30 60; do
+            if git push; then echo "pushed"; exit 0; fi
+            echo "push rejected, retrying in ${delay}s"
+            sleep "$delay"
+          done
+          echo "PUSH FAILED: every attempt was rejected"
+          exit 1
