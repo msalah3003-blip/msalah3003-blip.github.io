@@ -5203,6 +5203,7 @@ def cmd_status(args):
             "same_source_urls_skipped": "عدد الروابط المبتورة (بلا معرّف مقال) اللي اتفلترت قبل المقارنة — بتتعلن بدل ما تختفي",
             "same_source_error": "نص الاستثناء اللي وقع أثناء عدّ same_source_pairs، أو null — عشان الصفر يبقى مقيس مش مفقود",
             "body_missing_judgment": "صفوف متن من غير حكم مسجّل",
+            "dead_source_links": "مداخل unread_sources في data/quote-audit.json المخزّن عليها http_404 أو http_410 — ده الملف المخزّن مش فحص HTTP حي؛ الرقم الحي بيتقاس من HTML الصفحات المخدومة",
             "duplicate_pairs_live": "أزواج صفحات حيّة بتشترك مصدر (الطرفين index,follow، مش بديلين بـhreflang، نفس اللغة) — null لما ما اتقاسش، مش صفر",
             "duplicate_pairs_excluded": "أزواج اتأكد إنها مش تكرار (قايمة الاستثناءات في gen.py) — طولها هو الرقم",
             "duplicate_pairs_confirmed": "duplicate_pairs_live − طول duplicate_pairs_excluded — الرقم اللي يتصرف عليه، وnull لما live ما اتقاسش",
