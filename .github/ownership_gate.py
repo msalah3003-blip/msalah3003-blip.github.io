@@ -861,6 +861,33 @@ def selftest_authority():
         ok &= authority_action(commit('owners.json', 'owner push 4\n\nAgent: owner\nOrder: agentmsg-01MBNOTREGISTERED0000000000\n'), '') == 'revert'
         # 6d. ونفس الحساب على board/orders.txt نفسه بأمر مش مسجّل -> ريفورت
         ok &= authority_action(commit('board/orders.txt', 'owner push 5\n\nOrder: agentmsg-01MBNOTREGISTERED0000000000\n'), '') == 'revert'
+        # 6e. تسجيل أمر: الملف لوحده + الترايلر = السطر المضاف -> يعدي (main, 13:49)
+        def append_order(line, msg, extra=None):
+            cur = open(os.path.join(tmp, 'board/orders.txt'), encoding='utf-8').read()
+            if cur and not cur.endswith('\n'):
+                cur += '\n'
+            _write(tmp, 'board/orders.txt', cur + line + '\n')
+            g('add', '-A')
+            if extra:
+                _write(tmp, extra, 'extra\n')
+                g('add', '-A')
+            g('commit', '-qm', msg)
+            return g('rev-parse', 'HEAD').stdout.strip()
+
+        ok &= authority_action(append_order(
+            'agentmsg-01MBNEWORDER000000000000001',
+            'orders: register\n\nOrder: agentmsg-01MBNEWORDER000000000000001\n'), '') == ''
+        # 6f. سطر جديد وترايلر أمر تاني -> ريفورت، والسبب «مش مطابق» مش «مش مسجل»
+        r6f = append_order('agentmsg-01MBNEWORDER000000000000002',
+                           'orders: register 2\n\nOrder: agentmsg-01MB0PY37T7EQTAAG5A9ADNBTK\n')
+        ok &= authority_action(r6f, '') == 'revert'
+        ok &= refusal_reason(r6f) == 'order-trailer-mismatch'
+        # 6g. orders.txt مع ملف تاني -> ريفورت
+        r6g = append_order('agentmsg-01MBNEWORDER000000000000003',
+                           'orders + page\n\nOrder: agentmsg-01MBNEWORDER000000000000003\n',
+                           extra='index.html')
+        ok &= authority_action(r6g, '') == 'revert'
+        ok &= refusal_reason(r6g) == 'orders-with-other-files'
         g('config', 'user.email', 'x@example.com')
         g('config', 'user.name', 'x')
         # 7. `Agent: owner` من حساب مش حساب محمد = كلمة مفتوحة -> ريفورت
@@ -890,6 +917,9 @@ def selftest_authority():
         # 12. أمر واحد على تغييرين حاكمين مختلفين -> التاني ريفورت
         ok &= authority_action(commit('.github/ownership_gate.py', 'o1\n\nOrder: agentmsg-01MBSECONDORDER000000000\n'), '') == ''
         ok &= authority_action(commit('.github/ownership_gate.py', 'o2\n\nOrder: agentmsg-01MBSECONDORDER000000000\n'), '') == 'revert'
+        # 12b. سبب الرفض بيفرّق: مستخدم قبل كده ≠ مش مسجل (main, 13:49)
+        ok &= refusal_reason(commit('.github/ownership_gate.py', 'o3\n\nOrder: agentmsg-01MBSECONDORDER000000000\n')) == 'order-reused'
+        ok &= refusal_reason(commit('.github/ownership_gate.py', 'o4\n\nOrder: agentmsg-01MBNOTREGISTERED0000000000\n')) == 'order-not-registered'
         # 11. معرّف وكيل مش في السجل -> ريفورت، حتى على مسار عادي (c1b697928e)
         ghost = 'agent-01MA4NFW9T163YHP95C9502DNK'
         ok &= authority_action(commit('index.html', 'ghost\n\nAgent: %s\n' % ghost), ghost) == 'revert'
@@ -1138,6 +1168,23 @@ def registered_order(rev):
         return False
 
 
+def added_order_lines(rev):
+    """سطور الأوامر اللي الكوميت ده بيضيفها في `board/orders.txt` (من غير التعليقات)."""
+    parents = sh('git', 'rev-list', '--parents', '-n', '1', rev).split()[1:]
+    if parents:
+        diff = sh('git', 'diff', '--unified=0', parents[0], rev, '--', ORDERS_FILE)
+    else:
+        diff = sh('git', 'show', '--format=', rev, '--', ORDERS_FILE)
+    out = []
+    for line in diff.splitlines():
+        if not line.startswith('+') or line.startswith('+++'):
+            continue
+        val = line[1:].split('#', 1)[0].strip()
+        if val:
+            out.append(val)
+    return out
+
+
 OWNER_ACCOUNT = 'msalah3003-blip'
 OWNER_COMMITS_FILE = 'board/owner-commits.txt'
 EXEMPTIONS = {}
@@ -1185,14 +1232,33 @@ def refusal_reason(rev):
     trailer = order_trailer(rev)
     locked = [p for p in sd if p in LOCKED_PATHS]
     if locked:
+        # 2026-12-30 (main, 13:49): السبب لازم يفرّق. «مش مسجل» و«مستخدم قبل كده»
+        # مكانين مختلفين للبحث، والرسالة اللي بتقول واحدة وهي التانية بتبعت اللي
+        # بيقراها يدوّر في المكان الغلط.
+        if ORDERS_FILE in locked:
+            if len(paths) > 1:
+                return 'orders-with-other-files'
+            if not trailer:
+                return 'no-order-trailer'
+            added = added_order_lines(rev)
+            if not added:
+                return 'no-order-line-added'
+            if len(added) != 1 or trailer != added[0]:
+                return 'order-trailer-mismatch'
+            return 'unknown'
         if not trailer:
             return 'no-order-trailer'
         try:
-            if not human_orders():
-                return 'orders-file-empty'
+            reg = human_orders()
         except Exception:
             return 'orders-file-unreadable'
-        return 'order-not-registered'
+        if not reg:
+            return 'orders-file-empty'
+        if trailer not in reg:
+            return 'order-not-registered'
+        if order_reused(rev):
+            return 'order-reused'
+        return 'unknown'
     if not kind:
         if trailer:
             return 'order-not-registered'
@@ -1258,12 +1324,23 @@ def authority_action(rev, agent):
         # في board/orders.txt عند الـbase، حتى لو الكوميت من حساب المالك.
         locked = [p for p in sd if p in LOCKED_PATHS]
         if locked:
+            # 2026-12-30 (main, 13:49): تسجيل الأمر هو فعل التصريح نفسه. كوميت بيلمس
+            # `board/orders.txt` لوحده، وترايلره هو السطر اللي بيضيفه = تسجيل، ويعدي.
+            # الشرطين: الملف لوحده (أي ملف تاني معاه = رفض)، والسطر يطابق الـID بالحرف.
+            # من غير كده: أمر جديد مايتسجّلش أبدًا، لأن الأمر لازم يكون مسجّل قبل ما يتسجّل.
+            if ORDERS_FILE in locked:
+                if len(paths) > 1:
+                    return 'revert'
+                trailer = order_trailer(rev)
+                if not trailer:
+                    return 'revert'
+                added = added_order_lines(rev)
+                if len(added) != 1 or trailer != added[0]:
+                    return 'revert'
+                return ''
             if not registered_order(rev):
                 return 'revert'
-            # 2026-12-30: تسجيل أمر جديد لازم يفضل ممكن. كوميت بيلمس board/orders.txt لوحده
-            # هو التسجيل نفسه — من غير الاستثناء ده، أول أمر جديد مايتسجلش أبدًا (كل أمر
-            # قديم بقى «مستعمل»)، والبوابة تقفل نفسها.
-            if set(locked) != {'board/orders.txt'} and order_reused(rev):
+            if order_reused(rev):
                 return 'revert'
             return ''
         if is_owner(rev):
@@ -1360,14 +1437,6 @@ def main():
         print('::error title=ownership::استثناء جوه البوابة — مش بحكم ومش برجّع حاجة: %r' % (exc,))
         print('problems: -1')
         return 2
-    ledger_error = write_ledger(base, head, agent, problems)
-    if ledger_error:
-        problems.append('السجل مش اتكتب (%s) — الدفع مرفوض' % ledger_error)
-    print('agent: %s' % agent)
-    print('pusher: %s' % pusher(head))
-    print('head: %s' % head)
-    for p in problems:
-        print('::error title=ownership::' + p)
     acts = []
     for rev in (sh('git', 'rev-list', '%s..%s' % (base, head)).split() if base else [head]):
         action = authority_action(rev, agent_of(rev))
@@ -1376,6 +1445,19 @@ def main():
             why = refusal_reason(rev) if action == 'revert' else ''
             REFUSALS[rev] = why
             print('authority-action: %s %s reason=%s' % (action, rev, why))
+            # 2026-12-30 (main, 13:49): الرفض كان بيطلع rc=0، فالسجل بيكتب «محكوم»
+            # والـ[CONFLICT] ما بتفتحش. الرفض بقى مشكلة، ومشكلة = rc 1.
+            if action == 'revert':
+                problems.append('%s مرفوض (%s) — الدافع: %s'
+                                % (rev[:9], why, agent_of(rev) or pusher(rev)))
+    ledger_error = write_ledger(base, head, agent, problems)
+    if ledger_error:
+        problems.append('السجل مش اتكتب (%s) — الدفع مرفوض' % ledger_error)
+    print('agent: %s' % agent)
+    print('pusher: %s' % pusher(head))
+    print('head: %s' % head)
+    for p in problems:
+        print('::error title=ownership::' + p)
     for rev, why in EXEMPTIONS.items():
         print('authority-action: exempt %s reason=%s' % (rev, why))
     print('authority-revert: %d' % sum(1 for _, a in acts if a == 'revert'))
