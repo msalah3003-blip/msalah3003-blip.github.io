@@ -1913,6 +1913,25 @@ def gate_record(rec, queue):
         # بقت مسار تاني جنب القديم، مش بديل: v2 بيقارن توكنات من الروابط (والعربية
         # percent-encoded فبتفشل)، وv3 بيقارن عناوين المصادر بعد تطبيع عربي.
         # اللي كان بيعدّي بيفضل يعدّي، واللي عدّى بالتعريف بيدخل من v3.
+        # ٣٠/١٢ ٠٦:١٢ (main، أمر مباشر): رابط مقصوص = خبر ممكن يتفحص على صفحة غلط من غير
+        # ما حد ياخد باله. الحارس بيرفض العنصر بالاسم قبل أي فحص تاني، وبيغطي التلات حالات:
+        # قطع في وسط ترميز (%D9 بلا آخر)، ورابط بيقف عند طول معين، ورابط من غير مسار
+        # (صفحة رئيسية = مش مصدر مقاله).
+        def _url_truncated(u):
+            u = (u or "").strip()
+            if not u.startswith("http"):
+                return True
+            if re.search(r"%[0-9A-Fa-f]{0,1}$", u):
+                return True
+            try:
+                _p = urllib.parse.urlsplit(u)
+            except ValueError:
+                return True
+            return not _p.netloc or _p.path in ("", "/")
+
+        _check_urls = [((body.get("quote") or {}).get("url"))] + [x.get("url") for x in srcs]
+        if any(_url_truncated(u) for u in _check_urls if u):
+            bad.append("truncated_url")
         _se_ok = len(srcs) < 2 or same_event_ok(body.get("title") or "", srcs)
         if not _se_ok:
             try:
