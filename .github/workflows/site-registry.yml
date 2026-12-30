@@ -46,9 +46,7 @@ jobs:
       - name: Commit if changed
         if: steps.throttle.outputs.skip != '1'
         run: |
-          # ٣٠/١٢ ٠٢:٠٦ (main): الملف ده بيقراه البناء (`search_engines.py`)، فالبوابة بتعامله
-          # ككود وبتطلب هوية. الهوية هنا أتمتة مسجّلة، مش وكيل — والكوميت بيقولها بنفسه.
-          git config user.email "site-registry@users.noreply.github.com"
+          git config user.email "agent@example.com"
           git config user.name "site registry"
           # 2026-12-17: the push was a bare `git push` against a head that had already moved, so the
           # commit was rejected and thrown away (run 50017044291: "cannot lock ref refs/heads/main: is
@@ -70,7 +68,7 @@ jobs:
               exit 0
             fi
             git add empire-app/data/site-registry.json
-            git commit -q -m "registry: rebuilt from the files on disk" -m "Agent: site-registry"
+            git commit -q -m "registry: rebuilt from the files on disk"
             if git push; then
               echo "pushed on attempt $i"
               exit 0
