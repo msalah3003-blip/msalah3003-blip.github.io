@@ -113,7 +113,7 @@ if old and old >= new:
 # old while the story is a week old, and a reader that treats the first as the second calls a
 # four-day-old story new. Both facts are written now, plus a stable id so one topic can be followed
 # across runs and matched to the radar.
-import hashlib, re, urllib.request, urllib.error, urllib.parse, email.utils
+import hashlib, re, difflib, urllib.request, urllib.error, urllib.parse, email.utils
 import html as html_mod
 from concurrent.futures import ThreadPoolExecutor
 
@@ -637,6 +637,84 @@ def is_arabic_language(label):
     return s in ("ar", "arabic") or "العربية" in s
 
 
+# 2026-12-31 (main): the link reached 11 of 97 entries because the name had to match the Google News
+# <source> string letter for letter, and the engine's names are not spelled the same way. This keeps
+# a name -> domain map that every cycle adds to, and matches a name through a normalised key plus a
+# 0.8 similarity, so "اليوم السابع" and "www.youm7.com" end up on one domain.
+OUTLET_MAP_PATH = os.path.join(pub, "outlet-domains.json")
+OUTLET_NAME_NOISE = ("أخبار", "اخبار", "نيوز", "news", "صحيفة", "جريدة", "بوابة", "موقع", "قناة", "مجلة")
+_OUTLET_MAP = {}
+_OUTLET_LEARNED = {}
+
+
+def _outlet_key(name):
+    """A name reduced to what two spellings of the same outlet share."""
+    s = (name or "").strip().lower()
+    s = re.sub(r"https?://", "", s)
+    s = re.sub(r"^www\.", "", s)
+    s = re.sub(r"\.(com|net|org|news|info|ae|eg|sa|ly|dz|tv|co|me|in)(/.*)?$", "", s)
+    s = re.sub(r"[\u0623\u0625\u0622\u0627]", "\u0627", s)
+    s = re.sub(r"[\u0649\u064a]", "\u064a", s)
+    s = s.replace("\u0629", "\u0647")
+    s = re.sub(r"[\u064b-\u0652\u0640]", "", s)
+    for w in OUTLET_NAME_NOISE:
+        s = s.replace(w, " ")
+    s = re.sub(r"[^\w\s]", " ", s)
+    return " ".join(s.split())
+
+
+def _load_outlet_map(path=None):
+    global _OUTLET_MAP
+    try:
+        with open(path or OUTLET_MAP_PATH, encoding="utf-8") as f:
+            _OUTLET_MAP = json.load(f) or {}
+    except (OSError, ValueError):
+        _OUTLET_MAP = {}
+    return _OUTLET_MAP
+
+
+def _outlet_domain_for(name):
+    """The domain we know for an outlet name, or "" - exact key first, then the closest key."""
+    if not _OUTLET_MAP:
+        _load_outlet_map()
+    key = _outlet_key(name)
+    if not key:
+        return ""
+    if key in _OUTLET_MAP:
+        return _OUTLET_MAP[key]
+    best, score = "", 0.0
+    for k, v in _OUTLET_MAP.items():
+        r = difflib.SequenceMatcher(None, key, k).ratio()
+        if r > score:
+            best, score = v, r
+    return best if score >= 0.8 else ""
+
+
+def _remember_outlet(name, domain):
+    """Keep what a cycle learned, so the next cycle does not have to find it again."""
+    if not name or not domain:
+        return
+    key = _outlet_key(name)
+    if key and _OUTLET_MAP.get(key) != domain:
+        _OUTLET_LEARNED[key] = domain
+
+
+def _save_outlet_map():
+    if not _OUTLET_LEARNED:
+        return 0
+    merged = dict(_OUTLET_MAP)
+    merged.update(_OUTLET_LEARNED)
+    try:
+        os.makedirs(os.path.dirname(OUTLET_MAP_PATH) or ".", exist_ok=True)
+        with open(OUTLET_MAP_PATH, "w", encoding="utf-8") as f:
+            json.dump(dict(sorted(merged.items())), f, ensure_ascii=False, indent=1)
+            f.write("\n")
+        _OUTLET_MAP.update(_OUTLET_LEARNED)
+    except OSError:
+        return 0
+    return len(_OUTLET_LEARNED)
+
+
 # 2026-12-30 (main): the outlet list carried names with no link. Measured on the 21:38Z cycle:
 # 103 outlet entries, 0 of them carrying a link, and the names were not even all names - "Facebook",
 # "Space", "https://www.youlyou.com/" and "ekhbary24.com" sat in the same list. The publishing engine
@@ -655,16 +733,27 @@ OUTLET_EXCLUDE_NAMES = ("google news", "msn", "yahoo", "youtube", "يوتيوب"
 
 
 def _outlet_domain(url):
-    """The host of an outlet link, or "" - the one field the publishing engine can act on."""
+    """The host of an outlet link, or "" - the one field the publishing engine can act on.
+
+    2026-12-31: an outlet name is not a host. urlsplit() happily returns "اليوم السابع" as the
+    hostname of "https://اليوم السابع", so every Arabic name looked like a domain and the count of
+    linked outlets came out at 101 of 103 while nothing was actually linked. A host needs a dot and
+    no spaces; anything else is a name and goes through the name map instead.
+    """
     u = (url or "").strip()
     if not u:
         return ""
-    if "//" not in u:
-        u = "https://" + u
-    try:
-        return (urllib.parse.urlsplit(u).hostname or "").lower().strip(".")
-    except Exception:
+    if "//" in u:
+        try:
+            host = urllib.parse.urlsplit(u).hostname or ""
+        except Exception:
+            host = ""
+    else:
+        host = u
+    host = host.lower().strip(".")
+    if not host or " " in host or "." not in host:
         return ""
+    return host
 
 
 def _outlet_excluded(domain, name=""):
@@ -697,6 +786,36 @@ def _outlet_entry(raw):
     return {"name": text, "url": "", "domain": "", "article_url": ""}
 
 
+OUTLET_RELEVANCE = 0.25     # a returned item counts only when its title is this close to ours
+OUTLET_QUERY_PAUSE = 1.5    # Google answers the quoted form with 429 when hammered
+
+
+def _story_queries(title):
+    """Query variants for one story, cheapest first: exact, then looser phrasings.
+
+    2026-12-31 (main): the exact quoted title is the form Google rate-limits hardest and answers
+    most narrowly, so one query found one outlet. Looser phrasings of the same headline are what
+    find the second and third coverage.
+    """
+    t = (title or "").strip()
+    if not t:
+        return []
+    w = t.split()
+    out = ['"%s"' % t]
+    if len(w) > 6:
+        out.append(" ".join(w[:8]))
+        out.append(" ".join(w[:5]))
+    clean = " ".join(re.sub(r'[\u00ab\u00bb"\u2026.,:!?()\[\]\u2014\u2013]', " ", t).split())
+    if clean != t:
+        out.append(" ".join(clean.split()[:8]))
+    seen, uniq = set(), []
+    for q in out:
+        if q not in seen:
+            seen.add(q)
+            uniq.append(q)
+    return uniq
+
+
 def news_corroboration(title, timeout=None, limit=6):
     """The distinct outlets Google News shows carrying this headline, with their own link.
 
@@ -709,16 +828,43 @@ def news_corroboration(title, timeout=None, limit=6):
     t = (title or "").strip()
     if not t:
         return []
-    url = "https://news.google.com/rss/search?q=%s&hl=ar&gl=EG&ceid=EG:ar" % urllib.parse.quote('"%s"' % t)
-    try:
-        req = urllib.request.Request(url, headers={"User-Agent": BROWSER_UA})
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            raw = r.read(400000).decode("utf-8", "replace")
-    except Exception:
-        return []
     out = []
     seen = set()
+    for qi, query in enumerate(_story_queries(t)):
+        if qi:
+            time.sleep(OUTLET_QUERY_PAUSE)
+        url = ("https://news.google.com/rss/search?q=%s&hl=ar&gl=EG&ceid=EG:ar"
+               % urllib.parse.quote(query))
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": BROWSER_UA})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                raw = r.read(400000).decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:
+            # a 429 is "Google said no", not "nobody else covered it": stop asking this story
+            if e.code == 429:
+                break
+            continue
+        except Exception:
+            continue
+        if "<item>" not in raw:
+            continue
+        added = _corroborate_from(raw, t, out, seen, limit)
+        if added >= limit:
+            break
+    return out
+
+
+def _corroborate_from(raw, title, out, seen, limit):
+    """Add the outlets one Google News answer names, keeping only items about this story."""
+    added = 0
     for m in re.finditer(r"(?is)<item>(.*?)</item>", raw):
+        if len(out) >= limit:
+            break
+        it_title = re.search(r"(?is)<title>(.*?)</title>", m.group(1))
+        if it_title:
+            tt = html_mod.unescape(re.sub(r"(?s)<[^>]+>", "", it_title.group(1))).strip()
+            if not tt or title_overlap(title, tt) < OUTLET_RELEVANCE:
+                continue
         src = re.search(r"(?is)<source([^>]*)>(.*?)</source>", m.group(1))
         if not src:
             continue
@@ -737,9 +883,9 @@ def news_corroboration(title, timeout=None, limit=6):
             continue
         seen.add(key)
         out.append({"name": name, "url": site_url, "domain": dom, "article_url": article})
-        if len(out) >= limit:
-            break
-    return out
+        _remember_outlet(name, dom)
+        added += 1
+    return added
 
 
 def wire_corroboration(items, wires, threshold=0.35):
@@ -2844,6 +2990,12 @@ def enrich(payload):
                 e["url"], e["domain"] = _linked[e["name"]]
             if not e["domain"]:
                 e["domain"] = _outlet_domain(e["url"])
+            if not e["domain"]:
+                # 2026-12-31 (main): the name -> domain map, exact key then 0.8 similarity. Without
+                # it the link reached 11 of 97 entries; the engine's names never match Google's.
+                e["domain"] = _outlet_domain_for(e["name"])
+            if e["domain"] and not e["url"]:
+                e["url"] = "https://" + e["domain"] + "/"
             if _outlet_excluded(e["domain"], e["name"]):
                 dropped.append(e["name"])
                 continue
@@ -2861,6 +3013,9 @@ def enrich(payload):
         it["news_outlets"] = [r["name"] for r in rows]
         it["news_outlets_n"] = len(rows)
 
+    _learned = _save_outlet_map()
+    if _learned:
+        print("trends-publish: outlet name map +%d (now %d)" % (_learned, len(_OUTLET_MAP)))
     _all_outlets = [o for it in items for o in (it.get("outlets") or [])]
     summary = {
         "schema": "trends.feed-enrichment/1",
@@ -2877,6 +3032,8 @@ def enrich(payload):
         "global": global_trends or {"note": "no global trend read on this cycle"},
         "arabic_wires": arabic_wires or {"note": "no Arabic wire read on this cycle"},
         "outlets": {
+            "map_entries": len(_OUTLET_MAP),
+            "map_learned": _learned,
             "entries": len(_all_outlets),
             "with_url": sum(1 for o in _all_outlets if o.get("url")),
             "with_domain": sum(1 for o in _all_outlets if o.get("domain")),
