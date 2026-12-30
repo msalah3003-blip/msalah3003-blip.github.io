@@ -4834,31 +4834,60 @@ def cmd_status(args):
                 gate_events_today += 1
     except OSError:
         gate_events_today = 0
+    # ٣٠/١٢ ٠٩:٢٥ (main): `audit_mismatched_rows` كان بيخلط حاجتين: «مصادر السجل اتغيرت بعد
+    # الأوديت» (إشارة إن الأوديت قديم) و«الاقتباس مش مطابق للمصدر» (عيب). الأربعة اللي طلعوا
+    # الساعة ٠٩:٢٣ اتفحصوا بالمصدر الحقيقي: تلاتة منهم الاقتباس **حرفي** في المصدر
+    # (anthropic ← cnbcarabia، supermoon ← science.nasa.gov، trump ← arabic.cnn)، والرابع
+    # `brazil-nursing-home` اقتباسه **فاضي** (`no_quote`) مش متطابق غلط. فالفصل بقى:
+    # - `audit_mismatched_rows`: الاقتباس مش متطابق فعلًا (`not_found`/`fetch_error`) أو
+    #   الاقتباس اتلقى في مصدر **مش معلن** — دول اللي الهدف بتاعهم صفر.
+    # - `audit_sources_changed_rows`: مصادر السجل اتغيرت بعد الأوديت — إشارة تحديث، مش عيب،
+    #   وبتفضل تخلي `audit_stale` صادق.
+    # - `quote_empty_rows`: سجل باقتباس فاضي — عيب محتوى، بيتعدّ لوحده عشان مايتلبسش بالتكرار.
     audit_mismatched_rows = 0
     audit_mismatched_slugs = []
+    audit_sources_changed_rows = 0
+    audit_sources_changed_slugs = []
+    quote_empty_rows = 0
+    quote_empty_slugs = []
     try:
         _rows = {}
+        _qrow = {}
         for _r in json.load(open(os.path.join(HERE, "data", "quote-audit.json"),
                                  encoding="utf-8")):
             if (_r.get("kind") or "quote") == "body":
                 _rows[(_r.get("slug"), _r.get("lang"))] = _r
+            else:
+                _qrow[(_r.get("slug"), _r.get("lang"))] = _r
+        _mism, _moved = [], []
         for _rec in load_editorial():
             _ar = (_rec.get("langs") or {}).get("ar") or {}
-            _r = _rows.get((_rec.get("slug"), "ar"))
+            _slug = _rec.get("slug")
+            _qr = _qrow.get((_slug, "ar")) or {}
+            _st = str(_qr.get("status") or "")
+            _found = str(_qr.get("found_in") or "")
+            if _st == "no_quote":
+                quote_empty_rows += 1
+                quote_empty_slugs.append(_slug)
+            _r = _rows.get((_slug, "ar"))
             if not _r:
                 continue
             _decl = [x.get("url") for x in (_ar.get("sources") or []) if x.get("url")]
-            _why = ""
+            if _found and _found not in _decl:
+                _mism.append({"slug": _slug, "why": "found_in_not_declared"})
+                continue
+            if _st and _st not in ("verbatim", "no_quote"):
+                _mism.append({"slug": _slug, "why": "quote_" + _st})
+                continue
             if (_r.get("sources_declared") is not None
                     and int(_r.get("sources_declared") or 0) != len(_decl)):
-                _why = "sources_changed"
-            elif _r.get("found_in") and _r["found_in"] not in _decl:
-                _why = "found_in_not_declared"
-            if _why:
-                audit_mismatched_rows += 1
-                audit_mismatched_slugs.append({"slug": _rec.get("slug"), "why": _why})
-                if not audit_stale:
-                    audit_stale = True
+                _moved.append({"slug": _slug, "why": "sources_changed"})
+        audit_mismatched_rows = len(_mism)
+        audit_mismatched_slugs = _mism
+        audit_sources_changed_rows = len(_moved)
+        audit_sources_changed_slugs = _moved
+        if _moved and not audit_stale:
+            audit_stale = True
     except (OSError, ValueError):
         pass
     # 2026-12-29: عدّاد المرفوضين من الملف اللي البناء بيكتبه — قياس، مش تقدير.
@@ -5321,6 +5350,10 @@ def cmd_status(args):
         "audit_changed_records": audit_changed_records,
         "audit_mismatched_rows": audit_mismatched_rows,
         "audit_mismatched_slugs": audit_mismatched_slugs,
+        "audit_sources_changed_rows": audit_sources_changed_rows,
+        "audit_sources_changed_slugs": audit_sources_changed_slugs[:20],
+        "quote_empty_rows": quote_empty_rows,
+        "quote_empty_slugs": quote_empty_slugs[:20],
         "audit_shrunk_rows": audit_shrunk_rows,
         "body_overlap": body_overlap,
         "body_overlap_slugs": body_overlap_slugs,
