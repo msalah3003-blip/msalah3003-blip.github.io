@@ -49,7 +49,17 @@ MAX_AGE = int(os.environ.get("QUOTE_MAX_AGE", "21600"))  # ٦ ساعات
 DEADLINE = int(os.environ.get("QUOTE_DEADLINE", "300"))  # مهلة الفحص بالثواني
 # ٣٠/١٢ ٠٣:٠٤ (main): نسخة طريقة الجلب — جزء من مفتاح الكاش. ارفعها أي مرة الهيدرز أو
 # ترتيب الجلب يتغيّر، عشان نتائج الجولات القديمة ما تفضلش صالحة.
-FETCH_VERSION = "v4-retry-403-after-2s-domain-serial"
+FETCH_VERSION = "v5-alt-fetch-3-domains"
+# 2026-12-30 20:45 (main): تشخيص الـ٤٤ body_partial قال إن المصادر بتترفض مش إن القارئ مكسور:
+# alquds/alarabiya/alaraby بترجّع 403 لطلب urllib، وskynews بترجّع 302 لقشرة JS، والمحتوى
+# نفسه موجود — جالب بيقتبس بصمة TLS بتاعة كروم بيقراه كامل. الجالب البديل ده بيتنادى **بس**
+# للنطاقات التلاتة اللي اتقاس إنه بيفكّها، وله كاش (نفس كاش الصفحة) وسقف لكل دورة.
+# alquds.co.uk مستثنى: عنده Cloudflare challenge («Just a moment...») ومش بيتفك بالبصمة.
+ALT_DOMAINS = {"www.alarabiya.net", "www.alaraby.co.uk", "www.skynewsarabia.com"}
+ALT_MAX_PER_RUN = int(os.environ.get("QUOTECHECK_ALT_MAX", "10"))
+ALT_FETCHED = []      # روابط اتقرأت بالجالب البديل
+ALT_SKIPPED = []      # (url, سبب) — الفشل بيفضل فشل، بيتسجل مش بيتخفي
+_ALT_LEFT = [ALT_MAX_PER_RUN]
 _START = _time.time()
 
 # الهيدرز اللي الفاحص بيقرا بيها. كانت UA مستخدمة في الطلب ومش معرّفة في الملف خالص،
@@ -309,6 +319,37 @@ def _decode_page(raw):
     return raw.decode("utf-8", "replace")
 
 
+def _fetch_via_alt(url, lang=None):
+    """جالب بديل للنطاقات اللي بترفض الجلب العادي. بيرجّع bytes أو b"".
+
+    قواعد (main 2026-12-30 20:40): نطاقات مسمّاة بس · سقف لكل دورة · الفشل ما بيتحوّلش
+    «مقروء» أبدًا · والنجاح بيتخزن في نفس كاش الصفحة بوقته.
+    """
+    host = (urllib.parse.urlparse(url).netloc or "").lower()
+    if host not in ALT_DOMAINS:
+        return b""
+    if _ALT_LEFT[0] <= 0:
+        ALT_SKIPPED.append((url, "budget"))
+        return b""
+    try:
+        from curl_cffi import requests as _creq
+    except Exception:
+        ALT_SKIPPED.append((url, "curl_cffi_missing"))
+        return b""
+    _throttle(url)
+    try:
+        r = _creq.get(url, impersonate="chrome", timeout=25, allow_redirects=True)
+    except Exception as e:
+        ALT_SKIPPED.append((url, "error:" + type(e).__name__))
+        return b""
+    if r.status_code != 200 or len(r.content) < 500:
+        ALT_SKIPPED.append((url, "http_%s" % r.status_code))
+        return b""
+    _ALT_LEFT[0] -= 1
+    ALT_FETCHED.append(url)
+    return r.content
+
+
 def fetch_text(url, lang=None, allow_reader=True):
     # ٣٠/١٢ ٠٣:٠٤ (main): إصدار طريقة الجلب جزء من مفتاح الكاش. لما الهيدرز أو الترتيب
     # يتغيّر، المفتاح يتغيّر والنتيجة القديمة تبقى غير صالحة تلقائيًا. كاش بيفتكر فشل جلب
@@ -396,6 +437,13 @@ def fetch_text(url, lang=None, allow_reader=True):
                 err = ""
         except Exception:
             pass
+    # 2026-12-30 20:45 (main): قبل القارئ المحدود بحصة، جرّب الجالب البديل على النطاقات
+    # المسمّاة بس. نجاحه = raw، وفشله بيسيب err زي ما هو فالنتيجة تفضل فشل مسجّل.
+    if not raw and err:
+        _alt_raw = _fetch_via_alt(url, lang)
+        if _alt_raw:
+            raw = _alt_raw
+            err = ""
     _via_reader = False
     # ٣٠/١٢ ٠٢:٢٦ (main): القارئ للحصة فقط — لتحقق الاقتباس لما المباشر يفشل أو يرجع
     # نص قصير. فحص التداخل بيسحب كل المصادر بالجلب المباشر (المباشر مش محدود بحصة)،
@@ -1134,6 +1182,9 @@ def main():
         else:
             print("%-12s %-42s %-3s %s" % (r["status"], r["slug"][:42], r["lang"], r["quote"][:60]))
     unv = [r for r in rows if r["status"] in ("unverified_fetch", "BODY_OVERLAP")]
+    print("alt_fetch: %d رابط اتقرأ بالجالب البديل · %d اتخطّى (%s)"
+          % (len(ALT_FETCHED), len(ALT_SKIPPED),
+             ", ".join(sorted({r for _, r in ALT_SKIPPED})) or "-"))
     print("verdicts_reused: %d" % REUSED[0])
     print("body_rows_reused: %d" % BODY_REUSED[0])
     print("quote_rows_reused: %d" % QUOTE_REUSED[0])
