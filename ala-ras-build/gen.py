@@ -4850,6 +4850,8 @@ def cmd_status(args):
     audit_sources_changed_slugs = []
     quote_empty_rows = 0
     quote_empty_slugs = []
+    quote_intentional_rows = 0
+    quote_intentional_slugs = []
     try:
         _rows = {}
         _qrow = {}
@@ -4876,9 +4878,17 @@ def cmd_status(args):
             _qr = _qrow.get((_slug, "ar")) or {}
             _st = str(_qr.get("status") or "")
             _found = str(_qr.get("found_in") or "")
+            # ٣٠/١٢ ٠٩:٥٣ (main): `no_quote: true` في السجل = **حالة سليمة معلَّمة**، مش عيب.
+            # سجل مفيش فيه جملة تصلح اقتباس بيتعلّم صريح، والصفحة بتترندر من غير blockquote
+            # عن قصد. اللي بيتحسب في `quote_empty_rows` هو اللي **لسه معلّق**: مفيش اقتباس
+            # ومفيش تعليم. الاتنين بيتعلنوا بالاسم.
             if _st == "no_quote":
-                quote_empty_rows += 1
-                quote_empty_slugs.append(_slug)
+                if _ar.get("no_quote"):
+                    quote_intentional_rows += 1
+                    quote_intentional_slugs.append(_slug)
+                else:
+                    quote_empty_rows += 1
+                    quote_empty_slugs.append(_slug)
             _r = _rows.get((_slug, "ar"))
             if not _r:
                 continue
@@ -5368,6 +5378,8 @@ def cmd_status(args):
         "audit_sources_changed_slugs": audit_sources_changed_slugs[:20],
         "quote_empty_rows": quote_empty_rows,
         "quote_empty_slugs": quote_empty_slugs[:20],
+        "quote_intentional_rows": quote_intentional_rows,
+        "quote_intentional_slugs": quote_intentional_slugs[:20],
         "audit_shrunk_rows": audit_shrunk_rows,
         "body_overlap": body_overlap,
         "body_overlap_slugs": body_overlap_slugs,
