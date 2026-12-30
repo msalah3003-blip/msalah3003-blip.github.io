@@ -4247,6 +4247,25 @@ def cmd_status(args):
                     gate_failures_by_reason[_reason] = gate_failures_by_reason.get(_reason, 0) + 1
     except (OSError, ValueError):
         gate_failures_by_reason = {}
+    # ٣٠/١٢ ٠٢:٣٧ (main): سجل موجود في مكانين. لو اتنين، أي تعديل في واحد بيضيع بصمت.
+    # العدّ بالـslug: editorial/ (اللي load_editorial بيقراه) مقابل data/drafts/.
+    records_in_two_places = []
+    try:
+        _ed = {str(r.get("slug") or "") for r in load_editorial()}
+        _dr_dir = os.path.join(HERE, "data", "drafts")
+        if os.path.isdir(_dr_dir):
+            for _n in sorted(os.listdir(_dr_dir)):
+                if not _n.endswith(".json"):
+                    continue
+                try:
+                    _j = json.load(open(os.path.join(_dr_dir, _n), encoding="utf-8"))
+                except (OSError, ValueError):
+                    continue
+                _s = str((_j.get("slug") if isinstance(_j, dict) else "") or _n[:-5])
+                if _s and _s in _ed:
+                    records_in_two_places.append(_s)
+    except OSError:
+        records_in_two_places = []
     # ٣٠/١٢ ٠٢:٢٥ (main): مصدر محجوب (٤٠٣/٤٢٩) مش نقص في محتوى الصفحة — بيتسجل بعدد
     # منفصل عشان ما يتخلطش بأرقام الجودة.
     sources_blocked = 0
@@ -4563,6 +4582,7 @@ def cmd_status(args):
         "gate_failures_by_reason": gate_failures_by_reason,
         "short_source_verified_pages": short_source_verified_pages,
         "sources_blocked": sources_blocked,
+        "records_in_two_places": records_in_two_places,
         "pages_today": pages_today,
         "pages_undated": pages_undated,
         "rejected_total": rejected_total,
