@@ -3074,6 +3074,15 @@ def enrich(payload):
                 _bing_used += 1
                 _bing_hit = True
         if not rows and not dropped:
+            # 2026-12-31 (main): a row with no outlet at all was skipped before it could say why.
+            # Measured on the 23:20Z cycle: 15 single-source rows, one of them with no reason.
+            it["single_source"] = True
+            it["single_source_reason"] = it.get("single_source_reason") or (
+                "0 verified outlets; google news %s, bing %s, map %s"
+                % ("found" if _google_hit else "none", "found" if _bing_hit else "none",
+                   "hit" if _map_hit else "miss"))
+            if not it.get("why_not") or it.get("why_not") == "ready":
+                it["why_not"] = "single-source"
             continue
         # 2026-12-31 (main): a row that ends with one verified outlet has to say so by name, and a
         # row that fails the outlets gate is not publishable. Measured on the 21:38Z feed: five
@@ -3090,9 +3099,19 @@ def enrich(payload):
                 "hit" if _map_hit else "miss")
             if not it.get("why_not") or it.get("why_not") == "ready":
                 it["why_not"] = "single-source"
-            if (it.get("page_gates") or {}).get("outlets") is False:
-                it["publishable"] = False
         it["outlets"] = rows
+        # 2026-12-31 (main): the outlets gate was computed before this pass, so a row whose count
+        # just moved from one domain to two kept page_gates.outlets=false and stayed blocked while
+        # it qualified. The gate is recomputed from the count that is actually in the payload, and
+        # publishable follows the three gates instead of disagreeing with them (measured on the
+        # 23:20Z cycle: one row with two verified domains and outlets=false, two rows publishable
+        # with outlets=false).
+        _gates = it.get("page_gates")
+        if isinstance(_gates, dict):
+            _gates["outlets"] = len(_verified) >= MIN_OUTLETS
+            it["page_gates"] = _gates
+            it["publishable"] = bool(_gates.get("outlets") and _gates.get("body")
+                                     and _gates.get("no_page"))
         it["outlet_count_engine"] = engine_count
         it["outlet_count"] = len(rows)
         it["outlets_excluded"] = dropped
@@ -3101,10 +3120,10 @@ def enrich(payload):
 
     # 2026-12-31 (main): a row cannot carry why_not="ready" while single_source is true. The 26 Dec
     # flip turns the label back into "ready" so a single-source row still publishes, and the outlet
-    # pass above only re-labels the rows it measured again - so a row marked single-source by the
-    # earlier pass kept "ready" and the reason existed nowhere (measured: سهم-تسلا row, publishable
-    # false, page_gates.outlets false, why_not "ready"). Normalised here, after publishable is
-    # computed, so nothing downstream changes. thin-source and the other reasons stay as they are.
+    # pass only re-labels the rows it measured again - so a row marked single-source by the earlier
+    # pass kept "ready" and the reason existed nowhere (measured: سهم-تسلا row, publishable false,
+    # page_gates.outlets false, why_not "ready"). Normalised here, after publishable is computed, so
+    # nothing downstream changes. thin-source and the other reasons stay as they are.
     for it in items:
         if it.get("single_source") and it.get("why_not") == "ready":
             it["why_not"] = "single-source"
