@@ -4867,11 +4867,34 @@ def cmd_status(args):
             return False  # قسم مش مقال، زي /news
         return True
 
+    # ٣٠/١٢ ٠٨:١٠ (main): التجميع كان على الرابط **بعد شيل الـquery**، وده بيخلق زوج وهمي:
+    # `shorouknews.com/news/view.aspx?cdate=23122026&id=dd148ff3-...` و
+    # `...?cdate=22122026&id=276fb250-...` مقالين مختلفين، وبعد شيل الـquery بقوا نفس الرابط.
+    # فالمفتاح بقى الرابط **كامل بالـquery** (المعرّف ساكن فيه)، مع تطبيع بسيط: شيل الـscheme
+    # و`www.` وشرطة آخر المسار وترتيب البارامترات، وشيل بارامترات التتبّع بس.
+    _TRACKING_PARAMS = ("utm_", "fbclid", "gclid", "mc_cid", "mc_eid", "ref=", "source=")
+
+    def _source_key(_raw):
+        """مفتاح مقارنة المصدر: الرابط كامل بالـquery، من غير بارامترات تتبّع."""
+        _s = str(_raw or "").strip().split("#", 1)[0]
+        if not _s:
+            return ""
+        _rest = _s.split("://", 1)[-1]
+        _host, _, _tail = _rest.partition("/")
+        _host = _host.lower()
+        if _host.startswith("www."):
+            _host = _host[4:]
+        _path, _, _q = _tail.partition("?")
+        _path = _path.strip("/")
+        _parts = sorted(p for p in _q.split("&") if p and not p.lower().startswith(_TRACKING_PARAMS))
+        _key = _host + ("/" + _path if _path else "")
+        return _key + ("?" + "&".join(_parts) if _parts else "")
+
     same_source_pairs = []
     same_source_skipped = []
     same_source_error = None
     try:
-        _by_url = {}
+        _by_key = {}
         for _rec in pages:
             _ar = ((_rec or {}).get("langs") or {}).get("ar") or {}
             for _s in (_ar.get("sources") or []):
@@ -4884,11 +4907,16 @@ def cmd_status(args):
                 if not _usable_source_url(_raw, _u):
                     same_source_skipped.append(_u)
                     continue
-                _by_url.setdefault(_u, set()).add(str((_rec or {}).get("slug") or ""))
-        for _u, _sl in sorted(_by_url.items()):
+                _key = _source_key(_raw)
+                if not _key:
+                    continue
+                _slot = _by_key.setdefault(_key, [_raw, set()])
+                _slot[1].add(str((_rec or {}).get("slug") or ""))
+        for _key, _slot in sorted(_by_key.items()):
+            _sl = _slot[1]
             _sl.discard("")
             if len(_sl) > 1:
-                same_source_pairs.append({"source": _u, "slugs": sorted(_sl)})
+                same_source_pairs.append({"source": _slot[0], "slugs": sorted(_sl)})
     except Exception as _exc:  # noqa: BLE001
         same_source_pairs = []
         same_source_skipped = []
