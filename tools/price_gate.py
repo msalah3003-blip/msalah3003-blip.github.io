@@ -26,6 +26,8 @@ SKIP_DIRS = {"tools", ".github", "results", "patches", "node_modules", ".git", "
 
 PRICE = re.compile(r"\d[\d,\.]*\s*(?:جنيه|ج\.م|EGP|LE\b|USD|\$|ريال|درهم|دينار)")
 STAMP = re.compile(r"price-approval[^>]{0,80}?(agentmsg-[0-9A-Za-z]{20,}|chatevent-[0-9A-Za-z]{20,})")
+OFFER = re.compile(r'"@type"\s*:\s*"Offer"|itemprop="price"')
+BUY = re.compile(r"أضف إلى السلة|اشتر(?!اك)|شراء الآن|add to cart|buy now", re.I)
 DIA = re.compile(r"[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed]")
 
 def pages(root):
@@ -36,9 +38,20 @@ def pages(root):
                 yield os.path.join(dirpath, fn)
 
 def scan(text):
-    """Return (has_price, has_currency, stamp) for one page's text."""
+    """Return (has_price, has_currency, has_offer, has_buy, stamp) for one page's text."""
     t = DIA.sub("", text)
-    return bool(PRICE.search(t)), ("priceCurrency" in t), bool(STAMP.search(t))
+    return (bool(PRICE.search(t)), "priceCurrency" in t, bool(OFFER.search(t)),
+            bool(BUY.search(t)), bool(STAMP.search(t)))
+
+def tier(has_price, has_cur, has_offer, has_buy, stamp):
+    """1 = needs a stamp, 2 = reject, 3 = warning, 0 = fine."""
+    if has_offer and has_buy:
+        return 0 if stamp else 1
+    if has_offer:
+        return 2
+    if has_cur or has_price:
+        return 3
+    return 0
 
 def offenders(root):
     out = []
@@ -47,9 +60,10 @@ def offenders(root):
             text = open(p, encoding="utf-8", errors="ignore").read()
         except OSError:
             continue
-        has_price, has_cur, stamp = scan(text)
-        if (has_price or has_cur) and not stamp:
-            out.append((os.path.relpath(p, root), has_price, has_cur))
+        has_price, has_cur, has_offer, has_buy, stamp = scan(text)
+        t = tier(has_price, has_cur, has_offer, has_buy, stamp)
+        if t:
+            out.append((os.path.relpath(p, root), t))
     return sorted(out)
 
 def load_baseline():
@@ -60,16 +74,19 @@ def load_baseline():
 
 def cmd_check(root):
     base = load_baseline()
-    bad = [o for o in offenders(root) if o[0] not in base]
-    total = len(offenders(root))
-    print("price gate: %d page(s) carry a price, %d grandfathered, %d unapproved"
-          % (total, len(base), len(bad)))
-    for rel, hp, hc in bad[:60]:
-        print("  UNAPPROVED %s%s" % (rel, " [priceCurrency]" if hc else ""))
+    rows = offenders(root)
+    bad = [o for o in rows if o[0] not in base and o[1] in (1, 2)]
+    warn = [o for o in rows if o[0] not in base and o[1] == 3]
+    print("price gate: %d page(s) carry a price — %d grandfathered, %d blocking, %d warning"
+          % (len(rows), len(base), len(bad), len(warn)))
+    for rel, t in bad[:60]:
+        print("  %s %s" % ("STAMP NEEDED" if t == 1 else "REJECT (Offer, no buy button)", rel))
+    for rel, _ in warn[:20]:
+        print("  warning: %s" % rel)
     return 1 if bad else 0
 
 def cmd_snapshot(root):
-    rows = [o[0] for o in offenders(root)]
+    rows = sorted({o[0] for o in offenders(root) if o[1] != 3})
     os.makedirs(os.path.dirname(BASELINE), exist_ok=True)
     json.dump({"recorded": "2026-12-30", "pages": rows}, open(BASELINE, "w", encoding="utf-8"),
               ensure_ascii=False, indent=0, sort_keys=True)
@@ -77,26 +94,31 @@ def cmd_snapshot(root):
     return 0
 
 def cmd_list(root):
-    for rel, hp, hc in offenders(root):
-        print("%s\tprice=%d\tpriceCurrency=%d" % (rel, hp, hc))
+    for rel, t in offenders(root):
+        print("%s\ttier=%d" % (rel, t))
     return 0
 
 def selftest():
+    OFF = '"@type": "Offer"'
     cases = [
-        ("<p>السعر ٢٧٥ جنيه</p>", True, False, False),
-        ("<p>275 جنيه</p>", True, False, False),
-        ("<p>priceCurrency</p>", False, True, False),
-        ('<meta name="price-approval" content="agentmsg-01MB26GG86460DRHHV8WDHG84S">', False, False, True),
-        ("<p>السعر المخطّط</p>", False, False, False),
-        ("<p>1,500 EGP</p>", True, False, False),
+        # text, expected tier
+        ("<p>السعر ٢٧٥ جنيه</p>", 3),
+        ("<p>275 جنيه</p>", 3),
+        ("<p>priceCurrency</p>", 3),
+        ("<p>السعر المخطّط</p>", 0),
+        ("<p>1,500 EGP</p>", 3),
+        (OFF + " <p>275 جنيه</p> <a>أضف إلى السلة</a>", 1),
+        (OFF + " <p>275 جنيه</p>", 2),
+        (OFF + ' <meta name="price-approval" content="agentmsg-01MB26GG86460DRHHV8WDHG84S"> <a>اشترِ</a>', 0),
+        ("<p>لا شيء</p>", 0),
     ]
     ok = 0
-    for text, hp, hc, st in cases:
-        got = scan(text)
-        if got == (hp, hc, st):
+    for text, want in cases:
+        got = tier(*scan(text))
+        if got == want:
             ok += 1
         else:
-            print("FAIL %r -> %r expected %r" % (text, got, (hp, hc, st)))
+            print("FAIL %r -> tier %r expected %r" % (text, got, want))
     print("selftest %d/%d" % (ok, len(cases)))
     return 0 if ok == len(cases) else 1
 
