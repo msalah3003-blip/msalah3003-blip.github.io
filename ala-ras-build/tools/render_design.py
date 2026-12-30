@@ -1286,6 +1286,62 @@ def all_page(site, stories):
             + nav(prefix, '', present) + body + footer(prefix, present))
 
 
+# 2026-12-30 (A-119, main 14:25): Google indexes 8 pages of this site and every one of them is a
+# section page - measured in Search Console at 14:24, not one article. A section page is the only
+# page here with any authority, so each one now recommends articles from other sections too, and
+# every article that came back from noindex is named on three different section pages. A link from
+# a page Google already trusts is worth more than another request in Search Console.
+CROSS_LINKS = {
+    'world': ['hezbollah-confirms-commander-killed-funeral-airport-road',
+              'egypt-household-food-share-40-percent-capmas',
+              'nikkei-chip-rally-cuba-strike-shrug',
+              'cuba-airspace-closed-faa-cuba-president-un-appeal',
+              'leapmotor-spain-assembly-eu-tariffs'],
+    'egypt': ['hezbollah-confirms-commander-killed-funeral-airport-road',
+              'egypt-household-food-share-40-percent-capmas',
+              'dar-alifta-ai-attribution',
+              'cuba-airspace-closed-faa-cuba-president-un-appeal'],
+    'culture': ['hezbollah-confirms-commander-killed-funeral-airport-road',
+                'ai-startup-collapse-2027-moritz-new-cloud-warning',
+                'dar-alifta-ai-attribution',
+                'cuba-airspace-closed-faa-cuba-president-un-appeal'],
+    'money': ['egypt-household-food-share-40-percent-capmas',
+              'ai-startup-collapse-2027-moritz-new-cloud-warning',
+              'nikkei-chip-rally-cuba-strike-shrug',
+              'leapmotor-spain-assembly-eu-tariffs'],
+    'tech': ['ai-startup-collapse-2027-moritz-new-cloud-warning',
+             'dar-alifta-ai-attribution',
+             'nikkei-chip-rally-cuba-strike-shrug',
+             'leapmotor-spain-assembly-eu-tariffs'],
+}
+
+
+def _latest_block(prefix, latest):
+    """The five newest pages of this section, named together."""
+    latest = [a for a in latest if a]
+    if not latest:
+        return ''
+    items = ''.join(
+        f'<li><a href="{prefix}{a["slug"]}/index.html">{esc(a["title"])}</a>'
+        f'<span class="s">{esc(a["section"])}</span></li>' for a in latest)
+    return ('<section class="secblk"><h3>أحدث المقالات</h3><ul class="sec-list">'
+            + items + '</ul></section>')
+
+
+def _cross_block(prefix, key, stories):
+    """Articles from other sections, so a section page recommends more than itself."""
+    slugs = CROSS_LINKS.get(key) or []
+    by = {a.get('slug'): a for a in stories}
+    items = ''.join(
+        f'<li><a href="{prefix}{s}/index.html">{esc(by[s]["title"])}</a>'
+        f'<span class="s">{esc(by[s]["section"])}</span></li>'
+        for s in slugs if s in by)
+    if not items:
+        return ''
+    return ('<section class="secblk"><h3>اقرأ من أقسام تانية</h3><ul class="sec-list">'
+            + items + '</ul></section>')
+
+
 def qism_page(site, name, key, stories):
     global SENSITIVE_PAGE
     SENSITIVE_PAGE = False
@@ -1323,6 +1379,8 @@ def qism_page(site, name, key, stories):
               f'<a class="shotlink" href="{prefix}{lead["slug"]}/index.html">'
               f'{shot(lead, prefix, site, "r32", "(max-width:760px) 100vw, 560px", widths=(400, 800))}</a></div>'
               f'{_ad}<ul class="sec-list">{rows}</ul>'
+            + _latest_block(prefix, sec[1:6])
+            + _cross_block(prefix, key, stories)
             + daily_services_block(prefix, name)
             + '</div>'
             + footer(prefix, present))

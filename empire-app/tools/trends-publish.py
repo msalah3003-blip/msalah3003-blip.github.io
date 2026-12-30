@@ -366,6 +366,36 @@ def published_corpus(root="ala-ras-build/editorial", days=None, now=None):
     return rows
 
 
+def page_live(slug, fetch=None):
+    """True when the page builder answers 200 for this slug, on either surface it writes.
+
+    2026-12-30 (competitor agent, #1312): the builder writes two kinds of page - the trend pages under
+    /trends/<slug>/ and the editorial pages at /<slug>/. Asking only the trend address made every
+    editorial page look missing: harry-potter-hbo-46-8m-premiere-record answers 200 at
+    /harry-potter-hbo-46-8m-premiere-record/ and 404 under /trends/. Measured on the 12:30:16Z feed,
+    page_exists read false on a page that had answered 200 since 03:10Z, and the record-only duplicate
+    check reads this same answer. Both addresses are asked; a 200 from either is the truth.
+    fetch(url) -> bool exists so a test can answer without the network.
+    """
+    if not slug:
+        return False
+    base = "https://msalah3003-blip.github.io/ala-ras-kol-daqiqa"
+    quoted = urllib.parse.quote(str(slug))
+    for url in ("%s/trends/%s/" % (base, quoted), "%s/%s/" % (base, quoted)):
+        if fetch is not None:
+            if fetch(url):
+                return True
+            continue
+        try:
+            req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "Mozilla/5.0"})
+            if urllib.request.urlopen(req, timeout=8).status == 200:
+                return True
+        except Exception as exc:
+            if getattr(exc, "code", None) == 200:
+                return True
+    return False
+
+
 def published_duplicate(title, corpus, threshold=None):
     """The published page this title repeats, when it repeats one past the threshold."""
     threshold = DUP_BLOCK_OVERLAP if threshold is None else threshold
@@ -1539,21 +1569,13 @@ def enrich(payload):
         pass
 
     def _page_live(slug):
-        """True only when the page builder's own address answers 200 right now."""
+        """True only when the page builder answers 200 for this slug, on either surface it writes."""
         if not slug:
             return False
-        url = "https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/trends/%s/" % urllib.parse.quote(str(slug))
-        if url in _page_cache:
-            return _page_cache[url]
-        ok = False
-        try:
-            req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "Mozilla/5.0"})
-            ok = urllib.request.urlopen(req, timeout=8).status == 200
-        except Exception as exc:
-            code = getattr(exc, "code", None)
-            ok = (code == 200)
-        _page_cache[url] = ok
-        return ok
+        key = str(slug)
+        if key not in _page_cache:
+            _page_cache[key] = page_live(key)
+        return _page_cache[key]
 
     def trend_slug(it):
         s0 = (it.get("slug") or "").strip()
@@ -1910,7 +1932,11 @@ def enrich(payload):
         # surface at all (sitemap 483 links, index-all 52, Blogger feed 71). A record with no live page
         # cannot be a duplicate the reader has already met, so the block is only taken when the matched
         # slug answers 200 on the site.
-        if rep and not _page_live(rep.get("slug")):
+        # 2026-12-30 15:40 (competitor agent, #1312): a record whose page answers at its root address is
+        # a real published page, and so is one this row already matched by url or by title in the
+        # editorial index (page_exists_editorial). Either makes the block stand; neither, and the row
+        # was held against a record no reader can reach.
+        if rep and not (_page_live(rep.get("slug")) or it.get("page_exists_editorial")):
             it["duplicate_record_only"] = {"slug": rep.get("slug"), "overlap": rep.get("overlap"),
                                            "note": "matched a record with no live page; not a block"}
             rep = None
