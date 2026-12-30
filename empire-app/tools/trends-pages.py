@@ -105,6 +105,95 @@ DEAL_PRICE = re.compile(r"(\d+(?:[.,]\d+)?\s?(?:دولار|جنيه|ريال|د�
 def is_deal(title):
     return bool(DEAL_PRICE.search(title or ""))
 
+def _published_siblings(rows, slug):
+    """Only a page that exists can be linked: a slug in the feed is not a page.
+
+    30 Dec 2026: 78 links across 56 pages pointed at slugs with no folder - a story whose slug
+    changed between cycles, or a page lost when a publish was rebuilt against head. A link that
+    404s spends a crawl and tells a reader the site is broken, so the list comes from the pages
+    on disk, not from the feed rows this run happens to see.
+    """
+    out, seen = [], {slug}
+    for r in rows:
+        s = r.get("slug")
+        if not s or s in seen:
+            continue
+        if not os.path.isfile(os.path.join(OUTDIR, s, "index.html")):
+            continue
+        seen.add(s)
+        out.append(r)
+    return out
+
+
+def repair_more(dry=False):
+    """Rewrite «ترندات اليوم» on every existing page from the pages that actually exist.
+
+    main, 30 Dec 12:01: the block was built from the feed's rows, so it listed stories with no
+    page. The generator only rewrites a page whose row is still in the feed, and the dead links sit
+    on pages whose row has long left it - so the block is repaired from disk, once, under the same
+    purity rule the related pass uses: the page with the block removed must equal the old text byte
+    for byte, or the page is skipped and the reason printed.
+    """
+    if not os.path.isdir(OUTDIR):
+        return 0
+    names = sorted(n for n in os.listdir(OUTDIR)
+                   if os.path.isfile(os.path.join(OUTDIR, n, "index.html")))
+    titles = {}
+    for n in names:
+        try:
+            h = open(os.path.join(OUTDIR, n, "index.html"), encoding="utf-8").read()
+        except Exception:
+            continue
+        m = re.search(r"<h1[^>]*>(.*?)</h1>", h, re.S)
+        titles[n] = html_mod.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip() if m else n
+    changed = dead_total = skipped = 0
+    reasons = {}
+    for n in names:
+        p = os.path.join(OUTDIR, n, "index.html")
+        try:
+            h = open(p, encoding="utf-8").read()
+        except Exception:
+            skipped += 1; reasons["unreadable"] = reasons.get("unreadable", 0) + 1
+            continue
+        m = re.search(r'(<section class="trend-more">.*?</section>)', h, re.S)
+        if not m:
+            skipped += 1; reasons["no_block"] = reasons.get("no_block", 0) + 1
+            continue
+        block = m.group(1)
+        kept, seen = [], {n}
+        for sm in re.finditer(r'<li><a href="\.\./([^/"]+)/">(.*?)</a></li>', block, re.S):
+            s = html_mod.unescape(sm.group(1))
+            if s in seen:
+                continue
+            if not os.path.isfile(os.path.join(OUTDIR, s, "index.html")):
+                dead_total += 1
+                continue
+            seen.add(s)
+            kept.append((s, sm.group(2)))
+        for s in names:
+            if len(kept) >= 10:
+                break
+            if s in seen:
+                continue
+            seen.add(s)
+            kept.append((s, esc(titles.get(s) or s)))
+        newblock = ('<section class="trend-more"><h2>ترندات اليوم</h2><ul>%s</ul></section>'
+                    % "".join('<li><a href="../%s/">%s</a></li>' % (esc(s), t) for s, t in kept))
+        if newblock == block:
+            skipped += 1; reasons["already"] = reasons.get("already", 0) + 1
+            continue
+        want = h.replace(block, newblock, 1)
+        if want.replace(newblock, block, 1) != h:
+            skipped += 1; reasons["not_pure"] = reasons.get("not_pure", 0) + 1
+            continue
+        if not dry:
+            open(p, "w", encoding="utf-8").write(want)
+        changed += 1
+    print("trends-pages repair-more: rewrote %d, dropped %d dead links, skipped %d %s"
+          % (changed, dead_total, skipped, reasons or ""))
+    return 0
+
+
 def page_html(it, brief, index_rows):
     title = (it.get("title_ar") or "").strip()
     quote = (it.get("quote") or "").strip()
@@ -226,7 +315,7 @@ def page_html(it, brief, index_rows):
         related = ('<section class="trend-related"><h2>موضوعات ذات صلة</h2><ul>%s</ul></section>'
                    % "".join('<li><a href="%s">%s</a></li>' % (esc(l["url"]), esc(l["title"]))
                              for l in _rel))
-    others = [r for r in index_rows if r["slug"] != slug][:10]
+    others = _published_siblings(index_rows, slug)[:10]
     more = "".join('<li><a href="../%s/">%s</a></li>' % (esc(r["slug"]), esc(r["title"]))
                    for r in others)
     out = """<!DOCTYPE html>
@@ -924,6 +1013,9 @@ def main():
 if __name__ == "__main__":
     if "--backfill" in sys.argv:
         sys.exit(backfill())
+    if "--repair-more" in sys.argv:
+        # python3 trends-pages.py --repair-more [--dry]
+        sys.exit(repair_more(dry="--dry" in sys.argv))
     if "--related-pass" in sys.argv:
         # python3 trends-pages.py --related-pass [--limit N] [--dry]
         _lim = None
