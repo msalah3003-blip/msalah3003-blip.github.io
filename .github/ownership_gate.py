@@ -451,11 +451,15 @@ AUTOMATION_ID = re.compile(r'^(publisher|actions|ci|counts|akhbar-staleness|gate
 AUTOMATION_OK_IN_GITHUB = ('.github/status.json', '.github/dead_sitemap_paths.txt')
 # مسارات دفاع النفس: اللي الريفورت بيتفعّل عليها بس.
 # 2026-12-30: board/orders.txt هو السجل اللي بيفتح المسارين التانيين — فبقى مسار حكم هو كمان.
-SELF_DEFENSE_EXACT = ('owners.json', '.github/ownership_gate.py', 'board/orders.txt')
+SELF_DEFENSE_EXACT = ('owners.json', '.github/ownership_gate.py', 'board/orders.txt',
+                      '.github/workflows/ownership_gate.yml')
 
 
 def self_defense_path(path):
-    return path in SELF_DEFENSE_EXACT or path.startswith('.github/workflows/')
+    # 2026-12-30 (main, 14:15): مسارات الحكم اتضيّقت. `.github/workflows/**` كان كله حكم،
+    # و`standards-check` و`push-guard` بيكتبوا وركفلواتهم كل بناء، فكل دفع بوت كان بيترفض
+    # كأنه «أتمتة على مسار صلاحيات». اللي بيحمي البوابة هو البوابة وملفها، مش أي وركفلو تاني.
+    return path in SELF_DEFENSE_EXACT
 
 
 # ٣٠/١٢ ٠٢:٠٦ (main): الكود هو اللي بيطلّع الموقع، فالهوية عليه مش رفاهية. `*.yml` برة
@@ -466,8 +470,9 @@ BUILD_READ_JSON = ('empire-app/data/site-registry.json',)
 
 
 def code_path(path):
-    if path.startswith('.github/workflows/'):
-        return False
+    # 2026-12-30 (main, 14:15): الوركفلوات خرجت من «مسارات الحكم» لكنها مش مساحة مفتوحة.
+    # بقيت زي أي كود: الأتمتة بتعدي، والوكيل لازم يقول هو مين. الاستثناء القديم كان بيخليها
+    # لا حكم ولا كود، فأي حد يكتب فيها من غير أي إقرار.
     return bool(CODE_EXT.search(path)) or path in BUILD_READ_JSON
 
 
@@ -899,8 +904,14 @@ def selftest_authority():
                                       'actions@users.noreply.github.com'), '') == ''
         ok &= authority_action(commit('.github/ownership_gate.py', 'gate\n\n',
                                       'actions@users.noreply.github.com'), '') == 'revert'
+        # 2026-12-30 (main, 14:15): الوركفلوات خرجت من مسارات الحكم، فأتمتة بتكتب وركفلو
+        # بقت زي أي كود: بتعدي. اللي فضل محمي هو وركفلو البوابة نفسها.
         ok &= authority_action(commit('.github/workflows/p.yml', 'reg\n\n',
+                                      'publisher@users.noreply.github.com'), '') == ''
+        ok &= authority_action(commit('.github/workflows/ownership_gate.yml', 'reg\n\n',
                                       'publisher@users.noreply.github.com'), '') == 'revert'
+        ok &= authority_action(commit('.github/workflows/ownership_gate.yml',
+                                      'reg\n\nOrder: agentmsg-01MB0PY37T7EQTAAG5A9ADNBTK\n'), '') == ''
         # 9. كود بهوية مش مطابقة (`Agent: agent`) -> ريفورت. وكيل مسجّل بيكتب كود بلا Order
         # -> يتسجل ويعدي (حرب الملكية كلّفتنا أكتر من اللي بتحميه).
         c = commit('empire-app/tools/x.py', 'x\n\nAgent: agent\n')
@@ -1094,7 +1105,8 @@ def wildcard_entry(row, agent):
 # 2026-12-30 (phase-1): المسارين اللي بيحكموا الصلاحيات محتاجين أمر **مسجّل** عند المالك في
 # `board/orders.txt`، مش سطر `Order:` في رسالة الكوميت — السطر ده أي وكيل بيكتبه.
 # باقي المسارات المحمية زي ما هي: ترايلر `Order:` عادي، عشان المصنع ما يقفش.
-LOCKED_PATHS = ('owners.json', '.github/ownership_gate.py', 'board/orders.txt')
+LOCKED_PATHS = ('owners.json', '.github/ownership_gate.py', 'board/orders.txt',
+                '.github/workflows/ownership_gate.yml')
 ORDERS_FILE = 'board/orders.txt'
 
 
@@ -1338,7 +1350,9 @@ def authority_action(rev, agent):
         return ''
     # كود: الإقرار إلزامي إلا لأتمتة مسموحة. والوكيل غير المسجّل مرفوض هنا كمان، لأن الكود
     # هو اللي بيطلّع الموقع — مش مساحة مفتوحة لوكل مش مسؤول عن أي مسار.
-    if not kind:
+    # 2026-12-30 (main, 14:15): `Agent: owner` مش هوية — على مسار كود كان بيعدي بالكلمة دي
+    # بعد ما الوركفلوات خرجت من مسارات الحكم. بقى زي «مفيش هوية»: محتاج Order أو حساب المالك.
+    if not kind or kind == 'owner':
         if auto:
             return ''
         if is_owner(rev) and order_trailer(rev):
