@@ -1666,6 +1666,50 @@ def enrich(payload):
                               % urllib.parse.quote(str(trend_page)))
         else:
             it["page_url"] = ("https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/%s/" % page) if page else None
+    # 2026-12-30 17:25 (main): الصف الجديد مبياخدش page_url — الحقل فوق بيتحسب للصفحات اللي
+    # موجودة خلاص (page/trend_page)، والصف اللي لسه هيتنشر بيفضل None، فيطلع «جاهز للنشر» وبلا رابط.
+    # المقيس على الفيد الحقيقي 17:18: 19 صف، 19 ليهم page_slug، وواحد بس ليه page_url.
+    # التجميع هنا: page_slug + route_to → page_url، والخريطة من site-registry.json (section → url)
+    # لأنها الملف الوحيد اللي فيه عناوين الخصائص المقيسة. خاصية مش في الخريطة = مفيش رابط (مش
+    # رابط مخترع)، والسبب بيتكتب في page_url_reason عشان الفجوة تبان مش تتخفي.
+    # خصائص بتتخدم على github.io ومش في site-registry.json (الملف بيغطي صفحات الريبو ده بس).
+    # القياس 30/12 17:18 بـHEAD: github.io/<slug>/ = 200 · blogspot = 200/204. الخاصة اللي
+    # بتتخدم على blogspot مش هنا عن قصد: عنوان البوست هناك /YYYY/MM/<slug>.html، مش /<slug>/،
+    # فتجميعه من الـslug هيطلع رابط غلط — وده أسوأ من None.
+    # خصائص بتتخدم على blogspot — القياس 30/12 17:18: github.io/<slug>/ = 404 وblogspot = 200/204.
+    _BLOG_HOSTS = {"arabeytak", "alamaq-albihar", "hekayat-alnojoom", "little-hearts-world-tv",
+                   "matbakh-elbait", "simple-science-explained"}
+    _EXTRA_BASES = {
+        "architecture-engineer": "https://msalah3003-blip.github.io/architecture-engineer/",
+        "thikaa": "https://msalah3003-blip.github.io/thikaa/",
+    }
+    _bases = dict(_EXTRA_BASES)
+    try:
+        _reg = json.load(open(os.path.join(HERE, "..", "data", "site-registry.json"), encoding="utf-8"))
+        for _s in (_reg.get("sections") or []):
+            _name, _url = _s.get("section"), _s.get("url")
+            if _name and _url and "/" not in str(_name):
+                _bases[str(_name)] = str(_url)
+    except Exception as _e:
+        print("trends-publish: مفيش site-registry.json (%s) — مش هيتجمّع أي page_url" % _e)
+    for it in items:
+        if it.get("page_url"):
+            continue
+        _slug = it.get("page_slug")
+        _route = (it.get("route_to") or "").strip()
+        if not _slug:
+            continue
+        _base = _bases.get(_route)
+        if not _base:
+            # 2026-12-30 17:25: خصائص blogspot: عنوان البوست /YYYY/MM/<slug>.html ومش قابل
+            # للتجميع من الـslug. والمقيس إن مسار النشر في trends-publish.py مابيندهش blogger.py
+            # خالص، فمفيش رد نشر يتقرا منه العنوان. الرابط يفضل None والسبب مكتوب.
+            it["page_url_reason"] = (
+                "خاصية blogspot: العنوان مش قابل للتجميع من الـslug ومفيش مسار نشر بيرجّعه (%s)"
+                % _route if _route in _BLOG_HOSTS else
+                "route_to مش خاصية معروفة (%s)" % (_route or "فاضي"))
+            continue
+        it["page_url"] = _base.rstrip("/") + "/" + urllib.parse.quote(str(_slug)) + "/"
     # --- when the world first published it, and whether that is new ---------------------------------
     # 25 Dec, P-003 from the competitor agent: the feed read as if a story were new because the engine
     # had only just seen it. first_seen and runs say when WE met the story, never when the world did.
