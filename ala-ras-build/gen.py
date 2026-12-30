@@ -2768,6 +2768,19 @@ STATIC_PAGES = ("about.html", "contact.html", "privacy.html", "terms.html",
                 "share-cards.html", "all/")
 
 
+def _seo_pages_cfg():
+    """إعدادات seo.json لكل صفحة، بالمسار النسبي.
+
+    build_seo.py هو اللي بيطبّق الـrobots والـcanonical، والخريطة بتقرا نفس الملف عشان
+    المولّدين ما يختلفوش على نفس الصفحة (main، ٣٠/١٢ ٠٢:٠٥).
+    """
+    try:
+        with open(os.path.join(HERE, "tools", "seo.json"), encoding="utf-8") as fh:
+            return ((json.load(fh) or {}).get("pages") or {})
+    except (OSError, ValueError):
+        return {}
+
+
 def render_sitemap(recs):
     # الصفحات الثابتة لازم تكون في الخريطة: gate_sitemap بيعتبر أي صفحة بتتدفع
     # ومش في خريطة الموقع حاجز، وكانت ٥ صفحات بتوقف كل دفع.
@@ -3478,7 +3491,16 @@ def cmd_build(args):
         _feed_recs.append(_r)
     print("feed: %d items, %d trend (cap 30%%)" % (len(_feed_recs), _ntrend))
     write("feed.xml", render_feed(_feed_recs))
-    write("sitemap.xml", render_sitemap(published))
+    # ٣٠/١٢ ٠٢:٠٥ (main): صفحة robots بتاعها noindex مش بتتعلن في خريطة القسم كمان،
+    # مش في الرئيسية بس. الصفحة اللي إشارتها index,follow وهي متشالة من خريطة = تعارض.
+    _seo_map = _seo_pages_cfg()
+    _noindex_slugs = {_rel[:-len("index.html")].strip("/") for _rel, _cfg in _seo_map.items()
+                      if isinstance(_cfg, dict)
+                      and str(_cfg.get("robots", "")).startswith("noindex")}
+    _map_recs = [r for r in published if str(r.get("slug") or "") not in _noindex_slugs]
+    if len(_map_recs) != len(published):
+        print("sitemap: %d صفحة noindex اتشالت من خريطة القسم" % (len(published) - len(_map_recs)))
+    write("sitemap.xml", render_sitemap(_map_recs))
     # الطبقات (براند/كارت/سيو/فحص/بصمة) كانت بتشتغل بس لما --outdir ما يتحددش.
     # الأكشن بيبعت --outdir في كل بناء، فمعناه إن السيو والخريطة والبوابات ما اشتغلوش
     # في الأكشن ولا مرة: الخريطة كانت بترجع لنسخة gen.py (الرئيسية + المقالات بس)
@@ -4186,6 +4208,20 @@ def cmd_status(args):
         quotecheck_ran_at = None
     # ٣٠/١٢ ٠١:١٥ (main): فحص ناقص لازم يبان في status.json، مش في اللوج بس.
     _qc_td = quotecheck_timed_out()
+    # ٣٠/١٢ ٠٢:٠٥ (main): صفحة تقول index,follow وفي نفس الوقت canonical بيشاور على صفحة
+    # تانية = صفحة بتكذب على محرك البحث. العدد لازم يبقى صفر، وأي رقم فوق الصفر معناه
+    # تعارض بين الخريطة وإشارة الصفحة نفسها.
+    canonical_mismatch_pages = []
+    for _rel, _cfg in _seo_pages_cfg().items():
+        if not isinstance(_cfg, dict):
+            continue
+        _can = _cfg.get("canonical")
+        if not _can or str(_cfg.get("robots", "")).startswith("noindex"):
+            continue
+        _own = "/ala-ras-kol-daqiqa/" + _rel.replace("index.html", "").strip("/")
+        _tgt = "/" + _can.split("msalah3003-blip.github.io", 1)[-1].strip("/")
+        if _tgt.rstrip("/") != _own.rstrip("/"):
+            canonical_mismatch_pages.append(_rel)
     try:
         _ap = os.path.join(HERE, "data", "quote-audit.json")
         _fp_path = os.path.join(HERE, "data", "audit-fingerprint.json")
@@ -4441,6 +4477,7 @@ def cmd_status(args):
         "pages_in_editorial": len(pages),
         "pages_without_page": pages_without_page,
         "pages_without_record": pages_without_record,
+        "canonical_mismatch_pages": canonical_mismatch_pages,
         "pages_today": pages_today,
         "pages_undated": pages_undated,
         "rejected_total": rejected_total,
