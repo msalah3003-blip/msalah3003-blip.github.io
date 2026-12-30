@@ -40,6 +40,12 @@ for slug, blog in sorted(pairs.items()):
     if 'name="robots" content="noindex' in s:
         present += 1
         continue
+    # 2026-12-30 (agent-01MB1GJNM00VHXV6HCDC4CYW89, on main's order): the retraction template has
+    # shipped more than one robots spelling, so match the content attribute loosely too. The exact
+    # check above stays as the record of the case that stopped run 52712202835.
+    if 'content="noindex' in s:
+        present += 1
+        continue
     if 'ala-readon' in s:
         present += 1
         continue
