@@ -4619,6 +4619,30 @@ def cmd_status(args):
         for _pair, _why in _DP_NOT_DUPLICATES:
             if tuple(sorted(_pair)) in _dp_keys:
                 duplicate_pairs_excluded.append({"pair": list(_pair), "why": _why})
+        # ٣٠/١٢ ٠٨:٥٧ (main): قاعدة نمط، مش مدخل في اللستة. `trends/<slug>` و`trend-<slug>`
+        # بنفس السلَج = نفس الخبر بزاويتين بالتصميم (صفحة الخبر الخام + صفحة التحليل)،
+        # مش نسخة. لستة استثناءات بتكبر كل يوم بتقيس اللي حطناه فيها مش الواقع — والقاعدة
+        # دي بتخلّي الصفحة الجديدة من نفس النوع ما ترفعش العدّاد تاني.
+        _dp_twins = 0
+        for _k in sorted(_dp_keys):
+            _a, _b = _k[0], _k[1]
+            _twin = False
+            for _x, _y in ((_a, _b), (_b, _a)):
+                if str(_x).startswith("trends/"):
+                    _s = str(_x)[len("trends/"):].strip("/")
+                    if str(_y).strip("/") == "trend-" + _s:
+                        _twin = True
+                        break
+            if not _twin:
+                continue
+            if any(set(_k) == set(str(x) for x in _e.get("pair") or []) for _e in duplicate_pairs_excluded):
+                continue
+            duplicate_pairs_excluded.append({
+                "pair": list(_k),
+                "why": "نمط: trends/<slug> مقابل trend-<slug> — خبر خام مقابل زاوية، مش نسخة"})
+            _dp_twins += 1
+        if _dp_twins:
+            print("duplicate_pairs: %d زوج توأم (trends/ مقابل trend-) اتستثنى بالنمط" % _dp_twins)
         duplicate_pairs_confirmed = duplicate_pairs_live_n - len(duplicate_pairs_excluded)
     # ٣٠/١٢ ٠٢:٣٧ (main): سجل موجود في مكانين. لو اتنين، أي تعديل في واحد بيضيع بصمت.
     # العدّ بالـslug: editorial/ (اللي load_editorial بيقراه) مقابل data/drafts/.
