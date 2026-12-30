@@ -2812,35 +2812,6 @@ def _seo_pages_cfg():
         return {}
 
 
-def render_sitemap_tree(site_dir):
-    """خريطة الموقع من الشجرة، مش من مجموعة سجلات (main، ٣٠/١٢ ٠٥:٥٧).
-
-    السبب: الخريطة كانت بتتولّد من `published` — أي قايمة سجلات. وأي صفحة اتنشرت
-    في ظرف مش داخل القايمة دي (بناء وكيل تاني، سجل في وضع مختلف، صفحة مولّدة بأداة)
-    بتفضل حيّة على الموقع ومش معلنة في الخريطة. قاسها التدقيق: ١٧ صفحة حيّة غايبة،
-    منها ٤ أخبار نشرناها في نفس اليوم. القاعدة الجديدة: اللي موجود في الشجرة ومخدوم
-    ومش noindex هو اللي بيتعلن — الشجرة هي الحقيقة، مش القايمة.
-    """
-    urls = []
-    for root, dirs, files in os.walk(site_dir):
-        dirs[:] = [d for d in dirs if not d.startswith(".") and d not in ("fonts", "img", "assets")]
-        if "index.html" not in files:
-            continue
-        full = os.path.join(root, "index.html")
-        try:
-            head = open(full, encoding="utf-8", errors="ignore").read(4000)
-        except OSError:
-            continue
-        if re.search(r'<meta[^>]+name="robots"[^>]+content="[^"]*noindex', head):
-            continue
-        rel = os.path.relpath(root, site_dir).replace(os.sep, "/")
-        urls.append("%s/" % BASE if rel == "." else "%s%s/" % (BASE, rel))
-    urls.sort()
-    body = "".join("  <url><loc>%s</loc></url>\n" % esc(u) for u in urls)
-    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
-            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % body)
-
-
 def render_sitemap(recs):
     # الصفحات الثابتة لازم تكون في الخريطة: gate_sitemap بيعتبر أي صفحة بتتدفع
     # ومش في خريطة الموقع حاجز، وكانت ٥ صفحات بتوقف كل دفع.
@@ -3714,14 +3685,7 @@ def cmd_build(args):
     _map_recs = [r for r in published if str(r.get("slug") or "") not in _noindex_slugs]
     if len(_map_recs) != len(published):
         print("sitemap: %d صفحة noindex اتشالت من خريطة القسم" % (len(published) - len(_map_recs)))
-    _tree = os.path.join(HERE, OUTDIR) if OUTDIR else None
-    if _tree and os.path.isdir(_tree):
-        _sm = render_sitemap_tree(_tree)
-        print("sitemap: من الشجرة — %d لينك" % _sm.count("<loc>"))
-    else:
-        _sm = render_sitemap(_map_recs)
-        print("sitemap: من السجلات (مفيش شجرة) — %d لينك" % _sm.count("<loc>"))
-    write("sitemap.xml", _sm)
+    write("sitemap.xml", render_sitemap(_map_recs))
     # الطبقات (براند/كارت/سيو/فحص/بصمة) كانت بتشتغل بس لما --outdir ما يتحددش.
     # الأكشن بيبعت --outdir في كل بناء، فمعناه إن السيو والخريطة والبوابات ما اشتغلوش
     # في الأكشن ولا مرة: الخريطة كانت بترجع لنسخة gen.py (الرئيسية + المقالات بس)
