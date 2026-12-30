@@ -575,10 +575,22 @@ def main():
         return ('  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n' % (u, lm)) if lm \
             else ('  <url><loc>%s</loc></url>\n' % u)
     body = ''.join(entry(u) for u in urls)
-    with open(out, 'w', encoding='utf-8') as fh:
-        fh.write('<?xml version="1.0" encoding="UTF-8"?>\n'
-                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                 + body + '</urlset>\n')
+    # 2026-12-30 (A-119, main 13:12): same rule as gen.py's write() - unchanged bytes are not
+    # rewritten. The map used to be replaced on every cycle even when nothing moved, and the one
+    # moment Google can read it half-written is the moment it is being replaced.
+    _doc = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + body + '</urlset>\n')
+    try:
+        with open(out, encoding='utf-8') as _f:
+            if _f.read() == _doc:
+                print('sitemap-all: unchanged, left as it is (%d locs)' % len(urls))
+                _doc = None
+    except OSError:
+        pass
+    if _doc is not None:
+        with open(out, 'w', encoding='utf-8') as fh:
+            fh.write(_doc)
     print('repos checked: %d, with a sitemap: %d, urls written: %d, with lastmod: %d'
           % (len(repos), hit, len(urls), sum(1 for u in urls if u in lastmods)))
     # main 2026-12-29 06:20: two numbers readable from outside the run log, so the size of the

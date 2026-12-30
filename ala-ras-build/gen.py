@@ -2885,6 +2885,18 @@ def write(path, text):
             text = text.replace("</title>", "</title>\n<meta name=\"robots\" content=\"noindex,nofollow\">", 1)
     full = os.path.join(HERE, OUTDIR, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
+    # 2026-12-30 (A-119, main 13:12): a file whose bytes have not changed is not rewritten.
+    # The build rewrote every page and the sitemap on every cycle, so a 484 KB sitemap.xml was
+    # replaced dozens of times an hour - 493 commits on 30/12 and 16 "Deploy to GitHub Pages" runs
+    # in the last 100. Measured: 21 requests over 3.5 min all answered 200, so the file is served;
+    # the write window is the one moment it can be caught mid-write. An unchanged file keeps its
+    # bytes, its mtime and its commit.
+    try:
+        with open(full, encoding="utf-8") as _f:
+            if _f.read() == text:
+                return
+    except OSError:
+        pass
     with open(full, "w", encoding="utf-8") as f:
         f.write(text)
 
