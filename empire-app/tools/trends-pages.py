@@ -400,6 +400,90 @@ def backfill():
 
 
 
+_ARTICLE_BY_URL = {"built": False, "map": {}, "canon": None}
+
+
+def _publisher_helpers():
+    """site_index(), canon_url() and norm_title(), taken from trends-publish.py itself.
+
+    2026-12-30 09:48 (main): the index is the publisher's, not a second copy of it. Importing that
+    file runs it - its module level opens .engine/data/latest.json and publishes - so the three
+    functions are lifted from its source and compiled on their own. No rule is rewritten here: if
+    the publisher changes its matching, this call changes with it. If the lift fails, the answer is
+    "no article" and no link is written, because a wrong link is worse than a missing one.
+    """
+    import ast
+    src_path = os.path.join(ROOT, "empire-app", "tools", "trends-publish.py")
+    src = open(src_path, encoding="utf-8").read()
+    want = {"site_index", "canon_url", "norm_title"}
+    keep = []
+    for node in ast.parse(src).body:
+        if isinstance(node, ast.FunctionDef) and node.name in want:
+            keep.append(ast.get_source_segment(src, node))
+    missing = want - {n.name for n in ast.parse(src).body
+                      if isinstance(n, ast.FunctionDef)}
+    if missing:
+        raise RuntimeError("publisher no longer defines %s" % ", ".join(sorted(missing)))
+    ns = {"os": os, "json": json, "re": re}
+    exec(compile("\n\n".join(keep), src_path, "exec"), ns)  # noqa: S102 - own repository file
+    return ns["site_index"], ns["canon_url"]
+
+
+def article_for(urls):
+    """The article a card's own sources point at, or "" when the story has no article.
+
+    2026-12-30 09:47 (main): has_article looked in one place - ala-ras-kol-daqiqa/trend-<arabic
+    slug>/ - and thirteen cards whose article sits at <english slug>/ were told "no article", so
+    they kept a self-canonical and no read-more line. The gate was not wrong, it was guarding one
+    path and answering for all of them. The publisher's site_index() already maps a canonical
+    source URL to the page that cites it, filtered to pages that exist; this asks it.
+    """
+    if not _ARTICLE_BY_URL["built"]:
+        _ensure_index()
+    if not urls:
+        return ""
+    m = _ARTICLE_BY_URL["map"]
+    for u in urls:
+        slug = m.get(u)
+        if slug:
+            return slug
+    return ""
+
+
+def _ensure_index():
+    """Build the publisher's index once per run, and keep its normaliser for the callers."""
+    if not _ARTICLE_BY_URL["built"]:
+        _ARTICLE_BY_URL["built"] = True
+        try:
+            site_index, canon_url = _publisher_helpers()
+            _have, by_url, _by_title = site_index()
+            _ARTICLE_BY_URL["map"] = by_url or {}
+            _ARTICLE_BY_URL["canon"] = canon_url
+        except Exception as exc:  # noqa: BLE001
+            print("trends-pages: article index unavailable (%s)" % exc)
+            _ARTICLE_BY_URL["map"] = {}
+
+
+def _card_source_urls(path):
+    """The canonical source links a written card cites, so the index can be asked about them."""
+    try:
+        h = open(path, encoding="utf-8").read()
+    except Exception:  # noqa: BLE001
+        return []
+    canon = _ARTICLE_BY_URL.get("canon")
+    if canon is None:
+        _ensure_index()
+        canon = _ARTICLE_BY_URL.get("canon")
+    if canon is None:            # the index could not be built: no claim is better than a wrong one
+        return []
+    out = []
+    for u in re.findall(r'href="(https?://[^"]+)"', h):
+        if "msalah3003-blip.github.io" in u:
+            continue
+        out.append(canon(u))
+    return out
+
+
 def relink():
     """Give a card the link to its article when the article arrived after the card did.
 
@@ -416,17 +500,24 @@ def relink():
         d = os.path.join(OUTDIR, name)
         idx = os.path.join(d, "index.html")
         art = os.path.join(ROOT, "ala-ras-kol-daqiqa", "trend-" + name, "index.html")
-        if not os.path.isdir(d) or not os.path.exists(idx) or not os.path.exists(art):
+        if not os.path.isdir(d) or not os.path.exists(idx):
             continue
+        target = "trend-" + name if os.path.exists(art) else ""
+        if not target:
+            # the article may live under the editorial slug, not under trend-<arabic slug>
+            target = article_for(_card_source_urls(idx))
+            if not target or not os.path.exists(
+                    os.path.join(ROOT, "ala-ras-kol-daqiqa", target, "index.html")):
+                continue
         with open(idx, encoding="utf-8") as f:
             have = f.read()
-        if ("trend-" + name + "/") in have:
+        if ("/" + target + "/") in have:
             continue
-        rel = "../../trend-" + name + "/"
+        rel = "../../" + target + "/"
         line = ('<p class="trend-readmore"><a href="%s">اقرأ التحقيق كامل</a></p>' % rel)
         new = have.replace("</main>", line + "</main>", 1) if "</main>" in have else have + line
         new = re.sub(r'<link rel="canonical" href="[^"]*/trends/' + re.escape(name) + r'/">',
-                     '<link rel="canonical" href="%strend-%s/">' % (SITE.replace("/trends/", "/"), name),
+                     '<link rel="canonical" href="%s%s/">' % (SITE.replace("/trends/", "/"), target),
                      new, count=1)
         if new != have:
             with open(idx, "w", encoding="utf-8") as f:
