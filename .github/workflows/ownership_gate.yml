@@ -6,9 +6,9 @@ name: ownership gate
 # gate-exits.jsonl and named in the rolling issue; nothing is reverted and the run does not fail.
 # 29 Dec (main): the record also goes to the room — a jsonl nobody opens is no gate at all.
 
-# ٣٠/١٢ ٨:٥٦ (main): موقوف مؤقتًا. الحي كان بيرجع شغل حقيقي على أي مسار جديد
-# (ريفورتين في ٥ دقايق، واحد منهم شغل صح). بيرجع لما (ب) تعدّي اختبارها.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       base:
