@@ -4839,16 +4839,33 @@ def cmd_status(args):
     # «زوج متطابق» لحدثين مختلفين. فالروابط المبتورة بتتفلتر هنا، واللي اتفلتر بيتعلن في
     # `same_source_urls_skipped` بدل ما يختفي، وأي استثناء بيتعلن في `same_source_error` —
     # عشان «صفر» يبقى مقيس مش مفقود.
+    # ٣٠/١٢ ٠٧:٥٣ (main): النسخة الأولى من الفلتر (patch52) كانت **شديدة زيادة**: شالت ٦ مصادر
+    # حقيقية من ٨ — `jawlah.co/70116` لقِصر الرابط، و`nature.com/.../index.html` و
+    # `news.cn/.../c.html` لأن آخر مقطع اسم مستند، و`eremnews.com/.../zbdxmye` و
+    # `nasa.gov/moon/supermoons` لآخر مقطع قصير. قاعدة الشكل/الطول غلط: بتخفي مصادر حقيقية
+    # مش بتكشف المبتور. القاعدة الجديدة: نفلتر **صفحة عامة بلا أي معرّف** بس — دومين فاضي، أو
+    # اسم مستند معروف ومفيش رقم في المسار كله، أو قسم من مقطع واحد قصير بلا رقم.
+    _GENERIC_DOCS = (
+        "view.aspx", "index.aspx", "index.html", "index.htm", "index.php",
+        "default.aspx", "default.htm", "news.aspx", "article.aspx", "post.aspx",
+    )
+
     def _usable_source_url(_raw, _u):
-        """رابط مصدر ينفع نقارن بيه: له معرّف في آخر مساره، مش صفحة عامة بلا رقم مقال."""
-        if len(_u) < 25:
-            return False
-        if "?" in _raw:  # المعرّف في الـquery — الرابط مش مبتور
+        """رابط مصدر ينفع نقارن بيه: مش صفحة عامة بلا معرّف مقال."""
+        if "?" in _raw:  # المعرّف في الـquery — مش صفحة عامة
             return True
-        _last = _u.rsplit("/", 1)[-1]
-        if any(ch.isdigit() for ch in _last):
-            return True
-        return len(_last) >= 12
+        _path = _u.split("://", 1)[-1]
+        _path = _path.split("/", 1)[1] if "/" in _path else ""
+        _path = _path.strip("/")
+        if not _path:
+            return False  # دومين فاضي — مش مقال
+        _has_digit = any(ch.isdigit() for ch in _path)
+        _last = _path.rsplit("/", 1)[-1].lower()
+        if _last in _GENERIC_DOCS and not _has_digit:
+            return False  # صفحة عامة بلا معرّف
+        if _path.count("/") == 0 and not _has_digit and len(_path) < 12:
+            return False  # قسم مش مقال، زي /news
+        return True
 
     same_source_pairs = []
     same_source_skipped = []
