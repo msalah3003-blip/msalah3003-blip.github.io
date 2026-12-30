@@ -470,6 +470,22 @@ def fetch_text(url, lang=None, allow_reader=True):
 NGRAM = 10
 
 
+def _row_key(body):
+    """بصمة صف المتن: العنوان + المتن + **المصادر المعلنة**.
+
+    ٣٠/١٢ ١٧:٣٠ (١١٤): البصمة كانت العنوان والمتن بس، والمصادر برّاها. يعني سجل
+    اتصلح بمصادر جديدة (مصدر مش مقروء اتشال أو اتبدّل) بيفضل بنفس `body_sha1`،
+    والفحص التراكمي بياخد صفه القديم زي ما هو **من غير أي جلب** — فالحالة القديمة
+    `body_partial` بتفضل معلّقة على السجل للأبد، والرقم ما بينزلش مهما اتصلح.
+    المصادر جزء من الحكم، فلازم تكون جزء من البصمة.
+    """
+    srcs = body.get("sources") or []
+    urls = "|".join(sorted((s.get("url") or "") for s in srcs if isinstance(s, dict)))
+    raw = ((body.get("title") or "") + "\n" + "\n".join(body.get("body") or [])
+           + "\n" + urls)
+    return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:16]
+
+
 def _runs(body_words, src_words):
     """Longest run of consecutive words our body shares with a source."""
     if len(body_words) < NGRAM or len(src_words) < NGRAM:
@@ -827,8 +843,7 @@ def check_all():
                 # — يعني الفحص عمليًا ما بيشتغلش في المسار العادي وسجل جديد بيفضل بلا حكم.
                 # القاعدة: سجل له صف متن في الفحص بالفعل و`body_sha1` ما اتغيرش = حكمه لسه صح.
                 # بناخده زي ما هو من غير أي جلب، والجديد أو المتغيّر بس هو اللي بيتفحص.
-                _bsha0 = hashlib.sha1(((body.get("title") or "") + "\n"
-                                       + "\n".join(body.get("body") or [])).encode("utf-8")).hexdigest()[:16]
+                _bsha0 = _row_key(body)
                 _prev_row = PREV_BODY.get((rec["slug"], code)) or {}
                 if _prev_row and _prev_row.get("status") and _prev_row.get("body_sha1") == _bsha0:
                     _row = dict(_prev_row)
@@ -874,8 +889,7 @@ def check_all():
                 # 2026-12-29 (main): الحكم القديم بيتاخد لو السجل ما اتغيّرش والجلب الجديد فشل.
                 # الفحص في بيئة نضيفة أقوى دليل من فحص في بيئة بترجع 403؛ والسجل زي ما هو،
                 # فالحكم القديم لسه صحيح. سجل اتغيّر = فحص جديد، من غير أي توريث.
-                _bsha = hashlib.sha1(((body.get("title") or "") + "\n"
-                                      + "\n".join(body.get("body") or [])).encode("utf-8")).hexdigest()[:16]
+                _bsha = _row_key(body)
                 # 2026-12-29 14:30 (main): «body_partial ما يعدّيش لو longest_run في الجولة اللي
                 # قبلها كان ≥ ١٠». مصدر رجّع 403 في الجولة دي مش دليل إن المتن بقى نظيف، والبوابة
                 # بتعدّي partial. فالرقم اللي اتقاس قبل كده بيتنقل مع السجل: لو الجولة اللي فاتت
