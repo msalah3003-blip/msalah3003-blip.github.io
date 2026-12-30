@@ -22,7 +22,27 @@ import render_design as RD  # noqa: E402  (الصفحات على نظام الت
 
 AR = {"tech": "تقنية", "money": "اقتصاد", "science": "علوم", "world": "عالم",
       "egypt": "مصر", "culture": "ثقافة", "sport": "رياضة",
-      "faith": "أديان", "build": "تقنية البناء"}
+      "faith": "أديان", "build": "تقنية البناء",
+      # ٣٠/١٢ ١٦:٢٥ (main): مفاتيح كانت بتقع في «عالم» بالـdefault وهي مش عالم.
+      # المقيس على ١٩٣ سجل: ٢٢ سجل بمفاتيح برّه الخريطة (ai ٥ · economy ٥ · technology ٣ ·
+      # business ٢ · society · weather · roundup)، وكلهم كانوا بيتحسبوا «عالم».
+      "ai": "تقنية", "technology": "تقنية",
+      "economy": "اقتصاد", "business": "اقتصاد",
+      "society": "عالم", "weather": "عالم", "roundup": "عالم"}
+
+# 2026-12-30 16:25 (main): الـdefault لوحده هو العطل — أي مفتاح جديد بيقع في «عالم» من غير ما
+# حد ياخد باله. كل مفتاح برّه الخريطة بيطبع سطر واحد في لوج البناء، مرة واحدة لكل مفتاح.
+_UNMAPPED_FIELDS = set()
+
+
+def section_of(rec):
+    f = rec.get("field")
+    if f in AR:
+        return AR[f]
+    if f and f not in _UNMAPPED_FIELDS:
+        _UNMAPPED_FIELDS.add(f)
+        print("section: مفتاح قسم برّه الخريطة (%r) — الصفحة بتروح «عالم». ضيفه في AR." % (f,))
+    return "عالم"
 
 
 def _as_list(v):
@@ -47,7 +67,7 @@ def to_story(rec):
     q = ar.get("quote") or {}
     return {
         "slug": rec["slug"],
-        "section": AR.get(rec.get("field"), "عالم"),
+        "section": section_of(rec),
         "title": ar.get("title", ""),
         "dek": ar.get("dek", ""),
         "published": rec.get("published_at"),

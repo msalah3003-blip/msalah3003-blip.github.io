@@ -5080,11 +5080,15 @@ def cmd_status(args):
             prev = {}
 
     feed_at = None
+    feed_at_error = None
     if feed.get("generated_at"):
         try:
             feed_at = dt.datetime.fromisoformat(feed["generated_at"].replace("Z", "+00:00"))
-        except Exception:
+        except Exception as _e:
             feed_at = None
+            feed_at_error = "unparsable generated_at %r (%s)" % (feed.get("generated_at"), _e)
+    else:
+        feed_at_error = "missing generated_at in the feed"
     feed_age = round((now - feed_at).total_seconds() / 60.0) if feed_at else None
     # 2026-12-30 16:10 (main): الفيد بيتولد من غير بناء، فأي عمر متخزّن في status.json بيقدم
     # من نفسه والقارئ بياخده كأنه دلوقتي. المقيس 16:05: البناء 13:33Z قال ٦٣ دقيقة (صح وقتها)
@@ -5334,6 +5338,13 @@ def cmd_status(args):
     today = now.astimezone(_cairo).date().isoformat()
     pages_today = 0
     pages_undated = 0
+    # 2026-12-30 16:35 (main): عدّاد الصفحات الرقيقة. التعريف مقصود إنه ضيّق:
+    # كلمات متن المقال بس = فقرات langs.ar.body، واللي بتترندر في <div class="prose">.
+    # مش بنعدّ الـdek ولا الاقتباس ولا السياق ولا المصادر ولا الأسايد ولا التذييل.
+    # السبب مقيس 16:31 على ١٤ صفحة: المتن ٢٣١–٣٣٤ كلمة، و<p> جوه <article> ٣٥٨–٥٠٣،
+    # والصفحة كلها ٩٩٨–١٣١٤. تلاتة أرقام مختلفة لنفس الصفحة، فالتعريف لازم يبقى واحد ومكتوب.
+    THIN_WORDS = 400
+    thin_slugs = []
     for _r in pages:
         _pa = _r.get("published_at") or ""
         if not _pa:
@@ -5345,6 +5356,12 @@ def cmd_status(args):
                 _d = _d.replace(tzinfo=_cairo)
             if _d.astimezone(_cairo).date().isoformat() == today:
                 pages_today += 1
+                _ar = ((_r.get("langs") or {}).get("ar") or {})
+                _body = _ar.get("body") or []
+                _w = (sum(len(str(_x).split()) for _x in _body)
+                      if isinstance(_body, list) else 0)
+                if _w < THIN_WORDS:
+                    thin_slugs.append(_r.get("slug"))
         except ValueError:
             pages_undated += 1
     EXPECTED_INTERVAL = 90
@@ -5437,7 +5454,13 @@ def cmd_status(args):
     # على الفاصل المتوقع: ok ≤ ١× · lagging ≤ ٢× · stale > ٢× · silent > SILENT_AFTER.
     content_age = ((now - last_page_dt).total_seconds() / 60.0) if last_page_dt else None
     state, reason = "ok", "الفيد جديد وفي صفحات بتتنشر"
-    if feed_age is not None and feed_age > STALE_AFTER:
+    if feed_at is None:
+        # 2026-12-30 16:29 (main): سقف بيقف بصمت أسوأ من سقف مش موجود — لو طابع الفيد مش مقروء
+        # العمر بيبقى None وكل فروع التوقف تحت ما بتشتغلش، فالحالة كانت بتفضل ok وهي مش عارفة
+        # حاجة. الحالة بقت unknown بسبب مكتوب بالحرف، مش ok ومش stale.
+        state = "unknown"
+        reason = "feed timestamp unreadable: %s" % (feed_at_error or "generated_at missing")
+    elif feed_age is not None and feed_age > STALE_AFTER:
         state = "feed_stale"
         reason = "الفيد نفسه متوقف: آخر نسخة عمرها %d دقيقة" % feed_age
     elif not last_page_dt:
@@ -5531,6 +5554,8 @@ def cmd_status(args):
             "pages_in_editorial": "سجلات load_editorial — بيستثني kind يبدأ بـexample أو hub",
             "pages_without_page": "سجل مالوش مجلد صفحة على القرص (بيستثني kind يبدأ بـexample)",
             "pages_without_record": "مجلد صفحة حيّة مالوش سجل — بيستثني صفحات الهَب والمسحوبة",
+            "thin_pages": "صفحات النهاردة اللي متنها أقل من ٤٠٠ كلمة. المتن = فقرات langs.ar.body اللي بتترندر في <div class=\"prose\"> — مش الـdek ولا الاقتباس ولا السياق ولا المصادر ولا الأسايد ولا التذييل. المقيس 30/12 16:31: المتن 231-334، <p> جوه <article> 358-503، الصفحة كلها 998-1314.",
+            "thin_slugs": "أسماء صفحات النهاردة الرقيقة، بحد أقصى 20 (العدد الكامل في thin_pages).",
             "feed_age_measured_at": "وقت قياس عمر الفيد = وقت البناء. مفيش عمر مخزّن: العمر الحقيقي = دلوقتي − feed_generated_at.",
             "quote_audit_body_rows": "صفوف kind=body في data/quote-audit.json من غير اللي عليها flag orphan",
             "orphan_rows": "صفوف kind=body في data/quote-audit.json اللي عليها flag orphan — منفصلة عن العدّ الأساسي، ومش بتتشال من الملف",
@@ -5567,6 +5592,8 @@ def cmd_status(args):
         "duplicate_pairs_excluded": duplicate_pairs_excluded,
         "duplicate_pairs_excluded_retracted": duplicate_pairs_excluded_retracted,
         "pages_today": pages_today,
+        "thin_pages": len(thin_slugs),
+        "thin_slugs": thin_slugs[:20],
         "pages_undated": pages_undated,
         "rejected_total": rejected_total,
         "body_checked": body_checked,

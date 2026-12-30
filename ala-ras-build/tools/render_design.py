@@ -1153,7 +1153,19 @@ def article_page(site, a, stories):
 
     others = [x for x in stories if x['slug'] != a['slug']]
     same = [x for x in others if x['section'] == a['section']]
-    related = (same + [x for x in others if x['section'] != a['section']])[:3]
+    # ٣٠/١٢ ١٦:٢٥ (main): «مقال ← مقال». القاعدة القديمة كانت بتاخد أحدث ٣ في القسم لكل مقال،
+    # فكل اللينكات بتتجمّع على نفس التلات صفحات والباقي بياخد صفر. المقيس على ١٩٣ سجل:
+    # ١٦١ مقال مالهمش ولا لينك وارد من مقال، وصفحة واحدة واخدة ١٠٤. الجديد: أقرب ٣ في الوقت
+    # جوه نفس القسم، فكل مقال بياخد لينكات من جيرانه في الزمن.
+    def _gap(x):
+        try:
+            return abs((dt(x) - dt(a)).total_seconds())
+        except Exception:
+            return 9e18
+    related = sorted(same, key=_gap)[:3]
+    if len(related) < 3:
+        related = related + sorted([x for x in others if x['section'] != a['section']],
+                                   key=_gap)[:3 - len(related)]
     more = ''.join(f'<li><a href="{prefix}{x["slug"]}/index.html">{esc(x["title"])}'
                    f'<span class="s">{esc(x["section"])}</span></a></li>' for x in related)
 
@@ -1229,7 +1241,7 @@ def article_page(site, a, stories):
     _kick = "تحليل" if _is_trend else a["section"]
     _trend_cls = " dark" if _is_trend else ""
 
-    return (head(prefix, title, a['dek'], head_ld, sensitive_meta) + '</head>\n' + body_open
+    return (head(prefix, title, a['dek'], head_ld, sensitive_meta + REL_CSS) + '</head>\n' + body_open
             + f'<a class="skip" href="#main">تخطى إلى المحتوى</a>'
             + top(prefix, datetime.now(CAIRO))
             + mast(prefix, datetime.now(CAIRO), live_pages(site) or len(stories), small=True)
@@ -1249,9 +1261,37 @@ def article_page(site, a, stories):
               + listen_block(a, '../')
               + f'<div class="prose">{"".join(prose)}</div>{corr}{pull}{context}{sources}{cardlink}{share}{pubbox}</div>'
               + aside + '</div></div></article>'
-            + f'<section class="band"><div class="wrap">' + sechead('صفحات ذات صلة', '', '')
-            + card_grid(related, prefix, site) + '</div></section>'
+            + related_block(related, prefix)
             + footer(prefix, present))
+
+
+REL_CSS = (
+    # ٣٠/١٢ ١٦:٢٥ (main): «عنوان + سطر واحد لكل واحد. مش قائمة لينكات.» التنسيق هنا مش في
+    # style.css لأن ملف الستايل مش ملفي؛ والبلوك بيتحط على صفحات المقال بس.
+    '<style>'
+    '.rel-list{list-style:none;display:grid;gap:0;border-top:1px solid var(--rule)}'
+    '.rel-list li{border-bottom:1px solid var(--rule)}'
+    '.rel-list a{display:block;padding:14px 0;text-decoration:none;transition:color .18s ease}'
+    '.rel-list h3{font-size:19px;line-height:1.45;margin:0 0 4px;font-family:var(--body);font-weight:700}'
+    '.rel-list a:hover h3{color:var(--accent)}'
+    '.rel-list a:focus-visible{outline:2px solid var(--accent,#d9503f);outline-offset:3px}'
+    '.rel-list .d{margin:0;font-size:14px;line-height:1.7;color:var(--muted)}'
+    '@media (max-width:380px){.rel-list h3{font-size:17px}}'
+    '</style>'
+)
+
+
+def related_block(related, prefix):
+    """٣ مقالات من نفس القسم (الأقرب في الوقت) — عنوان + سطر واحد لكل واحد."""
+    if not related:
+        return ''
+    items = ''.join(
+        f'<li><a href="{prefix}{x["slug"]}/index.html">'
+        f'<h3>{esc(x["title"])}</h3><p class="d">{esc(x.get("dek") or "")}</p></a></li>'
+        for x in related)
+    return ('<section class="band"><div class="wrap">'
+            '<div class="sechead"><h2>مقالات ذات صلة</h2></div>'
+            f'<ul class="rel-list">{items}</ul></div></section>')
 
 
 def all_page(site, stories):
