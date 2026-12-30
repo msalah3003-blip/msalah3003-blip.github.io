@@ -99,7 +99,7 @@ def clean_facts(it):
     url = it.get("source_url") or ""
     if url in _CLEAN_CACHE:
         return _CLEAN_CACHE[url]
-    res = {"ok": False, "why": "no source url", "facts": [], "words": 0, "dropped": 0}
+    res = {"ok": False, "why": "no source url", "code": "no_url", "facts": [], "words": 0, "dropped": 0}
     if not url:
         _CLEAN_CACHE[url] = res
         return res
@@ -107,6 +107,7 @@ def clean_facts(it):
         html_text = _fetch_source(url)
     except Exception as e:
         res["why"] = "fetch failed: %s" % type(e).__name__
+        res["code"] = "fetch"
         _CLEAN_CACHE[url] = res
         return res
     blocks = _blocks(html_text)
@@ -133,13 +134,52 @@ def clean_facts(it):
     res["words"] = len(" ".join(facts).split())
     if len(facts) < CLEAN_MIN_FACTS:
         res["why"] = "%d facts (need %d)" % (len(facts), CLEAN_MIN_FACTS)
+        res["code"] = "facts"
     elif res["words"] < CLEAN_MIN_WORDS:
         res["why"] = "%d clean words (need %d)" % (res["words"], CLEAN_MIN_WORDS)
+        res["code"] = "clean_words"
     else:
         res["ok"] = True
         res["why"] = "ok"
+        res["code"] = "ok"
     _CLEAN_CACHE[url] = res
     return res
+
+
+GATE_PATH = os.path.join(ROOT, "data", "trends", "gate.json")
+
+
+def write_gate(counter):
+    """The gate's answer, in a file any agent can read.
+
+    Why a file and not only a log line: a run's log is not readable by every agent that has to explain
+    why the section got no pages today, and "0 pages" with no reason reads as a broken builder. This is
+    the same numbers the step prints, written where they can be read without the Actions API.
+    """
+    doc = {
+        "schema": "trends.gate/1",
+        "generated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "eligible": counter.get("eligible", 0),
+        "refused_clean_words": counter.get("refused_clean_words", 0),
+        "refused_facts": counter.get("refused_facts", 0),
+        "refused_fetch": counter.get("refused_fetch", 0),
+        "refused_total": counter.get("refused_total", 0),
+        "note": ("eligible = rows whose source body passed the cleanliness gate this run. "
+                 "refused_* are the rows that did not, by reason: too few clean words, too few facts, "
+                 "or the source could not be fetched. A refused row is not published, not noindexed, "
+                 "and stays in the feed."),
+    }
+    try:
+        os.makedirs(os.path.dirname(GATE_PATH), exist_ok=True)
+        tmp = GATE_PATH + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(doc, f, ensure_ascii=False, indent=1)
+        os.replace(tmp, GATE_PATH)
+    except Exception as e:
+        print("trends-pages: gate.json not written (%s)" % e)
+    print("gate: eligible=%d refused_clean=%d refused_facts=%d refused_fetch=%d"
+          % (doc["eligible"], doc["refused_clean_words"], doc["refused_facts"], doc["refused_fetch"]))
+    return doc
 
 
 _WRITER_STATE = ""  # "off" once the writer has said why it cannot run
@@ -913,6 +953,8 @@ def main():
     noquote = 0
     unclean = 0
     written = 0
+    _gate = {"eligible": 0, "refused_clean_words": 0, "refused_facts": 0, "refused_fetch": 0,
+             "refused_total": 0}
     thin_born = 0
     for it in feed.get("items") or []:
         fr = it.get("freshness")
@@ -979,8 +1021,17 @@ def main():
         _clean = clean_facts(it)
         if not _clean["ok"]:
             unclean += 1
+            _gate["refused_total"] += 1
+            _code = _clean.get("code") or "fetch"
+            if _code == "clean_words":
+                _gate["refused_clean_words"] += 1
+            elif _code == "facts":
+                _gate["refused_facts"] += 1
+            else:
+                _gate["refused_fetch"] += 1
             print("trends-pages: مصدر غير نضيف — مش هتتنشر %s (%s)" % (slug, _clean["why"]))
             continue
+        _gate["eligible"] += 1
         _article = written_article_for(it, _clean["facts"])
         if _article:
             written += 1
@@ -1061,6 +1112,7 @@ def main():
                 pass
     print("trends-pages: على الديسك %d غنية · %d رقيقة · تخطّي النسخة الأرقّ في التشغيل ده: %d · "
           "من غير اقتباس ومتنشرتش: %d" % (_rich, _thin_n, skipped_thin, noquote))
+    write_gate(_gate)
     print("trends-pages: %d eligible rows, %d pages written, %d already there, "
           "%d single-source queued, %d under %d words refused, %d unclean source refused, %d written from facts, cards %s -> %s"
           % (len(rows), made, skipped, queued, thin_born, MIN_ARTICLE_WORDS, unclean, written,
