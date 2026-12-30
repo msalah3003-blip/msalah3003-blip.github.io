@@ -347,6 +347,14 @@ jobs:
                 why="السطر موجود بس board/orders.txt فاضي عند الـbase — مفيش أمر يتسجل، فالمسار ده مقفول على الكل" ;;
               order-not-registered)
                 why="الرقم اللي في السطر مش مسجل في board/orders.txt عند الـbase" ;;
+              order-reused)
+                why="الأمر ده اتصرف قبل كده على تغيير حاكم مختلف (بصمة تانية) — أمر واحد = تغيير واحد" ;;
+              orders-with-other-files)
+                why="كوميت بيلمس board/orders.txt مع ملف تاني — تسجيل الأمر لازم يكون الملف لوحده" ;;
+              order-trailer-mismatch)
+                why="السطر المضاف في board/orders.txt مش مطابق للـID في الترايلر بالحرف" ;;
+              no-order-line-added)
+                why="الكوميت مالوش سطر أمر جديد في board/orders.txt — مفيش تسجيل يحصل" ;;
               agent-not-registered)
                 why="الوكيل مش مسجل في owners.json" ;;
               automation-on-permission-path)
