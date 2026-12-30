@@ -152,19 +152,17 @@ def token_denied(path):
 # every build regenerates sitemaps with the workflow token, and a deny that stops the build stops
 # the site. Selftest covers both directions.
 DENY = [
-    ('ala-ras-build/gen.py', {'A-14', 'agent-01MAYKG8S6QVKKVHYQ2RPF75RY',
-                              'agent-01MAQN0BFQZGTQ4FY8KG1AEMK3'}),
-    ('owners.json', {'A-14', 'agent-01MAQN0BFQZGTQ4FY8KG1AEMK3'}),
+    ('ala-ras-build/gen.py', {'A-14', 'agent-01MAYKG8S6QVKKVHYQ2RPF75RY'}),
+    ('owners.json', {'A-14'}),
     # 2026-12-28 19:38: بصمة الباني. الحارس بيقارن بنسخة المالك من الكوميتات الموقّعة، والملف
     # بديل مؤقت لحد أول كوميت من المالك — ومينفعش يكون هو نفسه بلا حماية.
-    ('ala-ras-build/gen.py.sha256', {'A-14', 'agent-01MAYKG8S6QVKKVHYQ2RPF75RY',
-                                     'agent-01MAQN0BFQZGTQ4FY8KG1AEMK3'}),
+    ('ala-ras-build/gen.py.sha256', {'A-14', 'agent-01MAYKG8S6QVKKVHYQ2RPF75RY'}),
     ('.github/', {'A-14', 'agent-01MAN1KX8Q4ECPHZF1DPH49SP1', 'agent-01MAVAQEGFY027E91946DHW2GY',
-                  'agent-01MAYKG8643C94FSDXBBDX2ZYV', 'agent-01MAQN0BFQZGTQ4FY8KG1AEMK3'}),
-    ('sitemap*.xml', {'A-14', 'A-08', 'agent-01M9SJKDCYXAN7SS1GYZMKA83K',
-                      'agent-01MAQN0BFQZGTQ4FY8KG1AEMK3'}),
-    ('sitemap*.py', {'A-14', 'agent-01M9SJKDCYXAN7SS1GYZMKA83K',
-                     'agent-01MAQN0BFQZGTQ4FY8KG1AEMK3'}),
+                  'agent-01MAYKG8643C94FSDXBBDX2ZYV'}),
+    ('sitemap*.xml', {'A-14', 'A-08', 'agent-01M9SJKDCYXAN7SS1GYZMKA83K'}),
+    ('sitemap*.py', {'A-14', 'agent-01M9SJKDCYXAN7SS1GYZMKA83K'}),
+    # 2026-12-30 (phase-1): the owner's order registry for the two governing paths. Owner only.
+    ('board/orders.txt', {'A-14'}),
 ]
 
 
@@ -369,6 +367,7 @@ def registry_agents():
 AGENT_ID = re.compile(r'^\s*Agent:\s*(agent-01[A-Z0-9]{24})\s*$', re.M)
 BRACKET_ID = re.compile(r'^\s*\[(agent-01[A-Z0-9]{24})\]', re.M)
 OWNER_WORD = re.compile(r'^\s*Agent:\s*owner\s*$', re.M)
+LABEL_ID = re.compile(r'^\s*Agent:\s*(A-\d{2})\s*$', re.M)
 CODE_PATH = re.compile(r'\.(py|ya?ml|json)$')
 # أتمتة الموقع بتدفع باسمها ومفيش لها وكيل: sitemap · trends · publishing · radar. الإعفاء مش
 # هوية — هو أن الكوميت ما يلمسش الملفين اللي بيحكموا الصلاحيات. لو لمس، بيتحاكم زيه زي أي حد.
@@ -419,6 +418,11 @@ def declared_identity(rev):
     m = BRACKET_ID.search(body)
     if m:
         return 'agent', m.group(1)
+    # 2026-12-30: `Agent: A-XX` هو نفس الوسم اللي `agent_of` بيقبله — رفضه هنا كان بيرجّع
+    # كوميتات مسجّلة (ec42a64985 · 8e84cea5b2) رغم إنها بتسمّي نفسها صح.
+    m = LABEL_ID.search(body)
+    if m:
+        return 'agent', m.group(1)
     if OWNER_WORD.search(body):
         who = pusher(rev) + ' ' + sh('git', 'log', '-1', '--format=%ce', rev)
         if any(e in who for e in OWNER_EMAILS):
@@ -430,6 +434,10 @@ def identity_problems(rev):
     """مشكلة واحدة لما كوميت يلمس مسار محمي بلا هوية صالحة."""
     # كوميت البوابة نفسها مش مطالبة بهوية وكيل — هي الكاتب، ومكتوبة `Agent: ownership-gate`.
     if 'ownership-gate@users.noreply.github.com' in sh('git', 'log', '-1', '--format=%ce', rev):
+        return []
+    # 2026-12-30 (main): محمد مش وكيل — مالوش `Agent:` يكتبه، ومينفعش البوابة تطلبه منه.
+    # والنشر التلقائي مالوش مؤلف بشري. الاتنين بلا إقرار، والقرار بيتاخد من مسارهم.
+    if is_owner(rev) or is_automation(rev):
         return []
     kind, value = declared_identity(rev)
     if kind:
@@ -746,8 +754,17 @@ def selftest_authority():
 
         trailer = 'subject\n\nAgent: %s\n' % me
         unreg_trailer = 'subject\n\nAgent: %s\n' % unreg
-        # 1. مسار حكم + وكيل مسجّل + إقرار صحيح -> مايتلمسش (تسجيل بس)
-        ok &= authority_action(commit('.github/ownership_gate.py', trailer), me) == ''
+        # 2026-12-30 (phase-1): الأمر لازم يكون مسجّل عند المالك في board/orders.txt عند الـbase.
+        _write(tmp, 'board/orders.txt', '# orders\nagentmsg-01MB0PY37T7EQTAAG5A9ADNBTK\n')
+        g('add', 'board/orders.txt')
+        g('commit', '-qm', 'orders')
+        global TRUST_BASE
+        TRUST_BASE = g('rev-parse', 'HEAD').stdout.strip()
+        # 1. مسار حكم + وكيل مسجّل + إقرار صحيح بلا أمر مسجّل -> ريفورت
+        ok &= authority_action(commit('.github/ownership_gate.py', trailer), me) == 'revert'
+        # 1b. نفس المسار بأمر مسجّل عند المالك -> مايتلمسش (تسجيل بس)
+        ok &= authority_action(commit('.github/ownership_gate.py', trailer +
+                                      'Order: agentmsg-01MB0PY37T7EQTAAG5A9ADNBTK\n'), me) == ''
         # 2. مسار حكم بلا إقرار -> ريفورت (المالك مش معفي)
         ok &= authority_action(commit('.github/workflows/w.yml', 'no identity\n\n'), '') == 'revert'
         # 3. مسار حكم + وكيل مش مسجّل -> ريفورت، ولو معاه Order
@@ -763,7 +780,9 @@ def selftest_authority():
         g('config', 'user.email', OWNER_EMAILS[0])
         g('config', 'user.name', 'owner')
         ok &= authority_action(commit('.github/workflows/o1.yml', 'owner push 1\n\n'), '') == 'revert'
-        ok &= authority_action(commit('.github/workflows/o2.yml', 'owner push 2\n\nAgent: owner\n'), '') == ''
+        # 2026-12-30 (main): المالك مش وكيل — `Order:` بيكفيه. `Agent: owner` لوحده مش تصريح.
+        ok &= authority_action(commit('.github/workflows/o2.yml', 'owner push 2\n\nAgent: owner\n'), '') == 'revert'
+        ok &= authority_action(commit('.github/workflows/o3.yml', 'owner push 3\n\nOrder: agentmsg-01MB0PY37T7EQTAAG5A9ADNBTK\n'), '') == ''
         g('config', 'user.email', 'x@example.com')
         g('config', 'user.name', 'x')
         # 7. `Agent: owner` من حساب مش حساب محمد = كلمة مفتوحة -> ريفورت
@@ -790,9 +809,12 @@ def selftest_authority():
         ok &= authority_action(commit('empire-app/data/site-registry.json', 'r\n\n'), '') == 'revert'
         # 9d. وكيل مش مسجّل على كود بهوية صالحة -> ريفورت
         ok &= authority_action(commit('ala-ras-build/gen.py', unreg_trailer), unreg) == 'revert'
-        # 10. وسم العنوان بمعرّف كامل = إقرار صحيح
-        ok &= authority_action(commit('.github/ownership_gate.py',
+        # 10. وسم العنوان بمعرّف كامل = إقرار صحيح (على مسار حكم مش مقفول)
+        ok &= authority_action(commit('.github/workflows/q.yml',
                                       '[%s][gate] y\n\n' % me), me) == ''
+        # 10b. نفس الوسم على مسار مقفول بلا أمر مسجّل -> ريفورت
+        ok &= authority_action(commit('.github/ownership_gate.py',
+                                      '[%s][gate] z\n\n' % me), me) == 'revert'
         print('selftest authority: %s' % ('PASS' if ok else 'FAIL'))
     finally:
         os.chdir(old_cwd)
@@ -884,6 +906,47 @@ def wildcard_entry(row, agent):
     return ''
 
 
+# 2026-12-30 (phase-1): المسارين اللي بيحكموا الصلاحيات محتاجين أمر **مسجّل** عند المالك في
+# `board/orders.txt`، مش سطر `Order:` في رسالة الكوميت — السطر ده أي وكيل بيكتبه.
+# باقي المسارات المحمية زي ما هي: ترايلر `Order:` عادي، عشان المصنع ما يقفش.
+LOCKED_PATHS = ('owners.json', '.github/ownership_gate.py')
+ORDERS_FILE = 'board/orders.txt'
+
+
+def is_owner(rev):
+    """الكوميت من حساب محمد نفسه (author أو committer)، مش من وكيل — الإيميل هو الدليل."""
+    who = pusher(rev) + ' ' + sh('git', 'log', '-1', '--format=%ce', rev)
+    return any(e in who for e in OWNER_EMAILS)
+
+
+def is_automation(rev):
+    """نشر تلقائي: بوت/سيرفس أكاونت — مالوش مؤلف بشري يكتب trailer."""
+    email = sh('git', 'log', '-1', '--format=%ae', rev).strip()
+    return bool(AUTOMATION_ID.match(email)) or email in TOKEN_EMAILS
+
+
+def is_publisher():
+    """الدفع جه من ناشر الموقع (`github.actor`)، مش من وكيل — بيتقرا من الاعتماد مش من الإيميل."""
+    return os.environ.get('GATE_ACTOR', '') == 'github-actions[bot]'
+
+
+def human_orders():
+    """أرقام الأوامر اللي المالك كتبها في board/orders.txt عند الـbase المدفوع عليه."""
+    raw = sh('git', 'show', '%s:%s' % (TRUST_BASE or 'HEAD', ORDERS_FILE))
+    return {l.split('#', 1)[0].strip() for l in raw.splitlines() if l.split('#', 1)[0].strip()}
+
+
+def registered_order(rev):
+    """الكوميت بيسمّي أمر مسجّل عند المالك — مش أي سطر Order: مكتوب صح."""
+    m = ORDER_TRAILER.search(sh('git', 'log', '-1', '--format=%B', rev))
+    if not m:
+        return False
+    try:
+        return m.group(1) in human_orders()
+    except Exception:
+        return False
+
+
 def authority_action(rev, agent):
     # ٣٠/١٢: الوكيل اللي عنده `*` بيعدي على كل ملف — وده مقصود، بس لازم يتسجل.
     # كل مسار محمي في الكوميت بيتكتب في gate-wildcards.json، والوركفلو بيحطه في صف
@@ -902,6 +965,10 @@ def authority_action(rev, agent):
     # البوابة مش بتحكم على كوميتاتها: ريفورتها بلا Order، ولو رجّعتها هترجّع اللي شالته.
     if 'ownership-gate@users.noreply.github.com' in sh('git', 'log', '-1', '--format=%ce', rev):
         return ''
+    # 2026-12-30 (phase-1): ناشر الموقع بيتقرا من github.actor (GATE_ACTOR) مش من إيميل المؤلف —
+    # كوميت البوت مالوش `Agent:`، فقيمته '' ومقارنة الـagent لوحدها مبتشتغلش.
+    if is_publisher():
+        return ''
     # ٣٠/١٢ ٠٠:٤٥: ناشر الموقع (بوت الإكشنز) مش وكيل — كل بناء بيكتب sitemap.xml،
     # ومنع البوت بيوقف البناء ويوقف الموقع. مينفعش يترجع أبدًا.
     if agent == 'github-actions[bot]':
@@ -919,17 +986,28 @@ def authority_action(rev, agent):
     auto = bool(AUTOMATION_ID.match(sh('git', 'log', '-1', '--format=%ce', rev).strip()))
     if sd:
         # مسار حكم: الإقرار إلزامي، والأتمتة ممنوعة، والوكيل لازم يكون مسجّل.
+        # 2026-12-30: إلا حساب المالك — `Order:` بيكفيه، ومفيش `Agent:` مطلوب منه.
+        if is_owner(rev):
+            return '' if order_trailer(rev) else 'revert'
         if not kind:
             return 'revert'
         if reg and kind == 'agent' and value not in reg:
             return 'revert'
         if auto:
             return 'revert'
+        # 2026-12-30 (phase-1): المسارين اللي بيحكموا الصلاحيات: الأمر لازم يكون مسجّل في
+        # board/orders.txt عند الـbase، مش سطر في رسالة الكوميت.
+        if any(p in LOCKED_PATHS for p in sd) and not registered_order(rev):
+            return 'revert'
         return ''
     # كود: الإقرار إلزامي إلا لأتمتة مسموحة. والوكيل غير المسجّل مرفوض هنا كمان، لأن الكود
     # هو اللي بيطلّع الموقع — مش مساحة مفتوحة لوكل مش مسؤول عن أي مسار.
     if not kind:
-        return '' if auto else 'revert'
+        if auto:
+            return ''
+        if is_owner(rev) and order_trailer(rev):
+            return ''
+        return 'revert'
     if reg and kind == 'agent' and value not in reg:
         return 'revert'
     return ''
