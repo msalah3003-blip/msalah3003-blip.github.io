@@ -920,6 +920,11 @@ def selftest_authority():
         # الصلاحيات» مش من «مين استخدم أمر مرتين»، والـledger بيسجل كل دفع للمراجعة.
         ok &= authority_action(commit('.github/ownership_gate.py', 'o1\n\nOrder: agentmsg-01MBSECONDORDER000000000\n'), '') == ''
         ok &= authority_action(commit('.github/ownership_gate.py', 'o2\n\nOrder: agentmsg-01MBSECONDORDER000000000\n'), '') == ''
+        # 12c. الرفض بسبب معرّف مش في السجل بيقول السبب، مش `unknown` (main، ١٤:٠٨)
+        r12c = commit('.github/ownership_gate.py', unreg_trailer +
+                      'Order: agentmsg-01MB0PY37T7EQTAAG5A9ADNBTK\n')
+        ok &= authority_action(r12c, unreg) == 'revert'
+        ok &= refusal_reason(r12c) == 'agent-not-registered'
         # 12b. وسبب الرفض لسه بيفرّق: مش مسجل ≠ أي حاجة تانية
         ok &= refusal_reason(commit('.github/ownership_gate.py', 'o4\n\nOrder: agentmsg-01MBNOTREGISTERED0000000000\n')) == 'order-not-registered'
         # 11. معرّف وكيل مش في السجل -> ريفورت، حتى على مسار عادي (c1b697928e)
@@ -1181,6 +1186,26 @@ def record_owner_commit(rev, paths):
 REFUSALS = {}
 
 
+def identity_refusal(rev):
+    """السبب الحقيقي لما الأمر سليم والهوية هي المشكلة — مش `unknown`.
+
+    2026-12-30 (main, 14:08): الرفض بسبب معرّف وكيل مش في السجل كان بيتطبع `unknown`،
+    والرسالة اللي قبله بتقول «وكيل غير مسجّل». القارئ كان بيشوف كود مجهول ويدوّر في
+    مكان غلط. الكود دلوقتي بيسمّي السبب: مش في السجل، ولا مسجّل بلا منحة على المسار.
+    """
+    kind, value = declared_identity(rev)
+    if not kind or kind != 'agent':
+        return ''
+    reg = registry_agents()
+    if reg and value not in reg:
+        return 'agent-not-registered'
+    row = owners().get(repo_name())
+    paths = [p for _st, p in commit_files(rev)]
+    if paths and not all(granted(row, value, p) for p in paths):
+        return 'path-not-granted'
+    return ''
+
+
 def refusal_reason(rev):
     """ليه الكوميت ده اترفض — كود واحد بيتطبع مع الريفورت، والوركفلو بيترجمه لنص.
 
@@ -1208,7 +1233,7 @@ def refusal_reason(rev):
                 return 'no-order-line-added'
             if len(added) != 1 or trailer != added[0]:
                 return 'order-trailer-mismatch'
-            return 'unknown'
+            return identity_refusal(rev) or 'unknown'
         if not trailer:
             return 'no-order-trailer'
         try:
@@ -1219,7 +1244,7 @@ def refusal_reason(rev):
             return 'orders-file-empty'
         if trailer not in reg:
             return 'order-not-registered'
-        return 'unknown'
+        return identity_refusal(rev) or 'unknown'
     if not kind:
         if trailer:
             return 'order-not-registered'
@@ -1229,7 +1254,7 @@ def refusal_reason(rev):
         return 'agent-not-registered'
     if bool(AUTOMATION_ID.match(sh('git', 'log', '-1', '--format=%ce', rev).strip())):
         return 'automation-on-permission-path'
-    return 'unknown'
+    return identity_refusal(rev) or 'unknown'
 
 
 def authority_action(rev, agent):
