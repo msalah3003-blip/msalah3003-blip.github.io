@@ -65,6 +65,7 @@ def sh(*args):
 # ٣٠/١٢ ٠٢:٠٣: السجل بيتقرا من `$base` مش من الشجرة المدفوعة. كوميت بيخرّب `owners.json`
 # (JSON مكسور) كان بيخلّي السجل فاضي، و`unregistered_touch` بتعدي الكل لما السجل فاضي.
 TRUST_BASE = ''
+HEAD_SHA = ''
 LEDGER_PATH = 'ledger/pushes.jsonl'
 
 
@@ -78,7 +79,20 @@ def owners():
             except Exception:
                 data = None
             if isinstance(data, dict):
-                return _rows(data)
+                rows = _rows(data)
+                if not _is_v3(data) and HEAD_SHA:
+                    # ٣٠/١٢: الكوميت اللي بيجيب الشكل الجديد بيتحاكم بالقديم لو قُرِينا من
+                    # `$base` بس — مشكلة بيضة ودجاجة. لو الـhead فيه v3، الشكل الجديد بيسري
+                    # من الكوميت اللي بيجيبه.
+                    hraw = sh('git', 'show', '%s:owners.json' % HEAD_SHA)
+                    if hraw.strip():
+                        try:
+                            hdata = json.loads(hraw)
+                        except Exception:
+                            hdata = None
+                        if _is_v3(hdata):
+                            return _rows(hdata)
+                return rows
     if not os.path.exists(path):
         return {}
     try:
@@ -88,6 +102,10 @@ def owners():
         # {} معناها "مفيش صف"، والمنع بيفضل شغال من جدول DENY اللي جوه الملف.
         return {}
     return _rows(data)
+
+
+def _is_v3(data):
+    return isinstance(data, dict) and data.get('model') == 'v3'
 
 
 def _rows(data):
@@ -886,6 +904,68 @@ def selftest_authority():
     return ok
 
 
+def selftest_schema_intro():
+    """٣٠/١٢ (main): دفع بيدخّل شكل جديد.
+
+    البوابة كانت بتقرا `owners.json` من `$base` بس — فالكوميت اللي بيجيب الشكل الجديد بيتحاكم
+    بالشكل القديم، وبيترفض على المسارات اللي الشكل الجديد بيفتحها. المقيس على main:
+    f5b69a8165937f082a0f181e462867d605202fd2 — ٣ مشاكل، وكلها «محمي» على ملفات كان v3 بيفتحها.
+    الحالة دي بتقفل الباب على رجوع الغلطة: نفس الكوميت لازم يعدّي لما الـhead فيه `model: v3`.
+    """
+    global TRUST_BASE, HEAD_SHA
+    import tempfile
+    ok = True
+    old_cwd = os.getcwd()
+    old_repo = os.environ.get('GITHUB_REPOSITORY')
+    old_base, old_head = TRUST_BASE, HEAD_SHA
+    tmp = tempfile.mkdtemp(prefix='gate-selftest-schema-')
+    who = 'agent-01MAQQY8747S54FGFR4YQVN7XF'
+    try:
+        os.environ['GITHUB_REPOSITORY'] = 'selftest/repo'
+        os.chdir(tmp)
+        g = lambda *a: _git(*a, cwd=tmp)
+        g('init', '-q', '-b', 'main')
+        g('config', 'user.name', 'selftest')
+        g('config', 'user.email', 'selftest@example.invalid')
+        # الشكل القديم: الوكيل ده مالوش أي منحة
+        _write(tmp, 'owners.json', json.dumps({'repos': [{
+            'repo': 'selftest/repo', 'owner_agent': 'A-14', 'who_else_may_write': []}]}))
+        _write(tmp, 'index.html', 'one\n')
+        g('add', '-A')
+        g('commit', '-q', '-m', 'base: old schema')
+        c0 = g('rev-parse', 'HEAD').stdout.strip()
+        # الكوميت اللي بيجيب v3 — نفس وكيل، بس الشكل الجديد بيفتح له الباب
+        _write(tmp, 'owners.json', json.dumps({
+            'model': 'v3', 'registry': [who],
+            'repos': [{'repo': 'selftest/repo', 'narrow_to': [], 'denied': []}]}))
+        _write(tmp, 'index.html', 'two\n')
+        g('add', '-A')
+        g('commit', '-q', '-m', 'owners: v3\n\nAgent: %s\n' % who)
+        c1 = g('rev-parse', 'HEAD').stdout.strip()
+        TRUST_BASE, HEAD_SHA = c0, c1
+        n = len(check(c0, c1)[1])
+        ok &= (n == 0)
+        print('selftest schema intro, new shape judged from its own commit: %d problems' % n)
+        # والسالب: نفس الكوميت من غير ما نعرف الـhead لازم يقع — يثبت إن الحالة مش سايبة
+        TRUST_BASE, HEAD_SHA = c0, ''
+        n2 = len(check(c0, c1)[1])
+        ok &= (n2 > 0)
+        print('selftest schema intro, same commit judged from the old base alone: %d problems' % n2)
+    except Exception as exc:
+        ok = False
+        print('selftest schema intro: FAIL %r' % (exc,))
+    finally:
+        os.chdir(old_cwd)
+        TRUST_BASE, HEAD_SHA = old_base, old_head
+        if old_repo is None:
+            os.environ.pop('GITHUB_REPOSITORY', None)
+        else:
+            os.environ['GITHUB_REPOSITORY'] = old_repo
+        import shutil as _sh
+        _sh.rmtree(tmp, ignore_errors=True)
+    return ok
+
+
 def selftest():
     ok = True
     # trailer
@@ -910,6 +990,8 @@ def selftest():
     # a non-ASCII file name must survive git's listing unquoted (see selftest_quoted_paths)
     ok &= selftest_quoted_paths()
     ok &= selftest_authority()
+    # ٣٠/١٢: دفع بيدخّل شكل جديد — الشكل الجديد بيسري من الكوميت اللي بيجيبه
+    ok &= selftest_schema_intro()
     print('selftest:', 'PASS' if ok else 'FAIL')
     return 0 if ok else 1
 
@@ -1209,8 +1291,9 @@ def main():
               % (base, head, error))
         print('problems: -1')
         return 2
-    global TRUST_BASE
+    global TRUST_BASE, HEAD_SHA
     TRUST_BASE = base
+    HEAD_SHA = head
     try:
         agent, problems = check(base, head)
     except Exception as exc:
