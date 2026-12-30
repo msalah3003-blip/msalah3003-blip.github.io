@@ -4485,6 +4485,33 @@ def cmd_status(args):
     except Exception as _e:  # noqa: BLE001
         duplicate_pairs_live_n = None
         print("::warning::duplicate_pairs_live مش اشتغلت: %s" % type(_e).__name__)
+    # ٣٠/١٢ ٠٤:١٢ (main): رقمين بمعنيين، مش رقم واحد بيتفسّر في الرسالة.
+    # `duplicate_pairs_live` = كل زوج حيّ (الطرفين index,follow وبيشتركوا مصدر).
+    # `duplicate_pairs_confirmed` = نفسه ناقص الأزواج اللي **اتأكد بالاسم** إنها حدثين
+    # مختلفين مش تكرار. الإقصاء هنا في الكود، مش في الكلام على الشات.
+    _DP_NOT_DUPLICATES = [
+        (("unicef-gaza-387-children-ceasefire-winter", "wfp-yemen-malnutrition-generation"),
+         "حدثين مختلفين: أطفال غزة (يونيسف) مقابل سوء التغذية في اليمن (WFP)"),
+        (("trends/تعليق-الرحلات-الجوية-في-مطار-بيروت-صباح-الأحد-عقب-إغلاق-أنصا",
+          "trends/مطار-بيروت-يستأنف-رحلاته-بعد-تعليق-أنصار-حزب-الله-قطع-الطرقا"),
+         "حدثين مختلفين: تعليق الرحلات صباح الأحد مقابل استئنافها بعده"),
+    ]
+    duplicate_pairs_confirmed = None
+    duplicate_pairs_excluded = []
+    if duplicate_pairs_live_n is not None:
+        _dp_keys = set()
+        try:
+            _dp_items = duplicate_pairs_live_list.items() if isinstance(duplicate_pairs_live_list, dict) \
+                else duplicate_pairs_live_list
+            for _k in _dp_items:
+                _dp_keys.add(tuple(sorted(str(x) for x in (_k[0] if isinstance(_k, tuple) and
+                                                           len(_k) == 2 and isinstance(_k[1], int) else _k))))
+        except (TypeError, IndexError):
+            _dp_keys = set()
+        for _pair, _why in _DP_NOT_DUPLICATES:
+            if tuple(sorted(_pair)) in _dp_keys:
+                duplicate_pairs_excluded.append({"pair": list(_pair), "why": _why})
+        duplicate_pairs_confirmed = duplicate_pairs_live_n - len(duplicate_pairs_excluded)
     # ٣٠/١٢ ٠٢:٣٧ (main): سجل موجود في مكانين. لو اتنين، أي تعديل في واحد بيضيع بصمت.
     # العدّ بالـslug: editorial/ (اللي load_editorial بيقراه) مقابل data/drafts/.
     records_in_two_places = []
@@ -4890,6 +4917,8 @@ def cmd_status(args):
         "records_in_two_places": records_in_two_places,
         "duplicate_pairs_live": duplicate_pairs_live_n,
         "duplicate_pairs_live_root": _dp_choice,
+        "duplicate_pairs_confirmed": duplicate_pairs_confirmed,
+        "duplicate_pairs_excluded": duplicate_pairs_excluded,
         "pages_today": pages_today,
         "pages_undated": pages_undated,
         "rejected_total": rejected_total,
