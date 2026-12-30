@@ -1992,7 +1992,13 @@ def enrich(payload):
         it["publishable"] = bool(it["why_not"] == "ready"
                                  and not str(it.get("route_to") or "").startswith("excluded")
                                  and not it.get("needs_new_site")
-                                 and all(_gates.values())
+                                 # 2026-12-30 15:14 (main): the wrong field was this one. why_not()
+                                 # flips a one-outlet row from "single-source" to "ready" on purpose, and
+                                 # page_gates still asked for two outlets, so all twelve rows of the
+                                 # 12:30Z feed read why_not ready and publishable false at once. The
+                                 # outlet count is a badge on the page, not a gate - the gates that
+                                 # remain are the ones that stop a page being born: no body, no page.
+                                 and _gates.get("body") and _gates.get("no_page")
                                  and int(it.get("body_words") or 0) > 0)
         note = dup_note(it)
         if note:
