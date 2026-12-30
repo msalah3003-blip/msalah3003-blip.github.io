@@ -1160,6 +1160,12 @@ def article_page(site, a, stories):
                       '<meta content="off" name="page-ads"/>\n') if a.get('sensitive') else ''
     body_open = '<body data-sensitive="true" class="sensitive">' if a.get('sensitive') else '<body>'
     title = f"{a['title']} · {SITE_NAME}"
+    # 30 Dec (main, #1754): a trend page is analysis, not news, and the reader has to know that before
+    # reading it. The kick becomes a filled «تحليل» badge (`.kick.dark` already exists in the site's
+    # own stylesheet); the section stays where it is, in the crumbs above the headline.
+    _is_trend = str(a.get("slug") or "").startswith("trend-")
+    _kick = "تحليل" if _is_trend else a["section"]
+    _trend_cls = " dark" if _is_trend else ""
 
     return (head(prefix, title, a['dek'], head_ld, sensitive_meta) + '</head>\n' + body_open
             + f'<a class="skip" href="#main">تخطى إلى المحتوى</a>'
@@ -1170,7 +1176,7 @@ def article_page(site, a, stories):
               f'<a href="{prefix}index.html">الرئيسية</a><span class="sl">›</span>'
               f'<a href="{prefix}qism/{SECKEY.get(a["section"], "world")}/index.html">{esc(a["section"])}</a>'
               f'<span class="sl">›</span><span>{esc(a["title"][:48])}</span></p>'
-              f'<header class="ahead"><span class="kick">{esc(a["section"])}</span>'
+              f'<header class="ahead"><span class="kick{_trend_cls}">{esc(_kick)}</span>'
               f'<h1 style="view-transition-name:vtt-{a["slug"]}">{wmask(a["title"])}</h1>'
               f'<div class="stand"><p class="dek">{esc(a["dek"])}</p></div>'
               f'<div class="meta"><time datetime="{attr(_first)}">{day_ar(d)} · {time_ar(d)} '
