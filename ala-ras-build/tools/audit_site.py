@@ -129,7 +129,12 @@ def audit():
         for href in set(re.findall(r'href="([^"#:]+\.(?:html|xml)|[^"#:]+/)"', html)):
             if href.startswith(("http", "mailto", "//")):
                 continue
-            if href.startswith("/"):
+            # 2026-12-30 (A-14): الـhref في الصفحة مشفّر (%D9%82%D8%B1%D8%A7...) والملفات على
+            # الديسك بالعربي المفكوك (قراصنة-...). من غير unquote، os.path.exists بيدوّر على
+            # مجلد اسمه "%D9%82..." مش موجود، فكل لينك عربي سليم بيتحسب مكسور — ٨ إنذارات
+            # وهمية في ai-cyber/index.html لوحدها. الفك بيتم مرة واحدة وبيغطّي الفرعين.
+            href_path = urllib.parse.unquote(href)
+            if href_path.startswith("/"):
                 # 2026-12-26: اللينك المطلق بيتحل على جذر الدومين مش على فولدر الموقع.
                 # /properties/ و/go/sub/... موجودين في جذر الريبو وبيتخدموا، والفحص كان
                 # بيعدّهم مكسورين — 216 مشكلة وهمية في تدقيق واحد.
@@ -137,11 +142,11 @@ def audit():
                 if not root:
                     problems.append(("absolute_link_no_root", rel, href))
                     continue
-                tgt = os.path.normpath(os.path.join(root, href.lstrip("/")))
-                if href.endswith("/"):
+                tgt = os.path.normpath(os.path.join(root, href_path.lstrip("/")))
+                if href_path.endswith("/"):
                     tgt = os.path.join(tgt, "index.html")
             else:
-                tgt = os.path.normpath(os.path.join(base, href))
+                tgt = os.path.normpath(os.path.join(base, href_path))
             if not os.path.exists(tgt):
                 problems.append(("broken_link", rel, href))
         for src in set(re.findall(r'src="([^":]+\.(?:webp|png|jpg|svg))"', html)):
