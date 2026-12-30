@@ -116,5 +116,5 @@ jobs:
             echo "no changes"
           else
             git commit -m "sitemaps: one entry per page, matching each page's own canonical"
-            git push
+            git push || { echo "PUSH FAILED"; exit 1; }
           fi
