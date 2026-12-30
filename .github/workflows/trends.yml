@@ -527,6 +527,11 @@ jobs:
           # request count and the estate already answers 429. If a 429 appears in the source list,
           # this goes back to 3600 - a rate limit costs more than the minutes it buys.
           TREND_ENGINE_CACHE_TTL: "1800"
+          # 2026-12-30 19:45 (main): الفيد بيقول 429=11 وده فوق الحد (١٠)، وقاعدة main: الكاش يبقى
+          # ٨ ساعات. الكاش ده هو كاش أخبار الإصدارات في arabic_run.py (NEWS_CACHE_TTL)، افتراضيه
+          # ٦ ساعات. ٨ ساعات = ٢٨٨٠٠. الرقم بيتقري من run.http_429 في الفيد، يعني من المسار ده بالظبط
+          # — مش من باس الرادار الساعي (اللي مش بيسجل 429 أصلاً).
+          TREND_NEWS_CACHE_TTL: "28800"
           # 26 Dec: the niche/desk feed cache was four hours (FEED_TTL_MIN in trends.py), longer than the
           # twelve-hour window a story has to be a trend in, so a desk story could not be seen fresh even
           # when it was. One hour keeps one fetch per desk per hour; the eleven single-source rows on the
