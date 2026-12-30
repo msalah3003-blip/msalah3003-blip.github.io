@@ -37,7 +37,7 @@ jobs:
           git config user.email standards-bot@users.noreply.github.com
           mkdir -p results
           sync() { git rebase --abort 2>/dev/null || true; git pull --rebase -X theirs --autostash origin main || { git rebase --abort 2>/dev/null || true; return 1; }; git push; }
-          python3 split_results.py --prune sites.txt results || true
+          python3 split_results.py --prune _src/sites.txt results || true
           FULLFLAG=""
           [ "${{ github.event.inputs.full }}" = "true" ] && FULLFLAG="--full"
           i=0
@@ -63,7 +63,7 @@ jobs:
                 sync || sync || echo "push failed for $u (will retry next site)"
               fi
             fi
-          done < sites.txt
+          done < _src/sites.txt
       - name: cross-site unique titles (oq.8 across all sites)
         run: python3 check.py --cross-titles results
       - name: rebuild index.json after cross-titles
