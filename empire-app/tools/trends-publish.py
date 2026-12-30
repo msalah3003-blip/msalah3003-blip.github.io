@@ -1950,11 +1950,13 @@ def enrich(payload):
     # The payload marks a story with no property by the literal string "needs a new property", not by an
     # empty route - five rows carried it on the 04:59Z feed. Both spellings mean the same thing here.
     NO_PROPERTY = {"", "needs a new property"}
-    # 2026-12-30 21:25 (main): akhbar خاصية kind=site بموقعها الخاص، ومفيش ليها بانّي صفحات —
-    # البانّي بيكتب ala-ras-kol-daqiqa بس. أي صف بيتوجّه لها بيتحبس للأبد (مقاس 21:22: صف
-    # ٨٤٦ كلمة واقف ٣ ساعات والنشر كله stale). التوجيه بيتحوّل للموقع الرئيسي لحد ما يبقى
-    # لـakhbar بانّي، ومكانه الأصلي بيتسجّل في route_was عشان يترجع لما البانّي يتبني.
-    NO_BUILDER_SITE_PROPS = {"akhbar"}
+    # 2026-12-30 21:54 (main): البانّي بقى موجود — `empire-app/tools/trends-pages.py`،
+    # و`PROPERTY_SITES["akhbar"]` = https://msalah3003-blip.github.io/akhbar/trends/،
+    # و`use_property("akhbar")` بيوجّه OUTDIR على `akhbar/trends` (مقيس: الصفحة الرئيسية
+    # /akhbar/trends/ بترد 200). فالسِت بقت فاضية: صفوف akhbar بتروح للكاتب بدل ما تتحبس.
+    # الكود اللي تحت بيفضل موجود لأي خاصية جديدة تطلع من غير بانّي — ساعتها اسمها بيتحط هنا
+    # والتوجيه بيرجع للموقع الرئيسي لحد ما بانّيها يتبني، ومكانها الأصلي بيتسجّل في route_was.
+    NO_BUILDER_SITE_PROPS = set()
     for it in items:
         if (it.get("route_to") or "").strip() not in NO_BUILDER_SITE_PROPS:
             continue
