@@ -63,7 +63,7 @@ jobs:
           git add ala-ras-kol-daqiqa/sitemap.xml
           if git diff --cached --quiet; then echo "sitemap already clean"; else
             git commit -m "[news-property] sitemap: drop the retracted page"
-            git push origin HEAD:main
+            git push origin HEAD:main || { echo "PUSH FAILED"; exit 1; }
           fi
       - name: Dispatch the deploy
         env:
