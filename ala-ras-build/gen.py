@@ -4897,7 +4897,22 @@ def cmd_status(args):
             if not _r:
                 continue
             _decl = [x.get("url") for x in (_ar.get("sources") or []) if x.get("url")]
-            if _found and _src_key(_found) not in {_src_key(_d) for _d in _decl}:
+            # ٣٠/١٢ ١١:٣٩: الأوديت بيخزّن `found_in` مقطوع أحيانًا (maspero…%D8%A8%D8 بدل
+            # الرابط الكامل)، فالمقارنة الحرفية بتفشل ومصدر معلن بيتقال عليه «مش معلن».
+            # فالمطابقة بقت تسمح إن مفتاح يكون بادئة للتاني (بحد أدنى ٢٠ حرف عشان ما يبقاش
+            # تطابق دومين فاضي).
+            def _src_declared(_f, _decl):
+                _k = _src_key(_f)
+                if not _k:
+                    return True
+                for _d in _decl:
+                    _dk = _src_key(_d)
+                    if _k == _dk:
+                        return True
+                    if len(_k) >= 20 and len(_dk) >= 20 and (_dk.startswith(_k) or _k.startswith(_dk)):
+                        return True
+                return False
+            if _found and not _src_declared(_found, _decl):
                 _mism.append({"slug": _slug, "why": "found_in_not_declared"})
                 continue
             # ٣٠/١٢ ٠٩:٤٩ (main): الحالتين دول سليمتين مش عيب — العدّاد يقيس العيب
