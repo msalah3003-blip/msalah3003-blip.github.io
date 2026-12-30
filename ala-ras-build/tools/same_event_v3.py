@@ -63,12 +63,69 @@ def _num(t):
     return t.isdigit() and len(t) >= 2
 
 
+def _ed1(a, b):
+    """مسافة تعديل واحدة؟ (مستخدمة للتقارب الإملائي المحدود فقط)."""
+    if a == b:
+        return True
+    la, lb = len(a), len(b)
+    if abs(la - lb) > 2:
+        return False
+    if la == lb:
+        diff = sum(1 for x, y in zip(a, b) if x != y)
+        return diff <= 1
+    if la > lb:
+        a, b, la, lb = b, a, lb, la
+    i = j = 0
+    skipped = 0
+    while i < la and j < lb:
+        if a[i] == b[j]:
+            i += 1
+            j += 1
+            continue
+        skipped += 1
+        if skipped > 1:
+            return False
+        j += 1
+    return True
+
+
+def _close(a, b):
+    """كلمتين عربيتين متقاربتين إملائيًا: >=٤ حروف بمسافة ١، و>=٧ بمسافتين.
+
+    الرقم مش بيتقارب، والاسم العلم مش بيتقارب — التقارب للخطأ المطبعي بس.
+    """
+    if a.isdigit() or b.isdigit():
+        return False
+    if not (re.search(r'[\u0600-\u06FF]', a) and re.search(r'[\u0600-\u06FF]', b)):
+        return False
+    m = min(len(a), len(b))
+    if m < 4:
+        return False
+    if _ed1(a, b):
+        return True
+    if m >= 7 and len(a) == len(b):
+        return sum(1 for x, y in zip(a, b) if x != y) <= 2
+    return False
+
+
 def similar(ta, tb, floor=0.34):
     """تشابه عنوانين: تقاطع التوكنات المميزة ÷ أصغر مجموعة، مع وزن للأرقام والأسماء."""
     a, b = tokens(ta), tokens(tb)
     if not a or not b:
         return 0.0, 0
     inter = a & b
+    # ٣٠/١٢ ٠٢:٤٥ (main): تقارب إملائي محدود — «الرقاق» و«رقائق» خبر واحد. مقيّد بالكلمات
+    # العربية >=٤ حروف وبمسافة ١ (٢ للكلمات >=٧)، ومش على الأرقام.
+    _extra = set()
+    for x in a:
+        if x in b:
+            continue
+        for y in b:
+            if _close(x, y):
+                _extra.add(x)
+                break
+    if _extra:
+        inter = inter | _extra
     shared_nums = {t for t in inter if _num(t)}
     # اسم علم/كلمة نادرة: توكن طويل مش رقم
     shared_long = {t for t in inter if not _num(t) and len(t) >= 5}
