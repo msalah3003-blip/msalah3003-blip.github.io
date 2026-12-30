@@ -1698,7 +1698,12 @@ def load_quote_audit(run=False):
         # اتخزن قبل كده بيفضل، والإخفاق الحقيقي بس هو اللي بيغلب.
         try:
             import quotecheck
+            _qt0 = time.monotonic()
             rows = quotecheck.check_all()
+            # ٣٠/١٢ ٠٣:٤٥ (main): `stage quote-audit 0.00s` مع `--quotecheck` مش طبيعي. بنسجّل
+            # اللي رجع فعلاً: صفوف، ووقت، وهل ضرب المهلة — عشان يبان في status.json مش في لوج مش مقروء.
+            _QUOTE_INFO.update({"ran": True, "seconds": round(time.monotonic() - _qt0, 2),
+                                "rows_returned": len(rows or [])})
         except Exception as e:
             # 2026-12-29 (main): فحص ما اشتغلش ≠ مفيش مشاكل. البناء كان بيكمّل بملف قديم
             # والبوابة بتقرا أحكام عمرها ساعات. لما الفحص مطلوب، فشله بيفشّل البناء.
@@ -1707,6 +1712,7 @@ def load_quote_audit(run=False):
         if not rows:
             # ٣٠/١٢ ٠١:١٥ (main): فحص قطعته المهلة قبل أول حكم ≠ فحص ما اشتغلش. الأول
             # بيتسجل تنبيه والبناء بيكمل بالفحص المخزّن؛ التاني بيفشّل البناء زي ما هو.
+            _QUOTE_INFO.update({"ran": True, "timed_out": True, "rows_returned": 0})
             if quotecheck_timed_out():
                 print("::warning title=ala-ras-kol-daqiqa::quotecheck عدّى المهلة قبل أول حكم — "
                       "البناء بيكمل بالفحص المخزّن، والملف ما بيتكتبش")
@@ -3099,7 +3105,7 @@ def stage_dump():
     rows = list(_BUILD_STAGES)
     total = round(sum(r["seconds"] for r in rows), 2)
     out = {"updated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-           "total_seconds": total, "stages": rows}
+           "total_seconds": total, "stages": rows, "quote_audit": _QUOTE_INFO}
     try:
         _p = os.path.join(HERE, "data", "build-stages.json")
         os.makedirs(os.path.dirname(_p), exist_ok=True)
@@ -3109,6 +3115,91 @@ def stage_dump():
         print("build-stages not written:", _e)
     print("build stages: total %.1fs | %s" % (total, ", ".join(
         "%s=%.1fs" % (r["name"], r["seconds"]) for r in rows)), flush=True)
+
+
+# ٣٠/١٢ ٠٣:٤٥ (main): الخطوة ١١ بتقيس 7:31 والأمرين اللي جواها اتقاسوا ٢.٩ ثانية. يعني الوقت
+# بره بايثون أو في حاجة بايثون مش شايفها. العدّادات دي بتجاوب على السؤالين: عمر العملية كله،
+# وكل نداء خارجي (subprocess) بوقته، وحجم اللي بنطبعه — لأن لوج ضخم بيتحوّل لوقت رفع على الـrunner.
+_PROC_T0 = [None]
+_SUBPROC = []
+_STDOUT_BYTES = [0]
+_QUOTE_INFO = {}
+_orig_run = subprocess.run
+_orig_check_output = subprocess.check_output
+_orig_call = subprocess.call
+
+
+def _subproc_log(args, secs, rc=None):
+    _SUBPROC.append({"cmd": str(args)[:140], "seconds": round(secs, 2), "rc": rc})
+
+
+def _timed_run(*a, **kw):
+    _t0 = time.monotonic()
+    try:
+        r = _orig_run(*a, **kw)
+        _subproc_log(a[0] if a else kw.get("args"), time.monotonic() - _t0,
+                     getattr(r, "returncode", None))
+        return r
+    except BaseException:
+        _subproc_log(a[0] if a else kw.get("args"), time.monotonic() - _t0, "raised")
+        raise
+
+
+def _timed_check_output(*a, **kw):
+    _t0 = time.monotonic()
+    try:
+        r = _orig_check_output(*a, **kw)
+        _subproc_log(a[0] if a else kw.get("args"), time.monotonic() - _t0, 0)
+        return r
+    except BaseException:
+        _subproc_log(a[0] if a else kw.get("args"), time.monotonic() - _t0, "raised")
+        raise
+
+
+def _timed_call(*a, **kw):
+    _t0 = time.monotonic()
+    try:
+        rc = _orig_call(*a, **kw)
+        _subproc_log(a[0] if a else kw.get("args"), time.monotonic() - _t0, rc)
+        return rc
+    except BaseException:
+        _subproc_log(a[0] if a else kw.get("args"), time.monotonic() - _t0, "raised")
+        raise
+
+
+subprocess.run = _timed_run
+subprocess.check_output = _timed_check_output
+subprocess.call = _timed_call
+
+
+class _CountingWriter(object):
+    """Counts what we print: a huge log is uploaded by the runner and that time shows up as step time."""
+
+    def __init__(self, w):
+        self._w = w
+
+    def write(self, s):
+        try:
+            _STDOUT_BYTES[0] += len(s)
+        except Exception:  # noqa: BLE001
+            pass
+        return self._w.write(s)
+
+    def __getattr__(self, k):
+        return getattr(self._w, k)
+
+
+def proc_report():
+    """Process wall time, every subprocess call, and how much we printed."""
+    if _PROC_T0[0] is None:
+        return
+    total = round(time.monotonic() - _PROC_T0[0], 2)
+    sub_total = round(sum(r["seconds"] for r in _SUBPROC), 2)
+    print("process: total %.2fs | subprocess %d calls %.2fs | printed %d bytes (%.1f KB)"
+          % (total, len(_SUBPROC), sub_total, _STDOUT_BYTES[0], _STDOUT_BYTES[0] / 1024.0),
+          flush=True)
+    for r in _SUBPROC:
+        print("  subprocess %7.2fs rc=%-6s %s" % (r["seconds"], str(r["rc"]), r["cmd"]), flush=True)
 
 
 def _stage_seconds():
@@ -4355,9 +4446,22 @@ def cmd_status(args):
         # ٣٠/١٢ ٠٣:٢٣ (main): الوركفلو بينفّذ من جذر الريبو، و`--outdir ../ala-ras-kol-daqiqa`
         # بيتحسب من الـcwd → بره الريبو → صفر صفحات → null. المسار بيتحسب من HERE مش من الـcwd.
         # مقيس: `../ala-ras-kol-daqiqa` من الجذر = ٠ صفحات · `ala-ras-kol-daqiqa` = ٤٨٠ صفحة (٦ أزواج).
+        import glob as _glob   # ٣٠/١٢ ٠٣:٤٦ (main): الـalias كان محلي في الدالة التانية -> NameError
         _dp_root = getattr(args, "outdir", "") or os.path.join("..", "ala-ras-kol-daqiqa")
         if not os.path.isabs(_dp_root):
-            _dp_root = os.path.normpath(os.path.join(HERE, _dp_root))
+            # ٣٠/١٢ ٠٣:٤٤ (main): الصيغتين مستخدمتين في الوركفلو — `../ala-ras-kol-daqiqa` (خطوة
+            # البناء) و`ala-ras-kol-daqiqa` (خطوة الحارس) — والأولى نسبةً لـHERE والتانية لجذر
+            # الريبو. وفيه مجلد شبح `ala-ras-build/ala-ras-kol-daqiqa` بصفر صفحات، فاختيار «أول
+            # مجلد موجود» بيغلط. بنختار المرشح اللي فيه **أكتر index.html**، ومفيش صفحات = null.
+            _best, _best_n = None, -1
+            for _base in (HERE, os.path.dirname(HERE), os.getcwd()):
+                _cand = os.path.normpath(os.path.join(_base, _dp_root))
+                if not os.path.isdir(_cand):
+                    continue
+                _n = len(_glob.glob(os.path.join(_cand, '**', 'index.html'), recursive=True))
+                if _n > _best_n:
+                    _best, _best_n = _cand, _n
+            _dp_root = _best or os.path.normpath(os.path.join(HERE, _dp_root))
         duplicate_pairs_live_n, duplicate_pairs_live_list = duplicate_pairs_live(_dp_root)
         if duplicate_pairs_live_n is None:
             print("::warning::duplicate_pairs_live ما اتقاسش (ملف مش موجود أو صفر صفحات) — الحقل null مش 0")
@@ -4768,6 +4872,21 @@ def main():
                     help="noindex كل صفحة — للمعاينة بس، ممنوع على الموقع الحقيقي")
     ap.add_argument("--template", default="old", choices=["old", "new"])
     args = ap.parse_args()
+    _PROC_T0[0] = time.monotonic()
+    sys.stdout = _CountingWriter(sys.stdout)
+    print("process: start %s cmd=%s" % (dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+                                        args.cmd), flush=True)
+    try:
+        _dispatch(args)
+    finally:
+        proc_report()
+        try:
+            sys.stdout = sys.stdout._w
+        except Exception:  # noqa: BLE001
+            pass
+
+
+def _dispatch(args):
     if args.cmd in ("sources", "all"):
         cmd_sources(args)
     if args.cmd in ("build", "all"):
