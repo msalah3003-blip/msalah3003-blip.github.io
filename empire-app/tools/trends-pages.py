@@ -21,6 +21,7 @@ import urllib.request
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 
@@ -997,6 +998,84 @@ def _git_date(slug):
         return ""
 
 
+# ---- قواعد الكروت (قرار main 2026-12-30 20:51) ---------------------------------
+# ١) كارت بلا مقال = صفحة رقيقة بتتبعت لجوجل بالاسم → noindex,follow. لما مقال بنفس الـslug
+#    يتولد، العلامة اللي على الصفحة بترجّعها index تلقائي من غير لستة تتحفظ.
+# ٢) كارت redirect: canonical للهدف بدل نفسه + noindex. 301 حقيقي مستحيل على GitHub Pages
+#    (استضافة ستاتيك مفيش redirect rules، ومفيش Cloudflare/Worker قدام الدومين) — ده أقرب حاجة.
+# ٣) كارت بيودّي لصفحة «سحب» بيتشال خالص: زائر بيوصل لصفحة «اتسحب الخبر» أسوأ من مفيش كارت.
+_RETRACT_WORD = "سحب صفحة"
+_ARTLESS_MARK = "<!--trend-articleless-->"
+
+
+def _card_article(slug):
+    """مسار المقال بتاع الكارت: trend-<slug> أو <slug> — الاتنين (main، ٢٠:٥١)."""
+    prop_dir = os.path.dirname(OUTDIR)
+    for name in ("trend-" + slug, slug):
+        p = os.path.join(prop_dir, name, "index.html")
+        if os.path.isfile(p):
+            return p
+    return ""
+
+
+def _retraction_page(path):
+    try:
+        h = open(path, encoding="utf-8", errors="replace").read(3000)
+    except Exception:
+        return False
+    return _RETRACT_WORD in h and 'content="noindex' in h
+
+
+def apply_card_rules():
+    """القواعد التلاتة على الكروت اللي على الديسك، مش على صفوف الفيد."""
+    if not os.path.isdir(OUTDIR):
+        return {"removed": 0, "noindex": 0, "restored": 0, "redirect": 0}
+    removed = noindexed = restored = fixed = 0
+    for name in sorted(os.listdir(OUTDIR)):
+        d = os.path.join(OUTDIR, name)
+        p = os.path.join(d, "index.html")
+        if not os.path.isfile(p):
+            continue
+        try:
+            h = open(p, encoding="utf-8", errors="replace").read()
+        except Exception:
+            continue
+        art = _card_article(name)
+        if art and _retraction_page(art):
+            shutil.rmtree(d, ignore_errors=True)
+            removed += 1
+            print("trends-pages: كارت اتشال — مقاله صفحة سحب: %s" % name)
+            continue
+        m = re.search(r'http-equiv="refresh" content="\d+;\s*url=([^"]+)"', h)
+        if m:
+            target = m.group(1)
+            new = re.sub(r'(<link rel="canonical" href=")[^"]*(")',
+                         lambda mm: mm.group(1) + target + mm.group(2), h, count=1)
+            if 'content="index,follow' in new:
+                new = new.replace('<meta name="robots" content="index,follow',
+                                  '<meta name="robots" content="noindex,follow', 1)
+            if new != h:
+                open(p, "w", encoding="utf-8").write(new)
+                fixed += 1
+            continue
+        if not art:
+            if 'content="index,follow' in h:
+                new = h.replace('<meta name="robots" content="index,follow',
+                                _ARTLESS_MARK + '<meta name="robots" content="noindex,follow', 1)
+                open(p, "w", encoding="utf-8").write(new)
+                noindexed += 1
+        elif _ARTLESS_MARK in h:
+            new = h.replace(_ARTLESS_MARK, "", 1).replace(
+                'content="noindex,follow', 'content="index,follow', 1)
+            if new != h:
+                open(p, "w", encoding="utf-8").write(new)
+                restored += 1
+    print("trends-pages: قواعد الكروت — %d اتشال (صفحة سحب) · %d noindex (بلا مقال) · "
+          "%d رجع index (بقى له مقال) · %d redirect اتصلّح canonical"
+          % (removed, noindexed, restored, fixed))
+    return {"removed": removed, "noindex": noindexed, "restored": restored, "redirect": fixed}
+
+
 def write_sitemap(rows=None):
     """One writer, and it lists the pages that exist rather than the rows of this run.
 
@@ -1221,6 +1300,9 @@ def main():
     # shrank with it - down to one link while 171 card pages existed - and the links a
     # repair job added were wiped on the next publish. write_sitemap already reads the
     # disk; this is the same rule for the index.
+    # قواعد الكروت بتتطبّق بعد ما الصفحات اتكتبت وقبل الفهرس/الخريطة، عشان الـnoindex
+    # واللي اتشال ما يدخلوش الـsitemap في نفس التشغيل.
+    apply_card_rules()
     disk_rows = []
     if os.path.isdir(OUTDIR):
         for _name in sorted(os.listdir(OUTDIR)):

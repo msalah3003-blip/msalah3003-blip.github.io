@@ -34,6 +34,8 @@ import hashlib
 import html
 import json
 import os
+import math
+import posixpath
 import re
 import sys
 import urllib.error
@@ -3001,6 +3003,209 @@ def inject_search_links(site_dir):
     return _n
 
 
+# ---- «اقرأ كمان»: قاعدة لكل صفحة بلا لينك داخلي لمقال -------------------------
+# 2026-12-30 (وكيل ١٣٨): ٨ كروت trends/ كانت dead-end — الزائر بيوصلها من الفيد
+# ومالوش أي طريق لمقال حقيقي على الموقع. القاعدة: أي صفحة محتوى مفهرسة (مش صفحة
+# سحب/تصحيح noindex) مالهاش ولا لينك داخلي لمقال موجود، تاخد بلوك «اقرأ كمان»
+# بـ٣ مقالات موجودة، مختارة بتقاطع الكلمات مع عنوان الصفحة (نفس الموضوع).
+_RA_IDF = {}
+_RA_DF = {}
+_RA_IDF_MAX = 5.0
+_RA_MIN_SCORE = 4.0   # ≈ كلمة مشتركة نادرة واحدة على ٢٠٥ مقالات
+_RA_INCLUDE_CARDS = True    # كروت trends/ — لينك بالـslug المطابق بس، من غير أي مطابقة كلمات
+_RA_STOP = set((
+    "من على في إلى عن مع هذا هذه ذلك تلك الذي التي الذين بعد قبل بين حيث كما لكن أو ثم قد كل "
+    "بعض غير عند حتى منذ خلال دون ضد نحو حول بسبب وهو وهي ولا ما لا إن أن كان كانت يكون تكون "
+    "هناك هنا الآن أيضا فقط أي عندما بينما عليه عليها إليه إليها منه منها له لها التى الذى الى "
+    "او ايضا اكثر اقل جدا سوف تم لم لن هل كيف ماذا متى اين"
+).split())
+
+
+def _ra_words(text):
+    t = (text or "").lower()
+    for _a, _b in (("أ", "ا"), ("إ", "ا"), ("آ", "ا"), ("ى", "ي"), ("ة", "ه"), ("ؤ", "و"), ("ئ", "ي")):
+        t = t.replace(_a, _b)
+    t = re.sub(r"[\u064B-\u0652\u0640]", "", t)
+    return {w for w in re.findall(r"[\u0600-\u06FFA-Za-z0-9]{4,}", t) if w not in _RA_STOP}
+
+
+def _ra_title(html):
+    m = re.search(r"<title>([^<]*)</title>", html)
+    t = (m.group(1) if m else "").split(" · ")[0].strip()
+    m2 = re.search(r'<meta name="description" content="([^"]*)"', html)
+    return t, (m2.group(1) if m2 else "")
+
+
+def _ra_section(html):
+    """القسم من الـcrumbs بس — أول لينك qism/ في الصفحة بيبقى منيو الهيدر (دايمًا tech)."""
+    m = re.search(r'<p class="crumbs">(.*?)</p>', html, re.S)
+    if not m:
+        return ""
+    m2 = re.search(r'href="\.\./qism/([^/"]+)/', m.group(1))
+    return m2.group(1) if m2 else ""
+
+
+def _ra_pages(site_dir):
+    """(slug, rel_dir, html) لكل صفحة مقال على المستوى الأول — بدون صفحات noindex."""
+    out = []
+    skip = {"trends", "qism", "all", "search", "go", "en", "sections", "img", "data",
+            "editorial", "editorial-retracted"}
+    try:
+        names = sorted(os.listdir(site_dir))
+    except OSError:
+        return out
+    for n in names:
+        d = os.path.join(site_dir, n)
+        f = os.path.join(d, "index.html")
+        if not os.path.isdir(d) or n in skip or not os.path.isfile(f):
+            continue
+        try:
+            h = open(f, encoding="utf-8", errors="replace").read()
+        except OSError:
+            continue
+        if "noindex" in h:
+            continue
+        out.append((n, n, h))
+    return out
+
+
+def _ra_internal_articles(html, rel_dir, articles):
+    found = set()
+    for href in re.findall(r'href="([^"]+)"', html):
+        h = href.split("#")[0].split("?")[0]
+        if not h or h.startswith(("http", "mailto:", "tel:", "//", "javascript:")):
+            continue
+        p = posixpath.normpath(posixpath.join(rel_dir, h))
+        seg = p.split("/")[0]
+        if seg in articles:
+            found.add(seg)
+    return found
+
+
+def ensure_read_also(site_dir):
+    """بلوك «اقرأ كمان» لأي صفحة محتوى مفهرسة بلا لينك داخلي لمقال."""
+    arts = _ra_pages(site_dir)
+    if not arts:
+        return 0
+    articles = {a[0] for a in arts}
+    meta = {}
+    for slug, rel, h in arts:
+        t, d = _ra_title(h)
+        meta[slug] = (_ra_words(t + " " + d), t, _ra_section(h))
+    cards = []
+    tdir = os.path.join(site_dir, "trends")
+    if os.path.isdir(tdir):
+        for n in sorted(os.listdir(tdir)):
+            f = os.path.join(tdir, n, "index.html")
+            if not os.path.isfile(f):
+                continue
+            try:
+                h = open(f, encoding="utf-8", errors="replace").read()
+            except OSError:
+                continue
+            if "noindex" in h:
+                continue
+            cards.append((n, os.path.join("trends", n), h))
+    global _RA_IDF, _RA_IDF_MAX
+    _N = max(1, len(meta))
+    _df = {}
+    for _w in meta.values():
+        for _x in _w[0]:
+            _df[_x] = _df.get(_x, 0) + 1
+    global _RA_DF
+    _RA_DF = _df
+    _RA_IDF = {x: round(math.log(_N / c), 3) for x, c in _df.items()}
+    _RA_IDF_MAX = round(math.log(_N / 1.0), 3)
+    targets = [(slug, rel, h, True) for slug, rel, h in arts]
+    if _RA_INCLUDE_CARDS:
+        # كروت trends/ مستنية قرار main (عمق ولا noindex) — متتلمسش قبل القرار.
+        targets += [(slug, rel, h, False) for slug, rel, h in cards]
+    done = 0
+    for slug, rel, html, _is_article in targets:
+        if 'http-equiv="refresh"' in html:
+            # صفحة redirect فورية لمقال موجود: مش dead-end، الزائر مش واقف.
+            continue
+        if _ra_internal_articles(html, rel, articles) - {slug}:
+            continue
+        if not _is_article:
+            # كارت trends/<slug>: لينك بس لو فيه مقال بنفس الـslug بالظبط (<slug>/index.html).
+            # ممنوع أي مطابقة بالكلمات أو بالعنوان (main، ٢٠:٥٠) — ده اللي جاب خبر كييف في صفحة رياضة.
+            _art = os.path.join(site_dir, slug, "index.html")
+            if not os.path.isfile(_art):
+                continue
+            try:
+                _ah = open(_art, encoding="utf-8", errors="replace").read()
+            except OSError:
+                continue
+            _at = _ra_title(_ah)[0] or slug
+            _up = "../" * len(rel.split(os.sep))
+            _blk = ('<section class="read-also" style="margin:26px 0 0;padding:16px 18px;'
+                    'border:1px solid rgba(255,255,255,.14);border-radius:14px;font-size:15px;line-height:1.9">'
+                    '<h2 style="font-size:17px;margin:0 0 8px">اقرأ التفاصيل</h2>'
+                    '<ul style="margin:0;padding-inline-start:20px"><li><a href="%s%s/">%s</a></li></ul></section>'
+                    % (_up, slug, _at.replace("<", "&lt;")))
+            _np = os.path.join(site_dir, rel, "index.html")
+            if "</main>" in html:
+                open(_np, "w", encoding="utf-8").write(html.replace("</main>", _blk + "</main>", 1))
+            elif "</body>" in html:
+                open(_np, "w", encoding="utf-8").write(html.replace("</body>", _blk + "</body>", 1))
+            else:
+                continue
+            done += 1
+            continue
+        title, dek = _ra_title(html)
+        words = _ra_words(title + " " + dek)
+        sec = _ra_section(html)
+        scored = []
+        scored_all = []
+        for cslug, (cwords, ctitle, csec) in meta.items():
+            if cslug == slug:
+                continue
+            shared = words & cwords
+            # الشرط: كلمة نادرة واحدة (≤٥ صفحات) أو كلمتين مش مشهورتين (≤٤٠ صفحة).
+            # كلمة زي «مصر» أو «القاهرة» موجودة في نص الموقع فمش دليل موضوع.
+            # نفس القسم بس: التصنيف التحريري هو أوثق إشارة موضوعية موجودة.
+            # جوه القسم، الترتيب بتقاطع الكلمات (والكلمات النادرة وزنها أعلى).
+            if not (sec and csec == sec):
+                continue
+            w = sum(_RA_IDF.get(x, _RA_IDF_MAX) for x in shared)
+            scored_all.append((round(w, 3), cslug, ctitle))
+            scored.append((round(w, 3), cslug, ctitle))
+        scored.sort(key=lambda x: (-x[0], x[1]))
+        # صفحات trend-<x> ليها كارت trends/<x> — اللينك بيه هو الصح (main، ٢٠:٣٢).
+        _twin = ""
+        if slug.startswith("trend-") and os.path.isdir(
+                os.path.join(site_dir, "trends", slug[len("trend-"):])):
+            _twin = "trends/" + slug[len("trend-"):]
+        pick = scored[:3 - (1 if _twin else 0)]
+        if not pick:
+            continue
+        depth = len(rel.split(os.sep))
+        up = "../" * depth
+        items = ""
+        if _twin:
+            _th = open(os.path.join(site_dir, _twin, "index.html"), encoding="utf-8", errors="replace").read()
+            _tt = _ra_title(_th)[0] or _twin
+            items += '<li><a href="%s%s/">%s</a></li>' % (up, _twin, _tt.replace("<", "&lt;"))
+        items += "".join(
+            '<li><a href="%s%s/">%s</a></li>' % (up, x[1], (x[2] or x[1]).replace("<", "&lt;"))
+            for x in pick)
+        blk = ('<section class="read-also" style="margin:26px 0 0;padding:16px 18px;'
+               'border:1px solid rgba(255,255,255,.14);border-radius:14px;font-size:15px;line-height:1.9">'
+               '<h2 style="font-size:17px;margin:0 0 8px">اقرأ كمان</h2>'
+               '<ul style="margin:0;padding-inline-start:20px">' + items + '</ul></section>')
+        if "</main>" in html:
+            new = html.replace("</main>", blk + "</main>", 1)
+        elif "</body>" in html:
+            new = html.replace("</body>", blk + "</body>", 1)
+        else:
+            continue
+        open(os.path.join(site_dir, rel, "index.html"), "w", encoding="utf-8").write(new)
+        done += 1
+    print("read-also: بلوك في %d صفحة" % done)
+    return done
+
+
 TEMPLATE = "old"    # "new" = the newspaper template; "old" until it is approved live
 COMMENTS_ON = False  # include التعليقات (#227) — بيتفتح بس لما حساب Cloudflare يبقى موجود
 OUTDIR = ""          # set by --outdir: where the built pages go (the served tree)
@@ -4434,6 +4639,13 @@ def cmd_build(args):
             inject_search_links(os.path.join(HERE, OUTDIR))
         except Exception as _sle:  # noqa: BLE001
             print("::warning::search-links ما اشتغلتش: %s" % _sle)
+
+    stage("read-also")
+    if OUTDIR and not PREVIEW:
+        try:
+            ensure_read_also(os.path.join(HERE, OUTDIR))
+        except Exception as _rae:  # noqa: BLE001
+            print("::warning::read-also ما اشتغلتش: %s" % _rae)
 
     stage("end")
     stage_dump()
