@@ -4583,6 +4583,17 @@ def cmd_status(args):
         (("trends/تعليق-الرحلات-الجوية-في-مطار-بيروت-صباح-الأحد-عقب-إغلاق-أنصا",
           "trends/مطار-بيروت-يستأنف-رحلاته-بعد-تعليق-أنصار-حزب-الله-قطع-الطرقا"),
          "حدثين مختلفين: تعليق الرحلات صباح الأحد مقابل استئنافها بعده"),
+        (("nk-400m-ai-hacking", "trend-facestealer-400m-vs-6-3b"),
+         "زاويتين: التانية بتفصل ٤٠٠ مليون عن ٦.٣ مليار"),
+        (("fca-ai-agents-bank-data-warning", "uk-fca-ai-agents-bank-passwords"),
+         "زاويتين: التانية فيها رقم ٣٢٪"),
+        (("egypt-fertility-2-3", "trend-egypt-fertility-2-3-first-time"),
+         "زاويتين: التانية فيها تفصيل ١.٤٦ شمال وصعيد"),
+        (("israel-evacuation-warning-nabi-sheet-bekaa", "israeli-strikes-nabi-chit-bekaa-mosque-10km"),
+         "إنذار إخلاء ≠ ضربات بعده"),
+        (("tel-aviv-29-arrests-ayalon-netanyahu-supporters-eisenkot",
+          "tel-aviv-protests-123-injured-eisenkot-netanyahu-camps"),
+         "معتقلين ≠ إصابات"),
     ]
     duplicate_pairs_confirmed = None
     duplicate_pairs_excluded = []
@@ -4812,7 +4823,27 @@ def cmd_status(args):
     # السلاج (1519 و1409) وupdate_ok (1772) والدفاتر والخريطة.
     # بيستخدم `pages` المحمّلة فوق، فمفيش قراءة زيادة. و`except Exception`: عدّاد قياس
     # ما ينفعش يوقّف البناء — عنصر مش dict أو مفتاح ناقص لازم يسيب العدّاد فاضي مش يرمي.
+    # ٣٠/١٢ ٠٧:٤٠ (main): الرقم ده **إشارة مراجعة، مش حكم بالتكرار**. `same_source_pairs`
+    # معناه «اتفرّج على الزوج»، والحكم (مكرر ولا زاوية تانية) بييجي من قراءة العناوين/المحتوى —
+    # يوم ما اتعامل مع الرقم كأنه حكم كان هيحجب ٣ زوايا حقيقية ورقمين مختلفين لنفس المظاهرة.
+    # ودليل إن المصدر المشترك مش دليل: `shorouknews.com/news/view.aspx` من غير رقم مقال طلّع
+    # «زوج متطابق» لحدثين مختلفين. فالروابط المبتورة بتتفلتر هنا، واللي اتفلتر بيتعلن في
+    # `same_source_urls_skipped` بدل ما يختفي، وأي استثناء بيتعلن في `same_source_error` —
+    # عشان «صفر» يبقى مقيس مش مفقود.
+    def _usable_source_url(_raw, _u):
+        """رابط مصدر ينفع نقارن بيه: له معرّف في آخر مساره، مش صفحة عامة بلا رقم مقال."""
+        if len(_u) < 25:
+            return False
+        if "?" in _raw:  # المعرّف في الـquery — الرابط مش مبتور
+            return True
+        _last = _u.rsplit("/", 1)[-1]
+        if any(ch.isdigit() for ch in _last):
+            return True
+        return len(_last) >= 12
+
     same_source_pairs = []
+    same_source_skipped = []
+    same_source_error = None
     try:
         _by_url = {}
         for _rec in pages:
@@ -4820,15 +4851,22 @@ def cmd_status(args):
             for _s in (_ar.get("sources") or []):
                 if not isinstance(_s, dict):
                     continue
-                _u = str(_s.get("url") or "").split("?")[0].rstrip("/")
-                if _u:
-                    _by_url.setdefault(_u, set()).add(str((_rec or {}).get("slug") or ""))
+                _raw = str(_s.get("url") or "")
+                _u = _raw.split("?")[0].rstrip("/")
+                if not _u:
+                    continue
+                if not _usable_source_url(_raw, _u):
+                    same_source_skipped.append(_u)
+                    continue
+                _by_url.setdefault(_u, set()).add(str((_rec or {}).get("slug") or ""))
         for _u, _sl in sorted(_by_url.items()):
             _sl.discard("")
             if len(_sl) > 1:
                 same_source_pairs.append({"source": _u, "slugs": sorted(_sl)})
-    except Exception:  # noqa: BLE001
+    except Exception as _exc:  # noqa: BLE001
         same_source_pairs = []
+        same_source_skipped = []
+        same_source_error = repr(_exc)
     # ٣٠/١٢ ٠٢:٠٠ (main): `pages_total` كان بيعدّ **سجلات editorial**، فسجل مرفوض مالوش صفحة
     # كان بيتحسب صفحة. الدليل: `cuba-airspace-closed-faa-cuba-president-un-appeal` و
     # `pyramids-zamalek-nasser-maher-penalty-round-13` — ٤٠٤ على الموقع، وفي editorial،
@@ -5116,6 +5154,9 @@ def cmd_status(args):
         "orphan_rows": orphan_rows,
         "same_source_pairs": len(same_source_pairs),
         "same_source_pair_list": same_source_pairs[:20],
+        "same_source_urls_skipped": len(set(same_source_skipped)),
+        "same_source_skipped_list": sorted(set(same_source_skipped))[:20],
+        "same_source_error": same_source_error,
         "rejected_today": rejected_today,
         "state": state,
         "state_reason": reason,
