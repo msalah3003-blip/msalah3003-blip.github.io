@@ -2865,121 +2865,6 @@ def render_sitemap(recs):
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % body)
 
 
-def build_search_index(site_dir):
-    """فهرس البحث — من الصفحات المبنية نفسها، مش من السجلات.
-
-    ٣٠/١٢ (وكيل ١٣٨، معتمد من main): أي صفحة في الفهرس لازم تكون موجودة فعلًا على القرص،
-    فالقياس والكتابة من نفس الشجرة. الفهرس بيتكتب في نفس خطوة sitemap.xml عشان ما ينساش.
-    """
-    import html as _html
-    items = []
-    for _root, _dirs, _files in os.walk(site_dir):
-        if "index.html" not in _files:
-            continue
-        _rel = os.path.relpath(_root, site_dir)
-        if _rel == ".":
-            _url = "/"
-        else:
-            _parts = _rel.split(os.sep)
-            if _parts[0] in ("search", "en", "trends", "sections", "qism", "all", "blogger"):
-                continue
-            _url = "/" + "/".join(_parts) + "/"
-        try:
-            _h = open(os.path.join(_root, "index.html"), encoding="utf-8", errors="replace").read()
-        except OSError:
-            continue
-        _t = re.search(r"<title[^>]*>(.*?)</title>", _h, re.S | re.I)
-        _m = re.search(r"<main[^>]*>(.*?)</main>", _h, re.S | re.I)
-        _txt = re.sub(r"<[^>]+>", " ", (_m.group(1) if _m else ""))
-        _txt = re.sub(r"\s+", " ", _html.unescape(_txt)).strip()[:220]
-        items.append({
-            "u": _url,
-            "t": _html.unescape(_t.group(1)).strip()[:120] if _t else "",
-            "x": _txt,
-        })
-    return {"generated": _now_local().strftime("%Y-%m-%dT%H:%M"), "n": len(items), "items": items}
-
-
-SEARCH_PAGE = """<!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,follow">
-<title>بحث · %(brand)s</title>
-<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;line-height:1.7}
-input{width:100%%;font-size:1.1rem;padding:.7rem;border:1px solid #bbb;border-radius:8px}
-li{margin:.6rem 0}a{text-decoration:none}.x{color:#555;font-size:.9rem;display:block}
-#s{color:#666;font-size:.9rem;margin:.6rem 0}</style></head><body>
-<h1>بحث في الموقع</h1>
-<input id="q" type="search" placeholder="اكتب كلمة…" autocomplete="off" autofocus>
-<p id="s">الفهرس بيتحمّل أول ما تكتب.</p>
-<ol id="r"></ol>
-<p><a href="../">رجوع للرئيسية</a></p>
-<script>
-var IDX=null,LOADING=false;
-function load(cb){
-  if(IDX) return cb();
-  if(LOADING) return;
-  LOADING=true;
-  fetch('../search-index.json').then(function(r){return r.json()}).then(function(d){
-    IDX=d.items||[];document.getElementById('s').textContent='الفهرس: '+IDX.length+' صفحة';cb();
-  }).catch(function(){document.getElementById('s').textContent='الفهرس ما اتحمّلش';});
-}
-function run(){
-  var q=document.getElementById('q').value.trim();
-  var out=document.getElementById('r');out.innerHTML='';
-  if(q.length<2){return;}
-  load(function(){
-    var hits=IDX.filter(function(it){
-      return (it.t+' '+it.x).toLowerCase().indexOf(q.toLowerCase())>=0;
-    }).slice(0,20);
-    document.getElementById('s').textContent=hits.length+' نتيجة';
-    hits.forEach(function(it){
-      var li=document.createElement('li');
-      li.innerHTML='<a href="..'+it.u+'">'+it.t+'</a><span class="x">'+it.x.slice(0,120)+'</span>';
-      out.appendChild(li);
-    });
-  });
-}
-var qi=document.getElementById('q');
-qi.addEventListener('focus',function(){load(function(){});});
-qi.addEventListener('input',run);
-</script></body></html>
-"""
-
-
-def write_search(site_dir):
-    """فهرس + صفحة بحث. الفهرس كسول: الصفحة بتقراه عند أول تركيز/كتابة، مش مع التحميل."""
-    try:
-        idx = build_search_index(site_dir)
-        with open(os.path.join(site_dir, "search-index.json"), "w", encoding="utf-8") as _f:
-            json.dump(idx, _f, ensure_ascii=False, separators=(",", ":"))
-        _sd = os.path.join(site_dir, "search")
-        os.makedirs(_sd, exist_ok=True)
-        with open(os.path.join(_sd, "index.html"), "w", encoding="utf-8") as _f:
-            _f.write(SEARCH_PAGE % {"brand": BRAND})
-        _n = 0
-        for _root, _dirs, _files in os.walk(site_dir):
-            if "index.html" not in _files:
-                continue
-            _rel = os.path.relpath(_root, site_dir)
-            _depth = 0 if _rel == "." else len(_rel.split(os.sep))
-            _p = os.path.join(_root, "index.html")
-            try:
-                _h = open(_p, encoding="utf-8", errors="replace").read()
-            except OSError:
-                continue
-            if 'class="searchlink"' in _h or "</header>" not in _h:
-                continue
-            _link = '<a class="searchlink" href="%ssearch/">بحث</a>' % ("../" * _depth)
-            _nh = _h.replace("</header>", _link + "</header>", 1)
-            if _nh != _h:
-                open(_p, "w", encoding="utf-8").write(_nh)
-                _n += 1
-        print("search: فهرس %d صفحة · صفحة /search/ · لينك في %d صفحة" % (idx["n"], _n))
-    except Exception as _se:  # noqa: BLE001
-        print("::warning::search ما اتبناش: %s" % _se)
-
-
 TEMPLATE = "old"    # "new" = the newspaper template; "old" until it is approved live
 COMMENTS_ON = False  # include التعليقات (#227) — بيتفتح بس لما حساب Cloudflare يبقى موجود
 OUTDIR = ""          # set by --outdir: where the built pages go (the served tree)
@@ -3907,10 +3792,6 @@ def cmd_build(args):
             hub_apply(os.path.join(HERE, OUTDIR), os.path.join(HERE, "..", "data", "hubs"))
         except Exception as _hub_e:
             print("[hub] links not injected: %s" % _hub_e)
-
-    stage("search")
-    if OUTDIR and not PREVIEW:
-        write_search(os.path.join(HERE, OUTDIR))
 
     stage("guards")
     # حارس البوبندر: main منعه في 24 ديسمبر 2026. الفحص على المخرَج نفسه مش على نيّة الكود،
