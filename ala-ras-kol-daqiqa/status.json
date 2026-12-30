@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-30T02:06:50+00:00",
+ "updated_at": "2026-12-30T02:18:22+00:00",
  "depth": {
   "pages": 194,
   "depth_floor": 1000,
@@ -73,7 +73,7 @@
   "latest": []
  },
  "feed_generated_at": "2026-12-30T01:43:12Z",
- "feed_age_minutes": 24,
+ "feed_age_minutes": 35,
  "expected_interval_minutes": 90,
  "stale_after_minutes": 240,
  "silent_after_minutes": 300,
@@ -81,19 +81,19 @@
  "pages_total": 202,
  "stage_seconds": {
   "quote-audit": 0.0,
-  "feed+editorial": 0.01,
-  "gates": 0.07,
+  "feed+editorial": 0.02,
+  "gates": 0.09,
   "images": 0.0,
   "sections": 0.0,
-  "render": 0.85,
+  "render": 1.2,
   "update-log": 0.0,
-  "home+docs": 0.02,
+  "home+docs": 0.04,
   "feed": 0.0,
   "sitemap": 0.0,
-  "layers": 1.62,
+  "layers": 2.15,
   "hub-links": 0.0,
-  "guards": 0.05,
-  "share-cards": 0.05,
+  "guards": 0.07,
+  "share-cards": 0.06,
   "rejected-log": 0.0
  },
  "pages_in_editorial": 194,
@@ -112,25 +112,7 @@
   "stand-mixer-55-liter-egypt-price",
   "trends"
  ],
- "canonical_mismatch_pages": [
-  "trend-china-industrial-profits-14-8-november-4-9/index.html",
-  "trend-egypt-fertility-2-3-first-time/index.html",
-  "trend-egypt-population-31-percent-under-15-109-million/index.html",
-  "trend-iberia-baggage-breach-phishing/index.html",
-  "trend-us-chinese-ev-ban-2042-congress/index.html",
-  "trend-البورصة-السعودية-تستهل-آخر-أسابيع-العام-على-تراجع-بضغط-من-قط/index.html",
-  "trend-بورصة-الدواجن-الآن-بعد-الانخفاض-الأخير-سعر-كيلو-الفراخ-البيض/index.html",
-  "trend-مخيم-دبي-الشتوي-يختتم-فعالياته-بتجارب-تنمي-مهارات-الأطفال/index.html",
-  "trend-facestealer-400m-vs-6-3b/index.html",
-  "cuba-airspace-closed-faa-cuba-president-un-appeal/index.html",
-  "fca-ai-agents-bank-data-warning/index.html",
-  "ai-startup-collapse-2027-moritz-new-cloud-warning/index.html",
-  "dar-alifta-ai-attribution/index.html",
-  "egypt-household-food-share-40-percent-capmas/index.html",
-  "hezbollah-confirms-commander-killed-funeral-airport-road/index.html",
-  "nikkei-chip-rally-cuba-strike-shrug/index.html",
-  "trend-إيران-ترفع-ميزانية-الدفاع-وتعلن-تكثيف-صناعة-الصواريخ-والمسير/index.html"
- ],
+ "canonical_mismatch_pages": [],
  "gate_failures_by_reason": {
   "body_source_unreachable": 60,
   "sources_not_same_event": 4,
@@ -145,7 +127,7 @@
  "sources_blocked": 62,
  "dead_source_links": 15,
  "records_in_two_places": [],
- "duplicate_pairs_live": 24,
+ "duplicate_pairs_live": 5,
  "duplicate_pairs_live_root": {
   "resolved": "/home/runner/work/msalah3003-blip.github.io/msalah3003-blip.github.io/ala-ras-kol-daqiqa",
   "index_html": 481,
@@ -167,6 +149,23 @@
   ],
   "outdir_arg": "ala-ras-kol-daqiqa"
  },
+ "duplicate_pairs_confirmed": 3,
+ "duplicate_pairs_excluded": [
+  {
+   "pair": [
+    "unicef-gaza-387-children-ceasefire-winter",
+    "wfp-yemen-malnutrition-generation"
+   ],
+   "why": "حدثين مختلفين: أطفال غزة (يونيسف) مقابل سوء التغذية في اليمن (WFP)"
+  },
+  {
+   "pair": [
+    "trends/تعليق-الرحلات-الجوية-في-مطار-بيروت-صباح-الأحد-عقب-إغلاق-أنصا",
+    "trends/مطار-بيروت-يستأنف-رحلاته-بعد-تعليق-أنصار-حزب-الله-قطع-الطرقا"
+   ],
+   "why": "حدثين مختلفين: تعليق الرحلات صباح الأحد مقابل استئنافها بعده"
+  }
+ ],
  "pages_today": 4,
  "pages_undated": 0,
  "rejected_total": 9,
@@ -184,7 +183,7 @@
  "quotecheck_timed_out": false,
  "quotecheck_deadline_s": null,
  "quotecheck_judged_this_round": null,
- "audit_age_seconds": 590,
+ "audit_age_seconds": 1282,
  "audit_last_validation": null,
  "audit_validation_age_seconds": null,
  "audit_validated_this_build": false,
@@ -192,7 +191,7 @@
  "quotecheck_skipped_reason": "not_requested",
  "quotecheck_seconds": null,
  "quotecheck_rows_returned": null,
- "gate_events_today": 145,
+ "gate_events_today": 180,
  "audit_stale": true,
  "audit_changed_records": 0,
  "audit_mismatched_rows": 1,
@@ -213,16 +212,8 @@
  "quote_audit_body_rows": 195,
  "rejected_today": 1,
  "state": "degraded",
- "state_reason": "فحص الاقتباسات قديم (9 دقيقة) والبوابة بتحكم على أحكامه",
+ "state_reason": "فحص الاقتباسات قديم (21 دقيقة) والبوابة بتحكم على أحكامه",
  "runs": [
-  {
-   "at": "2026-12-29T16:34:21+00:00",
-   "feed": "2026-12-29T15:58:48Z",
-   "candidates_in": 28,
-   "passed_ar": 12,
-   "published_today": 9,
-   "pages_total": 187
-  },
   {
    "at": "2026-12-29T16:43:52+00:00",
    "feed": "2026-12-29T15:58:48Z",
@@ -609,6 +600,14 @@
   },
   {
    "at": "2026-12-30T02:06:50+00:00",
+   "feed": "2026-12-30T01:43:12Z",
+   "candidates_in": 28,
+   "passed_ar": 12,
+   "published_today": 4,
+   "pages_total": 202
+  },
+  {
+   "at": "2026-12-30T02:18:22+00:00",
    "feed": "2026-12-30T01:43:12Z",
    "candidates_in": 28,
    "passed_ar": 12,
