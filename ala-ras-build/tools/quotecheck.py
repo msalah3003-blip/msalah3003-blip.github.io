@@ -273,6 +273,30 @@ def _throttle(url):
         _domain_last[host] = _time.time()
 
 
+def _decode_page(raw):
+    """فك ترميز الصفحة بترميزها المعلن، مش بـutf-8 على العميان.
+
+    ٣٠/١٢ ١٠:٢٠ (main): `elmundo.es` بيرد `content-type: text/html; charset=iso-8859-15`،
+    و`raw.decode("utf-8", "replace")` كان بيحوّل كل حرف مشكّل لـU+FFFD — يعني «información»
+    بقت «informaci\ufffdn»، والاقتباس الإسباني بيتقال عليه NOT_FOUND وهو موجود حرفيًا.
+    المقيس: `tools/quotecheck.py` السطر ٣٦٩، وصف الأوديت لسجل `trend-iberia` كان
+    `status: NOT_FOUND` و`captured: 10519`. الترميز بقى من إعلان الصفحة، وبعده utf-8 ثم
+    cp1256 ثم iso-8859-15/latin-1 (عشان صفحات عربية قديمة ما تتكسرش).
+    """
+    try:
+        head = raw[:4096].decode("ascii", "ignore")
+    except Exception:
+        head = ""
+    m = re.search(r"(?i)charset\s*=\s*[\"']?([\w\-]+)", head)
+    cands = ([m.group(1).lower()] if m else []) + ["utf-8", "cp1256", "iso-8859-15", "iso-8859-1"]
+    for enc in cands:
+        try:
+            return raw.decode(enc)
+        except (LookupError, UnicodeDecodeError):
+            continue
+    return raw.decode("utf-8", "replace")
+
+
 def fetch_text(url, lang=None, allow_reader=True):
     # ٣٠/١٢ ٠٣:٠٤ (main): إصدار طريقة الجلب جزء من مفتاح الكاش. لما الهيدرز أو الترتيب
     # يتغيّر، المفتاح يتغيّر والنتيجة القديمة تبقى غير صالحة تلقائيًا. كاش بيفتكر فشل جلب
@@ -366,7 +390,7 @@ def fetch_text(url, lang=None, allow_reader=True):
         return ""
     FETCH_ERRORS.pop(url, None)
     try:
-        html = raw.decode("utf-8", "replace")
+        html = _decode_page(raw)
     except Exception:
         html = raw.decode("cp1256", "replace")
     html = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", html)
@@ -379,7 +403,7 @@ def fetch_text(url, lang=None, allow_reader=True):
     # «الصفحة غير موجودة» في الفوتر، والفحص على النص كله منع ٢٧ مصدر شغال (b20aacac6: ٥١
     # مقابل ٢٤ في البناء اللي قبله).
     _ttl = ""
-    _m = re.search(r"(?is)<title[^>]*>(.*?)</title>", raw.decode("utf-8", "replace"))
+    _m = re.search(r"(?is)<title[^>]*>(.*?)</title>", _decode_page(raw))
     if _m:
         _ttl = re.sub(r"\s+", " ", _m.group(1)).strip()
     if _error_title(_ttl):
