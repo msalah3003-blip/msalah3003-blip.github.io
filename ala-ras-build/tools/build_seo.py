@@ -496,7 +496,11 @@ def build_head(page, cfg, base):
         f'<meta property="og:image" content="{og}">',
         '<meta property="og:image:width" content="1200">',
         '<meta property="og:image:height" content="630">',
-        f'<meta property="og:image:alt" content="{page.headline or name}">',
+        # 2026-12-30 (A-119, main): the alt described an old article on the section home page
+        # because headline falls back to the page h1, and the home h1 is the newest article's
+        # title. The alt names the page the card belongs to: an article uses its headline, any
+        # other page uses its own title.
+        f'<meta property="og:image:alt" content="{escape(page.headline) if page.is_article else escape(title)}">',
         '<meta name="twitter:card" content="summary_large_image">',
         f'<meta name="twitter:title" content="{title}">',
         f'<meta name="twitter:description" content="{desc}">',
