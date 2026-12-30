@@ -202,10 +202,6 @@ def nav(prefix, active='', present=None):
     # 2026-12-25: لينك الفهرس في الهيدر على كل صفحة: جوجل مبتجيبش الخريطة من الهوست،
     # فالاكتشاف بيبقى باللينكات واللينك ده هو الباب.
     links.append(f'<a class="s idx" href="{prefix}all/">كل الصفحات</a>')
-    # 2026-12-30 (مسار ١٠، وكيل ١٢٤): الفهرس المولّد فوق بيتبني من live_pages() وبيغطي 187 من 463
-    # صفحة في القسم. الصفحة الستاتيك دي بتسرد الـ463 كلهم، واللينك هنا بيخليها توصل لكل صفحة.
-    # اللينك هنا مش في index.html المولّد: الهَب بيتولد من جديد مع كل نشر، فأي تعديل عليه بيتمسح.
-    links.append(f'<a class="s idx" href="{prefix}all-pages.html">الفهرس الكامل</a>')
     return (f'<nav aria-label="الأقسام" class="nav"><div class="wrap">' + ''.join(links)
             + f'<span class="grow">{THEME_BTN}{SEARCH_ICON.format(p=prefix)}</span></div></nav>')
 
@@ -802,7 +798,12 @@ def home_page(site, stories):
     POPUNDER_OK = True
     prefix = ''
     present = {a['section'] for a in stories}
-    lead = next((a for a in stories if not is_plate(a) and not a.get('generated')), stories[0])
+    # ٣٠/١٢ ١٢:١٤ (main): الرئيسية ترتيبها تاريخي — «موقع أخبار بيعرض خبر أمس فوق خبر النهاردة
+    # بيدّي القارئ انطباع إن الموقع واقف». قبل كده الـlead كان بيتخطى أي خبر صورته لوحة مولّدة
+    # أو مصممة، فخبر أمس بصورة حقيقية كان بيقعد فوق خبر النهاردة. اتقاس على المخدوم 12:14:
+    # أول <time> في الرئيسية 2026-12-29T06:04 والتاني 2026-12-30T11:15.
+    # القاعدة: التاريخ الأول، والـscore كسر تعادل بس. الصورة مش سبب لتقديم خبر أقدم.
+    lead = stories[0]
     rest = [a for a in stories if a['slug'] != lead['slug']]
     side = rest[:4]
     latest = rest[:3]
@@ -917,7 +918,18 @@ def article_page(site, a, stories):
         SENSITIVE_PAGE = True
     prefix = '../'
     present = {x['section'] for x in stories}
-    d = dt(a)
+    # ٣٠/١٢ (#1754، main): التاريخ اللي القارئ بيشوفه هو تاريخ النشر الأول، مش وقت آخر
+    # تحديث. قبل كده البايلاين كان بياخد a['published'] (= published_at اللي بيتحرّك مع
+    # كل تحديث) بينما JSON-LD بيعلن first_published_at في datePublished — تاريخين
+    # لنفس الخبر على نفس الصفحة. اتقاس: 2026-12-28T05:07 في datePublished و21:10 في
+    # <time> على finland-confirms-shot-down-russian-cruise-missile-kh-101.
+    _first = a.get('first_published') or a.get('published')
+    d = dt({'published': _first})
+    # وقت التحديث حقل منفصل، وبيظهر بس لما يختلف فعلًا عن النشر الأول.
+    _upd = ''
+    if (a.get('published') or '') != (_first or ''):
+        _upd = ('<span class="sep">·</span><span class="upd">آخر تحديث '
+                + time_ar(dt(a)) + '</span>')
     cap = (a.get('caption') or '').strip()
     cap_url = (a.get('caption_url') or '').strip()
     credit_html = (f'<span class="credit">{esc(cap)}'
@@ -1161,8 +1173,8 @@ def article_page(site, a, stories):
               f'<header class="ahead"><span class="kick">{esc(a["section"])}</span>'
               f'<h1 style="view-transition-name:vtt-{a["slug"]}">{wmask(a["title"])}</h1>'
               f'<div class="stand"><p class="dek">{esc(a["dek"])}</p></div>'
-              f'<div class="meta"><time datetime="{attr(a["published"])}">{day_ar(d)} · {time_ar(d)} '
-              f'بتوقيت القاهرة</time><span class="sep">·</span><span>{read_time(a)} دقايق قراءة</span>'
+              f'<div class="meta"><time datetime="{attr(_first)}">{day_ar(d)} · {time_ar(d)} '
+              f'بتوقيت القاهرة</time>{_upd}<span class="sep">·</span><span>{read_time(a)} دقايق قراءة</span>'
               f'<span class="sep">·</span><span class="src">{src_label(a)}</span></div></header></div>'
             + hero + sens
             + f'<div class="wrap"><div class="abody"><div>'
