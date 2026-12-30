@@ -4424,7 +4424,10 @@ def cmd_status(args):
         _recset = {str(r.get("slug") or "") for r in pages}
         pages_without_record = sorted(d for d in _dirset
                                       if d not in _recset and d not in _INFRA_DIRS)
-        pages_total = len(_dirset)
+        # ٣٠/١٢ ٠٢:١٨ (main): مجلدات البنية (img, fonts, share, qism, audio, all, author,
+        # blogger) ليها index.html بس مش صفحات محتوى — ما بتتعدّش في pages_total،
+        # عشان الرقم يبقى صفحات محتوى مش مجلدات.
+        pages_total = len(_dirset - _INFRA_DIRS)
     else:
         # مفيش موقع على القرص: منقدرش نحكم على القرص، فبنعدّ السجلات ونقول إن العدّ ناقص.
         pages_without_page = []
