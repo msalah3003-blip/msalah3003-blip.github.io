@@ -452,6 +452,13 @@ jobs:
       # فالاتنين بيفضلوا indexable ومفيش canonical بيشاور على المدونة. الصفحة بتحتفظ
       # بـself-canonical اللي gen.py بيكتبه، والربط بينهم بيحصل باللينك (blog_crosslink.py).
 
+      # 2026-12-30 (مسار ١٠، وكيل ١٢٤): فهرس القسم الكامل بيتعاد بناؤه من sitemap.xml في كل نشر.
+      # الفهرس الستاتيك بيبقى لقطة: قياس 12:26 لقى 4 مقالات اتنشرت بعده ورجعت بلا لينك وارد.
+      # القاعدة: مسح بيرجّع صفر صفحات = مفيش كتابة، والملف القديم بيفضل زي ما هو (فهرس فاضي أسوأ
+      # من فهرس متأخر ساعة)، والفهرس ما بيوصّلش لنفسه عشان ما يعدّش نفسه لينك وارد.
+      - name: Full section index
+        run: python3 .github/ala_ras_all_pages.py --site ala-ras-kol-daqiqa
+
       - name: Commit only this property's directory
         id: publish
         run: |
