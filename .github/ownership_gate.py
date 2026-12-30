@@ -941,14 +941,85 @@ def human_orders():
 
 
 def registered_order(rev):
-    """الكوميت بيسمّي أمر مسجّل عند المالك — مش أي سطر Order: مكتوب صح."""
-    m = ORDER_TRAILER.search(sh('git', 'log', '-1', '--format=%B', rev))
-    if not m:
+    """الكوميت بيسمّي أمر مسجّل عند المالك — مش أي سطر Order: مكتوب صح.
+
+    2026-12-30: كانت بتعيد بناء الـregex بنفسها، فبقى في قارئين للسطر ومصدرين للحقيقة.
+    بقت بتنادي `order_trailer()` — القارئ الوحيد، واللي بيتصلّح بيتصلّح في مكان واحد.
+    """
+    order = order_trailer(rev)
+    if not order:
         return False
     try:
-        return m.group(1) in human_orders()
+        return order in human_orders()
     except Exception:
         return False
+
+
+OWNER_ACCOUNT = 'msalah3003-blip'
+OWNER_COMMITS_FILE = 'board/owner-commits.txt'
+EXEMPTIONS = {}
+
+
+def owner_account_pushed():
+    """الحساب اللي دفع فعلًا، من `github.actor` — مش الإيميل اللي في الكوميت.
+
+    2026-12-30 (main): محمد بيكوميت من الويب، ومفيش سكربت بيحقن `Order:`، فكل كوميت ليه على
+    مسار كود كان بيترفض — البوابة اتعملت تمنع الوكلاء مش صاحب الريبو. الإعفاء على الحساب
+    اللي دفع (الـactor) مش على الإيميل، لأن الإيميل نص في الكوميت وأي حد بيكتبه.
+    """
+    return os.environ.get('GATE_ACTOR', '').strip() == OWNER_ACCOUNT
+
+
+def record_owner_commit(rev, paths):
+    """سطر لكل كوميت مالك معفى: الـsha · المسار · الوقت — عشان لو حد دخل بالحساب نعرف."""
+    when = sh('git', 'log', '-1', '--format=%cI', rev).strip()
+    line = '%s · %s · %s\n' % (rev, ','.join(paths) or '-', when)
+    try:
+        if not os.path.exists(OWNER_COMMITS_FILE):
+            with open(OWNER_COMMITS_FILE, 'w', encoding='utf-8') as f:
+                f.write('# board/owner-commits.txt — كوميتات حساب المالك المعفية من Order: trailer\n')
+        with open(OWNER_COMMITS_FILE, 'a', encoding='utf-8') as f:
+            f.write(line)
+        EXEMPTIONS[rev] = 'owner-exempt'
+    except Exception:
+        pass
+
+
+REFUSALS = {}
+
+
+def refusal_reason(rev):
+    """ليه الكوميت ده اترفض — كود واحد بيتطبع مع الريفورت، والوركفلو بيترجمه لنص.
+
+    2026-12-30 (main): رسالة الرفض كانت بتقول الحالة («مالوش Order trailer») وده بيبعت
+    اللي بيقراها يدوّر في المكان الغلط. الحالة اللي بتتقال دلوقتي هي السبب: الحقنة مش شغالة،
+    ولا الرقم مش مسجل، ولا الهوية ناقصة.
+    """
+    paths = [p for _, p in commit_files(rev)]
+    sd = [p for p in paths if self_defense_path(p)]
+    code = [p for p in paths if code_path(p)]
+    kind, value = declared_identity(rev)
+    trailer = order_trailer(rev)
+    locked = [p for p in sd if p in LOCKED_PATHS]
+    if locked:
+        if not trailer:
+            return 'no-order-trailer'
+        try:
+            if not human_orders():
+                return 'orders-file-empty'
+        except Exception:
+            return 'orders-file-unreadable'
+        return 'order-not-registered'
+    if not kind:
+        if trailer:
+            return 'order-not-registered'
+        return 'no-order-trailer'
+    reg = registry_agents()
+    if reg and kind == 'agent' and value not in reg:
+        return 'agent-not-registered'
+    if bool(AUTOMATION_ID.match(sh('git', 'log', '-1', '--format=%ce', rev).strip())):
+        return 'automation-on-permission-path'
+    return 'unknown'
 
 
 def authority_action(rev, agent):
@@ -1014,6 +1085,10 @@ def authority_action(rev, agent):
             return ''
         if is_owner(rev) and order_trailer(rev):
             return ''
+        if owner_account_pushed():
+            # 2026-12-30 (main): كوميت المالك من الويب معفى، ومتسجل في board/owner-commits.txt.
+            record_owner_commit(rev, paths)
+            return ''
         return 'revert'
     if reg and kind == 'agent' and value not in reg:
         return 'revert'
@@ -1052,7 +1127,11 @@ def main():
         action = authority_action(rev, agent_of(rev))
         if action:
             acts.append((rev, action))
-            print('authority-action: %s %s' % (action, rev))
+            why = refusal_reason(rev) if action == 'revert' else ''
+            REFUSALS[rev] = why
+            print('authority-action: %s %s reason=%s' % (action, rev, why))
+    for rev, why in EXEMPTIONS.items():
+        print('authority-action: exempt %s reason=%s' % (rev, why))
     print('authority-revert: %d' % sum(1 for _, a in acts if a == 'revert'))
     print('authority-fail: %d' % sum(1 for _, a in acts if a == 'fail'))
     print('problems: %d' % len(problems))
