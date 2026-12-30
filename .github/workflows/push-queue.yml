@@ -1,0 +1,83 @@
+name: push queue
+# 2026-12-30 21:25 — أمر main لمالك الطابور: مفيش دفع مباشر على main من أي وكيل.
+# الوكيل بيدفع باتشه على فرع queue، والشغل ده بيدمج الفرع في main مرة واحدة كل ساعة.
+#
+# ليه push مش cron: التوصيل المجدول في الريبو ده مقيس بحوالي ٤٪ (٦ تشغيلات مقابل ~١٤٤ خانة
+# ساعة متوقعة، ٢٠٢٦-١٢-١٣ — .github/CLOCKS.md وأول gapscan.yml). cron كل ساعة هنا هيشتغل
+# تقريبًا مرة كل ١٨ ساعة. الكوميتات اللي بتحصل بالفعل هي الساعة، زي radar.yml وpublishing.yml.
+# سطر الـcron فاضل كتذكرة يانصيب، مش كجدول.
+#
+# الرقم اللي الشغل ده بيخدمه (مقيس ٣٠/١٢ ٢١:١٧ من git log على origin/main):
+#   ١٩٤١ كوميت، ٧٨٧ منهم فتحوا ديبلوي، الوسيط بين نشرتين ١٦ ثانية.
+#   الهدف: ٢٤ نشرة في اليوم أو أقل.
+#
+# ملاحظة تشغيلية: الدفع لازم يتم بـQUEUE_PAT مش بـgithub.token. الدفع بـgithub.token
+# مش بيفعّل أي workflow تاني، يعني pages.yml مش هيشتغل والموقع مش هيتنشر أصلًا.
+on:
+  push:
+    branches: [queue]
+  workflow_dispatch:
+  schedule:
+    - cron: '0 * * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: push-queue
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ secrets.QUEUE_PAT }}
+
+      - name: throttle — نشرة واحدة في الساعة
+        id: throttle
+        run: |
+          set -u
+          last=$(git log -1 --format=%ct --author='queue-bot' origin/main 2>/dev/null || echo 0)
+          last=${last:-0}
+          now=$(date +%s)
+          gap=$(( now - last ))
+          echo "آخر نشرة من الطابور قبل ${gap} ثانية"
+          if [ "$gap" -lt 3300 ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: دمج الطابور في main — مرة واحدة
+        if: steps.throttle.outputs.run == 'true'
+        run: |
+          set -eu
+          git fetch origin queue main
+          if git merge-base --is-ancestor origin/queue origin/main; then
+            echo "الطابور فاضي — مفيش حاجة تدفع"
+            exit 0
+          fi
+          count=$(git rev-list --count origin/main..origin/queue)
+          echo "باتشات مستنية: $count"
+          git -c user.name='queue-bot' -c user.email='queue-bot@users.noreply.github.com' \
+            merge --no-ff -m "queue: hourly batch ($count commits)" origin/queue \
+            || { echo "PUSH FAILED: تعارض في الدمج — الطابور محتاج ترتيب يدوي"; exit 1; }
+          for i in 1 2 3; do
+            if git push origin HEAD:main; then push_ok=1; break; fi
+            echo "PUSH FAILED (محاولة $i) — إعادة محاولة بعد rebase"
+            git pull --rebase origin main || true
+            sleep 5
+          done
+          test "${push_ok:-0}" = 1 || { echo "PUSH FAILED: main اتحرك ٣ مرات"; exit 1; }
+
+      - name: تصفير فرع الطابور بعد الدفع
+        if: steps.throttle.outputs.run == 'true'
+        run: |
+          set -eu
+          if git merge-base --is-ancestor origin/queue origin/main; then
+            git push origin HEAD:queue || echo "PUSH FAILED: تصفير فرع الطابور — مش بيوقف النشرة"
+          fi
