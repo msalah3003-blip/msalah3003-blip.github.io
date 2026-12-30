@@ -262,7 +262,12 @@ def _written_articles():
             if u and ps:
                 _WRITTEN[u] = {"paragraphs": ps,
                                "source_line": a.get("source_line") or "",
-                               "slug": a.get("slug") or name[:-5]}
+                               "slug": a.get("slug") or name[:-5],
+                               # 2026-12-30 20:33 (main 20:32): العنوان والتاريخ والخاصية بيلزمون
+                               # مسار البناء من المقال لما الصف يخرج من الفيد.
+                               "title": a.get("title") or "",
+                               "written_at": a.get("written_at") or "",
+                               "property": a.get("property") or ""}
     return _WRITTEN
 
 
@@ -355,7 +360,58 @@ DEAL_PRICE = re.compile(r"(\d+(?:[.,]\d+)?\s?(?:دولار|جنيه|ريال|د�
 def is_deal(title):
     return bool(DEAL_PRICE.search(title or ""))
 
-def page_html(it, brief, index_rows, article=None):
+def build_from_written(prop=None):
+    """صفحة لكل مقال في data/trends/written/ ماله صفحة — من غير شرط صف في الفيد.
+
+    2026-12-30 20:33 (main 20:32): مقال مكتوب بإيد وصفّه خرج من الفيد = مفيش صفحة، والفيد يفضل
+    ثابت. ده جذر وقفتين النهاردة (09:15Z و16:09Z): اللوب فوق بيمشي على صفوف الفيد بس، والصف بيخرج
+    لما القصة تعتق. المسار ده بيلف على written/ ويبني صفحة من المقال نفسه لكل ملف ماله صفحة —
+    بنفس القالب ونفس بوابة الـ200 كلمة. الموجود بيتخطى، ومفيش كتابة فوق صفحة موجودة.
+    """
+    prop = prop or DEFAULT_PROPERTY
+    made = []
+    for u, w in _written_articles().items():
+        sl = (w.get("slug") or "").strip()
+        ps = w.get("paragraphs") or []
+        if not sl or not ps:
+            continue
+        if (w.get("property") or DEFAULT_PROPERTY) != prop:
+            continue
+        d = os.path.join(OUTDIR, sl)
+        idx = os.path.join(d, "index.html")
+        if os.path.exists(idx):
+            continue
+        ww = sum(len(str(x).split()) for x in ps)
+        if ww < MIN_ARTICLE_WORDS:
+            print("trends-pages: written/%s %d كلمة — مش هتتنشر" % (sl, ww))
+            continue
+        _t = (w.get("title") or "").strip()
+        if not _t:
+            # السجل مكتوب بإيد ومفيهوش حقل عنوان؛ أول فقرة بتبدأ بـ«الليد:» — الوسم بيتشال
+            # والعنوان بياخد أول ٩٠ حرف من الجملة نفسها.
+            _t = re.sub(r"^(الليد|المقدمة|الخلاصة)\s*[:：]\s*", "", str(ps[0]).strip())[:90].strip()
+        it = {"slug": sl,
+              "title_ar": _t,
+              "source_url": u,
+              "quote_source": u,
+              "first_published": w.get("written_at") or "",
+              "outlet_count": 1}
+        art = {"paragraphs": ps, "source_line": w.get("source_line") or ""}
+        html = page_html(it, None, [], art, para_cap=len(ps))
+        if article_words(html) < MIN_ARTICLE_WORDS:
+            print("trends-pages: written/%s صفحة رقيقة — مش هتتنشر" % sl)
+            continue
+        os.makedirs(d, exist_ok=True)
+        with open(idx, "w", encoding="utf-8") as f:
+            f.write(html)
+        made.append(sl)
+        print("trends-pages: written/%s -> صفحة من المقال (%d كلمة)" % (sl, ww))
+    if made:
+        print("trends-pages: %d صفحة من written/ بلا صف في الفيد" % len(made))
+    return len(made)
+
+
+def page_html(it, brief, index_rows, article=None, para_cap=12):
     title = (it.get("title_ar") or "").strip()
     quote = (it.get("quote") or "").strip()
     src = it.get("quote_source") or it.get("source_url") or ""
@@ -399,7 +455,7 @@ def page_html(it, brief, index_rows, article=None):
     if article and article.get("paragraphs"):
         # 2026-12-30 (main): متن مكتوب من الوقايع. الاقتباس بيتحول لسطر مصدر في آخر الصفحة، مش
         # بلوك منسوخ - النسخ هو اللي خلّى الصفحة القديمة محتوى مكرر.
-        for p in article["paragraphs"][:12]:
+        for p in article["paragraphs"][:para_cap]:
             body.append("<p>%s</p>" % esc(p))
         if article.get("source_line"):
             body.append('<p class="src">%s</p>' % esc(article["source_line"]))
@@ -1159,6 +1215,7 @@ def main():
             except Exception as e:
                 print("trends-pages: card failed for %s (%s)" % (slug, e))
         made += 1
+    made += build_from_written(_prop)
     # 2026-12-28 (main 10:46): the section index is generated from the pages on disk, not
     # from the rows of this run. A feed row goes stale in twenty minutes and the index
     # shrank with it - down to one link while 171 card pages existed - and the links a
