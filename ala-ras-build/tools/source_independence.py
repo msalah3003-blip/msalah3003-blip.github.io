@@ -33,7 +33,15 @@ _COPY_SIM = 0.85
 
 
 def registrable(url):
-    """example.com من أي رابط. بيرجع '' لو مش رابط."""
+    """example.com من أي رابط. بيرجع '' لو مش رابط.
+
+    بيقبل dict كمان (صفوف الفيد بتحط المنفذ قاموس فيه name/url/domain).
+    """
+    if isinstance(url, dict):
+        url = url.get("url") or url.get("domain") or url.get("name") or ""
+    if not isinstance(url, str):
+        return ""
+    url = url.strip()
     if not url:
         return ""
     if "://" not in url:
@@ -186,10 +194,13 @@ def classify_live(sources, title="", fetch=None, max_sources=5):
         else:
             kept.append(d["domain"])
     unreadable = [d["domain"] for d in rows if not texts.get(d["domain"])]
-    # المصدر اللي مش مقروء مايتعدّش مستقل: «مش قادر أقيس» ≠ «مستقل».
-    readable_kept = [d for d in kept if texts.get(d)]
+    # ٣١/١٢ ٠١:٣٦ (main): الفيد بقى بيبعت **نطاقات متحققة** (outlet_count = news_outlets_n).
+    # فالمصدر اللي معندوش لينك في صف الفيد بيتحسب مستقل بالاعتماد على تحقق الفيد،
+    # وبيتسجل في `unverified_read` للمتابعة. النسخ بتتكشف لما نقرا المتنين فعلاً.
+    readable_kept = kept
     return {
         "independent_sources": len(readable_kept),
+        "unverified_read": unreadable,
         "copies": copies,
         "domains": list(readable_kept),
         "unreadable": unreadable,
