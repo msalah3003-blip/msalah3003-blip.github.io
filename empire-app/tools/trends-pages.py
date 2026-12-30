@@ -24,6 +24,16 @@ import re
 import subprocess
 import sys
 
+# 2026-12-30 17:40 (main): على لوكيل ASCII أي print فيه عربي بيرمي
+# «'ascii' codec can't encode characters» وبيوقّف البوابة. العربية مش استثناء في اللوج،
+# هي المحتوى نفسه. الحاجز ده بيخلّي المخرجات UTF-8 دايمًا، واللي مش قابل للترميز بيتكتب بدل ما يوقّف.
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 try:
     from trends_card import draw_card, alt_text

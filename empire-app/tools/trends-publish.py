@@ -15,6 +15,16 @@ Exit codes, because the caller has to tell three outcomes apart:
   1   refused: the payload is stale past PAYLOAD_MAX_HOURS, has no items, or an engine state file is missing
 """
 import json, os, shutil, sys, datetime, time
+
+# 2026-12-30 17:40 (main): على لوكيل ASCII أي print فيه عربي بيرمي
+# «'ascii' codec can't encode characters» وبيوقّف البوابة. العربية مش استثناء في اللوج،
+# هي المحتوى نفسه. الحاجز ده بيخلّي المخرجات UTF-8 دايمًا، واللي مش قابل للترميز بيتكتب بدل ما يوقّف.
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
 src = ".engine/data/latest.json"
 pub = "data/trends"
 # The same limit trends-build.sh enforces on the payload (PAYLOAD_MAX_HOURS, default 6). Two numbers for
@@ -65,7 +75,7 @@ def write_status(feed_stamp, published_now):
                  "than one publishing cycle. The age is deliberately not stored, because an age written "
                  "at publish time is always zero and reads as healthy forever."),
     }
-    with open(STATUS + ".tmp", "w") as f:
+    with open(STATUS + ".tmp", "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, indent=1)
     os.replace(STATUS + ".tmp", STATUS)
     print("status: feed_generated_at=%s next_expected_by=%s" % (feed_stamp, doc["next_expected_by"]))
@@ -332,9 +342,16 @@ def quote_matches_row(sent, title):
     return bool(title_tokens(sent) & t)
 
 
+_AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
+
+
 def title_tokens(title):
-    """The words of a title that carry its subject, after folding Arabic spelling differences."""
-    t = (title or "").translate(_AR_FOLD)
+    """The words of a title that carry its subject, after folding Arabic spelling differences.
+
+    2026-12-30 17:35 (main): الأرقام الهندية والعربية كانت بتتفرّق — «١٩٠ مباراة» و«190 مباراة»
+    نفس الرقم وبيطلعوا توكنين مختلفين، فالتشابه بين صفحتين لنفس القصة نزل لـ0.07.
+    """
+    t = (title or "").translate(_AR_DIGITS).translate(_AR_FOLD)
     for ch in _AR_DIACRITICS:
         t = t.replace(ch, "")
     t = "".join(c if (c.isalnum() or c.isspace()) else " " for c in t)
@@ -389,7 +406,11 @@ def published_corpus(root="ala-ras-build/editorial", days=None, now=None):
                                 [str(x) for x in (body.get("body") or [])])
                 rows.append({"title": title, "lang": lang, "slug": r.get("slug"),
                              "published_at": stamp, "text": text,
-                             "update_of": r.get("update_of")})
+                             "update_of": r.get("update_of"),
+                             # 2026-12-30 17:35 (main): العنوان مش الدليل الوحيد. صفحتين
+                             # لنفس القصة بعنوانين مختلفين بيعدّوا من فحص التشابه (0.07).
+                             "sources": [norm_source(u.get("url")) for u in (body.get("sources") or [])
+                                         if isinstance(u, dict) and u.get("url")]})
     return rows
 
 
@@ -421,6 +442,44 @@ def page_live(slug, fetch=None):
             if getattr(exc, "code", None) == 200:
                 return True
     return False
+
+
+def norm_source(url):
+    """A source URL as host+path, so the same page counts once however it was written."""
+    try:
+        u = urllib.parse.urlsplit(str(url))
+    except Exception:
+        return ""
+    host = (u.netloc or "").lower().replace("www.", "")
+    path = urllib.parse.unquote(u.path or "").rstrip("/")
+    return host + path
+
+
+def published_source_duplicate(sources, corpus, min_shared=1, min_overlap=0.2, title=None):
+    """The published page built from the same source pages, when the titles do not say so.
+
+    2026-12-30 17:35 (main): `al-hilal-al-nassr-derby-190-matches-history` و
+    `riyadh-derby-190-matches-balance-flip-2009` نفس القصة في صفحتين، والعنوانين اتشاركوا 0.07
+    فالتشابه بالعنوان عدّاها. الدليل الحقيقي هو صفحات المصدر نفسها.
+    """
+    mine = set(x for x in (sources or []) if x)
+    if len(mine) < min_shared:
+        return None
+    best, hit = 0, None
+    for row in corpus:
+        theirs = set(row.get("sources") or [])
+        if not theirs:
+            continue
+        shared = len(mine & theirs)
+        if shared > best:
+            best, hit = shared, row
+    if hit is None or best < min_shared:
+        return None
+    ov = title_overlap(title, hit.get("title")) if title else 0.0
+    if title and ov < min_overlap:
+        return None
+    return {"shared_sources": best, "overlap": round(ov, 3), "title": hit.get("title"),
+            "slug": hit.get("slug"), "published_at": hit.get("published_at")}
 
 
 def published_duplicate(title, corpus, threshold=None):
@@ -2138,6 +2197,7 @@ def enrich(payload):
     # the served payload is this dict, so the cut has to happen there too: pruning only the local list
     # left the feed at 41 items while the summary said 29 were pruned (00:49:15Z).
     payload["items"] = items
+    _published_corpus = published_corpus()
     for it in items:
         it["why_not"] = why_not(it)
         # main, 29 Dec 06:09: "ready" promised more than it delivered - the six rows the stale gate had
@@ -2177,6 +2237,18 @@ def enrich(payload):
         note = dup_note(it)
         if note:
             it["dupcheck_note"] = note
+        # 2026-12-30 17:35 (main): نفس القصة بصفحتين — الدليل من صفحات المصدر، مش من العنوان.
+        # ده بلاغ مش بوابة: مفيش صف بيتوقف بسبب السطر ده.
+        _srcs = [norm_source(u) for u in (it.get("source_urls") or
+                                          ([it.get("source_url")] if it.get("source_url") else [])) if u]
+        _sd = published_source_duplicate(_srcs, _published_corpus,
+                                        title=it.get("title_ar") or it.get("title"))
+        if _sd and not it.get("duplicate_of_published"):
+            it["duplicate_source_of"] = _sd
+            it["dupcheck_source_note"] = ('same source page and titles overlap %.2f with the published page "%s" (%s)'
+                                          % (_sd.get("overlap") or 0,
+                                             (_sd.get("title") or "")[:110],
+                                             _sd.get("published_at") or "no date"))
 
     # --- the page a returning reader comes back to: the same topic's earlier page ---------------------
     # A lookup in the ledger the engine already keeps, one line per story, and nothing that can stop a
@@ -2938,7 +3010,7 @@ for r in runs:
     if (r.get("snapshot") or "").split("/")[-1] not in have:
         r["snapshot"] = None
 json.dump({"updated_at": runs[0]["generated_at"] if runs else None, "runs": runs},
-          open(ipath, "w"), ensure_ascii=False, indent=1)
+          open(ipath, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 for f, p in state.items():
     shutil.copyfile(p, os.path.join(pub, "state", f))
 write_status(new, True)
