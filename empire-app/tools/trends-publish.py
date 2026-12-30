@@ -209,6 +209,28 @@ def site_index():
     return have, by_url, by_title
 
 
+# 2026-12-30 (A-119, main 12:36): the feed called 23 rows publishable and trends-pages.py wrote a page
+# for none of them - two definitions of one word, so the number the reader was given and the number the
+# site could show disagreed. publishable now answers the builder's own question: can a page be written
+# for this row right now? The gates are the builder's, in its order: two outlets (a single-source row
+# stays queued, trends-pages.py line ~787), a quote or a brief to build a body from (line ~836), and no
+# page already standing at the row's address (the idempotent slug skip). The builder's last gate - 200
+# words on the rendered page - is measured on the page itself and cannot be answered here, so a row that
+# passes these three can still be refused for length; page_gates says which gate refused it.
+MIN_OUTLETS = 2
+
+
+def page_gates(it):
+    """The gates trends-pages.py applies before it writes a page, as three named answers."""
+    brief = it.get("brief")
+    return {
+        "outlets": int(it.get("outlet_count") or 0) >= MIN_OUTLETS,
+        "body": bool((it.get("quote") or "").strip()
+                     or (brief.get("paragraphs") if isinstance(brief, dict) else brief)),
+        "no_page": not it.get("page_exists"),
+    }
+
+
 def page_date(url):
     """The source's own publication date, in the order the site line asked for."""
     try:
@@ -1940,9 +1962,12 @@ def enrich(payload):
         # 29 Dec 07:02: read after the flip above, not before it. why_not() answers "single-source" for a
         # one-outlet row and the line below turns that into "ready", so computing publishable first
         # marked 13 single-source rows unpublishable and counted them as rows the reader was promised.
+        _gates = page_gates(it)
+        it["page_gates"] = _gates
         it["publishable"] = bool(it["why_not"] == "ready"
                                  and not str(it.get("route_to") or "").startswith("excluded")
-                                 and not it.get("needs_new_site"))
+                                 and not it.get("needs_new_site")
+                                 and all(_gates.values()))
         note = dup_note(it)
         if note:
             it["dupcheck_note"] = note
