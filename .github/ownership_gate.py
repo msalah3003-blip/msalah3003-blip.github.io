@@ -795,6 +795,14 @@ def selftest_authority():
         # 10. وسم العنوان بمعرّف كامل = إقرار صحيح
         ok &= authority_action(commit('.github/ownership_gate.py',
                                       '[%s][gate] y\n\n' % me), me) == ''
+        # 11. الإعفاء بيتقرا من الـactor مش من إيميل المؤلف: نفس الكوميت (إيميل البوت، بلا
+        # هوية) على مسار حكم -> بيعدي لو الـactor هو البوت، ويترجع لو الـactor وكيل.
+        c = commit('.github/ownership_gate.py', 'p\n\n', 'actions@users.noreply.github.com')
+        os.environ['GATE_ACTOR'] = 'github-actions[bot]'
+        ok &= authority_action(c, '') == ''
+        os.environ['GATE_ACTOR'] = 'agent-01MAQN0BFQZGTQ4FY8KG1AEMK3'
+        ok &= authority_action(c, '') == 'revert'
+        os.environ.pop('GATE_ACTOR', None)
         print('selftest authority: %s' % ('PASS' if ok else 'FAIL'))
     finally:
         os.chdir(old_cwd)
