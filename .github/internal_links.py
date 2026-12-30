@@ -35,6 +35,17 @@ SKIP = {'.git', '_site', '.github', 'node_modules', 'assets', 'data', 'go', '_sr
         'empire-app', 'ala-ras-build', 'sitemaps', 'og', 'img', 'fonts', 'css', 'js', '_design'}
 ROOT_MARK = ('<!-- all-sections:start -->', '<!-- all-sections:end -->')
 
+# 2026-12-30 (A-119): the home page linked /adawatik/index-all.html, which is served 404 — measured
+# on the live page. adawatik is a mirrored section: its index.html lives on the published branch and
+# never reaches _site, so "no index.html here" does not mean "no index there". A mirrored section
+# gets its own root, never the generated catch-all list.
+MIRRORED_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mirrored-dirs.txt')
+try:
+    MIRRORED = {l.strip() for l in open(MIRRORED_FILE, encoding='utf-8')
+                if l.strip() and not l.strip().startswith('#')}
+except OSError:
+    MIRRORED = set()
+
 
 def is_section(base, name):
     if name in SKIP or name.startswith('.'):
@@ -161,7 +172,8 @@ def section_list_block(sections, base):
     for name, count in sections:
         t = title_of(os.path.join(base, name, 'index.html')) or name
         label = t.split('—')[0].split('|')[0].strip() or name
-        root = '/%s/' % html.escape(name) if os.path.isfile(os.path.join(base, name, 'index.html')) else '/%s/index-all.html' % html.escape(name)
+        has_root = os.path.isfile(os.path.join(base, name, 'index.html')) or name in MIRRORED
+        root = '/%s/' % html.escape(name) if has_root else '/%s/index-all.html' % html.escape(name)
         rows.append('<li><a href="%s">%s</a> <span class="n">%d</span></li>'
                     % (root, html.escape(label), count))
         if name == 'adawatik' and tools:
