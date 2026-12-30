@@ -1155,6 +1155,13 @@ def selftest_owners_d_bootstrap():
         # بيقفل المسارات اللي بره منحته. دي مش من صلب الإصلاح ده (تغييرها بيمس كل الوكلاء
         # المسجّلين ويحوّل دفعهم أحمر)، فهي مسجّلة كبند في fixes.md §37 ومبلّغة لـmain.
         checks.append(('a stranger stays unregistered', stranger not in registry_agents()))
+        # 2026-12-30 18:12: محاسبة المنحة report-only — بتسمي اللي كان هيترفض، ومش بترفض
+        checks.append(('grant row: mine is ok',
+                       grant_accounting(c2, 'empire-app/tools/trends-pages.py') == 'ok'))
+        checks.append(('grant row: outside my grant is would-refuse',
+                       grant_accounting(c3, 'empire-app/tools/other.py') == 'would-refuse'))
+        checks.append(('grant row: a locked path is not counted',
+                       grant_accounting(c1, 'owners.d/%s.json' % who) == 'locked'))
         bad = [n for n, v in checks if not v]
         print('selftest owners.d bootstrap: %s%s'
               % ('PASS' if not bad else 'FAIL', '' if not bad else ' — ' + ', '.join(bad)))
@@ -1534,6 +1541,27 @@ def authority_action(rev, agent):
     return ''
 
 
+def grant_accounting(rev, path):
+    """محاسبة المنحة — **report-only**: بتحسب مين كان هيترفض لو المنحة كانت شرط، ومش بترفض.
+
+    2026-12-30 (main, 18:07): `authority_action` على مسار كود ما بتسألش عن المنحة خالص — بتسأل
+    بس «الوكيل مسجّل؟». يعني `owners.d` بيفتح الباب للوكيل الجديد، لكنه مش بيقفل المسارات اللي
+    بره منحته. القرار: نقيس الأول (أسبوع أو ٢٠ دفع)، وبعدها نصلّح المنح، وبعدها نفعّل الرفض.
+    النتيجة بتتكتب في `ledger/pushes.jsonl` جنب كل صف — من غير أي خطوة جديدة في الـworkflow.
+    """
+    try:
+        kind, who = declared_identity(rev)
+        if kind != 'agent':
+            return 'not-agent'
+        if self_defense_path(path):
+            return 'locked'
+        if not code_path(path):
+            return 'not-code'
+        return 'ok' if granted(owners().get(repo_name()), who, path) else 'would-refuse'
+    except Exception:
+        return 'unknown'
+
+
 def write_ledger(base, head, agent, problems):
     """سطر لكل مسار في كل دفع — بيكتبه البوابة، مش بشر. فشل الكتابة = رفض."""
     import datetime
@@ -1572,9 +1600,17 @@ def write_ledger(base, head, agent, problems):
             for status, path in rows:
                 fh.write(json.dumps({'agent': agent or '', 'repo': repo, 'path': path,
                                      'status': status, 'ts': ts, 'sha': head,
-                                     'verdict': verdict}, ensure_ascii=False) + '\n')
+                                     'verdict': verdict,
+                                     'grant': grant_accounting(head, path)},
+                                    ensure_ascii=False) + '\n')
     except Exception as exc:
         return '%s: %r' % (LEDGER_PATH, exc)
+    for status, path in rows:
+        if grant_accounting(head, path) == 'would-refuse':
+            who = declared_identity(head)[1]
+            print('grant-would-refuse: %s %s %s' % (who, path, head))
+            print('::warning title=grant::%s مالوش منحة على %s — مرصود بس، مش مرفوض'
+                  % (who, path))
     print('ledger: %d lines -> %s' % (len(rows), LEDGER_PATH))
     return ''
 
