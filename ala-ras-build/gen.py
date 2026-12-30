@@ -5340,7 +5340,11 @@ def cmd_status(args):
         except ValueError:
             pages_undated += 1
     EXPECTED_INTERVAL = 90
-    STALE_AFTER = 240          # two missed cycles
+    # 2026-12-30 16:01 (main): البوابة الجديدة بترفض الصفوف اللي مادتها النضيفة أقل من ٢٠٠
+    # كلمة أو أقل من ٤ وقايع، فالتوقف المتوقع بقى أطول من دورتين. ٢٤٠ → ٤٨٠ **مؤقتًا** لحد
+    # ما الكتابة بالموديل تشتغل؛ main بيرجّعها ٢٤٠ في اليوم اللي المفتاح يشتغل فيه.
+    # SILENT_AFTER ما اتغيّرش عن قصد: عدّاه = عطل حقيقي، مش توقف متوقع.
+    STALE_AFTER = 480          # temporary: 4 missed cycles while the gate refuses thin rows
     SILENT_AFTER = 300         # feed fresh, but nothing published for five hours
 
     # ٣٠/١٢ ٠٤:٠٠ (main): فحص كاش بيرجع صفر صفوف في صفر ثانية — ده كاش شغال، مش عطل.
