@@ -84,6 +84,31 @@ def _judge(audit_path):
     known = [x for x in allbad if _published(x["slug"])]
     # المقارنة الناقصة مش إخفاق ومش نجاح: بتتطبع كل جولة باسمها لحد ما تتقارن بكل مصادرها.
     partial = [x for x in rows if x.get("status") == "body_partial"]
+    # ٣٠/١٢ ١٢:٠٩ (main): «صفحة مش كل مصادرها اتقرأت ما تعدّيش كـنضيفة». المقارنة الناقصة
+    # كانت بتتطبع وتعدّي، والصفحتين اللي فيهم متن منسوخ فعلًا (inter-lazio ٣٠ كلمة،
+    # zeng-ai-snapteks ٢٨) صفوفهم body_partial — المصدر اللي فيه المقطع ما اتقرأش وقت الفحص.
+    # القاعدة الجديدة: سجل **لسه هيتنشر** ومصادره ما اتقرأتش كلها = بيحجب. صفحة منشورة بالفعل
+    # بتتبلّغ زي باقي الصفوف الحمرا، عشان عيب قديم ما يوقفش ليلة نشر.
+    partial_block = [x for x in partial if not _published(x["slug"])]
+    partial_known = [x for x in partial if _published(x["slug"])]
+    for x in partial_block:
+        if x not in bad:
+            bad.append(x)
+    # ٣٠/١٢ ١٢:٠٩ (main): سقف الاقتباس ٢٥ كلمة. اقتباس ٥٩ كلمة من اليوم السابع نسخ حتى لو
+    # مكتوب عليه مين قاله — الاقتباس المنسوب مش تصريح بنسخ. الأطول بيتقصّر أو يتلخّص،
+    # والصفحة اللي لسه هتتنشر بتتحجب لحد ما يتقصّر.
+    LONGQ = int(os.environ.get("QUOTE_WORD_CAP", "25"))
+    longq = [x for x in rows
+             if (x.get("kind") or "") != "body" and (x.get("quote") or "").strip()
+             and len((x.get("quote") or "").split()) > LONGQ]
+    longq_block = [x for x in longq if not _published(x["slug"])]
+    for x in longq_block:
+        if x not in bad:
+            bad.append(x)
+    for x in longq:
+        print("  ~ اقتباس طويل %d كلمة (السقف %d) %-40s %-2s%s"
+              % (len((x.get("quote") or "").split()), LONGQ, x["slug"][:40], x["lang"],
+                 "" if x in longq_block else " — صفحة منشورة: بيتقصّر في أول تحديث"))
     for x in partial:
         print("  ~ متن مقارن جزئياً %-40s %-2s %s/%s مصادر"
               % (x["slug"][:40], x["lang"], x.get("sources_fetched"), x.get("sources_declared")))
