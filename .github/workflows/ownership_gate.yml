@@ -271,10 +271,11 @@ jobs:
             echo "::warning::gate-exits.jsonl could not be pushed; this exit is recorded in this run's log only"
           fi
           exit 0
-      - name: Act on a commit that touches a permission path with no Order trailer
-        # 2026-12-29 13:12 (main): the rule is one sentence with no prose in it - a commit that touches
-        # a path deciding who may write, and carries no `Order: agentmsg-…` / `Order: chatevent-…`
-        # trailer, is reverted. The revert has to teach, or the same agent pays the same price twice.
+      - name: Report a commit that touches a permission path with no Order trailer (never revert)
+        # 2026-12-30 11:54 (main): the gate does not delete anyone's work. A silent revert means a
+        # paid commit disappears and nobody knows - that happened to 52d5ac6b, reverted by 2fa542e6d,
+        # and alexandria-ai-heritage-forum.json came back with it. From now on the gate fails the run
+        # and names the commit; the tree is left alone and a human decides.
         if: always() && steps.check.outputs.rc != '2'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -282,46 +283,9 @@ jobs:
           set -uo pipefail
           reverts=$(awk '/^authority-action: revert /{print $3}' /tmp/gate.out 2>/dev/null | tr '\n' ' ')
           if [ -z "${reverts}" ]; then exit 0; fi
-          git config user.name "ownership-gate"
-          git config user.email "ownership-gate@users.noreply.github.com"
-          done_list=""
           for sha in $reverts; do
-            for i in 1 2 3; do
-              git fetch origin main -q || true
-              git reset --hard -q origin/main
-              if git revert --no-commit "$sha" >/dev/null 2>&1; then
-                git commit -q \
-                  -m "revert $sha: مسار حساس بلا Order trailer" \
-                  -m "اترجّع: مسار حساس بلا Order trailer. ضيف سطر Order: agentmsg-… أو Order: chatevent-… في رسالة الكوميت وأعد الدفع.
-          المسارات اللي محتاجة تصريح: owners.json · .github/workflows/ · .github/ownership_gate.py · .github/gen_guard.py · board/rules.json · RULES.md" \
-                  -m "Agent: ownership-gate"
-                if git push -q origin HEAD:main; then done_list="$done_list $sha"; echo "reverted $sha on attempt $i"; break; fi
-              fi
-              sleep 5
-            done
+            echo "::error title=ownership::commit touches a permission path with no Order trailer: ${sha} (NOT reverted - reported only)"
           done
-          # 2026-12-29 13:12 (main): the same author paying for the same path three times in an hour is
-          # a loop, not a lesson. Say it once in an issue instead of looping quietly.
-          for sha in $done_list; do
-            who=$(git log -1 --format=%ae "$sha" 2>/dev/null || echo unknown)
-            for p in $(git show --name-only --format= "$sha" 2>/dev/null); do
-              case "$p" in
-                owners.json|.github/ownership_gate.py|.github/gen_guard.py|board/rules.json|RULES.md|.github/workflows/*) ;;
-                *) continue ;;
-              esac
-              n=$(git log --since='1 hour ago' --format=%H -- "$p" 2>/dev/null | wc -l | tr -d ' ')
-              if [ "${n:-0}" -ge 3 ]; then
-                body="[LOOP] $who دفع $n مرات على \`$p\` في ساعة، والبوابة رجّعت منهم $done_list. ده مش تعلّم — ده لف. محتاج تدخّل بشري."
-                n_issue=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 20 --search 'in:title "[LOOP]"' --json number --jq '.[0].number // empty' 2>/dev/null)
-                if [ -n "${n_issue:-}" ]; then gh issue comment "$n_issue" --repo "$GITHUB_REPOSITORY" --body "$body" || true
-                else gh issue create --repo "$GITHUB_REPOSITORY" --title "[LOOP] same author, same permission path, three times in an hour" --body "$body" || true
-                fi
-              fi
-            done
-          done
-          if [ -n "$done_list" ]; then
-            echo "::error title=ownership::reverted for a permission path with no Order trailer:$done_list"
-          fi
           exit 1
 
       - name: Say it in the room, not only in a file
