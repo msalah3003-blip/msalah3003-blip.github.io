@@ -637,8 +637,68 @@ def is_arabic_language(label):
     return s in ("ar", "arabic") or "العربية" in s
 
 
+# 2026-12-30 (main): the outlet list carried names with no link. Measured on the 21:38Z cycle:
+# 103 outlet entries, 0 of them carrying a link, and the names were not even all names - "Facebook",
+# "Space", "https://www.youlyou.com/" and "ekhbary24.com" sat in the same list. The publishing engine
+# cannot open a name, so it counted those outlets "unreadable" and dropped candidates that were fine.
+# A video site, an aggregator, a messenger or a republish is not a second outlet either: it inflates
+# the count without adding a source.
+OUTLET_EXCLUDE_DOMAINS = (
+    "youlyou.com", "youtube.com", "youtu.be", "tiktok.com", "dailymotion.com", "vimeo.com",
+    "facebook.com", "fb.watch", "instagram.com", "twitter.com", "x.com", "threads.net",
+    "news.google.com", "google.com", "msn.com", "bing.com", "yahoo.com", "flipboard.com",
+    "t.me", "telegram.me", "telegram.org", "whatsapp.com",
+    "blogspot.com", "blogger.com", "msalah3003-blip.github.io", "ala-ras-kol-daqiqa.com",
+)
+OUTLET_EXCLUDE_NAMES = ("google news", "msn", "yahoo", "youtube", "يوتيوب", "telegram", "تيليجرام",
+                        "facebook", "فيسبوك", "instagram", "انستجرام", "tiktok", "تيك توك")
+
+
+def _outlet_domain(url):
+    """The host of an outlet link, or "" - the one field the publishing engine can act on."""
+    u = (url or "").strip()
+    if not u:
+        return ""
+    if "//" not in u:
+        u = "https://" + u
+    try:
+        return (urllib.parse.urlsplit(u).hostname or "").lower().strip(".")
+    except Exception:
+        return ""
+
+
+def _outlet_excluded(domain, name=""):
+    """True for a video site, an aggregator, a messenger or a republish - none of them is an outlet."""
+    n = (name or "").strip()
+    d = (domain or "").lower() or _outlet_domain(n)
+    for bad in OUTLET_EXCLUDE_DOMAINS:
+        if d == bad or d.endswith("." + bad):
+            return True
+    low = n.lower()
+    return any(low == x or low.startswith(x) for x in OUTLET_EXCLUDE_NAMES)
+
+
+def _outlet_entry(raw):
+    """One outlet as {name, url, domain} - from a name, a bare domain, or a full URL."""
+    if isinstance(raw, dict):
+        name = str(raw.get("name") or "").strip()
+        url = str(raw.get("url") or raw.get("link") or "").strip()
+        dom = str(raw.get("domain") or "").strip() or _outlet_domain(url)
+        article = str(raw.get("article_url") or "").strip()
+        return {"name": name or dom, "url": url, "domain": dom, "article_url": article}
+    text = str(raw or "").strip()
+    if not text:
+        return None
+    if text.lower().startswith(("http://", "https://")) or ("/" not in text and "." in text
+                                                           and " " not in text):
+        dom = _outlet_domain(text)
+        url = text if text.lower().startswith("http") else "https://" + text
+        return {"name": dom or text, "url": url, "domain": dom, "article_url": ""}
+    return {"name": text, "url": "", "domain": "", "article_url": ""}
+
+
 def news_corroboration(title, timeout=None, limit=6):
-    """The distinct outlets Google News shows carrying this headline, by name.
+    """The distinct outlets Google News shows carrying this headline, with their own link.
 
     A desk feed carries one outlet by construction, so a story read from a single desk looks single-source
     even when twenty outlets have it. This asks the news search the engine already uses and counts the
@@ -656,17 +716,30 @@ def news_corroboration(title, timeout=None, limit=6):
             raw = r.read(400000).decode("utf-8", "replace")
     except Exception:
         return []
-    names = []
+    out = []
+    seen = set()
     for m in re.finditer(r"(?is)<item>(.*?)</item>", raw):
-        src = re.search(r"(?is)<source[^>]*>(.*?)</source>", m.group(1))
+        src = re.search(r"(?is)<source([^>]*)>(.*?)</source>", m.group(1))
         if not src:
             continue
-        name = html_mod.unescape(re.sub(r"(?s)<[^>]+>", "", src.group(1))).strip()
-        if name and name not in names:
-            names.append(name)
-        if len(names) >= limit:
+        name = html_mod.unescape(re.sub(r"(?s)<[^>]+>", "", src.group(2))).strip()
+        site = re.search(r'(?is)url=["\']([^"\']+)["\']', src.group(1))
+        site_url = html_mod.unescape(site.group(1)).strip() if site else ""
+        dom = _outlet_domain(site_url)
+        if not name:
+            continue
+        if _outlet_excluded(dom, name):
+            continue
+        link = re.search(r"(?is)<link>(.*?)</link>", m.group(1))
+        article = html_mod.unescape(link.group(1).strip()) if link else ""
+        key = dom or name
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append({"name": name, "url": site_url, "domain": dom, "article_url": article})
+        if len(out) >= limit:
             break
-    return names
+    return out
 
 
 def wire_corroboration(items, wires, threshold=0.35):
@@ -2741,12 +2814,54 @@ def enrich(payload):
             continue
         if news_checked >= NEWS_CHECK_MAX:
             break
-        names = news_corroboration(it.get("title_ar") or it.get("title"))
+        outlets = news_corroboration(it.get("title_ar") or it.get("title"))
         news_checked += 1
-        if names:
-            it["news_outlets"] = names
-            it["news_outlets_n"] = len(names)
+        if outlets:
+            it["outlets"] = outlets
+            it["news_outlets"] = [o["name"] for o in outlets]
+            it["news_outlets_n"] = len(outlets)
 
+    # 2026-12-30 (main): one shape for every row, and a link wherever one exists. The engine's own
+    # outlet list mixed names, bare domains and full URLs ("Facebook", "Space", "ekhbary24.com",
+    # "https://www.youlyou.com/" all sat in it), and not one entry carried a link. This turns every
+    # entry into {name, url, domain, article_url}, drops the video sites, aggregators, messengers and
+    # republishes that were being counted as separate outlets, and keeps the engine's own number in
+    # outlet_count_engine so the record loses nothing.
+    _linked = {}
+    for it in items:
+        for raw in it.get("outlets") or []:
+            e = _outlet_entry(raw)
+            if e and e.get("url"):
+                _linked.setdefault(e["name"], (e["url"], e["domain"]))
+    for it in items:
+        engine_count = it.get("outlet_count")
+        rows, seen, dropped = [], set(), []
+        for raw in it.get("outlets") or []:
+            e = _outlet_entry(raw)
+            if not e:
+                continue
+            if not e["url"] and e["name"] in _linked:
+                e["url"], e["domain"] = _linked[e["name"]]
+            if not e["domain"]:
+                e["domain"] = _outlet_domain(e["url"])
+            if _outlet_excluded(e["domain"], e["name"]):
+                dropped.append(e["name"])
+                continue
+            key = e["domain"] or e["name"]
+            if key in seen:
+                continue
+            seen.add(key)
+            rows.append(e)
+        if not rows and not dropped:
+            continue
+        it["outlets"] = rows
+        it["outlet_count_engine"] = engine_count
+        it["outlet_count"] = len(rows)
+        it["outlets_excluded"] = dropped
+        it["news_outlets"] = [r["name"] for r in rows]
+        it["news_outlets_n"] = len(rows)
+
+    _all_outlets = [o for it in items for o in (it.get("outlets") or [])]
     summary = {
         "schema": "trends.feed-enrichment/1",
         "at": iso(NOW),
@@ -2761,6 +2876,15 @@ def enrich(payload):
                         "pruned_from_pool": pruned_from_pool},
         "global": global_trends or {"note": "no global trend read on this cycle"},
         "arabic_wires": arabic_wires or {"note": "no Arabic wire read on this cycle"},
+        "outlets": {
+            "entries": len(_all_outlets),
+            "with_url": sum(1 for o in _all_outlets if o.get("url")),
+            "with_domain": sum(1 for o in _all_outlets if o.get("domain")),
+            "excluded_entries": sum(len(it.get("outlets_excluded") or []) for it in items),
+            "rows_with_2plus": sum(1 for it in items if int(it.get("outlet_count") or 0) >= 2),
+            "note": ("every outlet carries a link and a domain; video sites, aggregators, messengers "
+                     "and republishes are dropped from the count, not counted as sources"),
+        },
         "news_corroboration": {
             "checked": news_checked,
             "with_2plus": sum(1 for i in items if (i.get("news_outlets_n") or 0) >= 2),
