@@ -275,12 +275,22 @@ def cluster_sources(title, sources, df=None, n=0):
     return [], len(groups)
 
 def _pub_ts(s):
-    """Publication time of a source, or None when the feed gave no usable date."""
+    """Publication time of a source, or None when it carries no usable date.
+
+    Accepts RFC-2822 (what we write) and ISO-8601 (what scrapers hand us).
+    A source marked undated:true is an explicit "no date", never a silent one.
+    """
+    if s.get("undated"):
+        return None
     p = (s.get("published") or "").strip()
     if not p:
         return None
     try:
         return email.utils.parsedate_to_datetime(p).timestamp()
+    except Exception:
+        pass
+    try:
+        return dt.datetime.fromisoformat(p.replace("Z", "+00:00")).timestamp()
     except Exception:
         return None
 
@@ -288,6 +298,23 @@ def _pub_ts(s):
 EVENT_MAX_DAYS = 3      # one event's coverage lands within a few days
 EVENT_JACCARD = 0.10    # shared vocabulary floor for two outlets' headlines
 EVENT_DF_LIMIT = 4      # a shared token this rare is specific, not topic filler
+
+
+_UNDATED_NOTES = []
+
+
+def _undated_pair_note(a, b, rejected=False):
+    """Record that a pair was judged without a date window, so the build log
+    can say why instead of looking like a clean pass."""
+    _UNDATED_NOTES.append({
+        "a": (a.get("outlet") or a.get("url") or "")[:120],
+        "b": (b.get("outlet") or b.get("url") or "")[:120],
+        "reason": ("both sources undated: pair rejected"
+                   if rejected else "undated source: EVENT_MAX_DAYS window unverified"),
+        "rejected": bool(rejected),
+    })
+    if len(_UNDATED_NOTES) > 500:
+        del _UNDATED_NOTES[:-500]
 
 
 def same_event_pair(a, b):
@@ -298,6 +325,16 @@ def same_event_pair(a, b):
     ta, tb = _pub_ts(a), _pub_ts(b)
     if ta is not None and tb is not None and abs(ta - tb) > EVENT_MAX_DAYS * 86400:
         return False
+    if ta is None and tb is None:
+        # Neither side carries a date: no temporal evidence at all, so this
+        # cannot be asserted as one event.
+        _undated_pair_note(a, b, rejected=True)
+        return False
+    if ta is None or tb is None:
+        # One side undated: the EVENT_MAX_DAYS window cannot be verified.
+        # The title test still decides, but the pass is never silent - the
+        # reason is recorded for the build log.
+        _undated_pair_note(a, b)
     # ٢٩/١٢ ٢٢:٠٨ (main): إصدار إحصائي واحد بيتغطّى بعناوين مختلفة على أسبوع. القاعدة التالتة:
     # نفس الإصدار مسمّى بالاسم في المصدرين + رقم أساسي متطابق = نفس الحدث، مهما اختلف العنوان.
     # بتحل مشكلة CAPMAS من غير ما تفتح الباب: الرقم لوحده مش كفاية (إصدار مختلف = False)،
