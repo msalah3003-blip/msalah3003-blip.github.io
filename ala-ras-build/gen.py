@@ -3591,6 +3591,39 @@ def cmd_build(args):
         print("page-sections: %d صفحة مصنّفة" % len(_sec_map))
     except Exception as _e:  # noqa: BLE001
         print("page-sections: اتخطى (%s)" % _e)
+    # 2026-12-30 (A-119, coordination#1751): datePublished is the day the story first went up, and
+    # the page moved it on every rebuild. render_jsonld() reads rec["first_published_at"] - a field
+    # nothing ever set - so it fell back to published_at, which the cycle rewrites. Measured on the
+    # served section: 8 of 213 pages carry two or more different datePublished values in git history
+    # (marmoush: 09:05 -> 09:10 -> 09:15), and 11 pages carry none at all.
+    # The earliest date any source can prove wins: the ledger, the date already on the page, the
+    # record's own first_published_at, and only then published_at. A date is never dropped.
+    _led_p = os.path.join(HERE, "data", "published.json")
+    try:
+        _led_rows = (json.load(open(_led_p, encoding="utf-8")) or {}).get("rows") or {}
+    except Exception:
+        _led_rows = {}
+    _pinned = 0
+    for rec in published:
+        _slug = rec.get("slug")
+        _cands = [rec.get("first_published_at"),
+                  (_led_rows.get(_slug) or {}).get("first_published")]
+        _pp = os.path.join(site_dir, _slug, "index.html")
+        if os.path.isfile(_pp):
+            try:
+                _m = re.search(r'"datePublished"\s*:\s*"([^"]+)"',
+                               open(_pp, encoding="utf-8", errors="ignore").read())
+                if _m:
+                    _cands.append(_m.group(1))
+            except OSError:
+                pass
+        _cands = [c for c in _cands if c]
+        if not _cands and rec.get("published_at"):
+            _cands = [rec["published_at"]]
+        if _cands:
+            rec["first_published_at"] = min(_cands)
+            _pinned += 1
+    print("first_published: %d صفحة اتثبّت لها تاريخ أول نشر" % _pinned)
     stage("render")
     if render_new is not None:
         render_new.write_pages(
@@ -4133,9 +4166,17 @@ def cmd_build(args):
         except Exception:
             pass
     for rec in published:
+        # 2026-12-30 (A-119, #1751): this line used to rewrite the ledger's first_published with the
+        # current published_at on every build, so the one record of the original date moved with the
+        # page. The ledger keeps the earliest date it has ever held.
+        _prev = (led.get("rows") or {}).get(rec["slug"]) or {}
+        _first = _prev.get("first_published") or rec.get("first_published_at") or rec.get("published_at")
+        for _c in (rec.get("first_published_at"), rec.get("published_at")):
+            if _c and _first and _c < _first:
+                _first = _c
         led.setdefault("rows", {})[rec["slug"]] = {
             "title_hash": rec.get("title_hash") or title_hash(rec["langs"]["ar"]["title"]),
-            "first_published": rec.get("published_at"),
+            "first_published": _first,
             "langs": sorted(rec["langs"].keys()),
         }
     os.makedirs(os.path.dirname(lp), exist_ok=True)
