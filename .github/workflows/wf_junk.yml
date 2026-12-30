@@ -56,5 +56,5 @@ jobs:
             echo "no changes"
           else
             git commit -m "sitemaps: drop sitemap files and source fragments from the listings"
-            git push
+            git push || { echo "PUSH FAILED"; exit 1; }
           fi
