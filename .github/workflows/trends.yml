@@ -568,6 +568,41 @@ jobs:
           if [ "$rc" = "78" ]; then echo "nothing published this run"; exit 0; fi
           exit "$rc"
 
+      # 2026-12-30 12:36 (main): the feed is the product; the pages are the rest. The commit and push
+      # used to be the last thing in a twenty-five minute run, so a run cancelled at that step threw the
+      # whole pass away - the feed included. Measured today: run 52727316451 built the feed in 898s and
+      # 66s, then sat 595s in the push step and was cancelled there; data/trends/latest.json on main did
+      # not move. This pushes the payload the moment it exists, so a later cancellation costs the pages,
+      # not the news. Failure here is a warning on purpose: the commit step below still carries it.
+      - name: Push the feed the moment it exists
+        timeout-minutes: 5
+        env:
+          GIT_TERMINAL_PROMPT: "0"
+          GIT_ASKPASS: /bin/true
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          git config --global http.postBuffer 524288000
+          git config user.name "one-world publisher"
+          git config user.email "publisher@users.noreply.github.com"
+          git add data/trends empire-app/data/trends-status.json 2>/dev/null || true
+          if [ -f ala-ras-kol-daqiqa/feed.xml ]; then git add ala-ras-kol-daqiqa/feed.xml; fi
+          if git diff --cached --quiet; then echo "feed: nothing new to push"; exit 0; fi
+          git commit -q -m "trends: feed $(date -u +%Y-%m-%dT%H:%MZ), pushed before the pages"
+          for delay in 3 8 15; do
+            git fetch -q origin main 2>/dev/null || true
+            if timeout 120 git push -q origin HEAD:main 2>/tmp/feed-push.err; then
+              echo "feed pushed before the pages"
+              touch "$RUNNER_TEMP/feed-published"
+              exit 0
+            fi
+            echo "::warning::feed push rejected: $(head -1 /tmp/feed-push.err)"
+            sleep "$delay"
+            timeout 60 git rebase -q origin/main 2>/dev/null || git rebase --abort 2>/dev/null || true
+          done
+          echo "::warning::the feed did not push here; the commit step below still carries it"
+          exit 0
+
       # 2026-12-29 00:33 (main): the brief was material and nothing turned it into work. from_brief.py
       # has existed since 26 Dec and no workflow called it - grep found zero callers - so the 25 briefs
       # a cycle produced stayed in the feed and editorial/ never received a record from them. It runs
