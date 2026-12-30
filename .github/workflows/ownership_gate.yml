@@ -60,6 +60,9 @@ jobs:
         env:
           EVENT_BEFORE: ${{ github.event.before }}
           MANUAL_BASE: ${{ inputs.base }}
+          # ٣٠/١٢ ٠٢:٤٣: مين دفع فعلاً، من اعتماد الدفع نفسه — مش من إيميل المؤلف.
+          # البوابة بتستخدمه لإعفاء ناشر الموقع: `github-actions[bot]` لما الدفع بـGITHUB_TOKEN.
+          GATE_ACTOR: ${{ github.actor }}
         run: |
           set +e
           base="${EVENT_BEFORE:-$MANUAL_BASE}"
