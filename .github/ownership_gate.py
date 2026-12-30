@@ -955,6 +955,36 @@ def registered_order(rev):
         return False
 
 
+OWNER_ACCOUNT = 'msalah3003-blip'
+OWNER_COMMITS_FILE = 'board/owner-commits.txt'
+EXEMPTIONS = {}
+
+
+def owner_account_pushed():
+    """الحساب اللي دفع فعلًا، من `github.actor` — مش الإيميل اللي في الكوميت.
+
+    2026-12-30 (main): محمد بيكوميت من الويب، ومفيش سكربت بيحقن `Order:`، فكل كوميت ليه على
+    مسار كود كان بيترفض — البوابة اتعملت تمنع الوكلاء مش صاحب الريبو. الإعفاء على الحساب
+    اللي دفع (الـactor) مش على الإيميل، لأن الإيميل نص في الكوميت وأي حد بيكتبه.
+    """
+    return os.environ.get('GATE_ACTOR', '').strip() == OWNER_ACCOUNT
+
+
+def record_owner_commit(rev, paths):
+    """سطر لكل كوميت مالك معفى: الـsha · المسار · الوقت — عشان لو حد دخل بالحساب نعرف."""
+    when = sh('git', 'log', '-1', '--format=%cI', rev).strip()
+    line = '%s · %s · %s\n' % (rev, ','.join(paths) or '-', when)
+    try:
+        if not os.path.exists(OWNER_COMMITS_FILE):
+            with open(OWNER_COMMITS_FILE, 'w', encoding='utf-8') as f:
+                f.write('# board/owner-commits.txt — كوميتات حساب المالك المعفية من Order: trailer\n')
+        with open(OWNER_COMMITS_FILE, 'a', encoding='utf-8') as f:
+            f.write(line)
+        EXEMPTIONS[rev] = 'owner-exempt'
+    except Exception:
+        pass
+
+
 REFUSALS = {}
 
 
@@ -1055,6 +1085,10 @@ def authority_action(rev, agent):
             return ''
         if is_owner(rev) and order_trailer(rev):
             return ''
+        if owner_account_pushed():
+            # 2026-12-30 (main): كوميت المالك من الويب معفى، ومتسجل في board/owner-commits.txt.
+            record_owner_commit(rev, paths)
+            return ''
         return 'revert'
     if reg and kind == 'agent' and value not in reg:
         return 'revert'
@@ -1096,6 +1130,8 @@ def main():
             why = refusal_reason(rev) if action == 'revert' else ''
             REFUSALS[rev] = why
             print('authority-action: %s %s reason=%s' % (action, rev, why))
+    for rev, why in EXEMPTIONS.items():
+        print('authority-action: exempt %s reason=%s' % (rev, why))
     print('authority-revert: %d' % sum(1 for _, a in acts if a == 'revert'))
     print('authority-fail: %d' % sum(1 for _, a in acts if a == 'fail'))
     print('problems: %d' % len(problems))
