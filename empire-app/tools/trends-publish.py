@@ -1964,10 +1964,17 @@ def enrich(payload):
         # marked 13 single-source rows unpublishable and counted them as rows the reader was promised.
         _gates = page_gates(it)
         it["page_gates"] = _gates
+        # 2026-12-30 12:47 (main): page_gates.body passes on a brief alone, so a row whose source
+        # refused the fetch still counted as publishable. Measured on the 08:50:11Z feed: 36 rows, 13
+        # with body_words 0 - 9 x HTTP 403, 4 x unreachable - and 6 of them flagged publishable with no
+        # source text at all. A brief is the angle, not the news; the source's own words are body_words,
+        # and a row that has none cannot become a page. (body_words is set from the page fetch:
+        # loaded/thin carry a count, anything else carries None.)
         it["publishable"] = bool(it["why_not"] == "ready"
                                  and not str(it.get("route_to") or "").startswith("excluded")
                                  and not it.get("needs_new_site")
-                                 and all(_gates.values()))
+                                 and all(_gates.values())
+                                 and int(it.get("body_words") or 0) > 0)
         note = dup_note(it)
         if note:
             it["dupcheck_note"] = note
