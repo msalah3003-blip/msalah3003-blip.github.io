@@ -4130,6 +4130,26 @@ def cmd_build(args):
             _stamp = _m404.group(1)
     except OSError:
         pass
+    # ٣٠/١٢ ٢٠:٣٥ (وكيل ١٣٨ — main): الصفحة الرئيسية كانت الصفحة الوحيدة بلا ختم «آخر تحديث»
+    # (404.html بياخده، والرئيسية لأ). موقع بيوعد «على رأس كل دقيقة» ومضيّع علامة الحداثة على
+    # بابه = الزائر مش عارف إذا كان في جديد. بنختمها بنفس وقت البناء، مرة واحدة، وبلا تكرار.
+    try:
+        _p_home = os.path.join(site_dir, "index.html")
+        if os.path.exists(_p_home):
+            _h_home = open(_p_home, encoding="utf-8").read()
+            _stamp_html = ('<p class="build-stamp" data-build-stamp="1">آخر تحديث %s</p>' % _stamp)
+            if 'data-build-stamp="1"' not in _h_home:
+                _h_home_new = re.sub(r"(</h1>)", r"\1" + _stamp_html, _h_home, count=1)
+                if _h_home_new != _h_home:
+                    open(_p_home, "w", encoding="utf-8").write(_h_home_new)
+                    print("stamped index.html -> %s" % _stamp)
+            else:
+                _h_home_new = re.sub(r'(data-build-stamp="1">آخر تحديث )\d\d:\d\d', r"\g<1>" + _stamp, _h_home, count=1)
+                if _h_home_new != _h_home:
+                    open(_p_home, "w", encoding="utf-8").write(_h_home_new)
+                    print("restamped index.html -> %s" % _stamp)
+    except OSError as _hse:
+        print("::warning::ختم الرئيسية ما اتكتبش: %s" % _hse)
     _p404 = os.path.join(site_dir, "404.html")
     if os.path.exists(_p404):
         _h404 = open(_p404, encoding="utf-8").read()
