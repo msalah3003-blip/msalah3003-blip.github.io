@@ -4440,6 +4440,8 @@ def cmd_status(args):
         dead_source_links = 0
     # ٣٠/١٢ ٠٢:٤٧ (main): أزواج الصفحات الحيّة اللي بتشترك في مصدر — تكرار حي بلا hreflang.
     duplicate_pairs_live_n, duplicate_pairs_live_list = None, {}
+    _dp_choice = {"resolved": None, "index_html": 0, "candidates": [],
+                  "outdir_arg": getattr(args, "outdir", "") or ""}
     try:
         # ٣٠/١٢ ٠٣:١٩ (main): _site_dir بيتحسب هنا — قبل كده كان بيتقرا قبل تعريفه فبيرمي
         # UnboundLocalError، والـexcept بيحوّلها None، فالرقم يفضل null وهو مش مقيس.
@@ -4454,14 +4456,29 @@ def cmd_status(args):
             # الريبو. وفيه مجلد شبح `ala-ras-build/ala-ras-kol-daqiqa` بصفر صفحات، فاختيار «أول
             # مجلد موجود» بيغلط. بنختار المرشح اللي فيه **أكتر index.html**، ومفيش صفحات = null.
             _best, _best_n = None, -1
+            _dp_tried = []
             for _base in (HERE, os.path.dirname(HERE), os.getcwd()):
                 _cand = os.path.normpath(os.path.join(_base, _dp_root))
                 if not os.path.isdir(_cand):
+                    _dp_tried.append({"path": _cand, "exists": False})
                     continue
                 _n = len(_glob.glob(os.path.join(_cand, '**', 'index.html'), recursive=True))
+                _dp_tried.append({"path": _cand, "exists": True, "index_html": _n})
                 if _n > _best_n:
                     _best, _best_n = _cand, _n
             _dp_root = _best or os.path.normpath(os.path.join(HERE, _dp_root))
+            # ٣٠/١٢ ٠٤:٠٥ (main): الرقم بلا شجرته مش رقم. البناء طلع ٥ والقياس المحلي ٢١
+            # على نفس الكود — يعني المسار اللي اتحل في CI مش شجرة الموقع. بنكتب المسار
+            # اللي اتحل وعدد index.html في كل مرشح، فالرقم يبان معاه على أنهي شجرة اتقاس.
+            _dp_choice = {"resolved": _dp_root, "index_html": max(_best_n, 0),
+                          "candidates": _dp_tried, "outdir_arg": getattr(args, "outdir", "") or ""}
+        if _dp_choice.get("resolved") is None:
+            # مسار مطلق (أو مرشح واحد): برضه بيتسجل مع عدد صفحاته، عشان الرقم يبان مع شجرته.
+            _dp_choice = {"resolved": _dp_root,
+                          "index_html": len(_glob.glob(os.path.join(_dp_root, '**', 'index.html'),
+                                                       recursive=True)) if os.path.isdir(_dp_root) else 0,
+                          "candidates": [{"path": _dp_root, "exists": os.path.isdir(_dp_root)}],
+                          "outdir_arg": getattr(args, "outdir", "") or ""}
         duplicate_pairs_live_n, duplicate_pairs_live_list = duplicate_pairs_live(_dp_root)
         if duplicate_pairs_live_n is None:
             print("::warning::duplicate_pairs_live ما اتقاسش (ملف مش موجود أو صفر صفحات) — الحقل null مش 0")
@@ -4872,6 +4889,7 @@ def cmd_status(args):
         "dead_source_links": dead_source_links,
         "records_in_two_places": records_in_two_places,
         "duplicate_pairs_live": duplicate_pairs_live_n,
+        "duplicate_pairs_live_root": _dp_choice,
         "pages_today": pages_today,
         "pages_undated": pages_undated,
         "rejected_total": rejected_total,
