@@ -4765,6 +4765,30 @@ def cmd_status(args):
         state = "silent"
         reason = "مفيش أي صفحة منشورة"
 
+    # ٣٠/١٢ ٠٣:٥٧ (main): الحالة قالت `ok` والفحص عمره ساعتين و١٠ دقايق — يعني البوابة
+    # بتحكم على أحكام قديمة والمراقب بيقرا «تمام». الحالة هي الحاجة الوحيدة اللي كل واحد
+    # بيقراها، فما ينفعش تقول ok وفحصها قديم. عمر الفحص بالثانية، والسبب مكتوب.
+    audit_age_seconds = None
+    if quotecheck_ran_at:
+        try:
+            _w = dt.datetime.fromisoformat(quotecheck_ran_at)
+            if _w.tzinfo is None:
+                _w = _w.replace(tzinfo=dt.timezone.utc)
+            audit_age_seconds = int((dt.datetime.now(dt.timezone.utc) - _w).total_seconds())
+        except (ValueError, TypeError):
+            audit_age_seconds = None
+    # سبب تخطي الفحص: مش «الفحص ما اشتغلش» الغامضة — الطلب نفسه ما جاش، ولا المهلة قطعته.
+    quotecheck_skipped_reason = None
+    if not _QUOTE_INFO.get("ran"):
+        quotecheck_skipped_reason = "not_requested"
+    elif _QUOTE_INFO.get("timed_out"):
+        quotecheck_skipped_reason = "deadline_hit"
+    if state == "ok" and audit_stale:
+        state = "degraded"
+        reason = ("فحص الاقتباسات قديم (%s) والبوابة بتحكم على أحكامه"
+                  % (("%d دقيقة" % (audit_age_seconds // 60)) if audit_age_seconds is not None
+                     else "عمره مجهول"))
+
     runs = (prev.get("runs") or [])[-49:]
     runs.append({"at": now.isoformat(timespec="seconds"),
                  "feed": feed.get("generated_at"),
@@ -4820,6 +4844,13 @@ def cmd_status(args):
         "quotecheck_timed_out": bool(_qc_td),
         "quotecheck_deadline_s": (_qc_td or {}).get("deadline_s"),
         "quotecheck_judged_this_round": (_qc_td or {}).get("judged_this_round"),
+        # ٣٠/١٢ ٠٣:٥٧ (main): الرقم اللي كان بيغيب. `quote-audit: 0.00s` مع `audit_stale: true`
+        # و`state: ok` كانوا تلات قيم متناقضة وكلها مقروءة. دلوقتي: عمر الفحص بالثانية،
+        # سبب التخطي صريح، واللي رجع من الفحص نفسه.
+        "audit_age_seconds": audit_age_seconds,
+        "quotecheck_skipped_reason": quotecheck_skipped_reason,
+        "quotecheck_seconds": _QUOTE_INFO.get("seconds"),
+        "quotecheck_rows_returned": _QUOTE_INFO.get("rows_returned"),
         "gate_events_today": gate_events_today,
         "audit_stale": audit_stale,
         "audit_changed_records": audit_changed_records,
