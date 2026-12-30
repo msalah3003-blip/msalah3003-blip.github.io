@@ -437,6 +437,9 @@ def body_overlap(rec, body, texts):
 
 PREV_BODY = {}
 REUSED = [0]
+BODY_REUSED = [0]   # صفوف متن اتاخدت زي ما هي لأن المتن ما اتغيرش
+QUOTE_REUSED = [0]  # صفوف اقتباس اتاخدت زي ما هي لأن نص الاقتباس ما اتغيرش
+PREV_ALL = {}       # كل صفوف الفحص السابق: (slug, lang, kind) -> الصف
 
 
 def _atomic_dump(obj, path):
@@ -594,6 +597,7 @@ def check_all():
     REUSED[0] = 0
     try:
         for _r in json.load(open(os.path.join(ROOT, "data", "quote-audit.json"), encoding="utf-8")):
+            PREV_ALL[(_r.get("slug"), _r.get("lang"), (_r.get("kind") or "quote"))] = _r
             if (_r.get("kind") or "quote") == "body":
                 PREV_BODY[(_r.get("slug"), _r.get("lang"))] = _r
     except (OSError, ValueError):
@@ -634,6 +638,20 @@ def check_all():
                                  "quote": q.get("text", "")[:60]})
                     continue
                 nq = norm(q["text"])
+                # ٣٠/١٢ ٠٦:٤٤ (main): نفس قاعدة المتن للاقتباس. اقتباس ما اتغيرش وحكمه
+                # متحقّق من قبل ما بيتجلبش تاني — الجلب لكل صف اقتباس هو اللي كان بيخلّي
+                # الفحص ٧٩١ ثانية حتى بعد ما المتن بقى تراكميًا. `NOT_FOUND` و`unverified_fetch`
+                # ما بيتاخدوش: دول فشل جلب/بحث، وإعادة المحاولة هي الطريقة الوحيدة لتحسّنهم.
+                _qhash = hashlib.sha1(nq.encode()).hexdigest()[:16]
+                _prev_q = PREV_ALL.get((rec["slug"], code, "quote")) or {}
+                if _prev_q.get("quote_hash") == _qhash and _prev_q.get("status") in (
+                        "verbatim", "verbatim_evidence", "verbatim_manual", "translated_skip"):
+                    _qr = dict(_prev_q)
+                    _qr["reused_from_previous_run"] = True
+                    rows.append(_qr)
+                    REUSED[0] += 1
+                    QUOTE_REUSED[0] += 1
+                    continue
                 found_in = None
                 # البحث الاحتياطي في مصادر اتقرأت فعلًا بس — ملخص الفيد مش نص، ولينكه بيرجّع
                 # 403 بيكلّف ٥٠ ثانية لكل محاولة ويعلّق الفحص كله.
@@ -687,6 +705,22 @@ def check_all():
                              "captured": len(src_text),
                              "fetch_error": FETCH_ERRORS.get(q["url"], "")})
             for code, body in (rec.get("langs") or {}).items():
+                # ٣٠/١٢ ٠٦:٤٣ (main): الفحص التراكمي. الفحص الكامل ٤٠٠ صف ≈ ٧٩١ ثانية، والبناء
+                # اللي بياخدها بيفقد الـpush، فاللي بيتنشر هو إعادة بناء من غير `--quotecheck`
+                # — يعني الفحص عمليًا ما بيشتغلش في المسار العادي وسجل جديد بيفضل بلا حكم.
+                # القاعدة: سجل له صف متن في الفحص بالفعل و`body_sha1` ما اتغيرش = حكمه لسه صح.
+                # بناخده زي ما هو من غير أي جلب، والجديد أو المتغيّر بس هو اللي بيتفحص.
+                _bsha0 = hashlib.sha1(((body.get("title") or "") + "\n"
+                                       + "\n".join(body.get("body") or [])).encode("utf-8")).hexdigest()[:16]
+                _prev_row = PREV_BODY.get((rec["slug"], code)) or {}
+                if _prev_row and _prev_row.get("status") and _prev_row.get("body_sha1") == _bsha0:
+                    _row = dict(_prev_row)
+                    _row["reused_from_previous_run"] = True
+                    _row["reused_at"] = _prev_row.get("at", "")
+                    rows.append(_row)
+                    REUSED[0] += 1
+                    BODY_REUSED[0] += 1
+                    continue
                 texts = []
                 # ملخصات الفيد مش نص مقروء: مقارنة المتن بيها بتفتح لينكات بترجّع 403 وتعلّق
                 # الفحص (قاس ٢٩/١٢ ٠٩:٠٩: سجل بمصدرين 403 = >١١٠ ثانية بلا حكم). المقارنة
@@ -970,6 +1004,8 @@ def main():
             print("%-12s %-42s %-3s %s" % (r["status"], r["slug"][:42], r["lang"], r["quote"][:60]))
     unv = [r for r in rows if r["status"] in ("unverified_fetch", "BODY_OVERLAP")]
     print("verdicts_reused: %d" % REUSED[0])
+    print("body_rows_reused: %d" % BODY_REUSED[0])
+    print("quote_rows_reused: %d" % QUOTE_REUSED[0])
     print("\n%d quotes checked, %d not found in their cited page, %d could not be fetched"
           % (len(rows), len(bad), len(unv)))
     if strict and bad:
