@@ -1,0 +1,11 @@
+{
+ "schema": "trends.gate/1",
+ "generated_at": null,
+ "eligible": 9,
+ "refused_clean_words": 11,
+ "refused_facts": 5,
+ "refused_fetch": 0,
+ "refused_total": 16,
+ "measured_by": "local run over the 25 rows of data/trends/latest.json generated_at 2026-12-30T13:33:07Z, 30 Dec 15:54Z - NOT a build. The next workflow run overwrites this file from its own pass.",
+ "note": "eligible = rows whose source body passed the cleanliness gate. refused_* are the rows that did not, by reason: too few clean words, too few facts, or the source could not be fetched. A refused row is not published, not noindexed, and stays in the feed."
+}
