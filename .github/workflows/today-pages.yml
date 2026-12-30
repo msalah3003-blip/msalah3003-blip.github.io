@@ -3,7 +3,10 @@ name: today pages
 # وبتتكتب في الشجرة، لأن بوابات النشر (الفهرس، العدّاد، الخريطة) بتقرا الشجرة.
 on:
   schedule:
-    - cron: "17 * * * *"
+    # 2026-12-30 14:14 (main): 21 runs in the queue (8 running + 13 waiting) and a ~2.5 min deploy
+    # mean every hourly tick lands on top of the previous one. Every 3 hours keeps the day pages
+    # fresh enough while cutting two thirds of the deploys this workflow starts.
+    - cron: "17 */3 * * *"
   # 2026-12-28 20:25Z (main approved): the hourly cron in this repo fires about 4% of its slots,
   # so the four day pages sat on a 13:30 reading while the HTML itself was republished at
   # 20:14:52Z. Fresh HTML over dead data is what made the weather page lie. This heartbeat runs
