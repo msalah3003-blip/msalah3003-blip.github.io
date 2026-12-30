@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-30T12:21:45+00:00",
+ "updated_at": "2026-12-30T12:49:38+00:00",
  "depth": {
   "pages": 201,
   "depth_floor": 1000,
@@ -135,8 +135,8 @@
   "items": 0,
   "latest": []
  },
- "feed_generated_at": "2026-12-30T08:50:11Z",
- "feed_age_minutes": 212,
+ "feed_generated_at": "2026-12-30T12:30:16Z",
+ "feed_age_minutes": 19,
  "expected_interval_minutes": 90,
  "stale_after_minutes": 240,
  "silent_after_minutes": 300,
@@ -156,12 +156,14 @@
   "dead_source_links": "مداخل unread_sources في data/quote-audit.json المخزّن عليها http_404 أو http_410 — ده الملف المخزّن مش فحص HTTP حي؛ الرقم الحي بيتقاس من HTML الصفحات المخدومة",
   "duplicate_pairs_live": "أزواج صفحات حيّة بتشترك مصدر (الطرفين index,follow، مش بديلين بـhreflang، نفس اللغة) — null لما ما اتقاسش، مش صفر",
   "duplicate_pairs_excluded": "أزواج اتأكد إنها مش تكرار (قايمة الاستثناءات في gen.py) — طولها هو الرقم",
-  "duplicate_pairs_confirmed": "duplicate_pairs_live − طول duplicate_pairs_excluded — الرقم اللي يتصرف عليه، وnull لما live ما اتقاسش"
+  "duplicate_pairs_confirmed": "duplicate_pairs_live − طول duplicate_pairs_excluded — الرقم اللي يتصرف عليه، وnull لما live ما اتقاسش",
+  "duplicate_pairs_handled": "أزواج حيّة مش في قايمة الاستثناءات، وcanonical طرف منها بيشاور على التاني — متعالجة، مش تكرار مفتوح",
+  "duplicate_pairs_unhandled": "duplicate_pairs_live − excluded − handled — التكرار المفتوح اللي البوابة بتتحاسب عليه"
  },
  "stage_seconds": {
-  "quote-audit": 0.04,
-  "feed+editorial": 0.02,
-  "gates": 0.1,
+  "quote-audit": 0.03,
+  "feed+editorial": 0.01,
+  "gates": 0.18,
   "images": 0.0,
   "sections": 0.01,
   "render": 0.99,
@@ -169,9 +171,9 @@
   "home+docs": 0.02,
   "feed": 0.0,
   "sitemap": 0.0,
-  "layers": 2.0,
+  "layers": 1.68,
   "hub-links": 0.0,
-  "guards": 0.06,
+  "guards": 0.05,
   "share-cards": 0.05,
   "rejected-log": 0.0
  },
@@ -241,6 +243,59 @@
   "outdir_arg": "ala-ras-kol-daqiqa"
  },
  "duplicate_pairs_confirmed": 8,
+ "duplicate_pairs_handled": 7,
+ "duplicate_pairs_handled_list": [
+  {
+   "pair": [
+    "ai-startup-collapse-2027-moritz-new-cloud-warning",
+    "trends/ملياردير-بريطانى-يحذر-من-انهيار-الشركات-الناشئة-فى-الذكاء-ال"
+   ],
+   "why": "canonical الطرف التاني بيشاور على الأول — متعالج"
+  },
+  {
+   "pair": [
+    "china-evs-spain-assembly-bypass-eu-tariffs",
+    "leapmotor-spain-assembly-eu-tariffs"
+   ],
+   "why": "canonical الطرف التاني بيشاور على الأول — متعالج"
+  },
+  {
+   "pair": [
+    "cuba-airspace-closed-faa-cuba-president-un-appeal",
+    "trends/بعد-الضربات-العسكرية-واشنطن-تحظر-الطيران-فوق-كوبا"
+   ],
+   "why": "canonical الطرف التاني بيشاور على الأول — متعالج"
+  },
+  {
+   "pair": [
+    "dar-alifta-ai-attribution",
+    "trends/الإفتاء-نسب-محتوى-أنشأه-الذكاء-الاصطناعي-بالكامل-للنفس-غش-وت"
+   ],
+   "why": "canonical الطرف التاني بيشاور على الأول — متعالج"
+  },
+  {
+   "pair": [
+    "egypt-household-food-share-40-percent-capmas",
+    "trends/فاتورة-الغذاء-تلتهم-40-من-ميزانية-المصريين-كيف-تغيرت-مائدة-ا"
+   ],
+   "why": "canonical الطرف التاني بيشاور على الأول — متعالج"
+  },
+  {
+   "pair": [
+    "hezbollah-confirms-commander-killed-funeral-airport-road",
+    "trends/أبو-عيسى-إسرائيل-تقتل-قائد-حزب-الله-العسكري،-ومطار-بيروت-يست"
+   ],
+   "why": "canonical الطرف التاني بيشاور على الأول — متعالج"
+  },
+  {
+   "pair": [
+    "nikkei-chip-rally-cuba-strike-shrug",
+    "trends/المؤشرات-اليابانية-خضراء-بدعم-من-مكاسب-شركات-الذكاء-الاصطناع"
+   ],
+   "why": "canonical الطرف التاني بيشاور على الأول — متعالج"
+  }
+ ],
+ "duplicate_pairs_unhandled": 1,
  "duplicate_pairs_excluded": [
   {
    "pair": [
@@ -327,19 +382,19 @@
   "failed": 0
  },
  "records_since_audit": 0,
- "quotecheck_ran_at": "2026-12-30T12:21:41+00:00",
+ "quotecheck_ran_at": "2026-12-30T12:49:34+00:00",
  "quotecheck_timed_out": false,
  "quotecheck_deadline_s": null,
  "quotecheck_judged_this_round": null,
  "audit_age_seconds": 4,
- "audit_last_validation": "2026-12-30T12:21:44+00:00",
+ "audit_last_validation": "2026-12-30T12:49:37+00:00",
  "audit_validation_age_seconds": 1,
  "audit_validated_this_build": false,
  "audit_full_check_max_age_h": 24,
  "quotecheck_skipped_reason": null,
- "quotecheck_seconds": 0.04,
+ "quotecheck_seconds": 0.03,
  "quotecheck_rows_returned": 402,
- "gate_events_today": 717,
+ "gate_events_today": 738,
  "audit_stale": false,
  "audit_changed_records": 0,
  "audit_mismatched_rows": 0,
@@ -540,14 +595,6 @@
  "state": "ok",
  "state_reason": "الفيد جديد وفي صفحات بتتنشر",
  "runs": [
-  {
-   "at": "2026-12-30T09:26:26+00:00",
-   "feed": "2026-12-30T08:50:11Z",
-   "candidates_in": 28,
-   "passed_ar": 12,
-   "published_today": 13,
-   "pages_total": 211
-  },
   {
    "at": "2026-12-30T09:41:43+00:00",
    "feed": "2026-12-30T08:50:11Z",
@@ -935,6 +982,14 @@
   {
    "at": "2026-12-30T12:21:45+00:00",
    "feed": "2026-12-30T08:50:11Z",
+   "candidates_in": 28,
+   "passed_ar": 12,
+   "published_today": 13,
+   "pages_total": 211
+  },
+  {
+   "at": "2026-12-30T12:49:38+00:00",
+   "feed": "2026-12-30T12:30:16Z",
    "candidates_in": 28,
    "passed_ar": 12,
    "published_today": 13,
