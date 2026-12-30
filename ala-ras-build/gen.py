@@ -2957,45 +2957,27 @@ def write_search(site_dir):
         os.makedirs(_sd, exist_ok=True)
         with open(os.path.join(_sd, "index.html"), "w", encoding="utf-8") as _f:
             _f.write(SEARCH_PAGE % {"brand": BRAND})
-        print("search: فهرس %d صفحة · صفحة /search/" % idx["n"])
-    except Exception as _se:  # noqa: BLE001
-        print("::warning::search ما اتبناش: %s" % _se)
-
-
-def inject_search_links(site_dir):
-    """لينك البحث في كل صفحة HTML مبنيّة — بيتنادى آخر البناء.
-
-    قبل كده كان جوه write_search، ففاتته ١٧ صفحة: الصفحات المسطّحة (all-pages.html
-    وcredits.html وغيرها، لأن اللوب كان بيبص على index.html بس) والصفحات اللي
-    بتتكتب بعده (كروت trends/ وshare-cards). اللف على كل .html آخر البناء بيغطيهم.
-    """
-    _n = 0
-    for _root, _dirs, _files in os.walk(site_dir):
-        for _f in _files:
-            if not _f.endswith(".html"):
+        _n = 0
+        for _root, _dirs, _files in os.walk(site_dir):
+            if "index.html" not in _files:
                 continue
-            _p = os.path.join(_root, _f)
-            _rel = os.path.relpath(_p, site_dir)
-            _depth = len(_rel.split(os.sep)) - 1
+            _rel = os.path.relpath(_root, site_dir)
+            _depth = 0 if _rel == "." else len(_rel.split(os.sep))
+            _p = os.path.join(_root, "index.html")
             try:
                 _h = open(_p, encoding="utf-8", errors="replace").read()
             except OSError:
                 continue
-            if 'class="searchlink"' in _h:
+            if 'class="searchlink"' in _h or "</header>" not in _h:
                 continue
             _link = '<a class="searchlink" href="%ssearch/">بحث</a>' % ("../" * _depth)
-            if "</header>" in _h:
-                _nh = _h.replace("</header>", _link + "</header>", 1)
-            elif "</body>" in _h:
-                # صفحات مالهاش header (كروت trends/ وفهارس مسطّحة): اللينك قبل </body>
-                _nh = _h.replace("</body>", _link + "</body>", 1)
-            else:
-                continue
+            _nh = _h.replace("</header>", _link + "</header>", 1)
             if _nh != _h:
                 open(_p, "w", encoding="utf-8").write(_nh)
                 _n += 1
-    print("search-links: لينك في %d صفحة" % _n)
-    return _n
+        print("search: فهرس %d صفحة · صفحة /search/ · لينك في %d صفحة" % (idx["n"], _n))
+    except Exception as _se:  # noqa: BLE001
+        print("::warning::search ما اتبناش: %s" % _se)
 
 
 TEMPLATE = "old"    # "new" = the newspaper template; "old" until it is approved live
@@ -4425,13 +4407,6 @@ def cmd_build(args):
                       _fh, ensure_ascii=False, indent=1)
     except Exception as _e:  # noqa: BLE001
         print("rejected.json not written:", _e)
-    stage("search-links")
-    if OUTDIR and not PREVIEW:
-        try:
-            inject_search_links(os.path.join(HERE, OUTDIR))
-        except Exception as _sle:  # noqa: BLE001
-            print("::warning::search-links ما اشتغلتش: %s" % _sle)
-
     stage("end")
     stage_dump()
     print(json.dumps({"published": [r["slug"] for r in published], "rejected": rejected,
