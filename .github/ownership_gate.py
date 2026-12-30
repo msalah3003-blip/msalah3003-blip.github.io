@@ -881,6 +881,7 @@ def selftest_authority():
     old_env = os.environ.get('GITHUB_REPOSITORY')
     tmp = tempfile.mkdtemp(prefix='gate-authority-')
     me = 'agent-01M9SJKDCYXAN7SS1GYZMKA83K'
+    nogr = 'agent-01MB3ZJNVR0TWW6SYAXS5E1CKS'
     unreg = 'agent-01MB1GJNM00VHXV6HCDC4CYW89'
     try:
         os.environ['GITHUB_REPOSITORY'] = 'selftest/repo'
@@ -1001,12 +1002,22 @@ def selftest_authority():
         ok &= authority_action(commit('empire-app/data/site-registry.json', 'r\n\n'), '') == 'revert'
         # 9e. mode=block (٣٠/١٢ ٨م): وكيل مسجّل بيكتب مسار كود بره منحته -> ريفورت، وسبب مكتوب
         r9e = commit('empire-app/tools/y.py', 'y\n\n' + trailer)
-        ok &= authority_action(r9e, me) == 'revert'
-        ok &= refusal_reason(r9e) == 'outside-grant'
+        ok &= authority_action(r9e, me) == ''          # بره المنحة ومش حارس: يتسجل، مش يترجع
         # 9f. مسار مش كود بره المنحة -> ريفورت كمان (الشرط على كل المسارات)
         r9f = commit('awraq/x.html', 'h\n\n' + trailer)
-        ok &= authority_action(r9f, me) == 'revert'
-        ok &= refusal_reason(r9f) == 'outside-grant'
+        ok &= authority_action(r9f, me) == ''          # بره المنحة: يتسجل، مش يترجع
+        # 9g. وكيل مسجّل بلا منحة على مسار الحارس -> ريفورت (DENY لسه بيرجع)
+        _write(tmp, 'owners.d/%s.json' % nogr, json.dumps(
+            {'agent': nogr, 'repo': 'selftest/repo', 'paths': ['ala-ras-build/tools/']}))
+        g('add', '-A'); g('commit', '-qm', 'owners.d: nogr')
+        _saved_base = TRUST_BASE
+        TRUST_BASE = g('rev-parse', 'HEAD').stdout.strip()
+        r9g = commit('ala-ras-build/gen.py', 'g2\n\n' + 'subject\n\nAgent: %s\n' % nogr)
+        ok &= authority_action(r9g, nogr) == 'revert'
+        # 9h. ونفس الوكيل على مسار بره منحته ومش حارس -> يتسجل، مش يترجع
+        r9h = commit('awraq/y.html', 'h2\n\n' + 'subject\n\nAgent: %s\n' % nogr)
+        ok &= authority_action(r9h, nogr) == ''
+        TRUST_BASE = _saved_base
         # 9d. وكيل مش مسجّل على كود بهوية صالحة -> ريفورت
         ok &= authority_action(commit('ala-ras-build/gen.py', unreg_trailer), unreg) == 'revert'
         # 12. نفس الأمر مرتين على البوابة -> الاتنين يعدوا. قاعدة «أمر واحد = تغيير واحد»
@@ -1558,9 +1569,11 @@ def authority_action(rev, agent):
     # مسار الكود. القياس سبق المنع: ١٥١٨ رفض اتسجلوا قبل تفعيل الشرط، والفجوة اتحولت منحة الأول
     # (٧ ملفات owners.d). صاحب `*` والمالك والبوت والناشر مش داخلين في الشرط ده.
     if kind == 'agent' and not auto:
-        # ٣٠/١٢ ٨:٣٥ (main): الشرط على المسار نفسه، مش على امتداده.
+        # ٣٠/١٢ ٨:٥٢ (main): الريفورت على مسارات الحارس (DENY) بس. «بره المنحة» بيتسجل
+        # ويتقال للوكيل، ومش بيرجع شغل حد: بوابة بتوقف كل وكيل بيكتب مسار جديد أسوأ من
+        # بوابة بتسجل. الحارس على gen.py والوركفلوات هو اللي بيمنع الكارثة.
         for _p in paths:
-            if grant_accounting(rev, _p) == 'would-refuse':
+            if deny_hit(_p, value) and grant_accounting(rev, _p) == 'would-refuse':
                 return 'revert'
     return ''
 
