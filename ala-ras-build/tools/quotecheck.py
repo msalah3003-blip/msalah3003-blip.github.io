@@ -230,7 +230,7 @@ def unread_class(reason):
     return "dead"
 
 
-def fetch_text(url, lang=None):
+def fetch_text(url, lang=None, allow_reader=True):
     key = hashlib.sha1((url + "|" + (lang or "")).encode()).hexdigest()[:20] + ".txt"
     path = os.path.join(CACHE, key)
     if os.path.exists(path):
@@ -275,7 +275,10 @@ def fetch_text(url, lang=None):
         if not err.startswith("http_5"):
             break
     _via_reader = False
-    if not raw:
+    # ٣٠/١٢ ٠٢:٢٦ (main): القارئ للحصة فقط — لتحقق الاقتباس لما المباشر يفشل أو يرجع
+    # نص قصير. فحص التداخل بيسحب كل المصادر بالجلب المباشر (المباشر مش محدود بحصة)،
+    # فالمقارنة ضد كل مصدر معلن تفضل كاملة.
+    if not raw and allow_reader:
         # ٢٩/١٢ (task): محاولة أخيرة عبر قارئ نصي قبل ما نحكم إن المصدر مقروءش.
         # ٣٠/١٢ ٠٢:١٠ (main): القارئ fallback مش مصدر — نتيجته ما بتتخزّنش في الكاش كأنها
         # الصفحة، وما بتحلش محل جلب مباشر ناجح. كان بيخزّن ٥٠٤ حرف، والجولة اللي بعدها
@@ -626,7 +629,7 @@ def check_all():
                 declared = [s.get("url") for s in (body.get("sources") or [])
                             if s.get("url") and (s.get("source_kind") or "") != "feed_summary"]
                 for u in declared:
-                    t = fetch_text(u)
+                    t = fetch_text(u, allow_reader=False)
                     if len(t) >= 2500:
                         texts.append((u, t))
                 # 2026-12-29 20:16 (main): «المصدر ما اتقرأش» كان بيضيع بعد ما الصف بيتكتب، فصفحة
