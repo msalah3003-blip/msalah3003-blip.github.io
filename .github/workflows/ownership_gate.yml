@@ -6,9 +6,9 @@ name: ownership gate
 # gate-exits.jsonl and named in the rolling issue; nothing is reverted and the run does not fail.
 # 29 Dec (main): the record also goes to the room — a jsonl nobody opens is no gate at all.
 
+# ٣٠/١٢ ٨:٥٦ (main): موقوف مؤقتًا. الحي كان بيرجع شغل حقيقي على أي مسار جديد
+# (ريفورتين في ٥ دقايق، واحد منهم شغل صح). بيرجع لما (ب) تعدّي اختبارها.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
     inputs:
       base:
@@ -308,55 +308,13 @@ jobs:
           done
           exit 0
 
-      - name: Report a refused commit and the reason it was refused (never revert)
-        # 2026-12-30 11:54 (main): the gate does not delete anyone's work. A silent revert means a
-        # paid commit disappears and nobody knows - that happened to 52d5ac6b, reverted by 2fa542e6d,
-        # and alexandria-ai-heritage-forum.json came back with it. From now on the gate fails the run
-        # and names the commit; the tree is left alone and a human decides.
-        if: always() && steps.check.outputs.rc != '2'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -uo pipefail
-          # 2026-12-30 (main): الرسالة بتقول السبب مش الحالة. «مالوش Order trailer» كانت
-          # بتتبعت حتى لما السطر موجود والرقم مش مسجل، أو لما السبب أصلاً الهوية — فاللي
-          # بيقراها كان بيدوّر في المكان الغلط. البوابة بقت تطبع reason=<code> مع كل ريفورت.
-          pairs=$(awk '/^authority-action: revert /{print $3, $4}' /tmp/gate.out 2>/dev/null)
-          if [ -z "${pairs}" ]; then exit 0; fi
-          echo "${pairs}" | while read -r sha kv; do
-            reason="${kv#reason=}"
-            case "$reason" in
-              no-order-trailer)
-                why="الكوميت مالوش Order: trailer — الحقنة مش شغالة: الكوميت اتعمل من غير push_and_verify.sh، أو ORDER_ID مكانش ممرر" ;;
-              orders-file-empty)
-                why="السطر موجود بس board/orders.txt فاضي عند الـbase — مفيش أمر يتسجل، فالمسار ده مقفول على الكل" ;;
-              order-not-registered)
-                why="الرقم اللي في السطر مش مسجل في board/orders.txt عند الـbase" ;;
-              order-reused)
-                why="الأمر ده اتصرف قبل كده على تغيير حاكم مختلف (بصمة تانية) — أمر واحد = تغيير واحد" ;;
-              orders-with-other-files)
-                why="كوميت بيلمس board/orders.txt مع ملف تاني — تسجيل الأمر لازم يكون الملف لوحده" ;;
-              order-trailer-mismatch)
-                why="السطر المضاف في board/orders.txt مش مطابق للـID في الترايلر بالحرف" ;;
-              no-order-line-added)
-                why="الكوميت مالوش سطر أمر جديد في board/orders.txt — مفيش تسجيل يحصل" ;;
-              agent-not-registered)
-                why="الوكيل مش مسجل في السجل — لا صف في owners.json ولا ملف في owners.d" ;;
-              outside-grant)
-                why="الوكيل كتب على مسار بره منحته — المسار ده مش في owners.d بتاعه ولا في صف owners.json" ;;
-              automation-on-permission-path)
-                why="أتمتة على مسار صلاحيات" ;;
-              *)
-                why="سبب مش معروف (${reason:-none}) — البوابة ما بترجعش كوميت بلا سبب" ;;
-            esac
-            echo "::error title=ownership::${why}: ${sha} (NOT reverted - reported only)"
-          done
-          exit 1
-
       - name: Say it in the room, not only in a file
         # 2026-12-29 (main): a record nobody reads is no gate at all. Every refusal is named in one
         # rolling issue so the write gets fixed in the open instead of repeating in a jsonl.
-        if: steps.check.outputs.rc == '1'
+        # 2026-12-30 (main): the room message runs even when the step after it fails the job.
+        # It used to sit last with a bare rc check, so every refusal that made the report step
+        # exit 1 skipped it: 232 refusals in gate-exits.jsonl against 182 comments in the room.
+        if: always() && steps.check.outputs.rc == '1'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PUSHER: ${{ steps.why.outputs.pusher }}
@@ -421,4 +379,47 @@ jobs:
               || echo "::warning::the room message could not be posted"
           fi
 
-
+      - name: Report a refused commit and the reason it was refused (never revert)
+        # 2026-12-30 11:54 (main): the gate does not delete anyone's work. A silent revert means a
+        # paid commit disappears and nobody knows - that happened to 52d5ac6b, reverted by 2fa542e6d,
+        # and alexandria-ai-heritage-forum.json came back with it. From now on the gate fails the run
+        # and names the commit; the tree is left alone and a human decides.
+        if: always() && steps.check.outputs.rc != '2'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          # 2026-12-30 (main): الرسالة بتقول السبب مش الحالة. «مالوش Order trailer» كانت
+          # بتتبعت حتى لما السطر موجود والرقم مش مسجل، أو لما السبب أصلاً الهوية — فاللي
+          # بيقراها كان بيدوّر في المكان الغلط. البوابة بقت تطبع reason=<code> مع كل ريفورت.
+          pairs=$(awk '/^authority-action: revert /{print $3, $4}' /tmp/gate.out 2>/dev/null)
+          if [ -z "${pairs}" ]; then exit 0; fi
+          echo "${pairs}" | while read -r sha kv; do
+            reason="${kv#reason=}"
+            case "$reason" in
+              no-order-trailer)
+                why="الكوميت مالوش Order: trailer — الحقنة مش شغالة: الكوميت اتعمل من غير push_and_verify.sh، أو ORDER_ID مكانش ممرر" ;;
+              orders-file-empty)
+                why="السطر موجود بس board/orders.txt فاضي عند الـbase — مفيش أمر يتسجل، فالمسار ده مقفول على الكل" ;;
+              order-not-registered)
+                why="الرقم اللي في السطر مش مسجل في board/orders.txt عند الـbase" ;;
+              order-reused)
+                why="الأمر ده اتصرف قبل كده على تغيير حاكم مختلف (بصمة تانية) — أمر واحد = تغيير واحد" ;;
+              orders-with-other-files)
+                why="كوميت بيلمس board/orders.txt مع ملف تاني — تسجيل الأمر لازم يكون الملف لوحده" ;;
+              order-trailer-mismatch)
+                why="السطر المضاف في board/orders.txt مش مطابق للـID في الترايلر بالحرف" ;;
+              no-order-line-added)
+                why="الكوميت مالوش سطر أمر جديد في board/orders.txt — مفيش تسجيل يحصل" ;;
+              agent-not-registered)
+                why="الوكيل مش مسجل في السجل — لا صف في owners.json ولا ملف في owners.d" ;;
+              outside-grant)
+                why="الوكيل كتب على مسار بره منحته — المسار ده مش في owners.d بتاعه ولا في صف owners.json" ;;
+              automation-on-permission-path)
+                why="أتمتة على مسار صلاحيات" ;;
+              *)
+                why="سبب مش معروف (${reason:-none}) — البوابة ما بترجعش كوميت بلا سبب" ;;
+            esac
+            echo "::error title=ownership::${why}: ${sha} (NOT reverted - reported only)"
+          done
+          exit 1
