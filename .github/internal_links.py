@@ -683,6 +683,111 @@ def newest_on_section_home(base, section='ala-ras-kol-daqiqa', limit=14):
     open(home, 'w', encoding='utf-8').write(s)
     return len(rows)
 
+REL_MARK = ('<!-- related:start -->', '<!-- related:end -->')
+REL_PER_PAGE = 6
+
+
+def _url_of(rel):
+    if rel.endswith('/index.html'):
+        return '/' + rel[:-len('index.html')]
+    return '/' + rel
+
+
+def related_links(base, per_page=REL_PER_PAGE):
+    """Every page gets inbound links from pages of its own section, not only from a noindex list.
+
+    Main 10:08 (A-133's crawl of 1,850 pages): 300 pages had no inbound internal link, ~96% of
+    them index,follow. Measured here 10:11 on the built artifact: an article page carried three
+    article links, one of them its own canonical, and the only page linking most articles was
+    /all-pages.html - which is noindex,follow. A page whose only inbound link sits on a noindex
+    page is a page we tell Google not to follow into.
+
+    Each page links the next `per_page` pages of its section, rotating, so every page is also a
+    target of its neighbours. The block is marked: a rerun replaces it instead of stacking.
+    """
+    added = 0
+    for name in sorted(os.listdir(base)):
+        rel = os.path.join(base, name)
+        if not os.path.isdir(rel) or name in SKIP or name.startswith('.'):
+            continue
+        if any(name.startswith(x) for x in CATCHALL_SKIP):
+            continue
+        items = pages_in(base, name)
+        if len(items) < 2:
+            continue
+        titles = {}
+        for p in items:
+            t = re.sub(r'\s+', ' ', title_of(os.path.join(base, p)) or '').strip()
+            for sep in (' \u00b7 ', ' | '):      # the site-name suffix, not the headline's own dash
+                if sep in t:
+                    t = t.split(sep)[0].strip()
+            titles[p] = t or p.rsplit('/', 2)[-2]
+        for i, p in enumerate(items):
+            path = os.path.join(base, p)
+            try:
+                s = open(path, encoding='utf-8', errors='ignore').read()
+            except OSError:
+                continue
+            if re.search(r'<meta[^>]+name=["\']robots["\'][^>]*noindex', s, re.I):
+                continue          # a navigation page is not a page we want indexed
+            picks = [items[(i + k) % len(items)] for k in range(1, per_page + 1)]
+            rows = ''.join('<li><a href="%s">%s</a></li>'
+                           % (html.escape(_url_of(t)), html.escape(titles[t]))
+                           for t in picks)
+            block = (REL_MARK[0] + '<nav class="related" aria-label="اقرأ كذلك">'
+                     '<h2>اقرأ كذلك</h2><ul>' + rows + '</ul></nav>' + REL_MARK[1])
+            if REL_MARK[0] in s:
+                out = re.sub(re.escape(REL_MARK[0]) + r'.*?' + re.escape(REL_MARK[1]),
+                             block, s, flags=re.S)
+            else:
+                out = None
+                for a in ('</main>', '<footer', '</body>'):
+                    j = s.find(a)
+                    if j >= 0:
+                        out = s[:j] + block + '\n' + s[j:]
+                        break
+                if out is None:
+                    out = s + block
+            if out != s:
+                open(path, 'w', encoding='utf-8').write(out)
+                added += 1
+    return added
+
+
+def archive_link(base):
+    """A section root links its own full archive /<section>/all/ when that page exists.
+
+    Main 10:08: the archive had no inbound link. Measured 10:10: the section root links the
+    492-byte stub /<section>/all.html, and never the 57 KB archive at /<section>/all/.
+    """
+    n = 0
+    for name in sorted(os.listdir(base)):
+        rel = os.path.join(base, name)
+        idx = os.path.join(rel, 'index.html')
+        arc = os.path.join(rel, 'all', 'index.html')
+        if not (os.path.isdir(rel) and os.path.isfile(idx) and os.path.isfile(arc)):
+            continue
+        try:
+            s = open(idx, encoding='utf-8', errors='ignore').read()
+        except OSError:
+            continue
+        href = '/%s/all/' % name
+        if href in s:
+            continue
+        link = '<p class="archive-link"><a href="%s">كل صفحات القسم</a></p>' % href
+        out = None
+        for a in ('</main>', '<footer', '</body>'):
+            j = s.find(a)
+            if j >= 0:
+                out = s[:j] + link + '\n' + s[j:]
+                break
+        if out is None:
+            continue
+        open(idx, 'w', encoding='utf-8').write(out)
+        n += 1
+    return n
+
+
 def main():
     base = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('-') else '_site'
     # 26 Dec 11:12: Pages here is legacy and serves gh-pages, so the cards added to the artifact
@@ -760,12 +865,16 @@ def main():
             os.replace(first, os.path.join(base, 'all-pages.html'))
             idx_total = len(re.findall(r'href="/', open(os.path.join(base, 'all-pages.html'),
                                                        encoding='utf-8', errors='ignore').read()))
+    related = related_links(base)
+    archive = archive_link(base)
     foot = add_footer_link(base, idx_total)
     if report:
         print('subscription pages linked from the footer: %d pages' % subs)
         print('share cards completed: %d pages' % cards)
         print('full index: %d links in /all-pages.html' % idx_total)
         print('pages given a footer link to the index: %d' % foot)
+        print('pages given a related block: %d' % related)
+        print('section roots linked to their archive: %d' % archive)
         pages2, seen2 = reachable(base)
         print('catch-all: %d pages listed at the root (%d list pages)' % (len(pages) - len(seen), made_all))
         print('reachable from home: %d of %d' % (len(seen2), len(pages2)))
