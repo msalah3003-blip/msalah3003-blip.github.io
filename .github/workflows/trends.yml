@@ -325,13 +325,36 @@ jobs:
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               f.write("go=%s\n" % go)
           PY
+      - name: Is another pass already running?
+        # 2026-12-30 (main): الإلغاءات ما وقفتش بإصلاح مجموعة الـworkflow، لأن الـjob نفسه ليه مجموعة
+        # `trends-writes` بتشيل واحد pending بس — فأي trigger جديد بيستبدل اللي مستني. المقيس بعد الإصلاح:
+        # 3107 و3108 و3109 اتلغوا، و3106 فشل في «Commit and push» (تشغيلين بيكتبوا مع بعض)،
+        # والفيد واقف على 08:50Z. الحل إن البوابة تعرف إن فيه pass شغال فتقول go=false قبل ما يتعمل
+        # تشغيل يتزاحم — البوابة نفسها بتاخد ثواني ومش بتتزاحم.
+        id: inflight
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          n=$(curl -s -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" \
+                "https://api.github.com/repos/${{ github.repository }}/actions/workflows/trends.yml/runs?status=in_progress&per_page=50" \
+                | jq --argjson me "${{ github.run_id }}" '[.workflow_runs[] | select(.id != $me)] | length' 2>/dev/null || echo 0)
+          case "${n:-0}" in ''|*[!0-9]*) n=0 ;; esac
+          echo "gate: other passes in flight = $n"
+          if [ "$n" -gt 0 ]; then echo "busy=yes" >> "$GITHUB_OUTPUT"; else echo "busy=no" >> "$GITHUB_OUTPUT"; fi
+
       - name: Decide on freshness alone
         id: decide
         run: |
           set -euo pipefail
           go="${{ steps.age.outputs.go }}"
+          ev="${{ github.event_name }}"
+          # a dispatch or a scheduled fire is a person or a clock asking: it ignores freshness
+          if [ "$ev" = "workflow_dispatch" ] || [ "$ev" = "schedule" ]; then go=true; fi
+          # but nothing starts while another pass is running: that is what got the pending run cancelled
+          if [ "${{ steps.inflight.outputs.busy }}" = "yes" ]; then go=false; fi
           echo "go=$go" >> "$GITHUB_OUTPUT"
-          echo "gate: freshness=${{ steps.age.outputs.go }} -> go=$go"
+          echo "gate: freshness=${{ steps.age.outputs.go }} event=$ev busy=${{ steps.inflight.outputs.busy }} -> go=$go"
 
   run:
     needs: [gate]
@@ -357,10 +380,10 @@ jobs:
     # "the build runs", and then this job was skipped because its condition never mentioned
     # workflow_run. Green runs, nothing built, and the published feed aged past the dispatch limit
     # while the log looked healthy. The gate already runs for workflow_run, so its answer decides.
-    if: >-
-      github.event_name == 'workflow_dispatch'
-      || github.event_name == 'schedule'
-      || ((github.event_name == 'push' || github.event_name == 'workflow_run') && needs.gate.outputs.go == 'true')
+    # 2026-12-30 (main): شرط واحد لكل الأحداث. الـdispatch والـschedule بيعتبروا «عايزين نشغّل»
+    # جوه البوابة، والبوابة بترجع go=false لو فيه pass شغال — فالشرط هنا واحد ومفيش تشغيل بيتعمل
+    # عشان يستنى في طابور ويتلغي.
+    if: needs.gate.outputs.go == 'true'
     # 2026-12-29 03:00: job-level, because the briefs are built in more than one place. It was put on the
     # engine step first, where nothing reads it, then on the publish step, and the feed still kept five
     # facts: a cycle that loses the push race republishes inside the retry loop, a different step, and
