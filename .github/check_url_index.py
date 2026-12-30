@@ -44,7 +44,16 @@ def main():
     if not linked:
         sys.exit('refusing to pass: all-urls.html is missing or empty, so nothing is linked')
 
+    # 2026-12-30 (main): all-pages.html is the index a reader sees; all-urls.html is the one the
+    # machine checks. Guarding one let the other rot silently - 674 pages were missing from
+    # all-pages.html while every build passed. Both are checked now.
+    linked_pages = set()
+    for p in site.glob('all-pages*.html'):
+        for m in HREF.findall(p.read_text(encoding='utf-8', errors='surrogateescape')):
+            linked_pages.add(m.rstrip('/') + '/' if not m.endswith('.html') else m)
+
     missing = []
+    missing_pages = []
     pages = 0
     for p in sorted(site.rglob('*.html')):
         rel = p.relative_to(site).as_posix()
@@ -57,11 +66,27 @@ def main():
         url = '/' + (rel[:-len('index.html')] if rel.endswith('index.html') else rel)
         if url not in linked and url.rstrip('/') not in linked and url.rstrip('/') + '.html' not in linked:
             missing.append(rel)
+        if linked_pages and url not in linked_pages and url.rstrip('/') not in linked_pages \
+                and url.rstrip('/') + '.html' not in linked_pages:
+            missing_pages.append(rel)
 
     print('indexable pages: %d | linked from the url index: %d | missing: %d'
           % (pages, pages - len(missing), len(missing)))
     for m in missing[:15]:
         print('  not linked:', m)
+
+    # 2026-12-30 (main): الفهرسين الاتنين — اللي الزائر بيشوفه (all-pages) واللي الآلة بتفحصه
+    # (all-urls). حراسة واحد بس خلّت التاني يتدهور في صمت: ٦٧٤ صفحة ناقصة والبناء ناجح.
+    # أول كام بناء بتحذير لحد ما all_pages_fill.py يثبت نفسه، وبعدها بيفشل البناء.
+    print('all-pages.html: indexable: %d | linked: %d | missing: %d'
+          % (pages, pages - len(missing_pages), len(missing_pages)))
+    for m in missing_pages[:15]:
+        print('  not in all-pages:', m)
+    if not linked_pages:
+        print('::warning title=all-pages::all-pages.html مش موجود — مفيش حاجة أفحصها')
+    elif missing_pages:
+        print('::warning title=all-pages::%d صفحة indexable مش في all-pages.html — الفلتر '
+              'بيصلحها، والتحذير ده بيتحول لفشل بعد ما يثبت' % len(missing_pages))
 
     per = {}
     for rel in missing:
