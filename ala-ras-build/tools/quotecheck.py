@@ -15,6 +15,7 @@ import json
 import os
 import re
 import sys
+import threading
 import urllib.request
 import urllib.parse
 
@@ -38,7 +39,7 @@ MAX_AGE = int(os.environ.get("QUOTE_MAX_AGE", "21600"))  # ٦ ساعات
 DEADLINE = int(os.environ.get("QUOTE_DEADLINE", "300"))  # مهلة الفحص بالثواني
 # ٣٠/١٢ ٠٣:٠٤ (main): نسخة طريقة الجلب — جزء من مفتاح الكاش. ارفعها أي مرة الهيدرز أو
 # ترتيب الجلب يتغيّر، عشان نتائج الجولات القديمة ما تفضلش صالحة.
-FETCH_VERSION = "v3-browser-headers-no-gzip-no-reader-cache"
+FETCH_VERSION = "v4-retry-403-after-2s-domain-serial"
 _START = _time.time()
 
 # الهيدرز اللي الفاحص بيقرا بيها. كانت UA مستخدمة في الطلب ومش معرّفة في الملف خالص،
@@ -231,15 +232,42 @@ def _fetch_via_reader(url):
 
 
 def unread_class(reason):
-    """كود واحد لكل مصدر ما اتقرأش: http_404 · paywall · thin · dead."""
+    """كود واحد لكل مصدر ما اتقرأش: http_404 · paywall · thin · unmeasured · dead.
+
+    ٣٠/١٢ ٠٤:٣٩ (main): «فشل شبكة أو مهلة» ≠ «محجوب» ≠ «ميت». التلاتة كانوا بيرجعوا
+    `dead`/`paywall` فسؤال «ده حجب ولا بطء؟» كان بيتجاوب غلط. `unmeasured` معناها
+    «ما قسناش»، مش «الموقع رافض».
+    """
     r = (reason or "").lower()
     if "http_404" in r or "404" in r:
         return "http_404"
-    if "http_403" in r or "http_401" in r or "forbidden" in r:
+    if "http_403" in r or "http_401" in r or "http_429" in r or "forbidden" in r:
         return "paywall"
     if "thin" in r or "under 2500" in r:
         return "thin"
+    if any(x in r for x in ("timeout", "net", "dns", "empty", "other", "ssl", "reset")):
+        return "unmeasured"
     return "dead"
+
+
+# ٣٠/١٢ ٠٤:٣٩ (main): ١٤ رابط من نفس النطاق في ثانية واحدة بيرجّعوا ٤٠٣ (١٠ فتحوا و٣ لأ) —
+# ده تحديد معدل عند الموقع، مش حجب. بنسلسل الطلبات لكل نطاق بفاصل، والطلب اللي بيتأخر
+# بيدخل الطابور بدل ما يترمي.
+_MIN_DOMAIN_GAP_S = 1.0
+_domain_last = {}
+_domain_lock = threading.Lock()
+
+
+def _throttle(url):
+    host = urllib.parse.urlparse(url).netloc.lower()
+    if not host:
+        return
+    with _domain_lock:
+        _now = _time.time()
+        _wait = _domain_last.get(host, 0.0) + _MIN_DOMAIN_GAP_S - _now
+        if _wait > 0:
+            _time.sleep(min(_wait, 10.0))
+        _domain_last[host] = _time.time()
 
 
 def fetch_text(url, lang=None, allow_reader=True):
@@ -270,6 +298,7 @@ def fetch_text(url, lang=None, allow_reader=True):
     raw = b""
     err = ""
     for _attempt in range(2):
+        _throttle(url)
         try:
             # ٣٠/١٢ ٠٢:٢٩ (main): هيدرز متصفح حقيقي قبل أي قارئ. مقيس على ٨٥ مصدر
             # محجوب: ٦٢ منهم رجعوا ٢٠٠ بنص >= ٢٥٠٠ حرف بالهيدرز دي (١٦ لسه ٤٠٣، ٧ بقوا ٤٠٤).
@@ -301,6 +330,12 @@ def fetch_text(url, lang=None, allow_reader=True):
         # ٢٩/١٢ ٢١:١٥ (main): إعادة المحاولة على 5xx بس. السبب مقيس مش مفترض: أسباب الـ١١٢
         # مصدر الناقص كانت 403 و404 و520 و«نص رفيع» — مفيش timeout واحد بينهم. ٤٠٣ و٤٠٤
         # مش بيستنوا، فإعادة المحاولة عليهم مضيعة وقت؛ و520 سيرفر بيرجع فبيستاهل محاولة.
+        # ٣٠/١٢ ٠٤:٣٩ (main): ٤٠٣/٤٢٩ بياخدوا محاولة واحدة كمان بعد ثانيتين — الترتيب
+        # المتسلسل لكل نطاق فوق بيمنع الـ٤٠٣ اللي سببه المعدل. اللي يفضل ٤٠٣ بعدها بس
+        # بيتسجل محجوب.
+        if err in ("http_403", "http_429") and _attempt == 0:
+            _time.sleep(2.0)
+            continue
         if not err.startswith("http_5"):
             break
     _via_reader = False

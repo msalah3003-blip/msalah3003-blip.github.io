@@ -4587,14 +4587,21 @@ def cmd_status(args):
     # ٣٠/١٢ ٠٢:٢٥ (main): مصدر محجوب (٤٠٣/٤٢٩) مش نقص في محتوى الصفحة — بيتسجل بعدد
     # منفصل عشان ما يتخلطش بأرقام الجودة.
     sources_blocked = 0
+    sources_unmeasured = 0
     try:
         for _r in json.load(open(os.path.join(HERE, "data", "quote-audit.json"), encoding="utf-8")):
             for _u in (_r.get("unread_sources") or []):
                 _rs = str(_u.get("reason") or "") + " " + str(_u.get("class") or "")
+                # ٣٠/١٢ ٠٤:٤٠ (main): مهلة/فشل شبكة = `unmeasured`، مش محجوب ومش ميت.
+                # الخلط بينهم هو اللي خلّى ٦٠٪ من «المحجوب» يفتح في إعادة القياس.
+                if _u.get("class") == "unmeasured":
+                    sources_unmeasured += 1
+                    continue
                 if "http_403" in _rs or "http_429" in _rs or "paywall" in _rs:
                     sources_blocked += 1
     except (OSError, ValueError):
         sources_blocked = 0
+        sources_unmeasured = 0
     # ٣٠/١٢ ٠٢:١٢ (main): اقتباس حرفي اتأكد من صفحة أقصر من ٢٥٠٠ حرف — استثناء مكتوب
     # ومعدود. لو الرقم بيكبر يبقى السقف نفسه محتاج مراجعة.
     short_source_verified_pages = 0
@@ -4973,6 +4980,7 @@ def cmd_status(args):
         "gate_failures_by_reason": gate_failures_by_reason,
         "short_source_verified_pages": short_source_verified_pages,
         "sources_blocked": sources_blocked,
+        "sources_unmeasured": sources_unmeasured,
         "dead_source_links": dead_source_links,
         "records_in_two_places": records_in_two_places,
         "duplicate_pairs_live": duplicate_pairs_live_n,
