@@ -1581,8 +1581,20 @@ def enrich(payload):
         # inverted in four rows out of four - two said false with a page answering 200, two said false
         # with no page at all. The page builder writes ala-ras-kol-daqiqa/trends/<trend_slug>/, so that
         # address is asked directly and only a 200 counts. A field that lies is worse than no field.
+        # 2026-12-30 15:14 (main): the row's slug and the page builder's slug are not the same string -
+        # harry-potter-hbo-46-8m-premiere-record answered 200 while the row carried the Arabic title as
+        # its slug, so the HEAD asked an address nobody wrote and the field said false. Both candidates
+        # are asked; a 200 from either is the truth.
         _cand = page or trend_page or trend_slug(it)
-        it["page_exists"] = _page_live(_cand) if _cand else False
+        _alts = [x for x in (_cand, it.get("page_slug"), trend_slug(it)) if x]
+        _live = None
+        for _x in dict.fromkeys(_alts):
+            if _page_live(_x):
+                _live = _x
+                break
+        it["page_exists"] = bool(_live)
+        if _live:
+            _cand = _live
         it["page_slug"] = _cand
         it["page_exists_editorial"] = bool(page)
         if trend_page:
@@ -1893,6 +1905,15 @@ def enrich(payload):
     for it in items:
         title = it.get("title_ar") or it.get("title")
         rep = published_duplicate(title, corpus) if title else None
+        # 2026-12-30 15:14 (main): the corpus is ala-ras-build/editorial/*.json - a record, not a page.
+        # Two stories were blocked as "duplicate, overlap 1.00" against records whose pages appear on no
+        # surface at all (sitemap 483 links, index-all 52, Blogger feed 71). A record with no live page
+        # cannot be a duplicate the reader has already met, so the block is only taken when the matched
+        # slug answers 200 on the site.
+        if rep and not _page_live(rep.get("slug")):
+            it["duplicate_record_only"] = {"slug": rep.get("slug"), "overlap": rep.get("overlap"),
+                                           "note": "matched a record with no live page; not a block"}
+            rep = None
         if rep:
             original = next((r for r in corpus if r.get("slug") == rep.get("slug")), None)
             verdict = update_verdict(title, original or {}, corpus) if original else {"verdict": "block"}
