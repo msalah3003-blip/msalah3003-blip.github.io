@@ -65,6 +65,7 @@ def pending_quote_slugs(limit=QUOTE_BATCH):
                 pending.append(s)
     return pending[:limit]
 CAP_NET = 90        # أي خطوة بتحتاج شبكة (إعلان، بوّابات بتقرا URLs)
+CAP_ANNOUNCE = 20   # ٣٠/١٢: الإعلان خطوة شبكة صامتة قبل أول step — سقف قصير واسم مطبوع
 
 
 def run(cmd, cwd=ROOT, timeout=900):
@@ -231,8 +232,15 @@ def main():
 
     if not args.verify_only:
         # §٢٦: السطر الأول قبل أول خطوة بناء، مش بعدها.
-        run(f'{PY} tools/announce.py announce --line "جولة نشر: تجميع · بوّابات · رسم · طبقات · فحص" '
-            f'--files "editorial/ · site/"', timeout=CAP_NET)
+        # ٣٠/١٢ ١٢:١٦ (main: «الـ124 exit يعني خطوة معلّقة مش بطيئة. سمّيها»): اللي كان بيعلّق
+        # ١١٠ ثانية بصفر مخرجات هو **الإعلان** ده — كان بينفّذ قبل أول `step()` فمفيش سطر
+        # بيقول اسمه، وسقفه CAP_NET=٩٠ث، و`timeout 110` الخارجي كان بيقتل الجولة قبله.
+        # دلوقتي: اسمه بيتطبع قبل ما يشتغل، سقفه ٢٠ث، وفشله مش بيمنع الجولة (إعلان مش بوّابة).
+        print("▶ إعلان الجولة (سقف ٢٠ث)", flush=True)
+        _ac, _ao, _at = run(f'{PY} tools/announce.py announce --line "جولة نشر: تجميع · بوّابات · رسم · طبقات · فحص" '
+                            f'--files "editorial/ · site/"', timeout=CAP_ANNOUNCE)
+        if _ac != 0 or _at > 20:
+            print("    ↳ الإعلان: %s بعد %.0fث — الجولة مكمّلة" % ("timeout" if _ac == TIMEOUT_CODE else "كود %s" % _ac, _at), flush=True)
         step("تجميع السجلات", f"{PY} tools/from_editorial.py --editorial editorial --content src/content.json")
         # quotecheck بيسقّف نفسه من QUOTE_CAP ويكتب صف timeout لكل سجل ويخرج ٠.
         # من غير ما نمرّره، السقف الافتراضي ٣٠٠ث (كل السجلات) والجولة تقعد ٥ دقايق سكوت.
