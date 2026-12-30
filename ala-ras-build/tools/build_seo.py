@@ -796,6 +796,27 @@ def write_sitemaps(site, cfg, base, pages):
         rows.append(
             f"  <url><loc>{_sitemap_url(p.url)}</loc>{lm}{img}</url>"
         )
+    # ٣٠/١٢ ٠٥:٥٨ (main، أمر مباشر): الخريطة من الشجرة مش من القايمة.
+    # `pages` جاي من مسح السيو، وأي صفحة مخدومة مش داخلة فيه (بناء وكيل تاني، سجل في وضع
+    # مختلف، صفحة بأداة) بتفضل حيّة ومش معلنة. قاسها تدقيق ٠٥:٣٠: ١٧ صفحة حيّة غايبة.
+    # دلوقتي بنكمّل من الشجرة: كل index.html مخدوم ومش noindex ومش أداة ومش تريند.
+    _seen = {_sitemap_url(p.url) for p in indexable}
+    _extra = 0
+    for _root, _dirs, _files in os.walk(site):
+        _dirs[:] = [d for d in _dirs if not d.startswith(".") and d not in ("img", "fonts", "assets")]
+        if "index.html" not in _files:
+            continue
+        _rel = os.path.relpath(_root, site).replace(os.sep, "/")
+        _u = _sitemap_url(base if _rel == "." else base + _rel + "/")
+        if _u in _seen or _trend_path(_u):
+            continue
+        if os.path.basename(_root) in UTILITY or _html_noindex(site, type("P", (), {"rel": _rel})()):
+            continue
+        _seen.add(_u)
+        rows.append("  <url><loc>%s</loc></url>" % _u)
+        _extra += 1
+    if _extra:
+        print("sitemap: %d صفحة مخدومة كانت غايبة من الخريطة، اتضافت من الشجرة" % _extra)
     sm = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
