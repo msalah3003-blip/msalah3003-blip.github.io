@@ -2978,6 +2978,7 @@ def run_layers(site_dir, publishing_slugs=None):
         r = subprocess.run(cmd, cwd=HERE, capture_output=True, text=True)
         tail = "\n".join((r.stdout or "").strip().splitlines()[-8:])
         ok = r.returncode == 0
+        _waived = 0
         if not ok and name in ("check", "seo") and _publishing:
             bad_lines = [ln.strip() for ln in (r.stdout or "").splitlines() if ln.strip().startswith("✗")]
             def _path_of(ln):
@@ -2988,10 +2989,18 @@ def run_layers(site_dir, publishing_slugs=None):
             if bad_lines and not mine:
                 print("[layers:%s] WARN — %d مشكلة على صفحات مش بتتنشر في الدورة دي، مش هتوقف النشر:\n%s"
                       % (name, len(bad_lines), "\n".join(bad_lines[:8])))
+                _waived = len(bad_lines)
                 ok = True
             elif mine:
                 print("[layers:%s] FAILED — مشكلة في صفحة بتتنشر دلوقتي:\n%s" % (name, "\n".join(mine[:8])))
-        print("[layers:%s] %s\n%s" % (name, "ok" if ok else "FAILED", tail))
+        # 2026-12-30 (main، بند ٤٥): السطر ده كان بيقول "ok" لمرحلة رجعت rc=1 واتحاوزت.
+        # التحاوز بيفضل (مش هنوقف النشر على عنوان طويل)، بس السطر لازم يقول الحقيقة:
+        # rc الحقيقي وعدد المشاكل. الفرق بين "تحاوزنا" و"نجحنا" هو كل الفرق.
+        if ok and r.returncode != 0:
+            print("[layers:%s] ok-with-warnings (rc=%d, %d مشاكل على صفحات مش بتتنشر في الدورة دي)\n%s"
+                  % (name, r.returncode, _waived, tail))
+        else:
+            print("[layers:%s] %s\n%s" % (name, "ok" if ok else "FAILED", tail))
         if not ok:
             sys.exit("layer %s failed — not publishing" % name)
 
