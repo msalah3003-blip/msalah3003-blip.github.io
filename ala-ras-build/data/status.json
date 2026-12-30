@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-30T05:54:04+00:00",
+ "updated_at": "2026-12-30T05:56:17+00:00",
  "depth": {
   "pages": 198,
   "depth_floor": 1000,
@@ -108,7 +108,7 @@
   "latest": []
  },
  "feed_generated_at": "2026-12-30T05:41:05Z",
- "feed_age_minutes": 13,
+ "feed_age_minutes": 15,
  "expected_interval_minutes": 90,
  "stale_after_minutes": 240,
  "silent_after_minutes": 300,
@@ -122,23 +122,28 @@
   "quote_audit_body_rows": "صفوف kind=body في data/quote-audit.json من غير اللي عليها flag orphan",
   "orphan_rows": "صفوف kind=body في data/quote-audit.json اللي عليها flag orphan — منفصلة عن العدّ الأساسي، ومش بتتشال من الملف",
   "same_source_pairs": "عدد روابط المصدر المشتركة بين أكتر من سجل، بعد فلترة الروابط المبتورة — إشارة مراجعة مش حكم تكرار",
-  "body_missing_judgment": "صفوف متن من غير حكم مسجّل"
+  "same_source_urls_skipped": "عدد الروابط المبتورة (بلا معرّف مقال) اللي اتفلترت قبل المقارنة — بتتعلن بدل ما تختفي",
+  "same_source_error": "نص الاستثناء اللي وقع أثناء عدّ same_source_pairs، أو null — عشان الصفر يبقى مقيس مش مفقود",
+  "body_missing_judgment": "صفوف متن من غير حكم مسجّل",
+  "duplicate_pairs_live": "أزواج صفحات حيّة بتشترك مصدر (الطرفين index,follow، مش بديلين بـhreflang، نفس اللغة) — null لما ما اتقاسش، مش صفر",
+  "duplicate_pairs_excluded": "أزواج اتأكد إنها مش تكرار (قايمة الاستثناءات في gen.py) — طولها هو الرقم",
+  "duplicate_pairs_confirmed": "duplicate_pairs_live − طول duplicate_pairs_excluded — الرقم اللي يتصرف عليه، وnull لما live ما اتقاسش"
  },
  "stage_seconds": {
-  "quote-audit": 8.88,
+  "quote-audit": 8.49,
   "feed+editorial": 0.02,
-  "gates": 0.11,
+  "gates": 0.1,
   "images": 0.02,
   "sections": 0.0,
-  "render": 1.29,
+  "render": 1.28,
   "update-log": 0.0,
   "home+docs": 0.03,
   "feed": 0.0,
   "sitemap": 0.0,
-  "layers": 4.7,
+  "layers": 3.69,
   "hub-links": 0.0,
-  "guards": 0.08,
-  "share-cards": 0.08,
+  "guards": 0.07,
+  "share-cards": 0.07,
   "rejected-log": 0.0
  },
  "pages_in_editorial": 198,
@@ -283,19 +288,19 @@
   "failed": 0
  },
  "records_since_audit": 0,
- "quotecheck_ran_at": "2026-12-30T05:53:57+00:00",
+ "quotecheck_ran_at": "2026-12-30T05:56:11+00:00",
  "quotecheck_timed_out": false,
  "quotecheck_deadline_s": null,
  "quotecheck_judged_this_round": null,
- "audit_age_seconds": 7,
- "audit_last_validation": "2026-12-30T05:54:03+00:00",
+ "audit_age_seconds": 6,
+ "audit_last_validation": "2026-12-30T05:56:16+00:00",
  "audit_validation_age_seconds": 1,
  "audit_validated_this_build": false,
  "audit_full_check_max_age_h": 24,
  "quotecheck_skipped_reason": null,
- "quotecheck_seconds": 8.87,
+ "quotecheck_seconds": 8.48,
  "quotecheck_rows_returned": 396,
- "gate_events_today": 295,
+ "gate_events_today": 296,
  "audit_stale": false,
  "audit_changed_records": 0,
  "audit_mismatched_rows": 1,
@@ -402,22 +407,6 @@
  "state": "ok",
  "state_reason": "الفيد جديد وفي صفحات بتتنشر",
  "runs": [
-  {
-   "at": "2026-12-29T23:41:28+00:00",
-   "feed": "2026-12-29T23:17:46Z",
-   "candidates_in": 28,
-   "passed_ar": 12,
-   "published_today": 14,
-   "pages_total": 193
-  },
-  {
-   "at": "2026-12-29T23:41:28+00:00",
-   "feed": "2026-12-29T23:17:46Z",
-   "candidates_in": 28,
-   "passed_ar": 12,
-   "published_today": 14,
-   "pages_total": 193
-  },
   {
    "at": "2026-12-30T00:13:45+00:00",
    "feed": "2026-12-29T23:54:22Z",
@@ -796,6 +785,22 @@
   },
   {
    "at": "2026-12-30T05:54:04+00:00",
+   "feed": "2026-12-30T05:41:05Z",
+   "candidates_in": 28,
+   "passed_ar": 12,
+   "published_today": 9,
+   "pages_total": 207
+  },
+  {
+   "at": "2026-12-30T05:56:16+00:00",
+   "feed": "2026-12-30T05:41:05Z",
+   "candidates_in": 28,
+   "passed_ar": 12,
+   "published_today": 9,
+   "pages_total": 198
+  },
+  {
+   "at": "2026-12-30T05:56:17+00:00",
    "feed": "2026-12-30T05:41:05Z",
    "candidates_in": 28,
    "passed_ar": 12,
