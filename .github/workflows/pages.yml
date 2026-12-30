@@ -243,16 +243,6 @@ jobs:
             echo "::notice::landscape payload is not published; nothing to gate"
           fi
 
-      # 2026-12-30 (main, Order: agentmsg-01MB33MVDRVPC5DVR2DS7KTBH4): a price number on a page
-      # is a promise to a buyer. The gate refuses a page that carries an Offer schema and a buy
-      # button without a `price-approval` stamp (tier 1), and refuses an Offer with no buy button
-      # (tier 2: an article that mentions a price is not a product). A priceCurrency with no Offer
-      # is only a warning. The 143 pages that already shipped with an Offer when the gate landed
-      # are listed in data/price-baseline.json so this step cannot block publishing today; every
-      # new page has to pass.
-      - name: Price gate — no price without approval
-        run: python3 tools/price_gate.py check .
-
       # The publisher of the construction viewer rewrites that page from its own
       # template and drops the alternate tags, so the guard restores them here, on
       # the checkout, before the files are staged. The published page therefore

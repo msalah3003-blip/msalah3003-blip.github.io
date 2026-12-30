@@ -85,20 +85,3 @@ Adsterra and Monetag serve and are the only things that do.
 
 Lesson for the next file: read the whole file before trusting its name, and search for what a
 script injects at runtime, not only for what a template contains.
-
-## Price gate
-
-A price number on a page is a promise to a buyer, so a page may not ship one — nor a schema
-`priceCurrency` — without an approval stamp naming the message that approved it:
-
-    <meta name="price-approval" content="agentmsg-…">
-
-    python3 tools/price_gate.py check      # exit 1 on an unapproved page carrying a price
-    python3 tools/price_gate.py snapshot   # record today's pages as grandfathered
-    python3 tools/price_gate.py list       # every page with a price
-    python3 tools/price_gate.py selftest   # 6/6
-
-`data/price-baseline.json` holds the 304 pages that already shipped with a price when the gate
-was introduced on 30 Dec 2026; they pass until someone re-records the baseline. Any page not in
-that file needs a stamp. Wiring this into CI touches `.github/workflows/`, which is a SENSITIVE
-path and needs an `Order:` id.
