@@ -276,6 +276,38 @@ jobs:
             echo "::warning::gate-exits.jsonl could not be pushed; this exit is recorded in this run's log only"
           fi
           exit 0
+      - name: Revert a refused commit
+        # ٣٠/١٢ ٨:٣٥ (main): «بلوك» اللي بيفشّل الرن بس مش بيمنع الكتابة. الرفض بقى ريفرت:
+        # الكوميت المرفوض بيترجع من main، والريفرت بيتسجل في gate-exits.jsonl بالـSHA الأصلي والريفرت.
+        if: steps.check.outputs.rc == '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          git config user.name "ownership-gate"
+          git config user.email "ownership-gate@users.noreply.github.com"
+          pairs=$(awk '/^authority-action: revert /{print $3, $4}' /tmp/gate.out 2>/dev/null || true)
+          [ -z "${pairs}" ] && exit 0
+          echo "${pairs}" | while read -r sha kv; do
+            [ -z "$sha" ] && continue
+            for i in 1 2 3; do
+              git fetch origin main -q || true
+              git reset --hard -q origin/main
+              if ! git revert --no-edit "$sha" >/tmp/revert.out 2>&1; then
+                echo "::warning::could not revert ${sha} (conflict) — the file stays; see the run log"
+                break
+              fi
+              git -c user.name="ownership-gate" -c user.email="ownership-gate@users.noreply.github.com" commit --amend -q -m "revert: ${sha} (ownership gate: ${kv#reason=})" -m "Agent: ownership-gate" || true
+              rsha=$(git rev-parse HEAD)
+              python3 -c "import datetime,json,sys;n=datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat().replace('+00:00','Z');open('gate-exits.jsonl','a',encoding='utf-8').write(json.dumps({'at':n,'sha':sys.argv[1],'revert_sha':sys.argv[2],'agent':'ownership-gate','path':'(reverted)','mode':'reverted'},ensure_ascii=False)+chr(10))" "$sha" "$rsha"
+              git add gate-exits.jsonl
+              git -c user.name="ownership-gate" -c user.email="ownership-gate@users.noreply.github.com" commit -q -m "gate-exits: revert ${sha}" -m "Agent: ownership-gate" || true
+              if git push -q origin HEAD:main; then echo "reverted ${sha} -> ${rsha}"; break; fi
+              sleep 5
+            done
+          done
+          exit 0
+
       - name: Report a refused commit and the reason it was refused (never revert)
         # 2026-12-30 11:54 (main): the gate does not delete anyone's work. A silent revert means a
         # paid commit disappears and nobody knows - that happened to 52d5ac6b, reverted by 2fa542e6d,
@@ -388,4 +420,5 @@ jobs:
             gh issue comment "$n" --repo "$GITHUB_REPOSITORY" --body-file /tmp/room.md \
               || echo "::warning::the room message could not be posted"
           fi
+
 
