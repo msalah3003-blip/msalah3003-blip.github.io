@@ -372,7 +372,7 @@ OWNER_WORD = re.compile(r'^\s*Agent:\s*owner\s*$', re.M)
 CODE_PATH = re.compile(r'\.(py|ya?ml|json)$')
 # أتمتة الموقع بتدفع باسمها ومفيش لها وكيل: sitemap · trends · publishing · radar. الإعفاء مش
 # هوية — هو أن الكوميت ما يلمسش الملفين اللي بيحكموا الصلاحيات. لو لمس، بيتحاكم زيه زي أي حد.
-AUTOMATION_ID = re.compile(r'^(publisher|actions|ci|counts|akhbar-staleness|gate-coverage)'
+AUTOMATION_ID = re.compile(r'^(publisher|actions|ci|counts|akhbar-staleness|gate-coverage|site-registry)'
                            r'@users\.noreply\.github\.com$')
 # ٣٠/١٢ ٠٢:٠٣ (main): الأتمتة مسموحة تكتب جوه `.github/` **بس** الملفين دول. وممنوعة تمامًا على
 # `owners.json` و`.github/ownership_gate.py` و`.github/workflows/` — دي مسارات الحكم.
@@ -385,9 +385,23 @@ def self_defense_path(path):
     return path in SELF_DEFENSE_EXACT or path.startswith('.github/workflows/')
 
 
+# ٣٠/١٢ ٠٢:٠٦ (main): الكود هو اللي بيطلّع الموقع، فالهوية عليه مش رفاهية. `*.yml` برة
+# `.github/workflows/` لأن اللي جوه workflows مسار حكم خلاص. والـJSON اللي البناء بيقراه
+# بيتعامل ككود: `empire-app/data/site-registry.json` بيقراه `empire-app/tools/search_engines.py`.
+CODE_EXT = re.compile(r'\.(py|ya?ml)$')
+BUILD_READ_JSON = ('empire-app/data/site-registry.json',)
+
+
+def code_path(path):
+    if path.startswith('.github/workflows/'):
+        return False
+    return bool(CODE_EXT.search(path)) or path in BUILD_READ_JSON
+
+
 def identity_path(path):
     """المسارات اللي الكوميت لازم يقول هويته قبل ما يلمسها."""
-    return path == 'owners.json' or path.startswith('.github/') or bool(CODE_PATH.search(path))
+    return path == 'owners.json' or path.startswith('.github/') or bool(CODE_PATH.search(path)) \
+        or path in ('empire-app/data/site-registry.json',)
 
 
 def declared_identity(rev):
@@ -755,10 +769,19 @@ def selftest_authority():
                                       'actions@users.noreply.github.com'), '') == 'revert'
         ok &= authority_action(commit('.github/workflows/p.yml', 'reg\n\n',
                                       'publisher@users.noreply.github.com'), '') == 'revert'
-        # 9. سطر هوية مش مطابق على مسار كود: مش مسار حكم -> مايتلمسش، بس بيتسجل كمشكلة
+        # 9. كود بهوية مش مطابقة (`Agent: agent`) -> ريفورت. وكيل مسجّل بيكتب كود بلا Order
+        # -> يتسجل ويعدي (حرب الملكية كلّفتنا أكتر من اللي بتحميه).
         c = commit('empire-app/tools/x.py', 'x\n\nAgent: agent\n')
-        ok &= authority_action(c, '') == ''
+        ok &= authority_action(c, '') == 'revert'
         ok &= len(identity_problems(c)) == 1
+        ok &= authority_action(commit('ala-ras-build/gen.py', 'g\n\n' + trailer), me) == ''
+        # 9b. أتمتة مسموحة على كود: مفيش هوية وبتعدي
+        ok &= authority_action(commit('empire-app/tools/registry/build_registry.py', 'b\n\n',
+                                      'actions@users.noreply.github.com'), '') == ''
+        # 9c. JSON بيقراه البناء بيتعامل ككود
+        ok &= authority_action(commit('empire-app/data/site-registry.json', 'r\n\n'), '') == 'revert'
+        # 9d. وكيل مش مسجّل على كود بهوية صالحة -> ريفورت
+        ok &= authority_action(commit('ala-ras-build/gen.py', unreg_trailer), unreg) == 'revert'
         # 10. وسم العنوان بمعرّف كامل = إقرار صحيح
         ok &= authority_action(commit('.github/ownership_gate.py',
                                       '[%s][gate] y\n\n' % me), me) == ''
@@ -879,15 +902,27 @@ def authority_action(rev, agent):
     # `.github/ownership_gate.py`، `.github/workflows/` — ولسببين بس: كوميت بلا إقرار هوية صالح،
     # أو وكيل مش مسجّل في `owners.json`. أي مسار تاني، وأي سبب تاني، بيتسجل ومايتلمسش.
     paths = [p for _, p in commit_files(rev)]
-    if not any(self_defense_path(p) for p in paths):
+    sd = [p for p in paths if self_defense_path(p)]
+    code = [p for p in paths if code_path(p)]
+    if not sd and not code:
         return ''
     kind, value = declared_identity(rev)
-    if not kind:
-        return 'revert'
     reg = registry_agents()
+    auto = bool(AUTOMATION_ID.match(sh('git', 'log', '-1', '--format=%ce', rev).strip()))
+    if sd:
+        # مسار حكم: الإقرار إلزامي، والأتمتة ممنوعة، والوكيل لازم يكون مسجّل.
+        if not kind:
+            return 'revert'
+        if reg and kind == 'agent' and value not in reg:
+            return 'revert'
+        if auto:
+            return 'revert'
+        return ''
+    # كود: الإقرار إلزامي إلا لأتمتة مسموحة. والوكيل غير المسجّل مرفوض هنا كمان، لأن الكود
+    # هو اللي بيطلّع الموقع — مش مساحة مفتوحة لوكل مش مسؤول عن أي مسار.
+    if not kind:
+        return '' if auto else 'revert'
     if reg and kind == 'agent' and value not in reg:
-        return 'revert'
-    if AUTOMATION_ID.match(sh('git', 'log', '-1', '--format=%ce', rev).strip()):
         return 'revert'
     return ''
 
