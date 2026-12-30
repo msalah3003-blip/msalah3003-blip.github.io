@@ -4848,6 +4848,8 @@ def cmd_status(args):
     audit_mismatched_slugs = []
     audit_sources_changed_rows = 0
     audit_sources_changed_slugs = []
+    audit_matched_by_article_id_rows = 0
+    audit_matched_by_article_id_slugs = []
     quote_empty_rows = 0
     quote_empty_slugs = []
     quote_intentional_rows = 0
@@ -4875,6 +4877,22 @@ def cmd_status(args):
             _u = urllib.parse.unquote(_u).strip().lower()
             _u = _u[4:] if _u.startswith("www.") else _u
             return _u.rstrip("/")
+        def _src_article_key(_u):
+            # ٣٠/١٢ ١١:٥٥ (main, coordination#1727 sweep): نفس المقال بيتكتب بسبلين في المسار
+            # (`…/لإنشاء-٦٨-مدرسة` مقابل `…/لإنشاء-نِ٨-مدرسة`)، والاتنين بيرجعوا ٢٠٠ بنفس
+            # العنوان ونفس الجملة. المفتاح هنا (المضيف + أول مقطع رقمي من ٥ أرقام أو أكتر في
+            # المسار) — بيمسك الحالة دي بس، ومش بيساوي أي رابطين غير كده. اللي بيتطابق كده
+            # بيتعلن في عدّاد مستقل، مش بيتخفي.
+            _u = re.sub(r"\s*\((?:evidence|note)\)\s*$", "", str(_u or "")).strip()
+            _u = _u.split("#", 1)[0].split("?", 1)[0]
+            _u = _u.split("://", 1)[-1]
+            _u = urllib.parse.unquote(_u).strip().lower()
+            _u = _u[4:] if _u.startswith("www.") else _u
+            _parts = _u.rstrip("/").split("/")
+            for _seg in _parts[1:]:
+                if _seg.isdigit() and len(_seg) >= 5:
+                    return _parts[0] + "/#" + _seg
+            return ""
         _mism, _moved = [], []
         for _rec in load_editorial():
             _ar = (_rec.get("langs") or {}).get("ar") or {}
@@ -4898,8 +4916,13 @@ def cmd_status(args):
                 continue
             _decl = [x.get("url") for x in (_ar.get("sources") or []) if x.get("url")]
             if _found and _src_key(_found) not in {_src_key(_d) for _d in _decl}:
-                _mism.append({"slug": _slug, "why": "found_in_not_declared"})
-                continue
+                _ak = _src_article_key(_found)
+                if _ak and _ak in {_src_article_key(_d) for _d in _decl}:
+                    audit_matched_by_article_id_rows += 1
+                    audit_matched_by_article_id_slugs.append(_slug)
+                else:
+                    _mism.append({"slug": _slug, "why": "found_in_not_declared"})
+                    continue
             # ٣٠/١٢ ٠٩:٤٩ (main): الحالتين دول سليمتين مش عيب — العدّاد يقيس العيب
             # مش الوضع الطبيعي: verbatim_evidence (اقتباس متحقق بالإثبات) و
             # translated_skip (ترجمة متخطية). بالتعريف القديم كانوا بيتحسبوا عدم تطابق
@@ -5379,6 +5402,8 @@ def cmd_status(args):
         "audit_mismatched_rows": audit_mismatched_rows,
         "audit_mismatched_slugs": audit_mismatched_slugs,
         "audit_sources_changed_rows": audit_sources_changed_rows,
+        "audit_matched_by_article_id_rows": audit_matched_by_article_id_rows,
+        "audit_matched_by_article_id_slugs": audit_matched_by_article_id_slugs,
         "audit_sources_changed_slugs": audit_sources_changed_slugs[:20],
         "quote_empty_rows": quote_empty_rows,
         "quote_empty_slugs": quote_empty_slugs[:20],
