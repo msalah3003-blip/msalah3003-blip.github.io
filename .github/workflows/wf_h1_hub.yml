@@ -82,5 +82,5 @@ jobs:
             echo "no changes"
           else
             git commit -m "pages: give each page one h1 from its own words"
-            git push
+            git push || { echo "PUSH FAILED"; exit 1; }
           fi
