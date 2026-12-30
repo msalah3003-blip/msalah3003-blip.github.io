@@ -73,4 +73,4 @@ jobs:
           git checkout -B ci/vault-shot
           git add -f ci/vault-shot/out/*.png 2>/dev/null || { echo "no screenshot to publish"; exit 0; }
           git commit -m "vault shot: chips and the locked-vault card" || { echo "nothing to commit"; exit 0; }
-          git push -f origin ci/vault-shot
+          git push -f origin ci/vault-shot || { echo "PUSH FAILED"; exit 1; }
