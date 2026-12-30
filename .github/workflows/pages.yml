@@ -358,13 +358,6 @@ jobs:
             --exclude='empire-app/**' \
             ./ _site/
           echo "staged files: $(find _site -type f | wc -l)"
-      # 2026-12-30: الكاتب الوحيد للودر أدسنس في الهيدر. بيتشغّل على _site بعد التجهيز
-      # مباشرة، فبيغطي كمان الصفحات اللي بتتولد وقت النشر (all.html وأمثالها) مش بس
-      # اللي في الشجرة. أي صفحة بتوصل للقارئ من غير اللودر = عيب هنا، مش في موقعها.
-      - name: AdSense loader in every staged page head
-        run: |
-          set -euo pipefail
-          python3 .github/adsense_head_inject.py _site
 
           # Two guards, both about empire-app, both fail the build:
           # 1) nothing internal may reach the artifact;
@@ -682,6 +675,14 @@ jobs:
         # checkout and never from the site, so dropping it from the artifact closes the map and costs
         # the gate nothing. The file stays in the repo: it is the gate's input.
         run: rm -f _site/owners.json
+
+      # 2026-12-30: الكاتب الوحيد للودر أدسنس في الهيدر — آخر خطوة قبل التغليف، بعد كل
+      # المولّدات اللي بتكتب في _site (all.html وأمثالها). أي صفحة توصل للقارئ من غير
+      # اللودر = عيب هنا، مش في موقعها.
+      - name: AdSense loader in every staged page head
+        run: |
+          set -euo pipefail
+          python3 .github/adsense_head_inject.py _site
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
