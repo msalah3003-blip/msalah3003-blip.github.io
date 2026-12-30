@@ -43,4 +43,4 @@ jobs:
             exit 0
           fi
           git commit -m "ads guard: removed network ad code from pages"
-          git push
+          git push || { echo "PUSH FAILED"; exit 1; }
