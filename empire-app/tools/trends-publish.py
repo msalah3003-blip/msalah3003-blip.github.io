@@ -1950,6 +1950,19 @@ def enrich(payload):
     # The payload marks a story with no property by the literal string "needs a new property", not by an
     # empty route - five rows carried it on the 04:59Z feed. Both spellings mean the same thing here.
     NO_PROPERTY = {"", "needs a new property"}
+    # 2026-12-30 21:25 (main): akhbar خاصية kind=site بموقعها الخاص، ومفيش ليها بانّي صفحات —
+    # البانّي بيكتب ala-ras-kol-daqiqa بس. أي صف بيتوجّه لها بيتحبس للأبد (مقاس 21:22: صف
+    # ٨٤٦ كلمة واقف ٣ ساعات والنشر كله stale). التوجيه بيتحوّل للموقع الرئيسي لحد ما يبقى
+    # لـakhbar بانّي، ومكانه الأصلي بيتسجّل في route_was عشان يترجع لما البانّي يتبني.
+    NO_BUILDER_SITE_PROPS = {"akhbar"}
+    for it in items:
+        if (it.get("route_to") or "").strip() not in NO_BUILDER_SITE_PROPS:
+            continue
+        it["route_was"] = it.get("route_to")
+        it["route_to"] = ROUTE_SITE
+        it["route_section"] = ROUTE_SITE_FIELDS.get((it.get("field") or "").strip().lower())
+        it["route_source"] = "site:no-builder-fallback"
+        it["needs_new_site"] = False
     routed_to_site = 0
     for it in items:
         if it.get("exclusion"):
