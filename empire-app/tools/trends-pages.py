@@ -931,4 +931,3 @@ if __name__ == "__main__":
             _lim = int(sys.argv[sys.argv.index("--limit") + 1])
         sys.exit(0 if patch_related_pass(limit=_lim, dry="--dry" in sys.argv) >= 0 else 1)
     sys.exit(main())
-
