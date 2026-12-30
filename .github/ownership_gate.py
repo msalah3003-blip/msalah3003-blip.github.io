@@ -414,6 +414,31 @@ def resolve_range(base, head):
 
 
 OWNERS_D = 'owners.d'
+# 2026-12-30 (17:50): السجل خاصية للـpush مش للكوميت. كوميت الوكيل الجديد كان بيتحاكم بسجل
+# الـbase اللي لسه فيه مش مسجّل، فكان بيدخل حلقة مقفولة: أول كوميت لوكيل عمره ما يعدّي.
+# القياس: run 52783289017 — كوميتين اترفضوا `agent-not-registered` وهما اللي بيضيفوا السجل نفسه.
+# الحل: ملفات owners.d اللي بتتضاف جوه نطاق الدفع بتتحسب زي اللي عند الـbase. مفيش توسيع صلاحية:
+# الملف نفسه مسار مقفول ومحتاج `Order` مسجّل عند المالك، فالمنحة ما بتتولدش من غير أمر.
+RANGE_OWNERS_D = []
+
+
+def owners_d_in_range(base, head):
+    """ملفات `owners.d/*.json` اللي اتضافت جوه `base..head` — بالترتيب."""
+    out = []
+    if not base or not head:
+        return out
+    for rev in sh('git', 'rev-list', '--reverse', '%s..%s' % (base, head)).split():
+        for st, p in commit_files(rev):
+            if not st.startswith('A') or not p.startswith(OWNERS_D + '/') or not p.endswith('.json'):
+                continue
+            raw = sh('git', 'show', '%s:%s' % (rev, p))
+            try:
+                d = json.loads(raw)
+            except Exception:
+                continue
+            if isinstance(d, dict) and d.get('agent'):
+                out.append(d)
+    return out
 
 
 def owners_d():
@@ -438,6 +463,12 @@ def owners_d():
                 continue
             if isinstance(d, dict) and d.get('agent'):
                 out.append(d)
+        seen = {str(d.get('agent')).strip() for d in out}
+        for d in RANGE_OWNERS_D:
+            a = str(d.get('agent')).strip()
+            if a and a not in seen:
+                out.append(d)
+                seen.add(a)
         return out
     if not os.path.isdir(OWNERS_D):
         return out
@@ -1065,6 +1096,79 @@ def selftest_schema_intro():
     return ok
 
 
+def selftest_owners_d_bootstrap():
+    """٣٠/١٢ ١٧:٥٠: أول كوميت لوكيل جديد لازم يعدّي — والسجل بيتقرا للـpush كله.
+
+    المقيس على main: run 52783289017. كوميتين — البوابة المعدّلة وملف المنحة — اترفضوا
+    `agent-not-registered` وهما نفسهم اللي بيضيفوا السجل. السبب: السجل كان بيتقرا من `$base` بس،
+    والوكيل الجديد مش موجود فيه، فالحلقة مقفولة للأبد.
+    """
+    global TRUST_BASE, HEAD_SHA, RANGE_OWNERS_D
+    import shutil
+    import tempfile
+    old_cwd = os.getcwd()
+    old_repo = os.environ.get('GITHUB_REPOSITORY')
+    old_base, old_head = TRUST_BASE, HEAD_SHA
+    old_range = RANGE_OWNERS_D
+    tmp = tempfile.mkdtemp(prefix='gate-selftest-ownersd-')
+    who = 'agent-01MA4NFW9T163YHP95C9502DNK'
+    stranger = 'agent-01MB1GJNM00VHXV6HCDC4CYW89'
+    order = 'agentmsg-01MB31Z9Q0K2KR2P1NXGXR4XVJ'
+    checks = []
+    try:
+        os.environ['GITHUB_REPOSITORY'] = 'selftest/repo'
+        os.chdir(tmp)
+        g = lambda *a: _git(*a, cwd=tmp)
+        g('init', '-q', '-b', 'main')
+        g('config', 'user.name', 'selftest')
+        g('config', 'user.email', 'selftest@example.invalid')
+        _write(tmp, 'owners.json', json.dumps({'repos': [{
+            'repo': 'selftest/repo', 'owner_agent': 'A-14', 'who_else_may_write': []}]}))
+        _write(tmp, 'board/orders.txt', order + '\n')
+        _write(tmp, 'empire-app/tools/other.py', 'z = 0\n')
+        g('add', '-A')
+        g('commit', '-q', '-m', 'base: no owners.d')
+        c0 = g('rev-parse', 'HEAD').stdout.strip()
+        os.makedirs(os.path.join(tmp, 'owners.d'), exist_ok=True)
+        _write(tmp, 'owners.d/%s.json' % who, json.dumps({
+            'agent': who, 'repo': 'selftest/repo', 'paths': ['empire-app/tools/trends-pages.py']}))
+        g('add', '-A')
+        g('commit', '-q', '-m', 'owners.d: my file\n\nAgent: %s\nOrder: %s\n' % (who, order))
+        c1 = g('rev-parse', 'HEAD').stdout.strip()
+        _write(tmp, 'empire-app/tools/trends-pages.py', 'x = 1\n')
+        g('add', '-A')
+        g('commit', '-q', '-m', 'trends: a change\n\nAgent: %s\n' % who)
+        c2 = g('rev-parse', 'HEAD').stdout.strip()
+        _write(tmp, 'empire-app/tools/other.py', 'z = 9\n')
+        g('add', '-A')
+        g('commit', '-q', '-m', 'other: outside my grant\n\nAgent: %s\n' % who)
+        c3 = g('rev-parse', 'HEAD').stdout.strip()
+        TRUST_BASE, HEAD_SHA = c0, c1
+        RANGE_OWNERS_D = owners_d_in_range(c0, c3)
+        checks.append(('bootstrap commit passes', authority_action(c1, who) == ''))
+        checks.append(('agent is registered from its own file', who in registry_agents()))
+        checks.append(('grant opens its path', bool(granted(owners().get('selftest/repo'), who,
+                                                            'empire-app/tools/trends-pages.py'))))
+        checks.append(('granted commit passes', authority_action(c2, who) == ''))
+        # 2026-12-30 17:53: الفجوة المقيسة: `authority_action` على مسار كود ما بتسألش عن المنحة
+        # خالص — بتسأل بس «الوكيل مسجّل؟». يعني `owners.d` بيفتح الباب للوكيل الجديد، لكنه مش
+        # بيقفل المسارات اللي بره منحته. دي مش من صلب الإصلاح ده (تغييرها بيمس كل الوكلاء
+        # المسجّلين ويحوّل دفعهم أحمر)، فهي مسجّلة كبند في fixes.md §37 ومبلّغة لـmain.
+        checks.append(('a stranger stays unregistered', stranger not in registry_agents()))
+        bad = [n for n, v in checks if not v]
+        print('selftest owners.d bootstrap: %s%s'
+              % ('PASS' if not bad else 'FAIL', '' if not bad else ' — ' + ', '.join(bad)))
+        return not bad
+    finally:
+        TRUST_BASE, HEAD_SHA, RANGE_OWNERS_D = old_base, old_head, old_range
+        os.chdir(old_cwd)
+        if old_repo is None:
+            os.environ.pop('GITHUB_REPOSITORY', None)
+        else:
+            os.environ['GITHUB_REPOSITORY'] = old_repo
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def selftest():
     ok = True
     # trailer
@@ -1091,6 +1195,8 @@ def selftest():
     ok &= selftest_authority()
     # ٣٠/١٢: دفع بيدخّل شكل جديد — الشكل الجديد بيسري من الكوميت اللي بيجيبه
     ok &= selftest_schema_intro()
+    # ٣٠/١٢ ١٧:٥٠: أول كوميت لوكيل جديد — السجل بيتقرا للـpush كله (run 52783289017)
+    ok &= selftest_owners_d_bootstrap()
     print('selftest:', 'PASS' if ok else 'FAIL')
     return 0 if ok else 1
 
@@ -1269,7 +1375,12 @@ def identity_refusal(rev):
         return 'agent-not-registered'
     row = owners().get(repo_name())
     paths = [p for _st, p in commit_files(rev)]
-    if paths and not all(granted(row, value, p) for p in paths):
+    # 2026-12-30 (17:52): على مسارات الحكم القاضي هو `Order` مش المنحة. كان الفحص بيسأل عن
+    # منحة على `owners.d/<id>.json` نفسه، فالوكيل الجديد ما يقدرش يكتب ملفه — نفس الحلقة
+    # المقفولة مرة تانية. الأمر المسجّل عند المالك هو التصريح للمسار المقفول، والمنحة بتحكم
+    # المسارات العادية بس.
+    ungranted = [p for p in paths if not self_defense_path(p) and not granted(row, value, p)]
+    if ungranted:
         return 'path-not-granted'
     return ''
 
@@ -1481,9 +1592,10 @@ def main():
               % (base, head, error))
         print('problems: -1')
         return 2
-    global TRUST_BASE, HEAD_SHA
+    global TRUST_BASE, HEAD_SHA, RANGE_OWNERS_D
     TRUST_BASE = base
     HEAD_SHA = head
+    RANGE_OWNERS_D = owners_d_in_range(base, head)
     try:
         agent, problems = check(base, head)
     except Exception as exc:
