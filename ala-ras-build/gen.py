@@ -4421,6 +4421,24 @@ def cmd_status(args):
     if _dirset:
         pages_without_page = [r.get("slug") for r in pages
                               if str(r.get("slug") or "") not in _dirset]
+        # ٣٠/١٢ ٠٢:٢١ (main): سجل موجود في editorial/ ومش في قايمة load_editorial (زي
+        # roundup) ومفيش له صفحة — بيتعدّ بالاسم برضه. العدّاد اللي بيشوف قايمة واحدة
+        # بس بيقول ٣ وفيه ٤.
+        _seen = set(pages_without_page)
+        for _f in sorted(os.path.join(HERE, "editorial", _n)
+                         for _n in os.listdir(os.path.join(HERE, "editorial"))
+                         if _n.endswith(".json")):
+            try:
+                _j = json.load(open(_f, encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            for _r in (_j if isinstance(_j, list) else [_j]):
+                if not isinstance(_r, dict):
+                    continue
+                _s = str(_r.get("slug") or "")
+                if _s and _s not in _dirset and _s not in _seen:
+                    _seen.add(_s)
+                    pages_without_page.append(_s)
         _recset = {str(r.get("slug") or "") for r in pages}
         pages_without_record = sorted(d for d in _dirset
                                       if d not in _recset and d not in _INFRA_DIRS)
