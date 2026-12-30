@@ -4859,6 +4859,16 @@ def cmd_status(args):
                 _rows[(_r.get("slug"), _r.get("lang"))] = _r
             else:
                 _qrow[(_r.get("slug"), _r.get("lang"))] = _r
+        # ٣٠/١٢ ٠٩:٥٠ (main): `found_in` في الأوديت بيتكتب أحيانًا بـ« (evidence)» في آخره،
+        # وده كان بيخلّي المقارنة تفشل لمجرد اللاحقة — ٢٣ من ٣١ «مصدر مش معلن» كانوا مصادر
+        # **معلنة فعلًا**. فالمقارنة بقت على مفتاح نظيف للرابط (بدون scheme/www/query/شرطة
+        # أخيرة)، واللاحقة بتتشال قبل المقارنة.
+        def _src_key(_u):
+            _u = re.sub(r"\s*\((?:evidence|note)\)\s*$", "", str(_u or "")).strip().lower()
+            _u = _u.split("#", 1)[0].split("?", 1)[0]
+            _u = _u.split("://", 1)[-1]
+            _u = _u[4:] if _u.startswith("www.") else _u
+            return _u.rstrip("/")
         _mism, _moved = [], []
         for _rec in load_editorial():
             _ar = (_rec.get("langs") or {}).get("ar") or {}
@@ -4873,7 +4883,7 @@ def cmd_status(args):
             if not _r:
                 continue
             _decl = [x.get("url") for x in (_ar.get("sources") or []) if x.get("url")]
-            if _found and _found not in _decl:
+            if _found and _src_key(_found) not in {_src_key(_d) for _d in _decl}:
                 _mism.append({"slug": _slug, "why": "found_in_not_declared"})
                 continue
             # ٣٠/١٢ ٠٩:٤٩ (main): الحالتين دول سليمتين مش عيب — العدّاد يقيس العيب
