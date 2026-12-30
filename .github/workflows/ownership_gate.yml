@@ -292,9 +292,10 @@ jobs:
               git reset --hard -q origin/main
               if git revert --no-commit "$sha" >/dev/null 2>&1; then
                 git commit -q \
-                  -m "revert $sha: مسار حساس بلا Order trailer" \
-                  -m "اترجّع: مسار حساس بلا Order trailer. ضيف سطر Order: agentmsg-… أو Order: chatevent-… في رسالة الكوميت وأعد الدفع.
-          المسارات اللي محتاجة تصريح: owners.json · .github/workflows/ · .github/ownership_gate.py · .github/gen_guard.py · board/rules.json · RULES.md" \
+                  -m "revert $sha: مسار محمي بلا تصريح صالح" \
+                  -m "اترجّع: مسار محمي بلا تصريح صالح.
+          - .github/ownership_gate.py و owners.json: سطر Order: مش كفاية. الأمر لازم يكون مكتوب عند المالك في board/orders.txt قبل الدفع — البوابة بتقرا الملف من الكوميت اللي قبل الدفع، فإضافة الأمر في نفس الدفعة مش بتنفع.
+          - باقي المسارات المحمية (.github/workflows/ · .github/gen_guard.py · board/rules.json · RULES.md · sitemap* · ala-ras-build/gen.py): سطر Order: agentmsg-… أو Order: chatevent-… في رسالة الكوميت بيكفي زي الأول." \
                   -m "Agent: ownership-gate"
                 if git push -q origin HEAD:main; then done_list="$done_list $sha"; echo "reverted $sha on attempt $i"; break; fi
               fi
