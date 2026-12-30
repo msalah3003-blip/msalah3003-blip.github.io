@@ -117,6 +117,78 @@ def evaluate(row, item):
     return 'needs_writer', 'المصدر مفيهوش اقتباس مباشر — المتن لازم يقولها في سطر بدل ما يُخترع اقتباس', rec
 
 
+def site_last_post(ttl_hours=6):
+    """آخر بوست لكل موقع في السجل — من فيد بلوجر، بكاش ٦ ساعات.
+
+    main، ٣٠/١٢ ١٢:٢٦: ٧ صفوف جاهزة كانت رايحة لمواقع مش بتنشر (واحد ٦٨ ساعة، واحد ٧٤،
+    واتنين صفر بوستات). الصف الجاهز الموجّه لموقع آخر بيتحوّل للموقع لو آخر بوست هناك
+    أقدم من ٢٤ ساعة أو مفيش بوستات خالص.
+    «مش قادر أقيس» ≠ «مفيش بوستات»: فشل الجلب بيرجّع None للموقع ده، والتوجيه بيفضل زي ما هو
+    ومكتوب في اللوج ليه.
+    """
+    cache_path = os.path.join(ROOT, 'data', 'site-last-post.json')
+    now = datetime.datetime.now(datetime.timezone.utc)
+    cache = {}
+    try:
+        cache = json.load(open(cache_path, encoding='utf-8')) or {}
+    except Exception:
+        cache = {}
+    try:
+        reg = json.load(open(os.path.join(ROOT, '..', 'publications_registry.json'),
+                             encoding='utf-8')).get('blogs') or {}
+    except Exception:
+        reg = {}
+    feeds = {}
+    for _k, v in reg.items():
+        url = (v.get('url') or '').rstrip('/')
+        if not url:
+            continue
+        slug = re.sub(r'^https?://', '', url).split('.')[0]
+        feeds[slug] = v.get('feed') or (url + '/feeds/posts/default?alt=json&max-results=1')
+    out = {}
+    for slug, feed in feeds.items():
+        c = cache.get(slug) or {}
+        at = c.get('at') or ''
+        fresh = False
+        if at:
+            try:
+                fresh = (now - datetime.datetime.fromisoformat(at)).total_seconds() < ttl_hours * 3600
+            except Exception:
+                fresh = False
+        if fresh and 'last_post' in c:
+            out[slug] = c['last_post']
+            continue
+        try:
+            d = json.loads(get(feed))
+            ent = (d.get('feed', {}).get('entry') or [])
+            if not ent:
+                out[slug] = ''
+                cache[slug] = {'last_post': '', 'at': now.isoformat(timespec='seconds')}
+                continue
+            pub = ent[0]['published']['$t']
+            out[slug] = pub
+            cache[slug] = {'last_post': pub, 'at': now.isoformat(timespec='seconds')}
+        except Exception:
+            out[slug] = None   # مش قادر أقيس — مش «مفيش بوستات»
+    try:
+        json.dump(cache, open(cache_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    except OSError:
+        pass
+    return out
+
+
+def _age_hours(iso):
+    if not iso:
+        return None
+    try:
+        dt = datetime.datetime.fromisoformat(iso.replace('Z', '+00:00'))
+    except Exception:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=datetime.timezone.utc)
+    return (datetime.datetime.now(datetime.timezone.utc) - dt).total_seconds() / 3600.0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--feed', required=True)
@@ -136,8 +208,38 @@ def main():
         return (it.get('publishable') is True
                 and (it.get('standing') or {}).get('ok') is True
                 and (it.get('source_verdict') or '') == 'loaded')
+    # ٣٠/١٢ ١٢:٢٦ (main): صف جاهز موجّه لموقع مش بينشر (آخر بوست > ٢٤ ساعة أو مفيش بوستات)
+    # بيتحوّل للموقع، والتوجيه الأصلي وسببه بيتكتبوا على الصف.
+    _last = site_last_post()
+    _diverted = []
+
+    def _divert(it):
+        tgt = it.get('route_to') or ''
+        if not tgt or tgt == 'ala-ras-kol-daqiqa':
+            return False
+        if not _ready(it):
+            return False
+        last = _last.get(tgt)
+        if last is None:
+            return False            # مش قادر أقيس — التوجيه بيفضل زي ما هو
+        age = _age_hours(last)
+        if last == '' or (age is not None and age > 24):
+            it['routed_from'] = tgt
+            it['route_reason'] = ('no_posts' if last == ''
+                                  else 'last_post_%.1fh' % age)
+            _diverted.append(it)
+            return True
+        return False
+
     _front = [it for it in (feed.get('items') or [])
-              if (it.get('route_to') or '') == 'ala-ras-kol-daqiqa' and _ready(it)]
+              if ((it.get('route_to') or '') == 'ala-ras-kol-daqiqa' or _divert(it)) and _ready(it)]
+    _ours_ready = sum(1 for it in (feed.get('items') or [])
+                      if (it.get('route_to') or '') == 'ala-ras-kol-daqiqa' and _ready(it))
+    print('from_brief: متاح للموقع قبل التحويل %d · اتحوّل %d · بعد التحويل %d'
+          % (_ours_ready, len(_diverted), len(_front)))
+    for _it in _diverted:
+        print('  ↪ تحويل: %-40s من %-24s (%s)'
+              % ((_it.get('title_ar') or '')[:40], _it['routed_from'], _it['route_reason']))
     _front_ids = {it.get('topic_id') for it in _front}
     rows = (_front + [r for r in (feed.get('shortlist') or []) if r.get('topic_id') not in _front_ids]
             )[:args.limit]
