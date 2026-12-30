@@ -171,10 +171,19 @@ jobs:
       # bash -e افتراضي في Actions: لو الـfetch فشل، الـstep يفشل والموقع يفضل على آخر
       # نشر ناجح — مش ينشر شجرة قديمة بصمت.
       - name: Publish the head that exists now, not the one this run started on
+        env:
+          # SHA اللي الـrun اتشعل عليه — ده اللي الشيك أوت بيجي عليه، والمقارنة بيه هي
+          # اللي بتقول إذا كان الـreset جاب حاجة جديدة ولا لأ.
+          RUN_HEAD: ${{ github.event.workflow_run.head_sha || github.sha }}
         run: |
-          git fetch --no-tags origin main
+          # 2026-12-30 (main): refspec صريح عشان مفيش لبس بين FETCH_HEAD وorigin/main
+          # في شيك أوت ضحل. السطرين اللي بعده هما القياس: `publishing X (was Y)` —
+          # لو X = Y مع إن فيه كوميتات جديدة، يبقى الـfetch مش بيجيب حاجة، والرقم هو الدليل.
+          git fetch --no-tags --depth=1 origin +refs/heads/main:refs/remotes/origin/main
+          before=$(git rev-parse --short HEAD)
           git reset --hard origin/main
-          echo "publishing $(git rev-parse --short HEAD) — $(git log -1 --format=%cI)"
+          after=$(git rev-parse --short HEAD)
+          echo "publishing $after (was $before) — run head: ${RUN_HEAD} — $(git log -1 --format=%cI)"
 
       # Every trends run that ends - including the ones a push's own workflows started - used to
       # deploy the head a push deploy had already published. Only a run that left a feed commit
