@@ -1,9 +1,9 @@
 name: push status guard
-# 2026-12-30 (main, 14:36): الحارس بقى فحص بس، مفيش كتابة ومفيش دفع.
+# 2026-12-30 (main, 14:36): الحارس فحص بس، مفيش كتابة ومفيش دفع.
 # جيتهاب بيرفض أي دفع من توكن الإكشنز بيعدّل ملفات .github/workflows/**
 # (refusing to allow a GitHub App to create or update workflow ... without workflows permission).
-# الحارس القديم كان بيصلّح الوركفلوات وبيدفعها، فكان بيفشل كل مرة لسبب في المنصة مش في الكود.
 # القيمة في الفحص: يفشل ويقول الملف والسطر، والإصلاح لبشري.
+# بيستثني نفسه من الفحص لأنه بيحتوي العبارة اللي بيدوّر عليها.
 on:
   workflow_dispatch:
   push:
@@ -22,7 +22,7 @@ jobs:
           import re, pathlib, sys
           pat = re.compile(r'git\s+push')
           bad = []
-          files = sorted(pathlib.Path('.github/workflows').glob('*.y*ml'))
+          files = [f for f in sorted(pathlib.Path('.github/workflows').glob('*.y*ml')) if f.name != 'push-status-guard.yml']
           for f in files:
               lines = f.read_text(encoding='utf-8').splitlines()
               for i, l in enumerate(lines):
