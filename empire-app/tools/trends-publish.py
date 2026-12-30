@@ -1710,6 +1710,40 @@ def enrich(payload):
                 "route_to مش خاصية معروفة (%s)" % (_route or "فاضي"))
             continue
         it["page_url"] = _base.rstrip("/") + "/" + urllib.parse.quote(str(_slug)) + "/"
+    # 2026-12-30 17:30 (main): الخصائص الستة اللي على blogspot مفيش ليهم مسار نشر في الكود،
+    # فصفوفهم بتفضل بلا بوست وبلا page_url. المسار اتبنى في empire-app/tools/blogspot_publish.py
+    # والخطوة دي بتوصّله بالفيد. **مقفول افتراضيًا**: من غير BLOGSPOT_PUBLISH=1 مفيش بوست بيتنشر،
+    # وكل صف بيتكتب له السبب في page_url_reason عشان الحالة تبان.
+    _bs_on = (os.environ.get("BLOGSPOT_PUBLISH") or "").strip() == "1"
+    _bs_token = os.environ.get("BLOGGER_ACCESS_TOKEN")
+    try:
+        from blogspot_publish import publish_one as _bs_publish
+    except Exception as _e:
+        _bs_publish = None
+        print("trends-publish: blogspot_publish مش متاح (%s)" % _e)
+    if _bs_publish:
+        for it in items:
+            _route = (it.get("route_to") or "").strip()
+            if _route not in _BLOG_HOSTS or it.get("page_url") or not it.get("page_slug"):
+                continue
+            _rec_path = os.path.join(HERE, "..", "ala-ras-build", "editorial",
+                                     "%s.json" % it.get("page_slug"))
+            if not os.path.exists(_rec_path):
+                it["blogspot_status"] = "no_record"
+                it["page_url_reason"] = "مفيش سجل تحريري للـslug — مفيش حاجة تتنشر"
+                continue
+            try:
+                _rec = json.load(open(_rec_path, encoding="utf-8"))
+            except Exception as _e:
+                it["blogspot_status"] = "bad_record"
+                it["page_url_reason"] = "السجل مش مقروء (%s)" % str(_e)[:60]
+                continue
+            _res = _bs_publish(_rec, _route, _bs_token, publish=_bs_on)
+            it["blogspot_status"] = _res.get("status")
+            if _res.get("url"):
+                it["page_url"] = _res["url"]
+            elif _res.get("reason"):
+                it["page_url_reason"] = _res["reason"]
     # --- when the world first published it, and whether that is new ---------------------------------
     # 25 Dec, P-003 from the competitor agent: the feed read as if a story were new because the engine
     # had only just seen it. first_seen and runs say when WE met the story, never when the world did.
