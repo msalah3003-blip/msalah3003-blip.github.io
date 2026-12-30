@@ -305,6 +305,30 @@ _GENERIC_HEADLINE_WORDS = set("""نهارده النهارده اسعار بكا
 الشهر ساعه دقيقه""".split())
 
 
+# 2026-12-30 (main): الاقتباس بيظهر على الفيد وعلى الصفحة كأنه كلام الخبر. صف «أداة أكسفورد للكشف عن
+# التهاب عضلة القلب» طلع اقتباسه فقرة عن الفريكة والتغذية - يعني جملة من بلوك تاني في نفس الصفحة.
+# الفلتر اللي على متن الصفحة مش كفاية: الحقل ده بيتقرا لوحده، فلازم يتفحص لوحده. القاعدة عامة:
+# جملة فيها ماركر بلوك (ذات صلة/أسعار/الأكثر قراءة...) مش اقتباس، وجملة مالهاش ولا كلمة مشتركة مع
+# عنوان الصف مش عن الخبر - حتى لو فيها رقم.
+QUOTE_BOILERPLATE = re.compile(
+    r"(ذات صلة|متعلق|اقرأ|اقرا|قد يهمك|قد يعجبك|شاهد أيضا|شاهد ايضا|تابعنا|اشترك|جميع الحقوق|"
+    r"أسعار الذهب|سعر الذهب|سعر الدولار|الدولار اليوم|حظك اليوم|مواقيت الصلاة|أسعار|"
+    r"newsletter|subscribe|related|recommend|المزيد من|الأكثر قراءة|الأكثر مشاهدة|"
+    r"توك شو|بث مباشر|الطقس|مواعيد|أضف للمفضلة)", re.I)
+
+
+def quote_matches_row(sent, title):
+    """True when a sentence can stand as this row's quote. False when it belongs to another story."""
+    if not (sent or "").strip():
+        return False
+    if QUOTE_BOILERPLATE.search(sent):
+        return False
+    t = title_tokens(title)
+    if not t:
+        return True
+    return bool(title_tokens(sent) & t)
+
+
 def title_tokens(title):
     """The words of a title that carry its subject, after folding Arabic spelling differences."""
     t = (title or "").translate(_AR_FOLD)
@@ -1472,7 +1496,13 @@ def enrich(payload):
             if pr.get("suspect"):
                 it["fetch_suspect"] = True
             it["body_words"] = pr.get("words") if verdict in ("loaded", "thin") else None
-            it["quote"] = pr.get("quote")
+            # 2026-12-30 (main): اقتباس مالوش كلمة مشتركة مع عنوان الصف مش اقتباس الصف. بيتشال
+            # بدل ما يظهر على الفيد، والصف بيسقط من publishable (شرطها body = quote موجود).
+            if pr.get("quote") and not quote_matches_row(pr.get("quote"), it.get("title_ar")):
+                it["quote_dropped"] = "off-topic"
+                it["quote"] = None
+            else:
+                it["quote"] = pr.get("quote")
             it["quote_source"] = pr.get("quote_source")
             it["source_urls"] = [it.get("source_url")] if verdict == "loaded" else []
             it["source_domains"] = sorted({source_host(u) for u in it["source_urls"] if u})
