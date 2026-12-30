@@ -4871,6 +4871,11 @@ def cmd_status(args):
             for _r in (_j if isinstance(_j, list) else [_j]):
                 if not isinstance(_r, dict):
                     continue
+                # 2026-12-30 (main): ملفات «شكل السجل» (kind يبدأ بـexample) مش محتوى —
+                # `load_editorial` بيتخطاها من الأصل، بس اللوب ده بيقرا الملفات الخام فكان
+                # بيعدّ `roundup-2026-12-23` سجل بلا صفحة وهو قالب. عدّاد بيكدب.
+                if str(_r.get("kind") or "").startswith("example"):
+                    continue
                 _s = str(_r.get("slug") or "")
                 if _s and _s not in _dirset and _s not in _seen:
                     _seen.add(_s)
