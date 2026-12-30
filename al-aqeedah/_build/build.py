@@ -1,3 +1,4 @@
+# DEPRECATED — لا تُستخدم، المولّد الرسمي ../build.py
 # -*- coding: utf-8 -*-
 """يبني صفحات موقع العقيدة بالدليل من content.json."""
 import json, html, os, re
