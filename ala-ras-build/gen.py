@@ -1611,11 +1611,11 @@ def load_editorial():
         # الصفحات القديمة بقى كوميت واحد بدل ١٤.
         if isinstance(rec, list):
             for one in rec:
-                if isinstance(one, dict) and not str(one.get("kind") or "").startswith("example"):
+                if isinstance(one, dict) and not str(one.get("kind") or "").startswith(("example", "hub")):
                     recs.append(one)
             continue
         # files kept as shape examples for a human to copy are never built
-        if str(rec.get("kind") or "").startswith("example"):
+        if str(rec.get("kind") or "").startswith(("example", "hub")):
             continue
         recs.append(rec)
     return recs
@@ -4476,6 +4476,26 @@ def cmd_status(args):
                 if isinstance(_r, dict) and _r.get("slug"):
                     _RETRACTED_SLUGS.add(str(_r["slug"]))
     _HUB_SLUGS = {"en", "trends"}
+    # ٣٠/١٢ ٠٥:٥٠ (main): صفحات الـhub بتتولّد من مانيفستات في `data/hubs/*.json`
+    # (مش `ala-ras-build/data/`). الاسم = اسم الملف أو `id`. صفحة الـhub مولَّدة من
+    # مانيفستها، فمش «صفحة بلا سجل» — السجل بتاعها هو المانيفست.
+    _hubs_dir = os.path.join(os.path.dirname(HERE), "data", "hubs")
+    if os.path.isdir(_hubs_dir):
+        try:
+            for _n in sorted(os.listdir(_hubs_dir)):
+                if not _n.endswith(".json"):
+                    continue
+                _HUB_SLUGS.add(_n[:-5])
+                try:
+                    _j = json.load(open(os.path.join(_hubs_dir, _n), encoding="utf-8"))
+                except (OSError, ValueError):
+                    continue
+                if isinstance(_j, dict):
+                    for _k in ("slug", "id"):
+                        if _j.get(_k):
+                            _HUB_SLUGS.add(str(_j[_k]).strip("/").split("/")[-1])
+        except OSError:
+            pass
     try:
         _ds = json.load(open(os.path.join(HERE, "data", "daily-services.json"), encoding="utf-8"))
         for _p in (_ds.get("pages") or []):
