@@ -48,3 +48,16 @@ Pages builds list stops at 10:09 the same day, while the deployments list shows 
 (`ala-ras-kol-daqiqa/nk-400m-ai-hacking/`, 200, 32,932 bytes) exist in neither `gh-pages` nor any
 legacy build. A reader who trusts the Settings label alone will draw the wrong conclusion; this
 paragraph exists so nobody has to re-derive it.
+
+## الدفع — الطريق الوحيد
+
+- **الدفع بـ `push.sh` بس. `git push` مباشر ممنوع.**
+- ثبّت الـhook مرة واحدة في كل clone جديد:
+
+  ```
+  cp .github/pre-push .git/hooks/pre-push && chmod +x .git/hooks/pre-push
+  ```
+
+- الـhook بيمنع الدفع **قبل** ما الكوميت يطلع لو مالوش `Agent:` أو `Order:`، وبيقول السطر الناقص بالحرف.
+- **مفيش وكيل يدفع بجلسة محمد.** الكوميت بيبان إن محمد كتبه، وده مش تمييز — ده انتحال. اللي مش قادر يدفع بمعرّفه يبلّغ، مش يستعير الحساب.
+- السبب: البوابة بترفض الكوميتات اللي بلا هوية بعد الدفع، وده كان ١١٩ فشل في ٧ أيام، منهم ١٣ لوكيل شغال صح ومعرّفه مكانش في السجل.
