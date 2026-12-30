@@ -60,6 +60,8 @@ jobs:
         env:
           EVENT_BEFORE: ${{ github.event.before }}
           MANUAL_BASE: ${{ inputs.base }}
+          # 2026-12-30 (phase-1): مين دفع فعلاً، من اعتماد الدفع — مش من إيميل المؤلف.
+          GATE_ACTOR: ${{ github.actor }}
         run: |
           set +e
           base="${EVENT_BEFORE:-$MANUAL_BASE}"
