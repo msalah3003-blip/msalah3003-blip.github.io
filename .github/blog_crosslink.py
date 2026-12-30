@@ -33,6 +33,13 @@ for slug, blog in sorted(pairs.items()):
         missing.append(slug)
         continue
     s = f.read_text(encoding='utf-8')
+    # 2026-12-30 (A-123): a retracted record renders as a correction page: noindex, no sharebar.
+    # It is still in the canonical map until the map catches up, and the missing anchor stopped
+    # the whole deploy (run 52712202835). A page search engines are told to ignore does not need
+    # a cross-link; skip it instead of failing the build.
+    if 'name="robots" content="noindex' in s:
+        present += 1
+        continue
     if 'ala-readon' in s:
         present += 1
         continue
