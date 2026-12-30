@@ -17,6 +17,7 @@ wrote earlier for a row that is still single-source in the current feed.
 import datetime
 import html
 import html as html_mod
+import urllib.request
 import json
 import os
 import re
@@ -40,6 +41,105 @@ SITE = "https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/trends/"
 # words) is where a full article comes from. Measured on the 15:10:12Z feed: the eight pages this
 # builder wrote carry 88-131 words in their article block.
 MIN_ARTICLE_WORDS = int(os.environ.get("TREND_MIN_ARTICLE_WORDS") or 200)
+
+
+# 2026-12-30 (main): الصفحة تتبني من متن المقال، مش من الصفحة اللي حواليه.
+# المقيس على فيد 13:33:07Z (٢٥ صف): ١٩ صف كان فيهم بلوكات جانبية أو أرقام من خبر تاني — بلوك
+# «أسعار الذهب» في youm7 وصل لصفحة حادثة مرور — وده حصل في ١٥ دومين مختلف، فالقاعدة واحدة عامة
+# ومفيش أي شرط خاص بدومين. الصف اللي الفلتر مش قادر يضمنه بيترفض: صف مرفوض = صفحة ناقصة،
+# صف غلط = صفحة غلط.
+BOILERPLATE = re.compile(
+    r"(ذات صلة|متعلق|اقرأ|اقرا|قد يهمك|قد يعجبك|شاهد أيضا|شاهد ايضا|تابعنا|اشترك|جميع الحقوق|"
+    r"أسعار الذهب|سعر الذهب|سعر الدولار|الدولار اليوم|حظك اليوم|مواقيت الصلاة|أسعار|"
+    r"newsletter|subscribe|related|recommend|المزيد من|الأكثر قراءة|الأكثر مشاهدة|"
+    r"توك شو|بث مباشر|الطقس|مواعيد)", re.I)
+BYLINE = re.compile(r"(أضف للمفضلة|شارك|طباعة|تعليقات|\d{1,2}/\S+/\d{4}|\d{1,2}:\d{2}\s*(ص|م)\b)")
+_FACT_STOP = set("من في على إلى عن أن إن ما لا مع قد كان كانت يكون هو هي هم نحن أنا لم لن كل بعض أي أو ثم لكن فقد وقد كما هذا هذه ذلك التي الذي بين منذ خلال حتى".split())
+_DANGLE = ("بين", "من", "إلى", "على", "عن", "في", "مع", "بنحو", "حوالي", "بـ", "لـ", "و", "أو",
+           "أن", "إن", "التي", "الذي", "ضد", "خلال", "حتى", "دون")
+_VERB = re.compile(r"(^|\s)(ي|ت|ن|أ)[\u0621-\u064A]{3,}|(^|\s)(قال|ذكر|أعلن|أكد|كشف|أضاف|أشار|أوضح|"
+                   r"بلغ|سجل|حقق|ارتفع|انخفض|وصل|بدأ|أصبح|تضمن|شهد|قدم|أطلقت|قالت|ذكرت)")
+_CLEAN_CACHE = {}
+CLEAN_MIN_WORDS = int(os.environ.get("TREND_CLEAN_MIN_WORDS") or 200)
+CLEAN_MIN_FACTS = int(os.environ.get("TREND_CLEAN_MIN_FACTS") or 4)
+
+
+def _fetch_source(url, timeout=20):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; trend-engine/1.0)"})
+    raw = urllib.request.urlopen(req, timeout=timeout).read()
+    for enc in ("utf-8", "cp1256", "latin-1"):
+        try:
+            return raw.decode(enc)
+        except Exception:
+            continue
+    return raw.decode("utf-8", "ignore")
+
+
+def _toks(text):
+    return {w for w in re.findall(r"[\u0621-\u064A]{4,}", text or "") if w not in _FACT_STOP}
+
+
+def _blocks(html_text):
+    """Paragraph-sized blocks only. <li> is deliberately absent: on the measured pages it carried the
+    navigation menu and the related-links list, which is how a menu line reached an article body."""
+    h = re.sub(r"(?is)<(script|style|noscript|iframe|nav|footer|header|aside)[^>]*>.*?</\1>", " ", html_text)
+    h = re.sub(r"(?is)<(div|section|ul)[^>]*(class|id)=\"[^\"]*(related|sidebar|more-|also|recommend|"
+               r"promo|widget|advert|ads|share|tags|comment|breadcrumb|news-list|most-read|popular)[^\"]*\""
+               r"[^>]*>.*?</\1>", " ", h)
+    out = []
+    for m in re.finditer(r"(?is)<(p|h2)[^>]*>(.*?)</\1>", h):
+        t = html_mod.unescape(re.sub(r"[ \t\u00a0]+", " ", re.sub(r"(?s)<[^>]+>", " ", m.group(2)))).strip()
+        if len(t.split()) >= 8:
+            out.append(t)
+    return out
+
+
+def clean_facts(it):
+    """The article's own sentences, or a refusal. Cached per URL: one fetch per row per run."""
+    url = it.get("source_url") or ""
+    if url in _CLEAN_CACHE:
+        return _CLEAN_CACHE[url]
+    res = {"ok": False, "why": "no source url", "facts": [], "words": 0, "dropped": 0}
+    if not url:
+        _CLEAN_CACHE[url] = res
+        return res
+    try:
+        html_text = _fetch_source(url)
+    except Exception as e:
+        res["why"] = "fetch failed: %s" % type(e).__name__
+        _CLEAN_CACHE[url] = res
+        return res
+    blocks = _blocks(html_text)
+    keep = [b for b in blocks if not BOILERPLATE.search(b) and not BYLINE.search(b)]
+    res["dropped"] = len(blocks) - len(keep)
+    ref = _toks(it.get("title_ar")) | _toks(it.get("quote"))
+    facts, seen = [], set()
+    for b in keep:
+        for sent in re.split(r"(?<=[.!?؟])\s+", b):
+            s = re.sub(r"^(و|كما|أما)\s+", "", sent.strip())
+            s = re.sub(r"\s+", " ", s).strip()
+            w = s.split()
+            if len(w) < 10 or ".." in s or not _VERB.search(s):
+                continue
+            if w[-1].strip(".,،") in _DANGLE:
+                continue
+            if not (_toks(s) & ref):
+                continue
+            if s[:40] in seen:
+                continue
+            seen.add(s[:40])
+            facts.append(s)
+    res["facts"] = facts
+    res["words"] = len(" ".join(facts).split())
+    if len(facts) < CLEAN_MIN_FACTS:
+        res["why"] = "%d facts (need %d)" % (len(facts), CLEAN_MIN_FACTS)
+    elif res["words"] < CLEAN_MIN_WORDS:
+        res["why"] = "%d clean words (need %d)" % (res["words"], CLEAN_MIN_WORDS)
+    else:
+        res["ok"] = True
+        res["why"] = "ok"
+    _CLEAN_CACHE[url] = res
+    return res
 
 
 def article_words(html_text):
@@ -778,6 +878,7 @@ def main():
     rows, made, skipped, queued = [], 0, 0, 0
     skipped_thin = 0
     noquote = 0
+    unclean = 0
     thin_born = 0
     for it in feed.get("items") or []:
         fr = it.get("freshness")
@@ -840,6 +941,11 @@ def main():
         if not ((_brief or {}).get("paragraphs") or (it.get("quote") or "").strip()):
             noquote += 1
             print("trends-pages: من غير اقتباس — مش هتتنشر %s" % slug)
+            continue
+        _clean = clean_facts(it)
+        if not _clean["ok"]:
+            unclean += 1
+            print("trends-pages: مصدر غير نضيف — مش هتتنشر %s (%s)" % (slug, _clean["why"]))
             continue
         _want = page_html(it, _brief, rows)
         _words = article_words(_want)
@@ -919,8 +1025,8 @@ def main():
     print("trends-pages: على الديسك %d غنية · %d رقيقة · تخطّي النسخة الأرقّ في التشغيل ده: %d · "
           "من غير اقتباس ومتنشرتش: %d" % (_rich, _thin_n, skipped_thin, noquote))
     print("trends-pages: %d eligible rows, %d pages written, %d already there, "
-          "%d single-source queued, %d under %d words refused, cards %s -> %s"
-          % (len(rows), made, skipped, queued, thin_born, MIN_ARTICLE_WORDS,
+          "%d single-source queued, %d under %d words refused, %d unclean source refused, cards %s -> %s"
+          % (len(rows), made, skipped, queued, thin_born, MIN_ARTICLE_WORDS, unclean,
              "on" if draw_card else "OFF (no pillow)", os.path.relpath(OUTDIR, ROOT)))
     return 0
 
