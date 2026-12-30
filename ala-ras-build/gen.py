@@ -5343,6 +5343,14 @@ def cmd_status(args):
     # مش بنعدّ الـdek ولا الاقتباس ولا السياق ولا المصادر ولا الأسايد ولا التذييل.
     # السبب مقيس 16:31 على ١٤ صفحة: المتن ٢٣١–٣٣٤ كلمة، و<p> جوه <article> ٣٥٨–٥٠٣،
     # والصفحة كلها ٩٩٨–١٣١٤. تلاتة أرقام مختلفة لنفس الصفحة، فالتعريف لازم يبقى واحد ومكتوب.
+    _auto_canonical_pages = 0
+    try:
+        _ac = json.load(open(os.path.join(HERE, "data", "auto-canonical.json"), encoding="utf-8"))
+        _auto_canonical_pages = sum(1 for r in (_ac.get("rows") or [])
+                                    if (r.get("action") or "") == "auto")
+    except (OSError, ValueError):
+        _auto_canonical_pages = 0
+
     THIN_WORDS = 400
     thin_slugs = []
     for _r in pages:
@@ -5556,6 +5564,7 @@ def cmd_status(args):
             "pages_without_record": "مجلد صفحة حيّة مالوش سجل — بيستثني صفحات الهَب والمسحوبة",
             "thin_pages": "صفحات النهاردة اللي متنها أقل من ٤٠٠ كلمة. المتن = فقرات langs.ar.body اللي بتترندر في <div class=\"prose\"> — مش الـdek ولا الاقتباس ولا السياق ولا المصادر ولا الأسايد ولا التذييل. المقيس 30/12 16:31: المتن 231-334، <p> جوه <article> 358-503، الصفحة كلها 998-1314.",
             "thin_slugs": "أسماء صفحات النهاردة الرقيقة، بحد أقصى 20 (العدد الكامل في thin_pages).",
+            "auto_canonical_pages": "صفحات اتحدد لها canonical تلقائيًا (تشابه عناوين >= 0.5 مع صفحة أحدث، من ala-ras-build/data/auto-canonical.json). التشابه 0.2-0.5 بلاغ مش تعديل، ومفيش مسح.",
             "feed_age_measured_at": "وقت قياس عمر الفيد = وقت البناء. مفيش عمر مخزّن: العمر الحقيقي = دلوقتي − feed_generated_at.",
             "quote_audit_body_rows": "صفوف kind=body في data/quote-audit.json من غير اللي عليها flag orphan",
             "orphan_rows": "صفوف kind=body في data/quote-audit.json اللي عليها flag orphan — منفصلة عن العدّ الأساسي، ومش بتتشال من الملف",
@@ -5592,6 +5601,8 @@ def cmd_status(args):
         "duplicate_pairs_excluded": duplicate_pairs_excluded,
         "duplicate_pairs_excluded_retracted": duplicate_pairs_excluded_retracted,
         "pages_today": pages_today,
+        # 2026-12-30 17:45 (main): كل تعديل تلقائي على صفحة منشورة بيتسجل بعدد.
+        "auto_canonical_pages": _auto_canonical_pages,
         "thin_pages": len(thin_slugs),
         "thin_slugs": thin_slugs[:20],
         "pages_undated": pages_undated,
