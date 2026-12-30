@@ -3099,6 +3099,16 @@ def enrich(payload):
         it["news_outlets"] = [r["name"] for r in rows]
         it["news_outlets_n"] = len(rows)
 
+    # 2026-12-31 (main): a row cannot carry why_not="ready" while single_source is true. The 26 Dec
+    # flip turns the label back into "ready" so a single-source row still publishes, and the outlet
+    # pass above only re-labels the rows it measured again - so a row marked single-source by the
+    # earlier pass kept "ready" and the reason existed nowhere (measured: سهم-تسلا row, publishable
+    # false, page_gates.outlets false, why_not "ready"). Normalised here, after publishable is
+    # computed, so nothing downstream changes. thin-source and the other reasons stay as they are.
+    for it in items:
+        if it.get("single_source") and it.get("why_not") == "ready":
+            it["why_not"] = "single-source"
+
     _learned = _save_outlet_map()
     if _learned:
         print("trends-publish: outlet name map +%d (now %d)" % (_learned, len(_OUTLET_MAP)))
