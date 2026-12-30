@@ -260,6 +260,12 @@ def _written_articles():
                 continue
             u = (a.get("source_url") or "").strip()
             ps = [str(x).strip() for x in (a.get("paragraphs") or []) if str(x).strip()]
+            if not (u and ps):
+                # 2026-12-31 00:22 (A-132): الملف اللي مالوش source_url أو مالوش فقرات كان بيتخطى
+                # بصمت — الكاتب يكتب المقال ويغلط في حقل، ومحدش يعرف. سطر واحد يقول السبب.
+                print("trends-pages: written/%s اتخطى — %s" % (
+                    name, "مفيش source_url" if not u else "مفيش فقرات"))
+                continue
             if u and ps:
                 _WRITTEN[u] = {"paragraphs": ps,
                                "source_line": a.get("source_line") or "",
@@ -377,6 +383,11 @@ def build_from_written(prop=None):
         if not sl or not ps:
             continue
         if (w.get("property") or DEFAULT_PROPERTY) != prop:
+            # سطر واحد في تشغيل الخاصية الافتراضية، مش في كل تشغيل: الملف مش ضايع، بيتنشر في
+            # تشغيل خاصيته، واللوج بيقول كده مرة واحدة.
+            if prop == DEFAULT_PROPERTY:
+                print("trends-pages: written/%s لمخاصية %s — بيتنشر في تشغيلها" % (
+                    sl, w.get("property") or DEFAULT_PROPERTY))
             continue
         d = os.path.join(OUTDIR, sl)
         idx = os.path.join(d, "index.html")
