@@ -222,7 +222,9 @@ def fetch_text(url, lang=None):
         head = cached.split("\n", 1)[0]
         # سطر البصمة لازم يقول نفس الرابط — ملف مالوش بصمة أو لرابط تاني ما بيتقريش.
         # وكمان لازم يكون حديث: ملف أقدم من MAX_AGE بيتجاب من جديد.
-        if head.startswith("#fetched ") and ("url=" + url) in head:
+        # ٣٠/١٢ ٠٢:١٠ (main): نص قصير في الكاش = قراءة ناقصة اتخزنت زي الصفحة (قراءة
+        # القارئ بتوصل ٥٠٤–١٦٢٣ حرف). الكاش القصير ما بيتقريش، والجلب المباشر بيتم من جديد.
+        if head.startswith("#fetched ") and ("url=" + url) in head and len(cached) >= 2500:
             _fresh = True
             _m = re.search(r" at=(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})", head)
             if _m:
@@ -255,11 +257,16 @@ def fetch_text(url, lang=None):
         # مش بيستنوا، فإعادة المحاولة عليهم مضيعة وقت؛ و520 سيرفر بيرجع فبيستاهل محاولة.
         if not err.startswith("http_5"):
             break
+    _via_reader = False
     if not raw:
         # ٢٩/١٢ (task): محاولة أخيرة عبر قارئ نصي قبل ما نحكم إن المصدر مقروءش.
+        # ٣٠/١٢ ٠٢:١٠ (main): القارئ fallback مش مصدر — نتيجته ما بتتخزّنش في الكاش كأنها
+        # الصفحة، وما بتحلش محل جلب مباشر ناجح. كان بيخزّن ٥٠٤ حرف، والجولة اللي بعدها
+        # بتحكم على القراءة الناقصة وتحجب صفحة اقتباسها موجود حرفيًا في الصفحة الكاملة.
         raw = _fetch_via_reader(url)
         if raw:
             err = ""
+            _via_reader = True
     if not raw:
         FETCH_ERRORS[url] = err or "empty"
         return ""
@@ -284,11 +291,12 @@ def fetch_text(url, lang=None):
     if _error_title(_ttl):
         FETCH_ERRORS[url] = "http_404"
         return ""
-    os.makedirs(CACHE, exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
-        f.write("#fetched url=%s sha1=%s at=%s\n" % (url, hashlib.sha1(raw).hexdigest()[:16],
-                                                     _time.strftime("%Y-%m-%dT%H:%M:%S")))
-        f.write(text)
+    if not _via_reader:
+        os.makedirs(CACHE, exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write("#fetched url=%s sha1=%s at=%s\n" % (url, hashlib.sha1(raw).hexdigest()[:16],
+                                                         _time.strftime("%Y-%m-%dT%H:%M:%S")))
+            f.write(text)
     return text
 
 

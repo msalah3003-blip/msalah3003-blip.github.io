@@ -1926,8 +1926,14 @@ def gate_record(rec, queue):
             dup = duplicate_of(rec, body.get("title") or "")
             if dup:
                 bad.append("duplicate_of_published:" + dup)
-        if QUOTE_AUDIT.get((slug, code, "quote")) in ("NOT_FOUND", "unverified_fetch"):
+        # ٣٠/١٢ ٠٢:١٠ (main): «الصفحة اتقرأت والجملة مش فيها» ≠ «الصفحة ما اتقرأتش كاملة».
+        # الأول بيحجب (الاقتباس مش حقيقي)، والتاني بيطلب إعادة قراءة وما بيشيلش الصفحة.
+        # الاتنين كانوا بيدّوا quote_not_verbatim، فقراءة قارئ مقتطعة شالت صفحتين
+        # اقتباسهم موجود حرفيًا في الصفحة الكاملة.
+        if QUOTE_AUDIT.get((slug, code, "quote")) == "NOT_FOUND":
             bad.append("quote_not_verbatim")
+        elif QUOTE_AUDIT.get((slug, code, "quote")) == "unverified_fetch":
+            bad.append("quote_unverified")
         # 2026-12-29 01:28 (main): «مقارناش» كان بيتحسب «نظيف». مصدر ما اتفتحش = مفيش فحص،
         # والجزء المقروء مش دليل إن المتن كله نظيف. الاتنين بيعدّوا من البوابة قبل كده،
         # فسبع مقالات على اللايف بمتن منقول ١٢–٢٥ كلمة والبوابة قالت سليمة.
