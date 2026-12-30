@@ -497,6 +497,16 @@ def foreign_confirm_group(arabic, foreign):
     return []
 
 
+def same_event_v3_ok(title, sources, n_expected=None):
+    """v3: عنوان المصدر مقابل عنوان المصدر بعد تطبيع عربي (ملف مستقل في tools/)."""
+    try:
+        from tools.same_event_v3 import same_event_ok_v3
+    except ImportError:
+        import same_event_v3 as _m
+        same_event_ok_v3 = _m.same_event_ok_v3
+    return same_event_ok_v3(title, sources, n_expected)
+
+
 def same_event_ok(title, sources, n_expected=None):
     """Gate helper: the sources must describe ONE event, not just exist, at any
     source count. Two outlets writing about the same topic a month apart are two
@@ -1893,7 +1903,16 @@ def gate_record(rec, queue):
         # ٢٩/١٢ (main ١٦:٠٦): سجل بمصادر أجنبية وعنوان عربي — مقارنة العنوان العربي
         # بنصوص إنجليزية بترجع صفر دايمًا. لو السجل معاه title_en بنقارن بيه.
         _te = body.get("title_en") or ""
+        # ٣٠/١٢ ٠٢:٣٤ (main): مسطرة «نفس الحدث» المكتوبة (الفاعل · الفعل · المكان · الزمن)
+        # بقت مسار تاني جنب القديم، مش بديل: v2 بيقارن توكنات من الروابط (والعربية
+        # percent-encoded فبتفشل)، وv3 بيقارن عناوين المصادر بعد تطبيع عربي.
+        # اللي كان بيعدّي بيفضل يعدّي، واللي عدّى بالتعريف بيدخل من v3.
         _se_ok = len(srcs) < 2 or same_event_ok(body.get("title") or "", srcs)
+        if not _se_ok:
+            try:
+                _se_ok = same_event_v3_ok(body.get("title") or "", srcs)
+            except Exception as _e:  # noqa: BLE001
+                print("::warning::same_event_v3 مش اشتغلت: %s" % type(_e).__name__)
         if not _se_ok and _te and not any(is_arabic_source(x) for x in srcs):
             _se_ok = same_event_ok(_te, srcs)
         if not _se_ok:
