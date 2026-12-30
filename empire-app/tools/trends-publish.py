@@ -14,7 +14,7 @@ Exit codes, because the caller has to tell three outcomes apart:
   78  nothing published, the hub already carries this payload or newer (fresh: warning + step summary)
   1   refused: the payload is stale past PAYLOAD_MAX_HOURS, has no items, or an engine state file is missing
 """
-import json, os, shutil, sys, datetime
+import json, os, shutil, sys, datetime, time
 src = ".engine/data/latest.json"
 pub = "data/trends"
 # The same limit trends-build.sh enforces on the payload (PAYLOAD_MAX_HOURS, default 6). Two numbers for
