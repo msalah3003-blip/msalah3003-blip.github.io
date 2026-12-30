@@ -4370,7 +4370,9 @@ def cmd_status(args):
     body_checked = body_unchecked = body_partial = body_partial_recovered = 0
     # 2026-12-29 05:50 (main): عدّادات بتفصل «نضيف» عن «مش عارف» عن «مفيش حكم» — الرقم
     # اللي ما بيكذبش. body_overlap لوحده هو اللي بيوقف صفحة.
-    quote_audit_body_rows = 0
+    # 2026-12-30 07:00 (main): صفوف لسجلات مش موجودة في editorial/ — مش بتتشال من الملف
+    # (الحذف بيروح في التاريخ) لكن ما بتتعدّش في العدّ الأساسي، وليها عدّاد لوحدها.
+    orphan_rows = 0
     body_missing_judgment = 0
     body_overlap = 0
     # ٢٩/١٢ ١٩:٠٥ (main): «فيه حكم مش مفهوم» حاجة تانية خالص عن «مفيش حكم». عدّاد مستقل،
@@ -4382,6 +4384,9 @@ def cmd_status(args):
         for _r in json.load(open(os.path.join(HERE, "data", "quote-audit.json"),
                                 encoding="utf-8")):
             if (_r.get("kind") or "quote") != "body":
+                continue
+            if _r.get("orphan"):
+                orphan_rows += 1
                 continue
             quote_audit_body_rows += 1
             if _r.get("status") == "BODY_OVERLAP":
@@ -5102,6 +5107,7 @@ def cmd_status(args):
         "body_status_unknown": body_status_unknown,
         "body_status_unknown_values": body_status_unknown_values,
         "quote_audit_body_rows": quote_audit_body_rows,
+        "orphan_rows": orphan_rows,
         "same_source_pairs": len(same_source_pairs),
         "same_source_pair_list": same_source_pairs[:20],
         "rejected_today": rejected_today,
