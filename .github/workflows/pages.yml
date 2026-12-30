@@ -163,6 +163,19 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # 2026-12-30 (main): الدفعة كانت بتنشر شجرة أقدم من HEAD. المقيس: صفحة اتصلحت في
+      # 05:11:00Z، ودفعة نزلت 05:17:35Z وخدمت النسخة اللي قبلها — لأن الشيك أوت بياخد
+      # الـSHA اللي الـrun اتشعل عليه، والبناء بيكومت بعده. كل كوميت عندنا شجرة كاملة،
+      # فالنشر من origin/main وقت التنفيذ هو الصح. لازم يجي هنا بالظبط: قبل lang_guard
+      # وقبل tracks.py، لأنهم بيكتبوا في ملفات متتبَّعة والـreset بعدهم هيمسح شغلهم.
+      # bash -e افتراضي في Actions: لو الـfetch فشل، الـstep يفشل والموقع يفضل على آخر
+      # نشر ناجح — مش ينشر شجرة قديمة بصمت.
+      - name: Publish the head that exists now, not the one this run started on
+        run: |
+          git fetch --no-tags origin main
+          git reset --hard origin/main
+          echo "publishing $(git rev-parse --short HEAD) — $(git log -1 --format=%cI)"
+
       # Every trends run that ends - including the ones a push's own workflows started - used to
       # deploy the head a push deploy had already published. Only a run that left a feed commit
       # behind it has something of its own to publish; the rest stop here and never reach the queue.

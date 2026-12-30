@@ -4801,6 +4801,28 @@ def cmd_status(args):
     feed_age = round((now - feed_at).total_seconds() / 60.0) if feed_at else None
 
     pages = load_editorial()
+    # 2026-12-30 07:30 (main): سجلين بيتكلموا عن نفس الواقعة من نفس رابط المصدر = زوج محتمل
+    # لنفس الخبر بسلاجين. مش بنغيّر الهوية هنا — بنقيس ونعلن، لأن تغيير الهوية بيلمس توليد
+    # السلاج (1519 و1409) وupdate_ok (1772) والدفاتر والخريطة.
+    # بيستخدم `pages` المحمّلة فوق، فمفيش قراءة زيادة. و`except Exception`: عدّاد قياس
+    # ما ينفعش يوقّف البناء — عنصر مش dict أو مفتاح ناقص لازم يسيب العدّاد فاضي مش يرمي.
+    same_source_pairs = []
+    try:
+        _by_url = {}
+        for _rec in pages:
+            _ar = ((_rec or {}).get("langs") or {}).get("ar") or {}
+            for _s in (_ar.get("sources") or []):
+                if not isinstance(_s, dict):
+                    continue
+                _u = str(_s.get("url") or "").split("?")[0].rstrip("/")
+                if _u:
+                    _by_url.setdefault(_u, set()).add(str((_rec or {}).get("slug") or ""))
+        for _u, _sl in sorted(_by_url.items()):
+            _sl.discard("")
+            if len(_sl) > 1:
+                same_source_pairs.append({"source": _u, "slugs": sorted(_sl)})
+    except Exception:  # noqa: BLE001
+        same_source_pairs = []
     # ٣٠/١٢ ٠٢:٠٠ (main): `pages_total` كان بيعدّ **سجلات editorial**، فسجل مرفوض مالوش صفحة
     # كان بيتحسب صفحة. الدليل: `cuba-airspace-closed-faa-cuba-president-un-appeal` و
     # `pyramids-zamalek-nasser-maher-penalty-round-13` — ٤٠٤ على الموقع، وفي editorial،
@@ -5080,6 +5102,8 @@ def cmd_status(args):
         "body_status_unknown": body_status_unknown,
         "body_status_unknown_values": body_status_unknown_values,
         "quote_audit_body_rows": quote_audit_body_rows,
+        "same_source_pairs": len(same_source_pairs),
+        "same_source_pair_list": same_source_pairs[:20],
         "rejected_today": rejected_today,
         "state": state,
         "state_reason": reason,

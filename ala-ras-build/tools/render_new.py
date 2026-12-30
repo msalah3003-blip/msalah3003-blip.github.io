@@ -190,6 +190,11 @@ def write_pages(published, site_dir, write, all_recs=None, roundup_writer=None):
         _html = _with_unread_note(_html, rec.get("slug"), "ar")
         if str(rec.get("slug") or "").startswith("trend-"):
             _html = _with_trend_badge(_html)
+        # 2026-12-30 (main): صفحتين في الموقع بيخدموا نسخة من غير <section class="band">
+        # ومحدش عارف مين بيكتبهم ولا إذا كانوا بيتكتبوا أصلًا في الدورة. السطر ده بيخلّي
+        # اللوج يقول الحقيقة لكل صفحة: اتبنت بكام بايت وفيه band ولا لأ. تشخيص، مش تغيير سلوك.
+        print("[render] %s bytes=%d band=%d" % (rec["slug"], len(_html.encode("utf-8")),
+                                                _html.count('class="band"')))
         write(rec["slug"] + "/index.html", _html)
         # النسخة الإنجليزية: /<slug>/en/ — من نفس السجل، وبتتكتب بس لو فيه langs.en
         # المحتوى الإنجليزي بره عن langs: أي مفتاح جوه langs بيشغّل القالب القديم في gen.py،
