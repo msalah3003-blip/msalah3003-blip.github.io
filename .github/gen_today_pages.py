@@ -65,6 +65,50 @@ def ar_dek(r):
     return (r.get('langs', {}).get('ar', {}) or {}).get('dek') or ''
 
 
+# 2026-12-30 21:50 (main): صفحة الأهلي كانت من غير ولا لينك داخلي لمقال — خسارة فهرسة مش
+# زينة. البلوك ده بيتولّد مع الصفحة في كل تشغيل (نفس منطق gen.py: نفس القسم + تقاطع كلمات)،
+# فالـrebuild بيحافظ عليه بدل ما يمسحه. لو مفيش مرشّحين، البلوك مابيتحطش أصلاً.
+_RA_STOP = set("""في من على عن إلى الى مع هذا هذه ذلك التي الذي اللي ولا وما وهو وهي كان كانت
+مصر القاهرة اليوم أمس غدا بعد قبل بين خلال ضد حول دون حتى لكن أو ثم قد لقد إن أن كما
+مباراة مباريات يوم شهر سنة اكثر أكثر""".split())
+
+
+def _ra_words(s):
+    s = re.sub(r"[^\w\u0600-\u06FF ]+", " ", s or "")
+    return {w for w in s.split() if len(w) > 2 and w not in _RA_STOP}
+
+
+def read_also(field, title, exclude_slug, limit=3, max_age_days=120):
+    """بلوك «اقرأ كمان»: مقالات نفس القسم، الأقرب لكلمات العنوان الأول، وبعدها الأحدث."""
+    now = now_cairo()
+    base = _ra_words(title)
+    cands = []
+    for r in records():
+        if r.get("slug") == exclude_slug or r.get("field") != field:
+            continue
+        try:
+            dt = datetime.datetime.fromisoformat(r.get("published_at") or "")
+        except Exception:
+            continue
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=CAIRO)
+        age_days = (now - dt).total_seconds() / 86400.0
+        if age_days < -1 or age_days > max_age_days:
+            continue
+        score = len(base & _ra_words(ar_title(r)))
+        cands.append((score, dt, r))
+    if not cands:
+        return ""
+    cands.sort(key=lambda x: (-x[0], -x[1].timestamp()))
+    lis = "".join(
+        '<li><a href="../%s/index.html">%s</a></li>' % (r["slug"], html.escape(ar_title(r)))
+        for _sc, _dt, r in cands[:limit])
+    return ('<section class="read-also" style="margin:26px 0 0;padding:16px 18px;'
+            'border:1px solid #ddd;border-radius:14px;font-size:15px;line-height:1.9">'
+            '<h2 style="font-size:17px;margin:0 0 8px">اقرأ كمان</h2>'
+            '<ul style="margin:0;padding-inline-start:20px">' + lis + '</ul></section>')
+
+
 def sources_of(r):
     src = (r.get('langs', {}).get('ar', {}) or {}).get('sources') or []
     return [s for s in src if isinstance(s, dict) and s.get('outlet')]
@@ -452,6 +496,9 @@ def build_ahly(now):
                     html.escape(nxt['home']), html.escape(nxt['away']),
                     human(nxt['when']), stamp(nxt['when']), html.escape(nxt['champ']),
                     html.escape(nxt['venue']) or 'مش مذكور'))
+    _ra = read_also('sport', 'الأهلي هيلعب امتى', 'al-ahly-heylab-emta')
+    if _ra:
+        main_html += '<div class="wrap">%s</div>' % _ra
     link_hub('al-ahly-heylab-emta', 'sport', 'الأهلي هيلعب امتى — مواعيد المباريات القادمة', read_at)
     return write_page('al-ahly-heylab-emta',
                       'الأهلي هيلعب امتى — مواعيد مباريات الأهلي القادمة بوقتها',
