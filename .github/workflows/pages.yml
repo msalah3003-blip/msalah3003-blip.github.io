@@ -614,6 +614,23 @@ jobs:
               p = urllib.parse.unquote(p).strip('/')
               return p[:-len('/index.html')] if p.endswith('/index.html') else p
 
+          # 2026-12-30 (A-14, order agentmsg-01MB38PE1VDV9V1D5VJWMZ0JGA): the generator already applies
+          # dead_sitemap_paths.txt, but this step added pages back without reading it - so every
+          # deploy re-published the pages the audit had just removed (measured 26 locs flipping
+          # between the committed map and the served one, 12:35 today). Same list, same reason:
+          # a path in that file does not enter the map, whoever writes it.
+          DEAD = set()
+          _dp = os.path.join('.github', 'dead_sitemap_paths.txt')
+          if os.path.exists(_dp):
+              for _line in open(_dp, encoding='utf-8'):
+                  _line = _line.strip()
+                  if _line and not _line.startswith('#'):
+                      DEAD.add(_line if _line.startswith('/') else '/' + _line)
+
+          def dead_path(rel):
+              n = norm(rel)
+              return ('/' + rel in DEAD) or ('/' + n in DEAD) or ('/' + n + '/' in DEAD)
+
           root = ET.parse(SM).getroot()
           have = {norm(el.text.strip()[len(BASE) + 1:]) for el in root.iter()
                   if el.tag.endswith('loc') and el.text}
@@ -627,6 +644,8 @@ jobs:
                   full = os.path.join(dp, f)
                   rel = os.path.relpath(full, SITE).replace(os.sep, '/')
                   if norm(rel) in have:
+                      continue
+                  if dead_path(rel):
                       continue
                   try:
                       head = open(full, encoding='utf-8', errors='replace').read(4000)
