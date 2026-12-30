@@ -107,5 +107,5 @@ jobs:
             echo "no changes"
           else
             git commit -m "sitemaps: drop entries whose canonical points at another page"
-            git push
+            git push || { echo "PUSH FAILED"; exit 1; }
           fi
