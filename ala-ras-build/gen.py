@@ -4915,6 +4915,7 @@ def cmd_status(args):
             if not _r:
                 continue
             _decl = [x.get("url") for x in (_ar.get("sources") or []) if x.get("url")]
+<<<<<<< HEAD
             if _found and _src_key(_found) not in {_src_key(_d) for _d in _decl}:
                 _ak = _src_article_key(_found)
                 if _ak and _ak in {_src_article_key(_d) for _d in _decl}:
@@ -4923,6 +4924,26 @@ def cmd_status(args):
                 else:
                     _mism.append({"slug": _slug, "why": "found_in_not_declared"})
                     continue
+=======
+            # ٣٠/١٢ ١١:٣٩: الأوديت بيخزّن `found_in` مقطوع أحيانًا (maspero…%D8%A8%D8 بدل
+            # الرابط الكامل)، فالمقارنة الحرفية بتفشل ومصدر معلن بيتقال عليه «مش معلن».
+            # فالمطابقة بقت تسمح إن مفتاح يكون بادئة للتاني (بحد أدنى ٢٠ حرف عشان ما يبقاش
+            # تطابق دومين فاضي).
+            def _src_declared(_f, _decl):
+                _k = _src_key(_f)
+                if not _k:
+                    return True
+                for _d in _decl:
+                    _dk = _src_key(_d)
+                    if _k == _dk:
+                        return True
+                    if len(_k) >= 20 and len(_dk) >= 20 and (_dk.startswith(_k) or _k.startswith(_dk)):
+                        return True
+                return False
+            if _found and not _src_declared(_found, _decl):
+                _mism.append({"slug": _slug, "why": "found_in_not_declared"})
+                continue
+>>>>>>> parent of 2fa542e6d (revert 52d5ac6b43ad9527c14f874ca5295b82ba57564e: مسار حساس بلا Order trailer)
             # ٣٠/١٢ ٠٩:٤٩ (main): الحالتين دول سليمتين مش عيب — العدّاد يقيس العيب
             # مش الوضع الطبيعي: verbatim_evidence (اقتباس متحقق بالإثبات) و
             # translated_skip (ترجمة متخطية). بالتعريف القديم كانوا بيتحسبوا عدم تطابق
