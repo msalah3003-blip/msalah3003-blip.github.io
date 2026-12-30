@@ -162,14 +162,14 @@ permissions:
   actions: write
 
 concurrency:
-  group: ${{ github.workflow }}
-  # 2026-12-29 07:40Z: reverted bc9f5a0abc. That commit set this to true and cited a "main" order at
-  # 07:50 Cairo that does not exist - main's own trace: "the order it cites does not exist". It also
-  # described `false` wrongly: GitHub keeps one running run plus one pending run per group, and a new
-  # trigger replaces the PENDING one, never the running one. So a 10-20 minute pass that writes 24
-  # files at its end finishes and publishes. With `true` the new run killed the running pass: measured
-  # 2026-12-29 07:02-07:30Z, four cancellations and no publish from 05:49:41Z, the feed 112 minutes old.
-  # Any future change to this block must cite the order's message id in the commit message.
+  # 2026-12-30 (main): المجموعة على مستوى التشغيل نفسه، مش على مستوى الـworkflow.
+  # المقيس: من 10:22Z لـ10:47Z اتعملت ٦ تشغيلات، ٥ منهم cancelled — 3100 و3102 اتلغوا وهما pending،
+  # و3103 اتلغي بعد ٩ دقايق شغل، والفيد واقف من 08:50Z. السبب إن جيت هاب بيحتفظ بتشغيل واحد pending
+  # لكل مجموعة، فأي trigger جديد بيستبدل اللي مستني. والمدة الحقيقية للدورة ١٥-١٧ دقيقة، والـtriggers
+  # بتوصل كل ١-١٠ دقايق — يعني الجدولة أسرع من الدورة نفسها.
+  # الحل: مفيش إلغاء على مستوى الـworkflow. بوابة الـfreshness هي اللي تقرر (وبتاخد ثواني)،
+  # والتشغيل اللي بياخد ١٦ دقيقة بيفضل متسلسل على مجموعة `trends-writes` جوه الـjob — تشغيل واحد بيكتب.
+  group: trends-${{ github.run_id }}
   cancel-in-progress: false
 # 2026-12-27 07:14 (A-14): اقرا ده قبل ما تشك في الملف.
 # «pending + 0 jobs» مش دليل إن الـworkflow بايظ. جيت هاب مابيعملش صفوف jobs غير لما التشغيل
