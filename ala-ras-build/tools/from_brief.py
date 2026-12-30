@@ -267,9 +267,16 @@ def main():
             return False
         if not _ready(it):
             return False
+        if tgt not in _last:
+            # ٣٠/١٢ ١٤:٠٧ (main): موقع مش في سجل المواقع عندنا = زي الموقع اللي مش بينشر.
+            # القصة جاهزة والصف موجّه لمكان مش متسجّل (arabeytak مثلاً)، فبيتحوّل للموقع.
+            it['routed_from'] = tgt
+            it['route_reason'] = 'no_site_record'
+            _diverted.append(it)
+            return True
         last = _last.get(tgt)
         if last is None:
-            return False            # مش قادر أقيس — التوجيه بيفضل زي ما هو
+            return False            # متسجّل ومش قادر أقيس — التوجيه بيفضل زي ما هو
         age = _age_hours(last)
         if last == '' or (age is not None and age > 24):
             it['routed_from'] = tgt
