@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-30T16:12:18+00:00",
+ "updated_at": "2026-12-30T16:30:51+00:00",
  "depth": {
   "pages": 207,
   "depth_floor": 1000,
@@ -177,19 +177,19 @@
   "items": 0,
   "latest": []
  },
- "feed_generated_at": "2026-12-30T15:34:38Z",
- "feed_age_measured_at": "2026-12-30T16:12:18+00:00",
+ "feed_generated_at": "2026-12-30T16:09:06Z",
+ "feed_age_measured_at": "2026-12-30T16:30:51+00:00",
  "feed_age_hint": "العمر = دلوقتي − feed_generated_at، مش الرقم المخزّن",
  "expected_interval_minutes": 90,
  "stale_after_minutes": 480,
  "silent_after_minutes": 300,
  "gate": {
-  "eligible": 6,
+  "eligible": 4,
   "refused_clean_words": 6,
-  "refused_facts": 4,
+  "refused_facts": 2,
   "refused_fetch": 0,
-  "refused_total": 10,
-  "generated_at": "2026-12-30T15:27:06Z",
+  "refused_total": 8,
+  "generated_at": "2026-12-30T16:19:13Z",
   "is_build": true,
   "measured_by": null,
   "source": "data/trends/gate.json"
@@ -203,6 +203,7 @@
   "pages_without_record": "مجلد صفحة حيّة مالوش سجل — بيستثني صفحات الهَب والمسحوبة",
   "thin_pages": "صفحات النهاردة اللي متنها أقل من ٤٠٠ كلمة. المتن = فقرات langs.ar.body اللي بتترندر في <div class=\"prose\"> — مش الـdek ولا الاقتباس ولا السياق ولا المصادر ولا الأسايد ولا التذييل. المقيس 30/12 16:31: المتن 231-334، <p> جوه <article> 358-503، الصفحة كلها 998-1314.",
   "thin_slugs": "أسماء صفحات النهاردة الرقيقة، بحد أقصى 20 (العدد الكامل في thin_pages).",
+  "auto_canonical_pages": "صفحات اتحدد لها canonical تلقائيًا (تشابه عناوين >= 0.5 مع صفحة أحدث، من ala-ras-build/data/auto-canonical.json). التشابه 0.2-0.5 بلاغ مش تعديل، ومفيش مسح.",
   "feed_age_measured_at": "وقت قياس عمر الفيد = وقت البناء. مفيش عمر مخزّن: العمر الحقيقي = دلوقتي − feed_generated_at.",
   "quote_audit_body_rows": "صفوف kind=body في data/quote-audit.json من غير اللي عليها flag orphan",
   "orphan_rows": "صفوف kind=body في data/quote-audit.json اللي عليها flag orphan — منفصلة عن العدّ الأساسي، ومش بتتشال من الملف",
@@ -218,20 +219,20 @@
   "duplicate_pairs_unhandled": "duplicate_pairs_live − excluded − handled — التكرار المفتوح اللي البوابة بتتحاسب عليه"
  },
  "stage_seconds": {
-  "quote-audit": 0.05,
+  "quote-audit": 0.48,
   "feed+editorial": 0.02,
-  "gates": 0.13,
-  "images": 0.0,
+  "gates": 0.35,
+  "images": 0.02,
   "sections": 0.02,
-  "render": 1.25,
+  "render": 1.73,
   "update-log": 0.0,
-  "home+docs": 0.03,
+  "home+docs": 0.04,
   "feed": 0.0,
   "sitemap": 0.0,
-  "layers": 2.63,
+  "layers": 4.89,
   "hub-links": 0.0,
-  "guards": 0.08,
-  "share-cards": 0.08,
+  "guards": 0.09,
+  "share-cards": 0.09,
   "rejected-log": 0.0
  },
  "pages_in_editorial": 208,
@@ -443,6 +444,7 @@
  ],
  "duplicate_pairs_excluded_retracted": 0,
  "pages_today": 19,
+ "auto_canonical_pages": 0,
  "thin_pages": 14,
  "thin_slugs": [
   "ai-ceos-congress-hearing-february-9",
@@ -472,19 +474,19 @@
   "failed": 0
  },
  "records_since_audit": 0,
- "quotecheck_ran_at": "2026-12-30T16:12:13+00:00",
+ "quotecheck_ran_at": "2026-12-30T16:30:43+00:00",
  "quotecheck_timed_out": false,
  "quotecheck_deadline_s": null,
  "quotecheck_judged_this_round": null,
- "audit_age_seconds": 5,
- "audit_last_validation": "2026-12-30T16:12:17+00:00",
+ "audit_age_seconds": 8,
+ "audit_last_validation": "2026-12-30T16:30:50+00:00",
  "audit_validation_age_seconds": 1,
  "audit_validated_this_build": false,
  "audit_full_check_max_age_h": 24,
  "quotecheck_skipped_reason": null,
- "quotecheck_seconds": 0.05,
+ "quotecheck_seconds": 0.47,
  "quotecheck_rows_returned": 414,
- "gate_events_today": 974,
+ "gate_events_today": 986,
  "audit_stale": false,
  "audit_changed_records": 0,
  "audit_mismatched_rows": 0,
@@ -695,22 +697,6 @@
  "state": "ok",
  "state_reason": "الفيد جديد وفي صفحات بتتنشر",
  "runs": [
-  {
-   "at": "2026-12-30T10:56:55+00:00",
-   "feed": "2026-12-30T08:50:11Z",
-   "candidates_in": 28,
-   "passed_ar": 12,
-   "published_today": 13,
-   "pages_total": 202
-  },
-  {
-   "at": "2026-12-30T10:56:56+00:00",
-   "feed": "2026-12-30T08:50:11Z",
-   "candidates_in": 28,
-   "passed_ar": 12,
-   "published_today": 13,
-   "pages_total": 211
-  },
   {
    "at": "2026-12-30T11:02:20+00:00",
    "feed": "2026-12-30T08:50:11Z",
@@ -1090,6 +1076,22 @@
   {
    "at": "2026-12-30T16:12:18+00:00",
    "feed": "2026-12-30T15:34:38Z",
+   "candidates_in": 28,
+   "passed_ar": 12,
+   "published_today": 19,
+   "pages_total": 217
+  },
+  {
+   "at": "2026-12-30T16:30:50+00:00",
+   "feed": "2026-12-30T16:09:06Z",
+   "candidates_in": 28,
+   "passed_ar": 12,
+   "published_today": 19,
+   "pages_total": 208
+  },
+  {
+   "at": "2026-12-30T16:30:51+00:00",
+   "feed": "2026-12-30T16:09:06Z",
    "candidates_in": 28,
    "passed_ar": 12,
    "published_today": 19,
