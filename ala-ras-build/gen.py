@@ -4337,13 +4337,32 @@ def cmd_status(args):
     # وفيهم صفوف في rejected.json، ومحسوبين في pages_total. العدّ بقى على الصفحات اللي ليها
     # ملف فعليًا، والمرفوض بيتقال بالاسم في pages_without_page. الرقم اللي بيتقرا لازم يطابق
     # اللي على الموقع — «سجل بيتحسب صفحة ومفيش صفحة» ممنوع.
+    # ٣٠/١٢ ٠٢:٠٥ (main): العدّ من السجلات وقف. `pages_total` = مجلدات الصفحات اللي فيها
+    # index.html على القرص — القرص هو الحقيقة اللي بتتخدم. والفرق بين السجل والقرص بيتقال
+    # بالاسم في الاتجاهين: `pages_without_page` (سجل بلا صفحة) و`pages_without_record`
+    # (صفحة حيّة بلا سجل) — عشان أي فرق يبان في نفس الدورة مش بعد يومين.
     _site_dir = getattr(args, "outdir", "") or os.path.join(HERE, "..", "ala-ras-kol-daqiqa")
+    _INFRA_DIRS = {"all", "audio", "author", "blogger", "fonts", "img", "qism", "share"}
+    page_dirs = []
     if os.path.isdir(_site_dir):
+        try:
+            page_dirs = [e.name for e in os.scandir(_site_dir)
+                         if e.is_dir() and os.path.exists(os.path.join(e.path, "index.html"))]
+        except OSError:
+            page_dirs = []
+    _dirset = set(page_dirs)
+    if _dirset:
         pages_without_page = [r.get("slug") for r in pages
-                              if not os.path.exists(os.path.join(_site_dir, str(r.get("slug") or ""),
-                                                                 "index.html"))]
+                              if str(r.get("slug") or "") not in _dirset]
+        _recset = {str(r.get("slug") or "") for r in pages}
+        pages_without_record = sorted(d for d in _dirset
+                                      if d not in _recset and d not in _INFRA_DIRS)
+        pages_total = len(_dirset)
     else:
-        pages_without_page = []          # مفيش موقع على القرص: منقدرش نحكم، وبنعدّ زي الأول
+        # مفيش موقع على القرص: منقدرش نحكم على القرص، فبنعدّ السجلات ونقول إن العدّ ناقص.
+        pages_without_page = []
+        pages_without_record = []
+        pages_total = len(pages)
     pages_live = [r for r in pages if r.get("slug") not in set(pages_without_page)]
     last_page = max([r.get("published_at") or "" for r in pages] or [""])
     last_page_dt = None
@@ -4398,7 +4417,7 @@ def cmd_status(args):
                  # فبيفضل زي ما هو لو الجولة ما ضافتش حاجة. الاسم بيقول كده.
                  "published_today": len([r for r in pages
                                          if (r.get("published_at") or "")[:10] == today]),
-                 "pages_total": len(pages_live)})
+                 "pages_total": pages_total})
     story_pages = [r for r in pages if r.get("kind") != ROUNDUP_KIND]
     roundup_pages = [r for r in pages if r.get("kind") == ROUNDUP_KIND]
     depth_rows = depth_ledger(story_pages)
@@ -4418,9 +4437,10 @@ def cmd_status(args):
         "stale_after_minutes": STALE_AFTER,
         "silent_after_minutes": SILENT_AFTER,
         "last_page_at": last_page or None,
-        "pages_total": len(pages_live),
+        "pages_total": pages_total,
         "pages_in_editorial": len(pages),
         "pages_without_page": pages_without_page,
+        "pages_without_record": pages_without_record,
         "pages_today": pages_today,
         "pages_undated": pages_undated,
         "rejected_total": rejected_total,
