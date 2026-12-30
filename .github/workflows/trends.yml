@@ -703,6 +703,22 @@ jobs:
           TREND_WRITER_MODEL: gemini-2.0-flash
         run: python3 empire-app/tools/trends-pages.py
 
+      # 2026-12-30 18:45 (A-132): المولّد بقى بياخد خاصية. المقيس على فيد 16:09:06Z: ١١ صف
+      # publishable على ٨ خصائص، والمولّد كان بيكتبهم كلهم في مجلد ala-ras-kol-daqiqa/trends.
+      # الخصائص اللي ليها موقع بيرد 200 بس هي اللي بتتنادى هنا (قياس 18:22 على الاستضافة):
+      # architecture-engineer 200 · thikaa 200 · akhbar 200. وtarikh-hadarat وatlas-water
+      # وmostaqbal-alalam بيرجعوا 404، فصفحة عليهم تبقى رابط ميت — مش بتتكتب.
+      - name: Build the trend pages on their own properties
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TREND_WRITER_MODEL: gemini-2.0-flash
+        run: |
+          for p in architecture-engineer thikaa akhbar; do
+            echo "--- pages: $p"
+            python3 empire-app/tools/trends-pages.py --property "$p" || echo "::warning::pages for $p failed"
+          done
+
       # A page is written once and then skipped by slug, which is right for the cycle that wrote it and
       # wrong for the sixty-one written before the owner's image law. This gives them the same card,
       # drawn from the facts the page already states, and swaps their site-wide og:image for it.

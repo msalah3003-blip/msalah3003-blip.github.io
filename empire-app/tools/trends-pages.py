@@ -45,6 +45,43 @@ FEED = os.path.join(ROOT, "data", "trends", "latest.json")
 OUTDIR = os.path.join(ROOT, "ala-ras-kol-daqiqa", "trends")
 SITE = "https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/trends/"
 
+# 2026-12-30 18:40 (A-132): الخاصية بقت مدخل، مش ثابت في الكود. المقيس على فيد 16:09:06Z:
+# ١١ صف publishable على ٨ خصائص، وكلهم كانوا بيتكتبوا في مجلد ala-ras-kol-daqiqa/trends لأن
+# OUTDIR وSITE ثابتين — فالمولّد كان بيعدّ موقع واحد. الخريطة دي فيها الخصائص اللي ليها موقع
+# بيرد 200 فعلًا (قياس 18:22 على الاستضافة: architecture-engineer 200 · thikaa 200 · akhbar 200 ·
+# ala-ras 200 · tarikh-hadarat 404 · atlas-water 404 · mostaqbal-alalam 404). خاصية مش في
+# الخريطة ملهاش صفحة هنا: الرابط اللي بيوصل 404 أسوأ من صفحة مش موجودة.
+PROPERTY_SITES = {
+    "ala-ras-kol-daqiqa": "https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/trends/",
+    "architecture-engineer": "https://msalah3003-blip.github.io/architecture-engineer/trends/",
+    "thikaa": "https://msalah3003-blip.github.io/thikaa/trends/",
+    "akhbar": "https://msalah3003-blip.github.io/akhbar/trends/",
+}
+DEFAULT_PROPERTY = "ala-ras-kol-daqiqa"
+
+
+def _asked_property():
+    """--property <name> or TREND_PROPERTY; empty means the default property."""
+    if "--property" in sys.argv:
+        i = sys.argv.index("--property")
+        if i + 1 < len(sys.argv):
+            return (sys.argv[i + 1] or "").strip()
+    return (os.environ.get("TREND_PROPERTY") or "").strip()
+
+
+def use_property(name):
+    """Point OUTDIR, SITE and the gate file at one property. A property with no measured site stops here."""
+    global OUTDIR, SITE, GATE_PATH
+    if name not in PROPERTY_SITES:
+        raise SystemExit("trends-pages: الخاصية %s ملهاش موقع بيرد 200 — مفيش صفحة بتتكتب" % name)
+    OUTDIR = os.path.join(ROOT, name, "trends")
+    SITE = PROPERTY_SITES[name]
+    if name != DEFAULT_PROPERTY:
+        # كل خاصية ليها بوابة لوحدها، وإلا تشغيل خاصية يمسح قياس التشغيل الأساسي
+        GATE_PATH = os.path.join(ROOT, "data", "trends", "gate-%s.json" % name)
+    return name
+
+
 # main, 2026-12-29 17:47: a trend page under 200 words is not an article, it is a thin page - and the
 # same site took 318 thin pages out of the index today. A page that cannot say 200 words of its own
 # does not get born here; the row stays in the feed and on its blog, and the editorial line (200-935
@@ -853,7 +890,7 @@ def _git_date(slug):
     still knows nothing, the row gets no lastmod at all: a map with no lastmod is cleaner than a map
     that lies about one (main, 28 Dec 10:00).
     """
-    path = os.path.join("ala-ras-kol-daqiqa", "trends", slug, "index.html")
+    path = os.path.relpath(os.path.join(OUTDIR, slug, "index.html"), ROOT)
     try:
         r = subprocess.run(["git", "-C", ROOT, "log", "-1", "--format=%cs", "--", path],
                            capture_output=True, text=True, timeout=30)
@@ -917,6 +954,8 @@ def main():
     except Exception as e:
         print("trends-pages: no feed (%s) - nothing to do" % e)
         return 0
+    _prop = use_property(_asked_property() or DEFAULT_PROPERTY)
+    print("trends-pages: الخاصية %s -> %s" % (_prop, SITE))
     briefs = {}
     try:
         b = json.load(open(os.path.join(ROOT, "data", "trends", "briefs.json"), encoding="utf-8"))
@@ -966,7 +1005,16 @@ def main():
     _gate = {"eligible": 0, "refused_clean_words": 0, "refused_facts": 0, "refused_fetch": 0,
              "refused_total": 0}
     thin_born = 0
+    _noroute = 0
     for it in feed.get("items") or []:
+        # 2026-12-30 18:40 (A-132): الصف بيتكتب على خاصيته، والصف اللي مالهوش route_to
+        # مبيتعملوش صفحة أصلًا (قاعدة main 18:21). قبل كده كل صف كان بيروح مجلد ala-ras.
+        _row_prop = (it.get("route_to") or "").strip()
+        if not _row_prop:
+            _noroute += 1
+            continue
+        if _row_prop != _prop:
+            continue
         fr = it.get("freshness")
         if it.get("why_not") != "ready" or fr not in ("new", "followup"):
             continue
@@ -1123,10 +1171,10 @@ def main():
     print("trends-pages: على الديسك %d غنية · %d رقيقة · تخطّي النسخة الأرقّ في التشغيل ده: %d · "
           "من غير اقتباس ومتنشرتش: %d" % (_rich, _thin_n, skipped_thin, noquote))
     write_gate(_gate)
-    print("trends-pages: %d eligible rows, %d pages written, %d already there, "
-          "%d single-source queued, %d under %d words refused, %d unclean source refused, %d written from facts, cards %s -> %s"
-          % (len(rows), made, skipped, queued, thin_born, MIN_ARTICLE_WORDS, unclean, written,
-             "on" if draw_card else "OFF (no pillow)", os.path.relpath(OUTDIR, ROOT)))
+    print("trends-pages: %s: %d eligible rows, %d pages written, %d already there, "
+          "%d single-source queued, %d under %d words refused, %d unclean source refused, %d written from facts, %d no route, cards %s -> %s"
+          % (_prop, len(rows), made, skipped, queued, thin_born, MIN_ARTICLE_WORDS, unclean, written,
+             _noroute, "on" if draw_card else "OFF (no pillow)", os.path.relpath(OUTDIR, ROOT)))
     return 0
 
 
