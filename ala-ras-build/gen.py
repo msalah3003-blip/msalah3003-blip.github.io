@@ -4291,7 +4291,12 @@ def cmd_status(args):
     try:
         # ٣٠/١٢ ٠٣:١٩ (main): _site_dir بيتحسب هنا — قبل كده كان بيتقرا قبل تعريفه فبيرمي
         # UnboundLocalError، والـexcept بيحوّلها None، فالرقم يفضل null وهو مش مقيس.
-        _dp_root = getattr(args, "outdir", "") or os.path.join(HERE, "..", "ala-ras-kol-daqiqa")
+        # ٣٠/١٢ ٠٣:٢٣ (main): الوركفلو بينفّذ من جذر الريبو، و`--outdir ../ala-ras-kol-daqiqa`
+        # بيتحسب من الـcwd → بره الريبو → صفر صفحات → null. المسار بيتحسب من HERE مش من الـcwd.
+        # مقيس: `../ala-ras-kol-daqiqa` من الجذر = ٠ صفحات · `ala-ras-kol-daqiqa` = ٤٨٠ صفحة (٦ أزواج).
+        _dp_root = getattr(args, "outdir", "") or os.path.join("..", "ala-ras-kol-daqiqa")
+        if not os.path.isabs(_dp_root):
+            _dp_root = os.path.normpath(os.path.join(HERE, _dp_root))
         duplicate_pairs_live_n, duplicate_pairs_live_list = duplicate_pairs_live(_dp_root)
         if duplicate_pairs_live_n is None:
             print("::warning::duplicate_pairs_live ما اتقاسش (ملف مش موجود أو صفر صفحات) — الحقل null مش 0")
