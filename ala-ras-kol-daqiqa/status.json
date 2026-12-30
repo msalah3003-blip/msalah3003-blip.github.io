@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-30T04:14:48+00:00",
+ "updated_at": "2026-12-30T04:30:33+00:00",
  "depth": {
   "pages": 197,
   "depth_floor": 1000,
@@ -101,7 +101,7 @@
   "latest": []
  },
  "feed_generated_at": "2026-12-30T03:33:18Z",
- "feed_age_minutes": 42,
+ "feed_age_minutes": 57,
  "expected_interval_minutes": 90,
  "stale_after_minutes": 240,
  "silent_after_minutes": 300,
@@ -109,19 +109,19 @@
  "pages_total": 205,
  "stage_seconds": {
   "quote-audit": 0.0,
-  "feed+editorial": 0.02,
-  "gates": 11.51,
+  "feed+editorial": 0.03,
+  "gates": 0.2,
   "images": 0.0,
   "sections": 0.0,
-  "render": 0.9,
+  "render": 1.59,
   "update-log": 0.0,
-  "home+docs": 0.02,
+  "home+docs": 0.03,
   "feed": 0.0,
   "sitemap": 0.0,
-  "layers": 2.0,
+  "layers": 3.04,
   "hub-links": 0.0,
-  "guards": 0.05,
-  "share-cards": 0.05,
+  "guards": 0.09,
+  "share-cards": 0.09,
   "rejected-log": 0.0
  },
  "pages_in_editorial": 197,
@@ -217,16 +217,16 @@
  "quotecheck_timed_out": false,
  "quotecheck_deadline_s": null,
  "quotecheck_judged_this_round": null,
- "audit_age_seconds": 1706,
+ "audit_age_seconds": 2650,
  "audit_last_validation": "2026-12-30T03:46:29+00:00",
- "audit_validation_age_seconds": 1700,
+ "audit_validation_age_seconds": 2644,
  "audit_validated_this_build": false,
  "audit_full_check_max_age_h": 24,
  "quotecheck_skipped_reason": "not_requested",
  "quotecheck_seconds": null,
  "quotecheck_rows_returned": null,
  "gate_events_today": 256,
- "audit_stale": false,
+ "audit_stale": true,
  "audit_changed_records": 0,
  "audit_mismatched_rows": 1,
  "audit_mismatched_slugs": [
@@ -243,17 +243,9 @@
  "body_status_unknown_values": [],
  "quote_audit_body_rows": 199,
  "rejected_today": 1,
- "state": "ok",
- "state_reason": "الفيد جديد وفي صفحات بتتنشر",
+ "state": "degraded",
+ "state_reason": "فحص الاقتباسات قديم (44 دقيقة) والبوابة بتحكم على أحكامه",
  "runs": [
-  {
-   "at": "2026-12-29T17:54:25+00:00",
-   "feed": "2026-12-29T17:32:48Z",
-   "candidates_in": 28,
-   "passed_ar": 12,
-   "published_today": 10,
-   "pages_total": 188
-  },
   {
    "at": "2026-12-29T18:06:02+00:00",
    "feed": "2026-12-29T17:32:48Z",
@@ -640,6 +632,14 @@
   },
   {
    "at": "2026-12-30T04:14:48+00:00",
+   "feed": "2026-12-30T03:33:18Z",
+   "candidates_in": 28,
+   "passed_ar": 12,
+   "published_today": 8,
+   "pages_total": 205
+  },
+  {
+   "at": "2026-12-30T04:30:33+00:00",
    "feed": "2026-12-30T03:33:18Z",
    "candidates_in": 28,
    "passed_ar": 12,
