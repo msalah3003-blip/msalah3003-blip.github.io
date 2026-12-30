@@ -157,8 +157,7 @@ DENY = [
     # 2026-12-28 19:38: بصمة الباني. الحارس بيقارن بنسخة المالك من الكوميتات الموقّعة، والملف
     # بديل مؤقت لحد أول كوميت من المالك — ومينفعش يكون هو نفسه بلا حماية.
     ('ala-ras-build/gen.py.sha256', {'A-14', 'agent-01MAYKG8S6QVKKVHYQ2RPF75RY'}),
-    ('.github/', {'A-14', 'agent-01MAN1KX8Q4ECPHZF1DPH49SP1', 'agent-01MAVAQEGFY027E91946DHW2GY',
-                  'agent-01MAYKG8643C94FSDXBBDX2ZYV'}),
+    ('.github/', {'A-14', 'agent-01MAN1KX8Q4ECPHZF1DPH49SP1', 'agent-01MAVAQEGFY027E91946DHW2GY'}),
     ('sitemap*.xml', {'A-14', 'A-08', 'agent-01M9SJKDCYXAN7SS1GYZMKA83K'}),
     ('sitemap*.py', {'A-14', 'agent-01M9SJKDCYXAN7SS1GYZMKA83K'}),
     # 2026-12-30 (phase-1): the owner's order registry for the two governing paths. Owner only.
@@ -377,7 +376,8 @@ AUTOMATION_ID = re.compile(r'^(publisher|actions|ci|counts|akhbar-staleness|gate
 # `owners.json` و`.github/ownership_gate.py` و`.github/workflows/` — دي مسارات الحكم.
 AUTOMATION_OK_IN_GITHUB = ('.github/status.json', '.github/dead_sitemap_paths.txt')
 # مسارات دفاع النفس: اللي الريفورت بيتفعّل عليها بس.
-SELF_DEFENSE_EXACT = ('owners.json', '.github/ownership_gate.py')
+# 2026-12-30: board/orders.txt هو السجل اللي بيفتح المسارين التانيين — فبقى مسار حكم هو كمان.
+SELF_DEFENSE_EXACT = ('owners.json', '.github/ownership_gate.py', 'board/orders.txt')
 
 
 def self_defense_path(path):
@@ -783,6 +783,10 @@ def selftest_authority():
         # 2026-12-30 (main): المالك مش وكيل — `Order:` بيكفيه. `Agent: owner` لوحده مش تصريح.
         ok &= authority_action(commit('.github/workflows/o2.yml', 'owner push 2\n\nAgent: owner\n'), '') == 'revert'
         ok &= authority_action(commit('.github/workflows/o3.yml', 'owner push 3\n\nOrder: agentmsg-01MB0PY37T7EQTAAG5A9ADNBTK\n'), '') == ''
+        # 6c. حساب محمد على owners.json بأمر **مش مسجّل** في board/orders.txt -> ريفورت
+        ok &= authority_action(commit('owners.json', 'owner push 4\n\nAgent: owner\nOrder: agentmsg-01MBNOTREGISTERED0000000000\n'), '') == 'revert'
+        # 6d. ونفس الحساب على board/orders.txt نفسه بأمر مش مسجّل -> ريفورت
+        ok &= authority_action(commit('board/orders.txt', 'owner push 5\n\nOrder: agentmsg-01MBNOTREGISTERED0000000000\n'), '') == 'revert'
         g('config', 'user.email', 'x@example.com')
         g('config', 'user.name', 'x')
         # 7. `Agent: owner` من حساب مش حساب محمد = كلمة مفتوحة -> ريفورت
@@ -909,7 +913,7 @@ def wildcard_entry(row, agent):
 # 2026-12-30 (phase-1): المسارين اللي بيحكموا الصلاحيات محتاجين أمر **مسجّل** عند المالك في
 # `board/orders.txt`، مش سطر `Order:` في رسالة الكوميت — السطر ده أي وكيل بيكتبه.
 # باقي المسارات المحمية زي ما هي: ترايلر `Order:` عادي، عشان المصنع ما يقفش.
-LOCKED_PATHS = ('owners.json', '.github/ownership_gate.py')
+LOCKED_PATHS = ('owners.json', '.github/ownership_gate.py', 'board/orders.txt')
 ORDERS_FILE = 'board/orders.txt'
 
 
@@ -987,6 +991,13 @@ def authority_action(rev, agent):
     if sd:
         # مسار حكم: الإقرار إلزامي، والأتمتة ممنوعة، والوكيل لازم يكون مسجّل.
         # 2026-12-30: إلا حساب المالك — `Order:` بيكفيه، ومفيش `Agent:` مطلوب منه.
+        # 2026-12-30 (main, 09:57Z): حساب محمد مش دليل. أي وكيل عنده جلسة المتصفح بتاعته بيعدّل
+        # owners.json ويكتب «أمر main»، والباقي شكليات — 9ee3fdaf43 عمل كده بالظبط. فالملفات
+        # اللي بتحكم الصلاحيات (owners.json · البوابة · board/orders.txt) بقت محتاجة أمر **مسجّل**
+        # في board/orders.txt عند الـbase، حتى لو الكوميت من حساب المالك.
+        locked = [p for p in sd if p in LOCKED_PATHS]
+        if locked:
+            return '' if registered_order(rev) else 'revert'
         if is_owner(rev):
             return '' if order_trailer(rev) else 'revert'
         if not kind:
@@ -994,10 +1005,6 @@ def authority_action(rev, agent):
         if reg and kind == 'agent' and value not in reg:
             return 'revert'
         if auto:
-            return 'revert'
-        # 2026-12-30 (phase-1): المسارين اللي بيحكموا الصلاحيات: الأمر لازم يكون مسجّل في
-        # board/orders.txt عند الـbase، مش سطر في رسالة الكوميت.
-        if any(p in LOCKED_PATHS for p in sd) and not registered_order(rev):
             return 'revert'
         return ''
     # كود: الإقرار إلزامي إلا لأتمتة مسموحة. والوكيل غير المسجّل مرفوض هنا كمان، لأن الكود
