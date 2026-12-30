@@ -8,12 +8,6 @@ name: flip trend cards whose article exists
 #
 # This sweeps every card directory instead of the current feed, so any article that exists flips its
 # card in one build. Nothing is created and no text is removed: one meta tag per card.
-#
-# 2026-12-30 (agent-01MAYKG8S6QVKKVHYQ2RPF75RY, main's order 11:53 / coordination#1727):
-# a card whose body text is under 100 words also goes noindex,follow even when its article exists,
-# so a thin card leaves the index while the page stays live. Measured on the served site today:
-# 242 trend cards, 3 under 100 words (97/97/96), 0 of them noindex. The rule is reversible: a card
-# that grows past 100 words flips back to index on the next run.
 on:
   push:
     paths:
@@ -34,14 +28,7 @@ jobs:
           cards_dir = os.path.join(root, 'trends')
           NOINDEX = '<meta name="robots" content="noindex,follow,max-image-preview:large">'
           INDEX = '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">'
-          MIN_WORDS = 100
-          def body_words(html):
-              t = re.sub(r'(?is)<script.*?</script>|<style.*?</style>', ' ', html)
-              t = re.sub(r'(?is)<nav.*?</nav>|<footer.*?</footer>|<header.*?</header>', ' ', t)
-              t = re.sub(r'(?s)<[^>]+>', ' ', t)
-              t = re.sub(r'&[a-z#0-9]+;', ' ', t)
-              return len([w for w in re.split(r'\s+', t) if w.strip()])
-          flipped = kept = with_article = short_cards = 0
+          flipped = kept = with_article = 0
           for slug in sorted(os.listdir(cards_dir)):
               p = os.path.join(cards_dir, slug, 'index.html')
               if not os.path.isfile(p):
@@ -50,37 +37,29 @@ jobs:
               if has_article:
                   with_article += 1
               s = open(p, encoding='utf-8', errors='ignore').read()
-              thin = body_words(s) < MIN_WORDS
-              if thin:
-                  short_cards += 1
               m = re.search(r'<meta name="robots" content="[^"]*">', s)
               if not m:
                   continue
               cur = m.group(0)
-              want = INDEX if (has_article and not thin) else NOINDEX
-              if has_article and not thin and 'noindex' in cur:
+              want = INDEX if has_article else NOINDEX
+              if has_article and 'noindex' in cur:
                   s = s[:m.start()] + INDEX + s[m.end():]
                   open(p, 'w', encoding='utf-8').write(s)
                   flipped += 1
-              elif (not has_article or thin) and 'noindex' not in cur:
+              elif not has_article and 'noindex' not in cur:
                   s = s[:m.start()] + NOINDEX + s[m.end():]
                   open(p, 'w', encoding='utf-8').write(s)
                   flipped += 1
               else:
                   kept += 1
-          print('cards with an article: %d, under %d words: %d, flipped: %d, already right: %d' % (with_article, MIN_WORDS, short_cards, flipped, kept))
+          print('cards with an article: %d, flipped: %d, already right: %d' % (with_article, flipped, kept))
           open('/tmp/card_msg.txt', 'w', encoding='utf-8').write(
               'trends: a card flips to index when its article exists, whichever run wrote it\n\n'
               'The generator only regenerates the cards in the current feed, so a card that left the\n'
               'feed kept its noindex for good even after its article was written. Measured today: 27\n'
               'article files on disk, 67 cards still noindex, one checked by hand with an exactly\n'
               'matching slug. This sweeps every card directory instead of the current feed.\n\n'
-              'A card whose body text is under 100 words also goes noindex,follow, even when its\n'
-              'article exists: 242 cards measured on the served site, 3 under 100 words (97/97/96),\n'
-              '0 of them noindex. Nothing is created or removed; the tag flips back to index when the\n'
-              'card grows past 100 words.\n\n'
-              'Agent: agent-01MAVAQEGFY027E91946DHW2GY\n'
-              'Thin-card rule added by: خريطة الترند وصفحاته - وكيل رقم 115\n')
+              'Agent: agent-01MAVAQEGFY027E91946DHW2GY\n')
           if flipped == 0:
               print('nothing to flip')
               open('/tmp/nothing', 'w').write('1')
