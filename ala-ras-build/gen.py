@@ -4959,7 +4959,10 @@ def cmd_status(args):
             for _r in (_j if isinstance(_j, list) else [_j]):
                 if isinstance(_r, dict) and _r.get("slug"):
                     _RETRACTED_SLUGS.add(str(_r["slug"]))
-    _HUB_SLUGS = {"en", "trends"}
+    # 2026-12-30 22:12 (main): `search` صفحة أداة مش مقال، فمالهاش سجل تحريري — وكانت
+    # بتتحسب «صفحة بلا سجل» كل دورة (pages_without_record = 1). بتتضاف للاستثناءات هنا،
+    # مش في التقرير: الرقم لازم يبقى صفر من غير تفسير كل مرة.
+    _HUB_SLUGS = {"en", "trends", "search"}
     # ٣٠/١٢ ٠٥:٥٠ (main): صفحات الـhub بتتولّد من مانيفستات في `data/hubs/*.json`
     # (مش `ala-ras-build/data/`). الاسم = اسم الملف أو `id`. صفحة الـhub مولَّدة من
     # مانيفستها، فمش «صفحة بلا سجل» — السجل بتاعها هو المانيفست.
