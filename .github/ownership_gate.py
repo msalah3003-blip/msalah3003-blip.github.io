@@ -894,7 +894,7 @@ def selftest_authority():
         g('commit', '-qm', 'root')
         _write(tmp, 'owners.json', json.dumps({'repos': [{
             'repo': 'selftest/repo', 'owner_agent': 'A-14',
-            'who_else_may_write': ['%s:ala-ras-build/' % me]}]}))
+            'who_else_may_write': ['%s:ala-ras-build/,.github/workflows/' % me]}]}))
         g('add', 'owners.json')
         g('commit', '-qm', 'registry')
 
@@ -999,6 +999,10 @@ def selftest_authority():
                                       'actions@users.noreply.github.com'), '') == ''
         # 9c. JSON بيقراه البناء بيتعامل ككود
         ok &= authority_action(commit('empire-app/data/site-registry.json', 'r\n\n'), '') == 'revert'
+        # 9e. mode=block (٣٠/١٢ ٨م): وكيل مسجّل بيكتب مسار كود بره منحته -> ريفورت، وسبب مكتوب
+        r9e = commit('empire-app/tools/y.py', 'y\n\n' + trailer)
+        ok &= authority_action(r9e, me) == 'revert'
+        ok &= refusal_reason(r9e) == 'outside-grant'
         # 9d. وكيل مش مسجّل على كود بهوية صالحة -> ريفورت
         ok &= authority_action(commit('ala-ras-build/gen.py', unreg_trailer), unreg) == 'revert'
         # 12. نفس الأمر مرتين على البوابة -> الاتنين يعدوا. قاعدة «أمر واحد = تغيير واحد»
@@ -1440,6 +1444,11 @@ def refusal_reason(rev):
         return 'agent-not-registered'
     if bool(AUTOMATION_ID.match(sh('git', 'log', '-1', '--format=%ce', rev).strip())):
         return 'automation-on-permission-path'
+    # ٣٠/١٢ ٨م: سبب الرفض الجديد — مسار كود بره منحة الوكيل (mode=block).
+    if kind == 'agent':
+        for _p in code:
+            if grant_accounting(rev, _p) == 'would-refuse':
+                return 'outside-grant'
     return identity_refusal(rev) or 'unknown'
 
 
@@ -1538,6 +1547,13 @@ def authority_action(rev, agent):
         return 'revert'
     if reg and kind == 'agent' and value not in reg:
         return 'revert'
+    # ٣٠/١٢ ٨م (Order: agentmsg-01MB3Z3Q68V6NP38CDZE6DXB0T): mode=block — المنحة بقت شرط على
+    # مسار الكود. القياس سبق المنع: ١٥١٨ رفض اتسجلوا قبل تفعيل الشرط، والفجوة اتحولت منحة الأول
+    # (٧ ملفات owners.d). صاحب `*` والمالك والبوت والناشر مش داخلين في الشرط ده.
+    if kind == 'agent' and not auto:
+        for _p in code:
+            if grant_accounting(rev, _p) == 'would-refuse':
+                return 'revert'
     return ''
 
 
@@ -1680,3 +1696,4 @@ def main():
 
 if __name__ == '__main__':
     sys.exit(main())
+
