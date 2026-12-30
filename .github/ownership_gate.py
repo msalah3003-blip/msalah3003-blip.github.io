@@ -413,6 +413,46 @@ def resolve_range(base, head):
     return None
 
 
+OWNERS_D = 'owners.d'
+
+
+def owners_d():
+    """صفوف الملكية الملفّات اللي كل وكيل بيكتبها لوحده — `owners.d/<agent-id>.json`.
+
+    2026-12-30 (main): `owners.json` ملف واحد بيتكتب من كذا وكيل، فكوميت من نسخة قديمة بيمسح صف
+    وكيل تاني (صف اتحفظ واتمسح بعد ٥١ ثانية). الملف لكل وكيل بيخلي مفيش ملف بيتكتب من اتنين.
+    الشكل: {"agent": "agent-01…", "repo": "owner/repo", "paths": ["path", …], "why": "…"}
+    الملفات بتتقرا من `$base` زي `owners.json` بالظبط، عشان كوميت بيعدّل ملف منحة ما يغيّرش الحكم
+    على نفسه.
+    """
+    out = []
+    names = []
+    if TRUST_BASE:
+        names = [p for p in sh('git', 'ls-tree', '--name-only', '%s:%s' % (TRUST_BASE, OWNERS_D)).splitlines()
+                 if p.endswith('.json')]
+        for n in names:
+            raw = sh('git', 'show', '%s:%s/%s' % (TRUST_BASE, OWNERS_D, n))
+            try:
+                d = json.loads(raw)
+            except Exception:
+                continue
+            if isinstance(d, dict) and d.get('agent'):
+                out.append(d)
+        return out
+    if not os.path.isdir(OWNERS_D):
+        return out
+    for n in sorted(os.listdir(OWNERS_D)):
+        if not n.endswith('.json'):
+            continue
+        try:
+            d = json.load(open(os.path.join(OWNERS_D, n), encoding='utf-8'))
+        except Exception:
+            continue
+        if isinstance(d, dict) and d.get('agent'):
+            out.append(d)
+    return out
+
+
 def registry_agents():
     """كل معرّف وكيل مسجّل في owners.json — صاحب صف أو ممنوح له مسار."""
     ids = set()
@@ -430,6 +470,9 @@ def registry_agents():
             who = entry.partition(':')[0].strip()
             if who:
                 ids.add(who)
+    # 2026-12-30: وكيل ليه ملف في owners.d مسجّل، حتى لو مالوش صف في owners.json.
+    for d in owners_d():
+        ids.add(str(d.get('agent')).strip())
     return ids
 
 
@@ -451,7 +494,7 @@ AUTOMATION_ID = re.compile(r'^(publisher|actions|ci|counts|akhbar-staleness|gate
 AUTOMATION_OK_IN_GITHUB = ('.github/status.json', '.github/dead_sitemap_paths.txt')
 # مسارات دفاع النفس: اللي الريفورت بيتفعّل عليها بس.
 # 2026-12-30: board/orders.txt هو السجل اللي بيفتح المسارين التانيين — فبقى مسار حكم هو كمان.
-SELF_DEFENSE_EXACT = ('owners.json', '.github/ownership_gate.py', 'board/orders.txt',
+SELF_DEFENSE_EXACT = ('owners.json', '.github/ownership_gate.py', 'board/orders.txt', 'owners.d/',
                       '.github/workflows/ownership_gate.yml')
 
 
@@ -459,7 +502,9 @@ def self_defense_path(path):
     # 2026-12-30 (main, 14:15): مسارات الحكم اتضيّقت. `.github/workflows/**` كان كله حكم،
     # و`standards-check` و`push-guard` بيكتبوا وركفلواتهم كل بناء، فكل دفع بوت كان بيترفض
     # كأنه «أتمتة على مسار صلاحيات». اللي بيحمي البوابة هو البوابة وملفها، مش أي وركفلو تاني.
-    return path in SELF_DEFENSE_EXACT
+    # 2026-12-30: `owners.d/` مجلد مش ملف، فالمقارنة لازم تشوف البادئة كمان — وإلا أي ملف جواه
+    # بيبقى مسار عادي وأي وكيل يكتب منحة لنفسه.
+    return path in SELF_DEFENSE_EXACT or path.startswith('owners.d/')
 
 
 # ٣٠/١٢ ٠٢:٠٦ (main): الكود هو اللي بيطلّع الموقع، فالهوية عليه مش رفاهية. `*.yml` برة
@@ -1073,8 +1118,19 @@ def order_trailer(rev):
 
 
 def granted(row, agent, path):
-    """The agent holds a grant for this path in owners.json (owner or who_else_may_write)."""
-    if not row or not agent:
+    """The agent holds a grant for this path in owners.json or in its own owners.d file."""
+    if not agent:
+        return False
+    for d in owners_d():
+        if str(d.get('agent')).strip() != agent:
+            continue
+        repo = str(d.get('repo') or '').strip()
+        if repo and repo != repo_name():
+            continue
+        for pat in [p.strip() for p in (d.get('paths') or []) if p.strip()]:
+            if pat == '*' or path.startswith(pat.rstrip('*')):
+                return True
+    if not row:
         return False
     if row.get('owner_agent') == agent:
         return True
@@ -1106,7 +1162,7 @@ def wildcard_entry(row, agent):
 # `board/orders.txt`، مش سطر `Order:` في رسالة الكوميت — السطر ده أي وكيل بيكتبه.
 # باقي المسارات المحمية زي ما هي: ترايلر `Order:` عادي، عشان المصنع ما يقفش.
 LOCKED_PATHS = ('owners.json', '.github/ownership_gate.py', 'board/orders.txt',
-                '.github/workflows/ownership_gate.yml')
+                '.github/workflows/ownership_gate.yml', 'owners.d/')
 ORDERS_FILE = 'board/orders.txt'
 
 
@@ -1230,7 +1286,7 @@ def refusal_reason(rev):
     code = [p for p in paths if code_path(p)]
     kind, value = declared_identity(rev)
     trailer = order_trailer(rev)
-    locked = [p for p in sd if p in LOCKED_PATHS]
+    locked = [p for p in sd if p in LOCKED_PATHS or p.startswith('owners.d/')]
     if locked:
         # 2026-12-30 (main, 13:49): السبب لازم يفرّق. «مش مسجل» و«مستخدم قبل كده»
         # مكانين مختلفين للبحث، والرسالة اللي بتقول واحدة وهي التانية بتبعت اللي
