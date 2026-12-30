@@ -597,6 +597,14 @@ jobs:
             echo "feed: last push $(( (now - last) / 60 )) min ago; the feed pushes at most once an hour"
             exit 0
           fi
+          # 2026-12-30 13:14 (main): the first early push carried a payload the publisher had not
+          # finished enriching - 35 rows, every one with source_verdict None and publishable false -
+          # because it went out before the source probes had written their answers. A payload with no
+          # verdicts is a half-built payload, and pushing it is worse than waiting a cycle. Refuse it.
+          if ! python3 -c "import json,sys; j=json.load(open('data/trends/latest.json',encoding='utf-8')); it=j.get('items') or []; have=sum(1 for i in it if i.get('source_verdict')); print('feed: %d of %d rows carry a source verdict' % (have,len(it))); sys.exit(0 if have else 1)"; then
+            echo "feed: the payload has no source verdicts yet; not pushing a half-built payload"
+            exit 0
+          fi
           git add data/trends empire-app/data/trends-status.json 2>/dev/null || true
           if [ -f ala-ras-kol-daqiqa/feed.xml ]; then git add ala-ras-kol-daqiqa/feed.xml; fi
           if git diff --cached --quiet; then echo "feed: nothing new to push"; exit 0; fi
