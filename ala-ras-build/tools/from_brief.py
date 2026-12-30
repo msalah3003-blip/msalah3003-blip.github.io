@@ -94,7 +94,7 @@ def evaluate(row, item):
     if not img or not img.get('src'):
         return 'rejected', 'مفيش صورة في المصدر — بوابة الصور', None
     rec = {
-        'slug': re.sub(r'[^a-z0-9-]+', '-', (item.get('slug') or '').lower()).strip('-')[:60] or None,
+        'slug': slug_of(item),
         'field': item.get('field') or 'world',
         'published_at': item.get('published_at') or datetime.datetime.now().isoformat(),
         'langs': {'ar': {
@@ -191,6 +191,50 @@ def _age_hours(iso):
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=datetime.timezone.utc)
     return (datetime.datetime.now(datetime.timezone.utc) - dt).total_seconds() / 3600.0
+
+
+# ٣٠/١٢ ١٢:٣١ (main): الـslug البايظ مش حالة نادرة — أي عنوان عربي بيرجّع شرطات متكررة
+# (`harry-potter-----------hbo`)، والـslug بيدخل الرابط والفهرسة. الترتيب: slug الفيد لو لاتيني
+# مفهوم → ترانسليتريشن للعنوان العربي → رقم ثابت من العنوان. مفيش شرطات متكررة في أي مسار.
+_AR2LAT = {
+    'ا': 'a', 'أ': 'a', 'إ': 'e', 'آ': 'aa', 'ب': 'b', 'ت': 't', 'ث': 'th', 'ج': 'j',
+    'ح': 'h', 'خ': 'kh', 'د': 'd', 'ذ': 'dh', 'ر': 'r', 'ز': 'z', 'س': 's', 'ش': 'sh',
+    'ص': 's', 'ض': 'd', 'ط': 't', 'ظ': 'z', 'ع': 'a', 'غ': 'gh', 'ف': 'f', 'ق': 'q',
+    'ك': 'k', 'ل': 'l', 'م': 'm', 'ن': 'n', 'ه': 'h', 'و': 'w', 'ي': 'y', 'ى': 'a',
+    'ة': 'a', 'ء': '', 'ئ': 'e', 'ؤ': 'o', 'ـ': '',
+}
+
+
+def translit(text):
+    """العربي → لاتيني مقروء، والباقي بيتشال."""
+    out = []
+    for ch in (text or ''):
+        if ch in _AR2LAT:
+            out.append(_AR2LAT[ch])
+        elif re.match(r'[A-Za-z0-9]', ch):
+            out.append(ch)
+        else:
+            out.append(' ')
+    return re.sub(r'\s+', ' ', ''.join(out)).strip()
+
+
+def slug_of(item):
+    """slug لاتيني مفهوم أو رقم ثابت — مش شرطات."""
+    import hashlib
+    raw = (item.get('slug') or '').strip()
+    # slug الفيد بيتقبل بس لو نظيف: مجموعات حروف/أرقام مفصولة بشرطة واحدة، بلا `--`،
+    # وبلا شرطة في الطرف. `harry-potter-----------hbo` كان بيعدّي قبل كده لأنه كله [a-z0-9-].
+    if re.match(r'^[a-z0-9]+(-[a-z0-9]+)+$', raw) and len(raw) >= 4:
+        return raw[:60]
+    def _mk(t):
+        c = translit(t or '')
+        return re.sub(r'[^a-z0-9]+', '-', c.lower()).strip('-')[:60].strip('-')
+    # الـslug المكسور (`--`) بيتحوّل لفراغ في الترانسليتريشن، فبنكمّل بالعنوان مش بالهاش.
+    cand = _mk(raw) or _mk(item.get('title_ar')) or _mk(item.get('title'))
+    if len(cand) >= 6 and not re.search(r'-{2,}', cand):
+        return cand
+    seed = (item.get('topic_id') or item.get('title_ar') or item.get('title') or '')
+    return 'news-' + hashlib.sha1(seed.encode('utf-8')).hexdigest()[:10]
 
 
 def main():
