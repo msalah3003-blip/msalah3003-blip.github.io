@@ -4812,6 +4812,11 @@ def cmd_status(args):
         except OSError:
             page_dirs = []
     _dirset = set(page_dirs)
+    # ٣٠/١٢ ٠٥:٣٠ (main): المتغيرين دول كانوا بيتحسبوا جوه `if _dirset:` وبيتقراوا في
+    # status.json على مسار «مفيش موقع على القرص» — UnboundLocalError، والبناء كله وقع من
+    # ٠٤:٣٨. معرّفين قبل أي فرع، والقيمة بتتغيّر جوه الفرع.
+    _pwr_hubs = []
+    _pwr_retracted = []
     if _dirset:
         pages_without_page = [r.get("slug") for r in pages
                               if str(r.get("slug") or "") not in _dirset]
