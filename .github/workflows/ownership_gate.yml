@@ -138,6 +138,27 @@ jobs:
             sleep 5
           done
           echo "::warning::the judged row could not be pushed" 
+      - name: Record every owner commit the gate exempted
+        # 2026-12-30 (main): الإعفاء على الحساب اللي دفع، ومتسجل في board/owner-commits.txt
+        # بسطر لكل كوميت: الـsha · المسار · الوقت. الإعفاء بلا سجل = ثغرة بلا أثر.
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          [ -f board/owner-commits.txt ] || exit 0
+          git diff --quiet -- board/owner-commits.txt && exit 0
+          git add board/owner-commits.txt
+          git -c user.name="ownership-gate" \
+              -c user.email="ownership-gate@users.noreply.github.com" \
+              commit -q -m "owner-commits: سطر لكل كوميت مالك معفى" -m "Agent: ownership-gate" || exit 0
+          for i in 1 2 3; do
+            git pull -q --rebase origin main || true
+            if git push -q origin HEAD:main; then echo "owner-commits pushed on attempt $i"; exit 0; fi
+            sleep 5
+          done
+          echo "::warning::owner-commits.txt could not be pushed"
+
       - name: Name who pushed it and what was refused
         # A-14, 2026-12-27 09:42 (main's order): a revert nobody can read is a silent loss. The
         # publisher's images were reverted 54 seconds after they landed and its agent had no way
