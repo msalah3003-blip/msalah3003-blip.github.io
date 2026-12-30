@@ -4734,6 +4734,54 @@ def cmd_status(args):
         if _dp_twins:
             print("duplicate_pairs: %d زوج توأم (trends/ مقابل trend-) اتستثنى بالنمط" % _dp_twins)
         duplicate_pairs_confirmed = duplicate_pairs_live_n - len(duplicate_pairs_excluded)
+        # ٣٠/١٢ ١٤:٢٠ (وكيل ١٣٨ — أمر main): الرقم الواحد بيخلط حاجتين مختلفتين:
+        # تكرار **متعالج** (canonical الطرف التاني بيشاور على الأول) وتكرار **مفتوح**.
+        # بنفصلهم بدل ما نخفي الـ٨ عشان نرضي شرط البوابة:
+        #   duplicate_pairs_handled   = الأزواج اللي canonical واحد من طرفيها بيشاور على التاني
+        #   duplicate_pairs_unhandled = الباقي — **ده اللي البوابة بتتحاسب عليه**
+        # duplicate_pairs_confirmed بيفضل زي ما هو (live − excluded) للتوافق.
+        duplicate_pairs_handled = 0
+        duplicate_pairs_unhandled = None
+        duplicate_pairs_handled_list = []
+        try:
+            _excl_keys = {tuple(sorted(str(_x) for _x in (_e.get("pair") or [])))
+                          for _e in duplicate_pairs_excluded}
+            _canon_cache = {}
+
+            def _canon_target(_slug):
+                """الـslug اللي canonical الصفحة بيشاور عليه، أو None."""
+                if _slug in _canon_cache:
+                    return _canon_cache[_slug]
+                _tgt = None
+                try:
+                    _hp = os.path.join(_dp_root, str(_slug), "index.html")
+                    _hh = open(_hp, encoding="utf-8", errors="replace").read()
+                    _mt = re.search(r'<link[^>]*\brel=["\']canonical["\'][^>]*>', _hh, re.I)
+                    if _mt:
+                        _hm = re.search(r'href=["\']([^"\']+)["\']', _mt.group(0))
+                        if _hm:
+                            _u = urllib.parse.unquote(_hm.group(1)).rstrip("/")
+                            _tgt = _u.split("/ala-ras-kol-daqiqa/")[-1].strip("/")
+                except OSError:
+                    _tgt = None
+                _canon_cache[_slug] = _tgt
+                return _tgt
+
+            for _k in sorted(_dp_keys):
+                if _k in _excl_keys:
+                    continue
+                _ca, _cb = _canon_target(_k[0]), _canon_target(_k[1])
+                if _cb == str(_k[0]).strip("/") or _ca == str(_k[1]).strip("/"):
+                    duplicate_pairs_handled += 1
+                    duplicate_pairs_handled_list.append(
+                        {"pair": [_k[0], _k[1]],
+                         "why": "canonical الطرف التاني بيشاور على الأول — متعالج"})
+            duplicate_pairs_unhandled = (len(_dp_keys) - len(duplicate_pairs_excluded)
+                                         - duplicate_pairs_handled)
+        except Exception as _dpe:  # noqa: BLE001
+            print("::warning::duplicate_pairs handled/unhandled ما اتحسبوش: %s" % type(_dpe).__name__)
+            duplicate_pairs_handled = 0
+            duplicate_pairs_unhandled = duplicate_pairs_confirmed
     # ٣٠/١٢ ٠٢:٣٧ (main): سجل موجود في مكانين. لو اتنين، أي تعديل في واحد بيضيع بصمت.
     # العدّ بالـslug: editorial/ (اللي load_editorial بيقراه) مقابل data/drafts/.
     records_in_two_places = []
@@ -5191,6 +5239,23 @@ def cmd_status(args):
             # والأزواج اللي في القايمة دي متأكد إنها أحداث مختلفة فمينفعش يوحّدوا.
             if _ra and _rb and not _rb.startswith("trends/") and _ra not in _twins:
                 _twins[_ra] = _rb
+    # ٣٠/١٢ ١٤:٢٠ (وكيل ١٣٨ — أمر main): كارت trends/ بيشارك مصدر مع مقال ومش في قايمة
+    # الاستثناءات = نسخة أرفع من نفس الخبر، مش زاوية. من غير المدخل ده بيفضل self-canonical
+    # ويعدّي «تكرار مفتوح» في duplicate_pairs_unhandled (المقاس: زوج واحد النهاردة).
+    try:
+        _excl_keys_t = {tuple(sorted(str(_x) for _x in (_e.get("pair") or [])))
+                        for _e in duplicate_pairs_excluded}
+        for _k in sorted(_dp_keys):
+            if _k in _excl_keys_t:
+                continue
+            for _a, _b in ((_k[0], _k[1]), (_k[1], _k[0])):
+                if not str(_a).startswith("trends/") or str(_b).startswith("trends/"):
+                    continue
+                _ra, _rb = _twin_resolve(_a), _twin_resolve(_b)
+                if _ra and _rb and not _rb.startswith("trends/") and _ra not in _twins:
+                    _twins[_ra] = _rb
+    except (NameError, TypeError):
+        pass
     try:
         with open(os.path.join(HERE, "data", "trend-twins.json"), "w", encoding="utf-8") as _tfh:
             json.dump(_twins, _tfh, ensure_ascii=False, indent=1, sort_keys=True)
@@ -5355,9 +5420,20 @@ def cmd_status(args):
         audit_stale = True
 
     state, reason = "ok", "الفيد جديد وفي صفحات بتتنشر"
+    # 2026-12-30 (main, وكيل ١١٦): الحالة كانت بتفضل ok لحد STALE_AFTER (٢٤٠) رغم إن
+    # الفاصل المتوقع ٩٠ دقيقة. المقيس: feed_age ٢١٢ دقيقة وstate=ok وسببه «الفيد جديد».
+    # الحالة بقت تنزل على حدود الفاصل المتوقع، وSTALE_AFTER فضل سقف نهائي.
     if feed_age is not None and feed_age > STALE_AFTER:
         state = "feed_stale"
         reason = "الفيد نفسه متوقف: آخر نسخة عمرها %d دقيقة" % feed_age
+    elif feed_age is not None and feed_age > 2 * EXPECTED_INTERVAL:
+        state = "stale"
+        reason = ("الفيد متأخر: آخر نسخة عمرها %d دقيقة مقابل فاصل متوقع %d — أكتر من الضعف"
+                  % (feed_age, EXPECTED_INTERVAL))
+    elif feed_age is not None and feed_age > EXPECTED_INTERVAL:
+        state = "lagging"
+        reason = ("الفيد أبطأ من المتوقع: آخر نسخة عمرها %d دقيقة مقابل فاصل متوقع %d"
+                  % (feed_age, EXPECTED_INTERVAL))
     elif last_page_dt and (now - last_page_dt).total_seconds() / 60.0 > SILENT_AFTER:
         state = "silent"
         reason = "الفيد شغال بس مفيش صفحة اتولدت من %d دقيقة" % round((now - last_page_dt).total_seconds() / 60.0)
@@ -5420,6 +5496,8 @@ def cmd_status(args):
             "duplicate_pairs_live": "أزواج صفحات حيّة بتشترك مصدر (الطرفين index,follow، مش بديلين بـhreflang، نفس اللغة) — null لما ما اتقاسش، مش صفر",
             "duplicate_pairs_excluded": "أزواج اتأكد إنها مش تكرار (قايمة الاستثناءات في gen.py) — طولها هو الرقم",
             "duplicate_pairs_confirmed": "duplicate_pairs_live − طول duplicate_pairs_excluded — الرقم اللي يتصرف عليه، وnull لما live ما اتقاسش",
+            "duplicate_pairs_handled": "أزواج حيّة مش في قايمة الاستثناءات، وcanonical طرف منها بيشاور على التاني — متعالجة، مش تكرار مفتوح",
+            "duplicate_pairs_unhandled": "duplicate_pairs_live − excluded − handled — التكرار المفتوح اللي البوابة بتتحاسب عليه",
         },
         "stage_seconds": _stage_seconds(),
         "pages_in_editorial": len(pages),
@@ -5437,6 +5515,9 @@ def cmd_status(args):
         "duplicate_pairs_live": duplicate_pairs_live_n,
         "duplicate_pairs_live_root": _dp_choice,
         "duplicate_pairs_confirmed": duplicate_pairs_confirmed,
+        "duplicate_pairs_handled": duplicate_pairs_handled,
+        "duplicate_pairs_handled_list": duplicate_pairs_handled_list,
+        "duplicate_pairs_unhandled": duplicate_pairs_unhandled,
         "duplicate_pairs_excluded": duplicate_pairs_excluded,
         "duplicate_pairs_excluded_retracted": duplicate_pairs_excluded_retracted,
         "pages_today": pages_today,

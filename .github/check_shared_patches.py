@@ -19,6 +19,8 @@ import sys
 MARKERS = [
     ('ala-ras-build/gen.py', 'page-sections: %d صفحة مصنّفة',
      'خريطة الأقسام مش بتتكتب — الجدول والتصنيف بيقعوا'),
+    ('ala-ras-build/gen.py', 'elif feed_age is not None and feed_age > 2 * EXPECTED_INTERVAL',
+     'حالة status.json بترجع ok والفيد قديم — البوابة اللي المفروض تنبّه بتطمّن'),
     ('ala-ras-build/gen.py', '_feed_recs',
      'مقالات الترند بترجع لخلاصة الأخبار'),
     ('ala-ras-build/tools/render_design.py', "counts['تصحيح']",
