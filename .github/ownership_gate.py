@@ -1003,6 +1003,10 @@ def selftest_authority():
         r9e = commit('empire-app/tools/y.py', 'y\n\n' + trailer)
         ok &= authority_action(r9e, me) == 'revert'
         ok &= refusal_reason(r9e) == 'outside-grant'
+        # 9f. مسار مش كود بره المنحة -> ريفورت كمان (الشرط على كل المسارات)
+        r9f = commit('awraq/x.html', 'h\n\n' + trailer)
+        ok &= authority_action(r9f, me) == 'revert'
+        ok &= refusal_reason(r9f) == 'outside-grant'
         # 9d. وكيل مش مسجّل على كود بهوية صالحة -> ريفورت
         ok &= authority_action(commit('ala-ras-build/gen.py', unreg_trailer), unreg) == 'revert'
         # 12. نفس الأمر مرتين على البوابة -> الاتنين يعدوا. قاعدة «أمر واحد = تغيير واحد»
@@ -1444,9 +1448,9 @@ def refusal_reason(rev):
         return 'agent-not-registered'
     if bool(AUTOMATION_ID.match(sh('git', 'log', '-1', '--format=%ce', rev).strip())):
         return 'automation-on-permission-path'
-    # ٣٠/١٢ ٨م: سبب الرفض الجديد — مسار كود بره منحة الوكيل (mode=block).
+    # ٣٠/١٢ ٨م: سبب الرفض الجديد — مسار بره منحة الوكيل (mode=block على كل المسارات).
     if kind == 'agent':
-        for _p in code:
+        for _p in paths:
             if grant_accounting(rev, _p) == 'would-refuse':
                 return 'outside-grant'
     return identity_refusal(rev) or 'unknown'
@@ -1492,7 +1496,10 @@ def authority_action(rev, agent):
     sd = [p for p in paths if self_defense_path(p)]
     code = [p for p in paths if code_path(p)]
     if not sd and not code:
-        return ''
+        # ٣٠/١٢ ٨:٣٥ (main): html/txt بيتحاكم على الملكية زي الكود.
+        if not (declared_identity(rev)[0] == 'agent'
+                and not AUTOMATION_ID.match(sh('git', 'log', '-1', '--format=%ce', rev).strip())):
+            return ''
     kind, value = declared_identity(rev)
     reg = registry_agents()
     auto = bool(AUTOMATION_ID.match(sh('git', 'log', '-1', '--format=%ce', rev).strip()))
@@ -1551,7 +1558,8 @@ def authority_action(rev, agent):
     # مسار الكود. القياس سبق المنع: ١٥١٨ رفض اتسجلوا قبل تفعيل الشرط، والفجوة اتحولت منحة الأول
     # (٧ ملفات owners.d). صاحب `*` والمالك والبوت والناشر مش داخلين في الشرط ده.
     if kind == 'agent' and not auto:
-        for _p in code:
+        # ٣٠/١٢ ٨:٣٥ (main): الشرط على المسار نفسه، مش على امتداده.
+        for _p in paths:
             if grant_accounting(rev, _p) == 'would-refuse':
                 return 'revert'
     return ''
@@ -1571,8 +1579,7 @@ def grant_accounting(rev, path):
             return 'not-agent'
         if self_defense_path(path):
             return 'locked'
-        if not code_path(path):
-            return 'not-code'
+        # ٣٠/١٢ ٨:٣٥ (main): المسار مش امتداده — الحكم على الملكية لكل مسار.
         return 'ok' if granted(owners().get(repo_name()), who, path) else 'would-refuse'
     except Exception:
         return 'unknown'
@@ -1696,4 +1703,5 @@ def main():
 
 if __name__ == '__main__':
     sys.exit(main())
+
 
