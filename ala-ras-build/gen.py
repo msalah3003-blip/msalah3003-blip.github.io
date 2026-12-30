@@ -4155,67 +4155,17 @@ def hub_apply(site_dir, hubs_dir):
 
 
 def duplicate_pairs_live(root):
-    """(عدد الأزواج الحيّة, الأزواج) — صفحات بتشترك في مصدر خارجي واحد على الأقل.
+    """(عدد الأزواج الحيّة, الأزواج) — من tools/duplicate_pairs.py (نسخة main النهائية).
 
-    الزوج «حي» لو: الطرفين مش noindex · مش بديلين بـhreflang · نفس اللغة.
-    (main، ٣٠/١٢ ٠٢:٤٧). صفر شبكة: بيقرا HTML من القرص بس.
+    الفلتر: الطرفين index,follow · مش بديلين بـhreflang متبادل · نفس اللغة.
+    «مصدر مشترك واحد مش دليل تكرار» — صفحة سليمة ما تتضربش بسبب رابط واحد.
     """
-    import itertools as _it
-    import urllib.parse as _up
-    SELF_HOST = "msalah3003-blip.github.io"
-    SOCIAL = ("facebook.com", "twitter.com", "x.com", "instagram.com", "t.me",
-              "telegram", "youtube.com", "whatsapp", "linkedin.com", "threads.net", "tiktok.com")
-
-    def _lang(slug):
-        head = slug.split("/", 1)[0]
-        return head if head in ("en", "ar", "fr", "de", "tr") else ""
-
-    pages = {}
-    for dirpath, _dirs, files in os.walk(root):
-        if "index.html" not in files:
-            continue
-        p = os.path.join(dirpath, "index.html")
-        try:
-            html = open(p, encoding="utf-8", errors="replace").read()
-        except OSError:
-            continue
-        slug = os.path.relpath(dirpath, root).replace(os.sep, "/")
-        srcs = set()
-        for m in re.finditer(r'href="(https?://[^"]+)"', html):
-            u = m.group(1)
-            if SELF_HOST in u:
-                continue
-            host = _up.urlparse(u).netloc.lower()
-            if any(x in host for x in SOCIAL):
-                continue
-            srcs.add(_up.unquote(u).split("?")[0].rstrip("/"))
-        alts = set()
-        for m in re.finditer(r'<link[^>]+hreflang=["\'][^"\']+["\'][^>]*>', html, re.I):
-            h = re.search(r'href=["\']([^"\']+)', m.group(0))
-            if h:
-                alts.add(_up.unquote(h.group(1)).split("?")[0].rstrip("/"))
-        pages[slug] = (srcs, bool(re.search(r'name=["\']robots["\'][^>]*noindex', html, re.I)),
-                       alts, _lang(slug))
-    inv = {}
-    for slug, (srcs, _ni, _al, _lg) in pages.items():
-        for u in srcs:
-            inv.setdefault(u, set()).add(slug)
-    pairs = {}
-    for u, slugs in inv.items():
-        for a, b in _it.combinations(sorted(slugs), 2):
-            pairs[(a, b)] = pairs.get((a, b), 0) + 1
-    live = {}
-    for (a, b), c in pairs.items():
-        pa, pb = pages[a], pages[b]
-        if pa[1] or pb[1]:
-            continue
-        if pa[3] != pb[3]:
-            continue
-        if any(x.endswith("/" + b) or x.endswith("/" + b + "/") for x in pa[2]) or \
-           any(x.endswith("/" + a) or x.endswith("/" + a + "/") for x in pb[2]):
-            continue
-        live[(a, b)] = c
-    return len(live), live
+    try:
+        from tools.duplicate_pairs import duplicate_pairs_live as _f
+    except ImportError:
+        import duplicate_pairs as _m
+        _f = _m.duplicate_pairs_live
+    return _f(root)
 
 
 def cmd_status(args):
