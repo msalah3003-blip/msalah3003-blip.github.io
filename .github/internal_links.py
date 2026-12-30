@@ -174,8 +174,12 @@ def section_list_block(sections, base):
         label = t.split('—')[0].split('|')[0].strip() or name
         has_root = os.path.isfile(os.path.join(base, name, 'index.html')) or name in MIRRORED
         root = '/%s/' % html.escape(name) if has_root else '/%s/index-all.html' % html.escape(name)
-        rows.append('<li><a href="%s">%s</a> <span class="n">%d</span></li>'
-                    % (root, html.escape(label), count))
+        # 2026-12-30 (A-119): a mirrored section's pages are not in _site, so this count is the two
+        # files the repo happens to hold - the home page said "adawatik 2" while the sitemap lists
+        # 127. No number beats a wrong number on a page Google shows.
+        count_html = '' if name in MIRRORED else ' <span class="n">%d</span>' % count
+        rows.append('<li><a href="%s">%s</a>%s</li>'
+                    % (root, html.escape(label), count_html))
         if name == 'adawatik' and tools:
             sub = ''.join('<li><a href="%s">%s</a></li>' % (html.escape(h), html.escape(sl))
                           for h, sl in tools)
