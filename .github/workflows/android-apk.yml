@@ -141,4 +141,4 @@ jobs:
           git checkout -B ci/money-proof
           git add -f ci/money-proof/*.png 2>/dev/null || { echo "no screenshots to publish"; exit 0; }
           git commit -m "device check: bubble timing after relaunch + session inside the app" || { echo "nothing to commit"; exit 0; }
-          git push -f origin ci/money-proof
+          git push -f origin ci/money-proof || { echo "PUSH FAILED"; exit 1; }
