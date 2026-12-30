@@ -5092,6 +5092,19 @@ def cmd_status(args):
         "silent_after_minutes": SILENT_AFTER,
         "last_page_at": last_page or None,
         "pages_total": pages_total,
+        # 2026-12-30 (main): ستة عدّادات اتغيّر معناها النهاردة، وكل واحد فيهم ضيّع ساعة
+        # على الأقل لأن الرقم كان في الملف وتعريفه في كوميت. التعريف بقى جنب الرقم،
+        # ومكتوب من الكود مش من وصف حد. أي عدّاد جديد بتبني عليه قرار يتكتب هنا.
+        "counters": {
+            "pages_total": "مجلدات الصفحات على القرص اللي فيها index.html (مش عدد السجلات)",
+            "pages_in_editorial": "سجلات load_editorial — بيستثني kind يبدأ بـexample أو hub",
+            "pages_without_page": "سجل مالوش مجلد صفحة على القرص (بيستثني kind يبدأ بـexample)",
+            "pages_without_record": "مجلد صفحة حيّة مالوش سجل — بيستثني صفحات الهَب والمسحوبة",
+            "quote_audit_body_rows": "صفوف kind=body في data/quote-audit.json من غير اللي عليها flag orphan",
+            "orphan_rows": "صفوف kind=body في data/quote-audit.json اللي عليها flag orphan — منفصلة عن العدّ الأساسي، ومش بتتشال من الملف",
+            "same_source_pairs": "عدد روابط المصدر المشتركة بين أكتر من سجل، بعد فلترة الروابط المبتورة — إشارة مراجعة مش حكم تكرار",
+            "body_missing_judgment": "صفوف متن من غير حكم مسجّل",
+        },
         "stage_seconds": _stage_seconds(),
         "pages_in_editorial": len(pages),
         "pages_without_page": pages_without_page,
