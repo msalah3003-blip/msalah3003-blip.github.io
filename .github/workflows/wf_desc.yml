@@ -78,5 +78,5 @@ jobs:
             echo "no changes"
           else
             git commit -m "pages: meta description from the page's own opening paragraph"
-            git push
+            git push || { echo "PUSH FAILED"; exit 1; }
           fi
