@@ -438,7 +438,11 @@ def build_weather(now):
 
 
 # ---------------------------------------------------------------- الدولار بكام اليوم
-CBE_URL = 'https://www.cbe.org.eg/en/economic-research/statistics/exchange-rates'
+# ٣٠/١٢ ٠٩:٠٤ (main): الصفحة الإنجليزية بتعرض **متوسط سعر السوق** («Average Market Rate in EGP»)
+# مش السعر الرسمي: الدولار فيها 53.7494/53.8494، والرسمي على الصفحة العربية 53.7375/53.8762.
+# الصفحة المنشورة كانت بتقول «سعر الدولار الرسمي عند البنك المركزي» وبتعرض رقم السوق — المصدر
+# بقى الصفحة العربية، وهي اللي فيها «أسعار الصرف الرسمية».
+CBE_URL = 'https://www.cbe.org.eg/ar/economic-research/statistics/cbe-exchange-rates'
 BROWSER_UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
               '(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36')
 
@@ -451,12 +455,16 @@ def cbe_dollar():
     raw = urllib.request.urlopen(req, timeout=30).read().decode('utf-8', 'ignore')
     text = re.sub(r'<[^>]+>', ' ', raw)
     text = re.sub(r'\s+', ' ', text)
-    upd = re.search(r'Last Updated:?\s*(\d{1,2} \w{3} \w{4})', text)
-    row = re.search(r'US Dollar\s+([\d.]+)\s+([\d.]+)', text)
+    # ٣٠/١٢ ٠٩:٠٤ (main): التاريخ في الصفحة العربية «الأسعار لتاريخ: 29/12/2026»، والصف
+    # «دولار أمريكى 53.7375 53.8762» (شراء ثم بيع). لو أي واحد مش موجود بنرجّع None —
+    # الصفحة بتقول «مش قادرين نقرا» بدل ما تنشر رقم من مصدر تاني أو تاريخ مخمّن.
+    upd = re.search(r'الأسعار لتاريخ:?\s*(\d{1,2})/(\d{1,2})/(\d{4})', text)
+    row = re.search(r'دولار أمريكى\s+([\d.]+)\s+([\d.]+)', text)
     if not (upd and row):
         return None
     try:
-        when = datetime.datetime.strptime(upd.group(1), '%d %b %Y').replace(tzinfo=CAIRO)
+        when = datetime.datetime(int(upd.group(3)), int(upd.group(2)), int(upd.group(1)),
+                                 tzinfo=CAIRO)
     except ValueError:
         return None
     return {'date': when, 'buy': row.group(1), 'sell': row.group(2)}
