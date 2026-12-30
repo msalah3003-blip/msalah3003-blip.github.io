@@ -138,6 +138,37 @@ jobs:
             sleep 5
           done
           echo "::warning::the judged row could not be pushed" 
+      - name: Record every push in the ledger
+        # ٣٠/١٢: سطر لكل مسار في كل دفع — البوابة بتكتبه، والخطوة دي بتعمله كوميت تحت
+        # `ownership-gate` (الوكيل الوحيد المعفى من بوابته، زي خطوة gate-exits.jsonl).
+        # الترتيب مهم: `git reset --hard` بيرجّع الشجرة، فالبوابة بتتعاد بعد الريسِت والسطر
+        # بيتكتب من جديد على أحدث main — والبوابة بتتجاهل أي (sha, path) مكتوب قبل كده.
+        if: always() && steps.check.outputs.rc != '2'
+        env:
+          BASE: ${{ steps.check.outputs.base }}
+        run: |
+          set -uo pipefail
+          git config user.name "ownership-gate"
+          git config user.email "ownership-gate@users.noreply.github.com"
+          for i in 1 2 3; do
+            git fetch origin main -q || true
+            git reset --hard -q origin/main
+            python3 .github/ownership_gate.py --base "${BASE:-}" --head "${{ github.sha }}" > /tmp/gate-ledger.out 2>&1 || true
+            if [ ! -s ledger/pushes.jsonl ]; then
+              echo "::error::the ledger row was not written for ${{ github.sha }} — the push is not accepted"
+              exit 1
+            fi
+            git add ledger/pushes.jsonl
+            if git commit -q -m "ledger: ${{ github.sha }}" -m "Agent: ownership-gate"; then
+              if git push -q origin HEAD:main; then echo "ledger pushed on attempt $i"; exit 0; fi
+            else
+              echo "ledger already has this sha; nothing to commit"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::the ledger row could not be pushed"
+          exit 1
       - name: Record every owner commit the gate exempted
         # 2026-12-30 (main): الإعفاء على الحساب اللي دفع، ومتسجل في board/owner-commits.txt
         # بسطر لكل كوميت: الـsha · المسار · الوقت. الإعفاء بلا سجل = ثغرة بلا أثر.

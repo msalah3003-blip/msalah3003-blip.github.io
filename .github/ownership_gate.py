@@ -65,6 +65,7 @@ def sh(*args):
 # ٣٠/١٢ ٠٢:٠٣: السجل بيتقرا من `$base` مش من الشجرة المدفوعة. كوميت بيخرّب `owners.json`
 # (JSON مكسور) كان بيخلّي السجل فاضي، و`unregistered_touch` بتعدي الكل لما السجل فاضي.
 TRUST_BASE = ''
+LEDGER_PATH = 'ledger/pushes.jsonl'
 
 
 def owners():
@@ -77,7 +78,7 @@ def owners():
             except Exception:
                 data = None
             if isinstance(data, dict):
-                return {r['repo']: r for r in data.get('repos', []) if r.get('repo')}
+                return _rows(data)
     if not os.path.exists(path):
         return {}
     try:
@@ -86,10 +87,48 @@ def owners():
         # ٣٠/١٢: السجل مش مقروء (ملف مؤقت في اختبار، أو JSON مكسور) — البوابة ما تسقطش بسببه.
         # {} معناها "مفيش صف"، والمنع بيفضل شغال من جدول DENY اللي جوه الملف.
         return {}
+    return _rows(data)
+
+
+def _rows(data):
     out = {}
+    if not isinstance(data, dict):
+        return out
+    if data.get('model') == 'v3':
+        # ٣٠/١٢: الشكل الجديد — مفيش owner_agent/who_else_may_write. الصف بيتحوّل للشكل القديم
+        # مع علامة `_v3`، و`allowed` بيقرا العلامة دي. الشكل القديم لسه بيتقرا زي ما هو.
+        for r in data.get('repos', []):
+            if not r.get('repo'):
+                continue
+            row = dict(r)
+            row['owner_agent'] = None
+            row['who_else_may_write'] = []
+            row['_v3'] = True
+            out[r['repo']] = row
+        return out
     for r in data.get('repos', []):
         out[r['repo']] = r
     return out
+
+
+def owners_raw():
+    """الملف كامل زي ما هو — عشان `registry` و`model` في الشكل الجديد."""
+    path = 'owners.json'
+    if TRUST_BASE:
+        raw = sh('git', 'show', '%s:owners.json' % TRUST_BASE)
+        if raw.strip():
+            try:
+                data = json.loads(raw)
+            except Exception:
+                data = None
+            if isinstance(data, dict):
+                return data
+    if not os.path.exists(path):
+        return {}
+    try:
+        return json.load(open(path, encoding='utf-8'))
+    except Exception:
+        return {}
 
 
 def repo_name():
@@ -189,6 +228,16 @@ def allowed(owner_row, agent, path):
         return not token_denied(path)
     if not owner_row:
         return True  # ريبو مش في السجل: مش بنمنع، بنبلّغ
+    if owner_row.get('_v3'):
+        # ٣٠/١٢: v3 — المسموح افتراضيًا، والمنع استثناء مكتوب بسببه.
+        for d in owner_row.get('denied') or []:
+            who = d.get('agent') if isinstance(d, dict) else d
+            if str(who or '').strip() == agent:
+                return False
+        narrow = owner_row.get('narrow_to') or []
+        if narrow and agent not in narrow:
+            return False
+        return True
     if deny_hit(path, agent):
         return False
     if owner_row.get('owner_agent') == agent:
@@ -349,6 +398,13 @@ def resolve_range(base, head):
 def registry_agents():
     """كل معرّف وكيل مسجّل في owners.json — صاحب صف أو ممنوح له مسار."""
     ids = set()
+    raw = owners_raw()
+    if raw.get('model') == 'v3':
+        # في v3 مفيش صفوف ملكية، فالسجل هو القايمة اللي الملف بيحملها بنفسه.
+        for a in raw.get('registry') or []:
+            if isinstance(a, str) and a.strip():
+                ids.add(a.strip())
+        return ids
     for row in owners().values():
         if row.get('owner_agent'):
             ids.add(row['owner_agent'])
@@ -1095,6 +1151,51 @@ def authority_action(rev, agent):
     return ''
 
 
+def write_ledger(base, head, agent, problems):
+    """سطر لكل مسار في كل دفع — بيكتبه البوابة، مش بشر. فشل الكتابة = رفض."""
+    import datetime
+    if not base:
+        return ''
+    try:
+        rows = changed_files(base, head)
+    except Exception as exc:
+        return 'changed_files: %r' % (exc,)
+    if not rows:
+        return ''
+    ts = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
+    repo = repo_name()
+    verdict = 'ok' if not problems else 'rejected'
+    # ٣٠/١٢: الكتابة متكررة على نفس الـsha ما تكررش السطر — الخطوة في الـworkflow بتعيد
+    # تشغيل البوابة بعد `git reset --hard` فالسجل بيتبني من جديد على نفس الدفع.
+    seen = set()
+    try:
+        with open(LEDGER_PATH, encoding='utf-8') as fh:
+            for line in fh:
+                try:
+                    r = json.loads(line)
+                except Exception:
+                    continue
+                seen.add((r.get('sha'), r.get('path')))
+    except Exception:
+        pass
+    rows = [(st, p) for st, p in rows if (head, p) not in seen]
+    if not rows:
+        return ''
+    try:
+        d = os.path.dirname(LEDGER_PATH)
+        if d:
+            os.makedirs(d, exist_ok=True)
+        with open(LEDGER_PATH, 'a', encoding='utf-8') as fh:
+            for status, path in rows:
+                fh.write(json.dumps({'agent': agent or '', 'repo': repo, 'path': path,
+                                     'status': status, 'ts': ts, 'sha': head,
+                                     'verdict': verdict}, ensure_ascii=False) + '\n')
+    except Exception as exc:
+        return '%s: %r' % (LEDGER_PATH, exc)
+    print('ledger: %d lines -> %s' % (len(rows), LEDGER_PATH))
+    return ''
+
+
 def main():
     if '--selftest' in sys.argv:
         return selftest()
@@ -1117,6 +1218,9 @@ def main():
         print('::error title=ownership::استثناء جوه البوابة — مش بحكم ومش برجّع حاجة: %r' % (exc,))
         print('problems: -1')
         return 2
+    ledger_error = write_ledger(base, head, agent, problems)
+    if ledger_error:
+        problems.append('السجل مش اتكتب (%s) — الدفع مرفوض' % ledger_error)
     print('agent: %s' % agent)
     print('pusher: %s' % pusher(head))
     print('head: %s' % head)
