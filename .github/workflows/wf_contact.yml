@@ -63,5 +63,5 @@ jobs:
             echo "no changes"
           else
             git commit -m "contact pages: one h1 and a page-specific meta description"
-            git push
+            git push || { echo "PUSH FAILED"; exit 1; }
           fi
