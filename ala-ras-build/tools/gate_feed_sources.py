@@ -39,6 +39,11 @@ def main():
         slug = rec.get("slug") or os.path.basename(path)
         if feed and len(feed) == len(srcs):
             fails.append((slug, "كل المصادر ملخصات فيد (%d) — محتاج نطاق مقروء واحد على الأقل" % len(feed)))
+        # main، ٣١/١٢ ٠٠:١١: العدّ من `independent_sources` (نطاقات مقروءة ومختلفة بالمتن)،
+        # مش من عدد المصادر المكتوبة. السجلات القديمة اللي مفيهاش الحقل بتتخطى زي ما هي.
+        ind = rec.get("independent_sources")
+        if isinstance(ind, int) and ind < 2:
+            fails.append((slug, "مصدر مستقل واحد بس (%d) — بوابة المصدرين" % ind))
         q = ar.get("quote") or {}
         if q.get("text"):
             outlets = {(s.get("outlet") or "").strip() for s in feed}

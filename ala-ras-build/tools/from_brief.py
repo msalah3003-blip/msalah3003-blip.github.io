@@ -87,9 +87,17 @@ def evaluate(row, item):
     # Rejecting the brief here is what pushed the writer to invent one, so a brief whose source has
     # no direct statement moves on and the piece says so in one line instead.
     q = quote_of(text)
+    # main، ٣١/١٢ ٠٠:١١: `outlet_count` في الفيد بيعدّ النسخ المنقولة كأنها منافذ مستقلة.
+    # العدّ بقى من النطاق القابل للتسجيل + مقارنة المتن، والمصدر اللي مش مقروء مايتعدّش مستقل.
+    from source_independence import classify_live
     outs = item.get('outlets') or []
-    if len(outs) < 2:
-        return 'rejected', 'منفذ واحد بس (%d) — بوابة المصدرين' % len(outs), None
+    _srcs = [{'outlet': o, 'url': o if '://' in str(o) else ''} for o in outs]
+    _srcs.append({'outlet': domain(src), 'url': src})
+    indep = classify_live(_srcs, title=item.get('title_ar') or '', max_sources=3)
+    if indep['independent_sources'] < 2:
+        return ('rejected',
+                'مصدر مستقل واحد بس (%d مستقل · %d نسخة · %d مش مقروء) — بوابة المصدرين'
+                % (indep['independent_sources'], indep['copies'], len(indep['unreadable'])), None)
     img = image_of(html)
     if not img or not img.get('src'):
         return 'rejected', 'مفيش صورة في المصدر — بوابة الصور', None
@@ -112,6 +120,9 @@ def evaluate(row, item):
         # `no_quote: true` هو الوسم اللي `gen.py` بيعرفه (سطر 4906)، والبوّابة بتحجب المخترع
         # وغير المتحقق بس. مقيس: ٢٨ صفحة من ٢١٥ منشورة مفيهاش بلوك اقتباس أصلًا.
         'no_quote': (not q),
+        'independent_sources': indep['independent_sources'],
+        'independent_domains': indep['domains'],
+        'copies': indep['copies'],
         '_needs': (['body', 'dek', 'quote.speaker', 'مصدر تاني على نطاق مستقل'] if q else
                    ['body', 'dek', 'سطر: المصادر مفيهاش اقتباس مباشر من شخص مسمّى',
                     'مصدر تاني على نطاق مستقل']),
