@@ -4941,6 +4941,49 @@ def cmd_status(args):
         except OSError:
             page_dirs = []
     _dirset = set(page_dirs)
+    # 2026-12-30 (main): خريطة توأم الترند — trends/<x>/ ↔ trend-<x>. مصدر واحد:
+    # التوائم المتطابقة + _DP_NOT_DUPLICATES (اللي فيه أزواج بأسماء مختلفة).
+    # بتتكتب في data/trend-twins.json وbuild_seo بيقراها عشان الكارت يشاور على مقاله
+    # بدل نفسه. مبنكتبش هدف مش موجود على القرص — canonical على 404 أسوأ من self.
+    def _twin_resolve(_rel):
+        if not _rel:
+            return None
+        if os.path.exists(os.path.join(_site_dir, _rel, "index.html")):
+            return _rel
+        _d, _, _n = _rel.partition("/")
+        _base = os.path.join(_site_dir, _d) if _d else ""
+        if _d and _n and os.path.isdir(_base):
+            for _c in sorted(os.listdir(_base)):
+                if _c.startswith(_n) and os.path.exists(os.path.join(_base, _c, "index.html")):
+                    return _d + "/" + _c
+        return None
+
+    _twins = {}
+    _tr = os.path.join(_site_dir, "trends")
+    if os.path.isdir(_tr):
+        for _e in sorted(os.scandir(_tr), key=lambda z: z.name):
+            try:
+                if not (_e.is_dir() and os.path.exists(os.path.join(_e.path, "index.html"))):
+                    continue
+            except OSError:
+                continue
+            if os.path.exists(os.path.join(_site_dir, "trend-" + _e.name, "index.html")):
+                _twins["trends/" + _e.name] = "trend-" + _e.name
+    for _pair, _why in _DP_NOT_DUPLICATES:
+        for _a, _b in (_pair, tuple(reversed(_pair))):
+            if not str(_a).startswith("trends/"):
+                continue
+            _ra, _rb = _twin_resolve(_a), _twin_resolve(_b)
+            # الهدف لازم يكون مقال، مش كارت تاني — كارت بيشاور على كارت بيعمل دورة،
+            # والأزواج اللي في القايمة دي متأكد إنها أحداث مختلفة فمينفعش يوحّدوا.
+            if _ra and _rb and not _rb.startswith("trends/") and _ra not in _twins:
+                _twins[_ra] = _rb
+    try:
+        with open(os.path.join(HERE, "data", "trend-twins.json"), "w", encoding="utf-8") as _tfh:
+            json.dump(_twins, _tfh, ensure_ascii=False, indent=1, sort_keys=True)
+        print("trend-twins: %d كارت بيشاور على مقاله" % len(_twins))
+    except OSError as _tfe:
+        print("::warning::trend-twins ما اتكتبش: %s" % _tfe)
     # ٣٠/١٢ ٠٥:٣٠ (main): المتغيرين دول كانوا بيتحسبوا جوه `if _dirset:` وبيتقراوا في
     # status.json على مسار «مفيش موقع على القرص» — UnboundLocalError، والبناء كله وقع من
     # ٠٤:٣٨. معرّفين قبل أي فرع، والقيمة بتتغيّر جوه الفرع.

@@ -23,6 +23,16 @@ import sys
 from datetime import datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+# 2026-12-30 (main): خريطة توأم الترند اللي gen.py بيكتبها في data/trend-twins.json —
+# صفحة الكارت trends/<x>/ والمقال trend-<x> قصة واحدة في مكانين، والكارت بيشاور على
+# المقال بدل ما يشاور على نفسه. لو الملف مش موجود السلوك القديم (self-canonical) زي ما هو.
+_TWINS = {}
+try:
+    with open(os.path.join(HERE, "..", "data", "trend-twins.json"), encoding="utf-8") as _tf:
+        _TWINS = json.load(_tf) or {}
+except (OSError, ValueError):
+    _TWINS = {}
+_TWIN_HITS = 0
 
 SECTION_BY_QISM = {
     "tech": "تقنية",
@@ -153,6 +163,18 @@ def ld_type(obj, wanted):
 
 
 # ---------------------------------------------------------------- page model
+
+def _twin_url(page, base):
+    """رابط المقال اللي الكارت بيشاور عليه، أو None لو مفيش توأم مسجّل."""
+    global _TWIN_HITS
+    if not _TWINS or not page.rel.endswith("/index.html"):
+        return None
+    _t = _TWINS.get(page.rel[:-len("/index.html")])
+    if not _t:
+        return None
+    _TWIN_HITS += 1
+    return base + _t + "/"
+
 
 class Page:
     def __init__(self, site, rel, base):
@@ -458,7 +480,7 @@ def build_head(page, cfg, base):
         f'<meta name="robots" content="{robots}">',
         # 2026-12-29 (A-03): a page that duplicates another can point at it. seo.json
         # carries the override per page; without it the page canonicalises itself.
-        f'<link rel="canonical" href="{cfg["pages"].get(page.rel, {}).get("canonical") or page.url}">',
+        f'<link rel="canonical" href="{cfg["pages"].get(page.rel, {}).get("canonical") or _twin_url(page, base) or page.url}">',
         f'<link rel="alternate" hreflang="ar" href="{_ar_url}">',
         *([f'<link rel="alternate" hreflang="en" href="{_en_url}">'] if _en_url else []),
         f'<link rel="alternate" hreflang="x-default" href="{_ar_url}">',
@@ -1064,6 +1086,8 @@ def main():
     for p in pages[:3]:
         print(f"  {p.rel} | {len(p.seo_title(cfg))} حرف عنوان | {len(p.seo_description(cfg))} وصف")
     print(f"\n· أحدث نشر: {newest}")
+    if _TWINS:
+        print(f"· توأم الترند: {_TWIN_HITS} كارت بيشاور على مقاله (من {len(_TWINS)} في الخريطة)")
 
 
 if __name__ == "__main__":
