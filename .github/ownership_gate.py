@@ -399,9 +399,12 @@ def code_path(path):
 
 
 def identity_path(path):
-    """المسارات اللي الكوميت لازم يقول هويته قبل ما يلمسها."""
-    return path == 'owners.json' or path.startswith('.github/') or bool(CODE_PATH.search(path)) \
-        or path in ('empire-app/data/site-registry.json',)
+    """المسارات اللي الكوميت لازم يقول هويته قبل ما يلمسها: مسارات الحكم + الكود.
+
+    ٣٠/١٢ ٠٢:١٠ (main): كانت بتاخد أي `*.json`، فكل نشر تحريري بحساب محمد كان بيتكتب عنه صف
+    rc=1 — ضجيج بلا ريفورت. القاعدة المتفق عليها هي الكود ومسارات الحكم، فدي هي.
+    """
+    return self_defense_path(path) or code_path(path)
 
 
 def declared_identity(rev):
