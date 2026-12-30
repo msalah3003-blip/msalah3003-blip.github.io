@@ -656,9 +656,33 @@ def index_page():
  <div class="sec-head left rv" style="margin-top:52px;margin-bottom:18px"><h2 style="font-size:1.35rem">مسائل تانية على المدونة</h2></div>
  <ul class="vlist rv">{bmore}</ul>
 </div></section>
+<div class="wrap">{lesson_links()}</div>
 <div class="wrap">{subscribe()}</div>
 </main>
 """ + footer("".join('<li><a href="%s">%s</a></li>' % (a["file"], html.escape(content[a["file"]]["h1"])) for a in ARTICLES)))
+
+# ------------------------------------------------------------ lesson-links
+# 2026-12-30 (main): البلوك ده كان بيتحط بالإيد في index.html، وبيتشال في أول
+# rebuild، وكان بيتولّد في credits.html لوحده. دلوقتي بيتولّد في الصفحتين من
+# نفس الدالة، فأي rebuild بيحافظ عليه.
+ISLAMIYYAT_LINKS = [
+    ("/molakhas/islamiyyat/", "إسلاميات — نظرة عامة"),
+    ("/molakhas/islamiyyat/ayman/", "باب الإيمان"),
+    ("/molakhas/islamiyyat/tawbah/", "باب التوبة"),
+    ("/molakhas/islamiyyat/dhikr/", "باب الذكر"),
+]
+
+def lesson_links():
+    lis = "".join(
+        '<li><a href="%s" style="color:#0f5c4a;text-decoration:underline">%s</a></li>' % (href, html.escape(title))
+        for href, title in ISLAMIYYAT_LINKS)
+    return ("""<section class="lesson-links" dir="rtl" lang="ar" style="margin:34px auto 10px;max-width:1080px;padding:20px 22px;border:1px solid #d8d0bf;border-radius:14px;background:#fbf9f4;color:#1d1b16">
+<h2 style="margin:0 0 6px;font-size:1.25rem;color:#1d1b16">مسائل قريبة على ملخّص — إسلاميات</h2>
+<p style="margin:0 0 12px;color:#4a453a;font-size:.95rem">أبواب كاملة من منصة ملخّص، بنفس طريقة عرض المسألة: النص، والدليل، والخلاف، والخلاصة.</p>
+<ul style="margin:0;padding-inline-start:1.1em;line-height:2;color:#0f5c4a">
+""" + lis + """
+</ul>
+</section>""")
 
 # ------------------------------------------------------------------ credits
 CREDITS = [
@@ -722,16 +746,7 @@ def credits_page():
 <div class="wrap">{ad_banner()}</div>
 <div class="wrap">{ad_box()}</div>
 <div class="wrap">{ad_banner()}</div>
-<section class="lesson-links" dir="rtl" lang="ar" style="margin:34px auto 10px;max-width:1080px;padding:20px 22px;border:1px solid #d8d0bf;border-radius:14px;background:#fbf9f4;color:#1d1b16">
-<h2 style="margin:0 0 6px;font-size:1.25rem;color:#1d1b16">مسائل قريبة على ملخّص — إسلاميات</h2>
-<p style="margin:0 0 12px;color:#4a453a;font-size:.95rem">أبواب كاملة من منصة ملخّص، بنفس طريقة عرض المسألة: النص، والدليل، والخلاف، والخلاصة.</p>
-<ul style="margin:0;padding-inline-start:1.1em;line-height:2;color:#0f5c4a">
-<li><a href="/molakhas/islamiyyat/" style="color:#0f5c4a;text-decoration:underline">إسلاميات — نظرة عامة</a></li>
-<li><a href="/molakhas/islamiyyat/ayman/" style="color:#0f5c4a;text-decoration:underline">باب الإيمان</a></li>
-<li><a href="/molakhas/islamiyyat/tawbah/" style="color:#0f5c4a;text-decoration:underline">باب التوبة</a></li>
-<li><a href="/molakhas/islamiyyat/dhikr/" style="color:#0f5c4a;text-decoration:underline">باب الذكر</a></li>
-</ul>
-</section>
+{lesson_links()}
 </main>
 """ + footer("".join('<li><a href="%s">%s</a></li>' % (a["file"], html.escape(content[a["file"]]["h1"])) for a in ARTICLES)))
 
