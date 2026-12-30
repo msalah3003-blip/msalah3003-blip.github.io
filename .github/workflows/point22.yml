@@ -92,4 +92,4 @@ jobs:
           git checkout -B ci/point22
           git add -f ci/point22/out/*.png 2>/dev/null || { echo "no screenshots to publish"; exit 0; }
           git commit -m "point22: site inside the app, and the session after a restart" || { echo "nothing to commit"; exit 0; }
-          git push -f origin ci/point22
+          git push -f origin ci/point22 || { echo "PUSH FAILED"; exit 1; }
