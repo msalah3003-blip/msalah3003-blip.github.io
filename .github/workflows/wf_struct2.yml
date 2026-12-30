@@ -56,5 +56,5 @@ jobs:
             echo "no changes"
           else
             git commit -m "pages: close the body element"
-            git push
+            git push || { echo "PUSH FAILED"; exit 1; }
           fi
