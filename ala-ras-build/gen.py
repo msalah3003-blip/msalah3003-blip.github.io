@@ -4214,6 +4214,31 @@ def cmd_status(args):
         quotecheck_ran_at = None
     # ٣٠/١٢ ٠١:١٥ (main): فحص ناقص لازم يبان في status.json، مش في اللوج بس.
     _qc_td = quotecheck_timed_out()
+    # ٣٠/١٢ ٠٢:١٢ (main): كل رقم في gate-failures.json لازم يبان مفسّر، مش مجموع غامض.
+    # الخريطة بتعدّ الصفحات الواقفة لكل سبب (الجزء اللي قبل النقطتين).
+    gate_failures_by_reason = {}
+    try:
+        _gf = json.load(open(os.path.join(HERE, "data", "gate-failures.json"), encoding="utf-8"))
+        for _row in (_gf.get("failing_live_pages") or []):
+            # «live_page_below_gate:a,b» غلاف حوالين الأسباب، مش سبب. بنفكّه ونعدّ اللي جواه.
+            _probs = str(_row.get("problem") or "").replace("live_page_below_gate:", "")
+            for _p in _probs.split(","):
+                _reason = _p.split(":", 1)[0].strip()
+                if _reason:
+                    gate_failures_by_reason[_reason] = gate_failures_by_reason.get(_reason, 0) + 1
+    except (OSError, ValueError):
+        gate_failures_by_reason = {}
+    # ٣٠/١٢ ٠٢:١٢ (main): اقتباس حرفي اتأكد من صفحة أقصر من ٢٥٠٠ حرف — استثناء مكتوب
+    # ومعدود. لو الرقم بيكبر يبقى السقف نفسه محتاج مراجعة.
+    short_source_verified_pages = 0
+    try:
+        for _r in json.load(open(os.path.join(HERE, "data", "quote-audit.json"), encoding="utf-8")):
+            if (_r.get("kind") or "quote") != "quote":
+                continue
+            if str(_r.get("status") or "").startswith("verbatim") and (_r.get("captured") or 0) < 2500:
+                short_source_verified_pages += 1
+    except (OSError, ValueError):
+        short_source_verified_pages = 0
     # ٣٠/١٢ ٠٢:٠٥ (main): صفحة تقول index,follow وفي نفس الوقت canonical بيشاور على صفحة
     # تانية = صفحة بتكذب على محرك البحث. العدد لازم يبقى صفر، وأي رقم فوق الصفر معناه
     # تعارض بين الخريطة وإشارة الصفحة نفسها.
@@ -4484,6 +4509,8 @@ def cmd_status(args):
         "pages_without_page": pages_without_page,
         "pages_without_record": pages_without_record,
         "canonical_mismatch_pages": canonical_mismatch_pages,
+        "gate_failures_by_reason": gate_failures_by_reason,
+        "short_source_verified_pages": short_source_verified_pages,
         "pages_today": pages_today,
         "pages_undated": pages_undated,
         "rejected_total": rejected_total,
