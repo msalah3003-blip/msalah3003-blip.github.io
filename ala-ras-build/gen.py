@@ -4866,9 +4866,13 @@ def cmd_status(args):
         # **معلنة فعلًا**. فالمقارنة بقت على مفتاح نظيف للرابط (بدون scheme/www/query/شرطة
         # أخيرة)، واللاحقة بتتشال قبل المقارنة.
         def _src_key(_u):
-            _u = re.sub(r"\s*\((?:evidence|note)\)\s*$", "", str(_u or "")).strip().lower()
+            # ٣٠/١٢ ١٠:١٩: نفس الرابط بيتكتب مرتين بشكلين — مرة بـpercent-encoding ومرة
+            # بحروف عربية خام (`%D8%AA` مقابل `ت`). فالمفتاح بيفكّ الـencoding قبل المقارنة،
+            # وإلا السجل بيفضل «مصدر مش معلن» ومصدره معلن حرفيًا.
+            _u = re.sub(r"\s*\((?:evidence|note)\)\s*$", "", str(_u or "")).strip()
             _u = _u.split("#", 1)[0].split("?", 1)[0]
             _u = _u.split("://", 1)[-1]
+            _u = urllib.parse.unquote(_u).strip().lower()
             _u = _u[4:] if _u.startswith("www.") else _u
             return _u.rstrip("/")
         _mism, _moved = [], []
