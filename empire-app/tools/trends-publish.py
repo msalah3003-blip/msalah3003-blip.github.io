@@ -1769,14 +1769,14 @@ def enrich(payload):
                 "route_to مش خاصية معروفة (%s)" % (_route or "فاضي"))
             continue
         it["page_url"] = _base.rstrip("/") + "/" + urllib.parse.quote(str(_slug)) + "/"
-    # 2026-12-30 17:30 (main): الخصائص الستة اللي على blogspot مفيش ليهم مسار نشر في الكود،
-    # فصفوفهم بتفضل بلا بوست وبلا page_url. المسار اتبنى في empire-app/tools/blogspot_publish.py
-    # والخطوة دي بتوصّله بالفيد. **مقفول افتراضيًا**: من غير BLOGSPOT_PUBLISH=1 مفيش بوست بيتنشر،
-    # وكل صف بيتكتب له السبب في page_url_reason عشان الحالة تبان.
+    # 2026-12-30 17:30 (main): الخصائص الستة اللي على blogspot مفيش ليهم مسار نشر في الكود.
+    # المسار في empire-app/tools/blogspot_publish.py، والسجلات في
+    # empire-app/data/blogspot-records/<property>/<slug>.json (مجلد لكل خاصية، مش editorial).
+    # **مقفول افتراضيًا**: من غير BLOGSPOT_PUBLISH=1 مفيش بوست بيتنشر.
     _bs_on = (os.environ.get("BLOGSPOT_PUBLISH") or "").strip() == "1"
     _bs_token = os.environ.get("BLOGGER_ACCESS_TOKEN")
     try:
-        from blogspot_publish import publish_one as _bs_publish
+        from blogspot_publish import publish_one as _bs_publish, record_path as _bs_record_path
     except Exception as _e:
         _bs_publish = None
         print("trends-publish: blogspot_publish مش متاح (%s)" % _e)
@@ -1785,11 +1785,10 @@ def enrich(payload):
             _route = (it.get("route_to") or "").strip()
             if _route not in _BLOG_HOSTS or it.get("page_url") or not it.get("page_slug"):
                 continue
-            _rec_path = os.path.join(HERE, "..", "ala-ras-build", "editorial",
-                                     "%s.json" % it.get("page_slug"))
+            _rec_path = _bs_record_path(_route, it.get("page_slug"))
             if not os.path.exists(_rec_path):
                 it["blogspot_status"] = "no_record"
-                it["page_url_reason"] = "مفيش سجل تحريري للـslug — مفيش حاجة تتنشر"
+                it["page_url_reason"] = "مفيش سجل في %s — مفيش حاجة تتنشر" % _rec_path
                 continue
             try:
                 _rec = json.load(open(_rec_path, encoding="utf-8"))

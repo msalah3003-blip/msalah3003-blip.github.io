@@ -108,8 +108,18 @@ def ledger_write(slug, host, info):
         f.write("\n")
 
 
+RECORD_DIR = "empire-app/data/blogspot-records"
+
+
+def record_path(property_name, slug):
+    """Where a blogspot record lives: one folder per property. Records never go into
+    ala-ras-build/editorial — that folder is ala-ras's own page source, and gen.py reads it as such."""
+    return os.path.join(ROOT, RECORD_DIR, str(property_name), "%s.json" % slug)
+
+
 def publish_one(rec, host, token, publish=False):
     """Returns {status, url, post_id, reason}. status: published | dry_run | refused | error."""
+    host = host or rec.get("property") or ""
     slug = rec.get("slug") or ""
     body = payload_for(rec, host)
     os.makedirs(OUTDIR, exist_ok=True)
