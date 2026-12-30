@@ -4289,7 +4289,10 @@ def cmd_status(args):
     # ٣٠/١٢ ٠٢:٤٧ (main): أزواج الصفحات الحيّة اللي بتشترك في مصدر — تكرار حي بلا hreflang.
     duplicate_pairs_live_n, duplicate_pairs_live_list = None, {}
     try:
-        duplicate_pairs_live_n, duplicate_pairs_live_list = duplicate_pairs_live(_site_dir)
+        # ٣٠/١٢ ٠٣:١٩ (main): _site_dir بيتحسب هنا — قبل كده كان بيتقرا قبل تعريفه فبيرمي
+        # UnboundLocalError، والـexcept بيحوّلها None، فالرقم يفضل null وهو مش مقيس.
+        _dp_root = getattr(args, "outdir", "") or os.path.join(HERE, "..", "ala-ras-kol-daqiqa")
+        duplicate_pairs_live_n, duplicate_pairs_live_list = duplicate_pairs_live(_dp_root)
         if duplicate_pairs_live_n is None:
             print("::warning::duplicate_pairs_live ما اتقاسش (ملف مش موجود أو صفر صفحات) — الحقل null مش 0")
     except Exception as _e:  # noqa: BLE001
