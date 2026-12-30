@@ -216,6 +216,14 @@ def _fetch_via_reader(url):
     txt = raw.decode("utf-8", "replace")
     if _error_page(txt):
         return b""
+    # ٣٠/١٢ ٠٣:٣٠ (main): القارئ بيرجّع ٢٠٠ ومحتواه صفحة خطأ — ٣٧٨ حرف «File or directory
+    # not found» لصفحة اليوم السابع اللي بتفتح مباشر بـ٢٠٨٠٧ حرف. قراءة قارئ مش موثوقة =
+    # مفيش قراءة، مش حكم.
+    _low = txt.lower()
+    if len(txt) < 1200 or any(k in _low for k in (
+            "file or directory not found", "just a moment", "enable javascript",
+            "checking your browser", "access denied", "captcha")):
+        return b""
     return raw
 
 
