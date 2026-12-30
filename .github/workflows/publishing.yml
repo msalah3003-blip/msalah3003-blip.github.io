@@ -39,7 +39,10 @@ permissions:
   contents: write
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  # 2026-12-30 (coordination#1856): a per-workflow group serializes a workflow with itself only,
+  # which is why runs kept failing on a rejected push after the retries ran out. This group is
+  # shared with the other workflows that push to main, so they take turns instead of racing.
+  group: main-push
   cancel-in-progress: false
 jobs:
   rebuild:
