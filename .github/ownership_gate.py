@@ -888,8 +888,8 @@ def selftest_authority():
         # 9d. وكيل مش مسجّل على كود بهوية صالحة -> ريفورت
         ok &= authority_action(commit('ala-ras-build/gen.py', unreg_trailer), unreg) == 'revert'
         # 12. أمر واحد على تغييرين حاكمين مختلفين -> التاني ريفورت
-        ok &= authority_action(commit('board/orders.txt', 'o1\n\nOrder: agentmsg-01MBSECONDORDER000000000\n'), '') == ''
-        ok &= authority_action(commit('board/orders.txt', 'o2\n\nOrder: agentmsg-01MBSECONDORDER000000000\n'), '') == 'revert'
+        ok &= authority_action(commit('.github/ownership_gate.py', 'o1\n\nOrder: agentmsg-01MBSECONDORDER000000000\n'), '') == ''
+        ok &= authority_action(commit('.github/ownership_gate.py', 'o2\n\nOrder: agentmsg-01MBSECONDORDER000000000\n'), '') == 'revert'
         # 11. معرّف وكيل مش في السجل -> ريفورت، حتى على مسار عادي (c1b697928e)
         ghost = 'agent-01MA4NFW9T163YHP95C9502DNK'
         ok &= authority_action(commit('index.html', 'ghost\n\nAgent: %s\n' % ghost), ghost) == 'revert'
@@ -1260,7 +1260,10 @@ def authority_action(rev, agent):
         if locked:
             if not registered_order(rev):
                 return 'revert'
-            if order_reused(rev):
+            # 2026-12-30: تسجيل أمر جديد لازم يفضل ممكن. كوميت بيلمس board/orders.txt لوحده
+            # هو التسجيل نفسه — من غير الاستثناء ده، أول أمر جديد مايتسجلش أبدًا (كل أمر
+            # قديم بقى «مستعمل»)، والبوابة تقفل نفسها.
+            if set(locked) != {'board/orders.txt'} and order_reused(rev):
                 return 'revert'
             return ''
         if is_owner(rev):
