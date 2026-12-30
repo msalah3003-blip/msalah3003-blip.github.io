@@ -4902,11 +4902,28 @@ def cmd_status(args):
             audit_age_seconds = int((dt.datetime.now(dt.timezone.utc) - _w).total_seconds())
         except (ValueError, TypeError):
             audit_age_seconds = None
+    # ٣٠/١٢ ٠٦:٥٩ (main): `quotecheck_seconds` كان بيتكتب من `_QUOTE_INFO` — وده بيتحط في عملية
+    # البناء بس. `status` عملية تانية، فكان بيكتب `null` مع `not_requested` **والفحص شغال**
+    # (٧.٧٢ ثانية في بناء 04:54:32Z). رقم بيوصف عملية تانية = مصدر أخطاء مش نقص تفاصيل.
+    # الحقيقة في `data/build-stages.json` اللي البناء كتبه قبلنا بلحظات.
+    _bs_qc = {}
+    try:
+        _bs = json.load(open(os.path.join(HERE, "data", "build-stages.json"), encoding="utf-8"))
+        _bw = dt.datetime.fromisoformat(str(_bs.get("updated_at") or ""))
+        if _bw.tzinfo is None:
+            _bw = _bw.replace(tzinfo=dt.timezone.utc)
+        if (dt.datetime.now(dt.timezone.utc) - _bw).total_seconds() <= 7200:
+            _bs_qc = _bs.get("quote_audit") or {}
+    except (OSError, ValueError, TypeError):
+        _bs_qc = {}
+    _qc_ran_in_build = bool(_bs_qc.get("ran")) and not _bs_qc.get("timed_out")
     # سبب تخطي الفحص: مش «الفحص ما اشتغلش» الغامضة — الطلب نفسه ما جاش، ولا المهلة قطعته.
     quotecheck_skipped_reason = None
-    if not _QUOTE_INFO.get("ran"):
+    if _qc_ran_in_build:
+        quotecheck_skipped_reason = None          # الفحص جرى في البناء — مفيش تخطي
+    elif not _QUOTE_INFO.get("ran"):
         quotecheck_skipped_reason = "not_requested"
-    elif _QUOTE_INFO.get("timed_out"):
+    elif _QUOTE_INFO.get("timed_out") or _bs_qc.get("timed_out"):
         quotecheck_skipped_reason = "deadline_hit"
 
     _QC_FULL_MAX_AGE_H = 24        # الكاش نفسه محتاج مراجعة كاملة كل يوم
@@ -5035,8 +5052,13 @@ def cmd_status(args):
         "audit_validated_this_build": _qc_validated_now,
         "audit_full_check_max_age_h": _QC_FULL_MAX_AGE_H,
         "quotecheck_skipped_reason": quotecheck_skipped_reason,
-        "quotecheck_seconds": _QUOTE_INFO.get("seconds"),
-        "quotecheck_rows_returned": _QUOTE_INFO.get("rows_returned"),
+        # القيمة من البناء (build-stages) لو الفحص جرى فيه، وإلا من العملية دي.
+        # ملاحظة للمقياس: `quotecheck_rows_returned` = كل الصفوف (متن + اقتباس)،
+        # و`quote_audit_body_rows` = صفوف المتن بس. ٣٩٤ ≠ ٢٠٠ ومش المفروض يساووه.
+        "quotecheck_seconds": (_bs_qc.get("seconds") if _qc_ran_in_build
+                               else _QUOTE_INFO.get("seconds")),
+        "quotecheck_rows_returned": (_bs_qc.get("rows_returned") if _qc_ran_in_build
+                                     else _QUOTE_INFO.get("rows_returned")),
         "gate_events_today": gate_events_today,
         "audit_stale": audit_stale,
         "audit_changed_records": audit_changed_records,
