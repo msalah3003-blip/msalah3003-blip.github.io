@@ -57,4 +57,4 @@ jobs:
           git checkout -B money-page
           git add -A -- . ':(exclude)ala-ras-kol-daqiqa'
           git diff --cached --quiet || git commit -m "money screen: four states per source and a reading date beside every figure (branch only)"
-          git push -f origin money-page
+          git push -f origin money-page || { echo "PUSH FAILED"; exit 1; }
