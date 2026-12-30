@@ -1,11 +1,11 @@
 {
- "updated_at": "2026-12-30T07:58:34+00:00",
+ "updated_at": "2026-12-30T08:00:46+00:00",
  "depth": {
   "pages": 200,
   "depth_floor": 1000,
   "below_floor": 2,
   "median_body_chars": 1800,
-  "median_page_chars": 2786,
+  "median_page_chars": 2789,
   "min_body_chars": 958,
   "max_body_chars": 9725,
   "mean_body_chars": 1983,
@@ -122,7 +122,7 @@
   "latest": []
  },
  "feed_generated_at": "2026-12-30T06:59:11Z",
- "feed_age_minutes": 59,
+ "feed_age_minutes": 62,
  "expected_interval_minutes": 90,
  "stale_after_minutes": 240,
  "silent_after_minutes": 300,
@@ -145,19 +145,19 @@
   "duplicate_pairs_confirmed": "duplicate_pairs_live − طول duplicate_pairs_excluded — الرقم اللي يتصرف عليه، وnull لما live ما اتقاسش"
  },
  "stage_seconds": {
-  "quote-audit": 2.85,
-  "feed+editorial": 0.02,
-  "gates": 0.11,
-  "images": 0.02,
+  "quote-audit": 0.04,
+  "feed+editorial": 0.01,
+  "gates": 0.1,
+  "images": 0.0,
   "sections": 0.0,
-  "render": 0.95,
+  "render": 1.15,
   "update-log": 0.0,
   "home+docs": 0.02,
   "feed": 0.0,
   "sitemap": 0.0,
-  "layers": 3.43,
+  "layers": 1.94,
   "hub-links": 0.0,
-  "guards": 0.06,
+  "guards": 0.05,
   "share-cards": 0.05,
   "rejected-log": 0.0
  },
@@ -179,13 +179,14 @@
  ],
  "canonical_mismatch_pages": [],
  "gate_failures_by_reason": {
-  "body_source_unreachable": 66,
+  "body_source_unreachable": 67,
   "sources_below_two": 4,
   "sources_not_same_event": 4,
   "no_arabic_source": 10,
-  "no_quote_link": 15,
+  "no_quote_link": 10,
   "below_depth_floor": 2,
-  "translation_not_declared": 4
+  "translation_not_declared": 4,
+  "quote_not_verbatim": 1
  },
  "short_source_verified_pages": 5,
  "sources_blocked": 64,
@@ -303,22 +304,22 @@
   "failed": 0
  },
  "records_since_audit": 0,
- "quotecheck_ran_at": "2026-12-30T07:58:29+00:00",
+ "quotecheck_ran_at": "2026-12-30T08:00:42+00:00",
  "quotecheck_timed_out": false,
  "quotecheck_deadline_s": null,
  "quotecheck_judged_this_round": null,
- "audit_age_seconds": 5,
- "audit_last_validation": "2026-12-30T07:58:33+00:00",
- "audit_validation_age_seconds": 1,
+ "audit_age_seconds": 4,
+ "audit_last_validation": "2026-12-30T08:00:46+00:00",
+ "audit_validation_age_seconds": 0,
  "audit_validated_this_build": false,
  "audit_full_check_max_age_h": 24,
  "quotecheck_skipped_reason": null,
- "quotecheck_seconds": 2.84,
+ "quotecheck_seconds": 0.03,
  "quotecheck_rows_returned": 400,
- "gate_events_today": 334,
+ "gate_events_today": 340,
  "audit_stale": false,
  "audit_changed_records": 0,
- "audit_mismatched_rows": 5,
+ "audit_mismatched_rows": 6,
  "audit_mismatched_slugs": [
   {
    "slug": "cairo-saqqara-tremor-1-5",
@@ -339,6 +340,10 @@
   {
    "slug": "trend-applied-tech-schools-225-to-300",
    "why": "found_in_not_declared"
+  },
+  {
+   "slug": "trend-iberia-baggage-breach-phishing",
+   "why": "quote_NOT_FOUND"
   }
  ],
  "audit_sources_changed_rows": 3,
@@ -356,31 +361,30 @@
    "why": "sources_changed"
   }
  ],
- "quote_empty_rows": 23,
+ "quote_empty_rows": 2,
  "quote_empty_slugs": [
-  "apple-ios-27-3-1-mobilebackup-flaw",
-  "chad-boko-haram-56-soldiers-niger-border",
   "chatgpt-claims-therapist-identity-swap",
+  "ramp-3b-round-78b-valuation"
+ ],
+ "quote_intentional_rows": 16,
+ "quote_intentional_slugs": [
+  "apple-ios-27-3-1-mobilebackup-flaw",
   "gemini-paid-model-auto-switch-thinking-level",
   "hormuz-four-tankers-iran-army-irgc-contradiction",
-  "iraq-delegation-tehran-tanker-losses-700m",
   "israel-air-strike-south-syria-gunman-daraa-quneitra",
   "israel-strike-hezbollah-commander-jabal-lubnan",
   "lg-c6-oled-65-price-egypt",
   "phone-lie-detection-voice",
   "pjm-washington-2027-controlled-outages-data-centers",
-  "ramp-3b-round-78b-valuation",
   "starship-flight-16-ship-catch",
   "sudan-army-renamed-peoples-armed-forces",
-  "tel-aviv-29-arrests-ayalon-netanyahu-supporters-eisenkot",
   "trend-egypt-ai-30000-specialists-10000-gpus",
-  "trend-iberia-baggage-breach-phishing",
   "trend-nature-10-2026-mohamed-khallaf",
-  "trend-noreaster-62-million-flood-alerts",
-  "trend-on-this-day-in-space-dec-26-1974-the-soviet-union-launches-t"
+  "trend-on-this-day-in-space-dec-26-1974-the-soviet-union-launches-t",
+  "trend-اختراق-شركة-مدفوعات-أوروبية-يطال-بيانات-بطاقات-ورموز-أمان",
+  "trend-البورصة-السعودية-تستهل-آخر-أسابيع-العام-على-تراجع-بضغط-من-قط",
+  "trend-مضلل-ما-صحة-الفيديو-عن-تجول-الزيدي-في-بغداد-ردا-على-التهديدا"
  ],
- "quote_intentional_rows": 0,
- "quote_intentional_slugs": [],
  "audit_shrunk_rows": 0,
  "body_overlap": 0,
  "body_overlap_slugs": [],
@@ -465,14 +469,6 @@
  "state": "ok",
  "state_reason": "الفيد جديد وفي صفحات بتتنشر",
  "runs": [
-  {
-   "at": "2026-12-30T05:16:54+00:00",
-   "feed": "2026-12-30T04:28:46Z",
-   "candidates_in": 28,
-   "passed_ar": 12,
-   "published_today": 9,
-   "pages_total": 207
-  },
   {
    "at": "2026-12-30T05:22:43+00:00",
    "feed": "2026-12-30T04:28:46Z",
@@ -859,6 +855,14 @@
   },
   {
    "at": "2026-12-30T07:58:34+00:00",
+   "feed": "2026-12-30T06:59:11Z",
+   "candidates_in": 28,
+   "passed_ar": 12,
+   "published_today": 11,
+   "pages_total": 209
+  },
+  {
+   "at": "2026-12-30T08:00:46+00:00",
    "feed": "2026-12-30T06:59:11Z",
    "candidates_in": 28,
    "passed_ar": 12,
