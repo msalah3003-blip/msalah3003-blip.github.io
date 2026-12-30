@@ -36,5 +36,5 @@ jobs:
           git config user.email "ci@users.noreply.github.com"
           git checkout main
           git merge --no-ff origin/money-page -m "money screen: two axes, one source, feed path /empire-app/earnings.json (merge money-page)"
-          git push origin main
+          git push origin main || { echo "PUSH FAILED"; exit 1; }
           echo "merged:"; git log --oneline -3
