@@ -57,6 +57,11 @@ FETCH_VERSION = "v5-alt-fetch-3-domains"
 # alquds.co.uk مستثنى: عنده Cloudflare challenge («Just a moment...») ومش بيتفك بالبصمة.
 ALT_DOMAINS = {"www.alarabiya.net", "www.alaraby.co.uk", "www.skynewsarabia.com"}
 ALT_MAX_PER_RUN = int(os.environ.get("QUOTECHECK_ALT_MAX", "10"))
+# 2026-12-30 20:50 (main): alquds.co.uk محجوب بـCloudflare ومش بيتفك بالبصمة. القرار: يتشال
+# من عدّ المصادر — مش نعتبره مقروء. أي مقال مصدره alquds لازم يبقى له مصدر عربي مقروء تاني
+# لنفس الحدث؛ لو مفيش، المقال يستنى (مش ينشر بمصدر مقروء واحد).
+BLOCKED_SOURCE_DOMAINS = {"www.alquds.co.uk"}
+BLOCKED_SKIPPED = []          # روابط اتشالت من العدّ لأن نطاقها محجوب
 ALT_FETCHED = []      # روابط اتقرأت بالجالب البديل
 ALT_SKIPPED = []      # (url, سبب) — الفشل بيفضل فشل، بيتسجل مش بيتخفي
 _ALT_LEFT = [ALT_MAX_PER_RUN]
@@ -908,6 +913,13 @@ def check_all():
                 os.environ["QUOTE_STAGE"] = "body:" + rec["slug"][:40]
                 declared = [s.get("url") for s in (body.get("sources") or [])
                             if s.get("url") and (s.get("source_kind") or "") != "feed_summary"]
+                # 2026-12-30 20:50 (main): النطاق المحجوب بيتشال من العدّ قبل الجلب — العدّ
+                # بقى على المصادر اللي إحنا قادرين نقراها فعلًا.
+                _blk = [u for u in declared
+                        if (urllib.parse.urlparse(u).netloc or "").lower() in BLOCKED_SOURCE_DOMAINS]
+                if _blk:
+                    BLOCKED_SKIPPED.extend(_blk)
+                    declared = [u for u in declared if u not in _blk]
                 for u in declared:
                     t = fetch_text(u, allow_reader=False)
                     if len(t) >= 2500:
@@ -930,6 +942,9 @@ def check_all():
                     status = "BODY_OVERLAP"
                 elif not texts:
                     status = "body_unchecked"
+                elif _blk and len(declared) < 2:
+                    # مصدره محجوب ومعندوش بديل مقروء تاني = يستنى، ما ينشرش.
+                    status = "body_blocked_no_alternative"
                 elif len(texts) < len(declared):
                     status = "body_partial"
                 else:
@@ -1182,6 +1197,7 @@ def main():
         else:
             print("%-12s %-42s %-3s %s" % (r["status"], r["slug"][:42], r["lang"], r["quote"][:60]))
     unv = [r for r in rows if r["status"] in ("unverified_fetch", "BODY_OVERLAP")]
+    print("blocked_domain: %d رابط اتشال من العدّ (نطاق محجوب)" % len(BLOCKED_SKIPPED))
     print("alt_fetch: %d رابط اتقرأ بالجالب البديل · %d اتخطّى (%s)"
           % (len(ALT_FETCHED), len(ALT_SKIPPED),
              ", ".join(sorted({r for _, r in ALT_SKIPPED})) or "-"))
