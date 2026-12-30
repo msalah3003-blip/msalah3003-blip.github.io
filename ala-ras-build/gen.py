@@ -4154,6 +4154,70 @@ def hub_apply(site_dir, hubs_dir):
     return done
 
 
+def duplicate_pairs_live(root):
+    """(عدد الأزواج الحيّة, الأزواج) — صفحات بتشترك في مصدر خارجي واحد على الأقل.
+
+    الزوج «حي» لو: الطرفين مش noindex · مش بديلين بـhreflang · نفس اللغة.
+    (main، ٣٠/١٢ ٠٢:٤٧). صفر شبكة: بيقرا HTML من القرص بس.
+    """
+    import itertools as _it
+    import urllib.parse as _up
+    SELF_HOST = "msalah3003-blip.github.io"
+    SOCIAL = ("facebook.com", "twitter.com", "x.com", "instagram.com", "t.me",
+              "telegram", "youtube.com", "whatsapp", "linkedin.com", "threads.net", "tiktok.com")
+
+    def _lang(slug):
+        head = slug.split("/", 1)[0]
+        return head if head in ("en", "ar", "fr", "de", "tr") else ""
+
+    pages = {}
+    for dirpath, _dirs, files in os.walk(root):
+        if "index.html" not in files:
+            continue
+        p = os.path.join(dirpath, "index.html")
+        try:
+            html = open(p, encoding="utf-8", errors="replace").read()
+        except OSError:
+            continue
+        slug = os.path.relpath(dirpath, root).replace(os.sep, "/")
+        srcs = set()
+        for m in re.finditer(r'href="(https?://[^"]+)"', html):
+            u = m.group(1)
+            if SELF_HOST in u:
+                continue
+            host = _up.urlparse(u).netloc.lower()
+            if any(x in host for x in SOCIAL):
+                continue
+            srcs.add(_up.unquote(u).split("?")[0].rstrip("/"))
+        alts = set()
+        for m in re.finditer(r'<link[^>]+hreflang=["\'][^"\']+["\'][^>]*>', html, re.I):
+            h = re.search(r'href=["\']([^"\']+)', m.group(0))
+            if h:
+                alts.add(_up.unquote(h.group(1)).split("?")[0].rstrip("/"))
+        pages[slug] = (srcs, bool(re.search(r'name=["\']robots["\'][^>]*noindex', html, re.I)),
+                       alts, _lang(slug))
+    inv = {}
+    for slug, (srcs, _ni, _al, _lg) in pages.items():
+        for u in srcs:
+            inv.setdefault(u, set()).add(slug)
+    pairs = {}
+    for u, slugs in inv.items():
+        for a, b in _it.combinations(sorted(slugs), 2):
+            pairs[(a, b)] = pairs.get((a, b), 0) + 1
+    live = {}
+    for (a, b), c in pairs.items():
+        pa, pb = pages[a], pages[b]
+        if pa[1] or pb[1]:
+            continue
+        if pa[3] != pb[3]:
+            continue
+        if any(x.endswith("/" + b) or x.endswith("/" + b + "/") for x in pa[2]) or \
+           any(x.endswith("/" + a) or x.endswith("/" + a + "/") for x in pb[2]):
+            continue
+        live[(a, b)] = c
+    return len(live), live
+
+
 def cmd_status(args):
     """Record the run, and say out loud when the system has stopped."""
     feed = load_feed(args.feed)
@@ -4258,6 +4322,12 @@ def cmd_status(args):
                     dead_source_links += 1
     except (OSError, ValueError):
         dead_source_links = 0
+    # ٣٠/١٢ ٠٢:٤٧ (main): أزواج الصفحات الحيّة اللي بتشترك في مصدر — تكرار حي بلا hreflang.
+    duplicate_pairs_live_n, duplicate_pairs_live_list = 0, {}
+    try:
+        duplicate_pairs_live_n, duplicate_pairs_live_list = duplicate_pairs_live(_site_dir)
+    except Exception as _e:  # noqa: BLE001
+        print("::warning::duplicate_pairs_live مش اشتغلت: %s" % type(_e).__name__)
     # ٣٠/١٢ ٠٢:٣٧ (main): سجل موجود في مكانين. لو اتنين، أي تعديل في واحد بيضيع بصمت.
     # العدّ بالـslug: editorial/ (اللي load_editorial بيقراه) مقابل data/drafts/.
     records_in_two_places = []
@@ -4595,6 +4665,7 @@ def cmd_status(args):
         "sources_blocked": sources_blocked,
         "dead_source_links": dead_source_links,
         "records_in_two_places": records_in_two_places,
+        "duplicate_pairs_live": duplicate_pairs_live_n,
         "pages_today": pages_today,
         "pages_undated": pages_undated,
         "rejected_total": rejected_total,
