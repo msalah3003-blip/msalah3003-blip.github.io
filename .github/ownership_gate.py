@@ -829,7 +829,7 @@ def selftest_authority():
         trailer = 'subject\n\nAgent: %s\n' % me
         unreg_trailer = 'subject\n\nAgent: %s\n' % unreg
         # 2026-12-30 (phase-1): الأمر لازم يكون مسجّل عند المالك في board/orders.txt عند الـbase.
-        _write(tmp, 'board/orders.txt', '# orders\nagentmsg-01MB0PY37T7EQTAAG5A9ADNBTK\n')
+        _write(tmp, 'board/orders.txt', '# orders\nagentmsg-01MB0PY37T7EQTAAG5A9ADNBTK\nagentmsg-01MBSECONDORDER000000000\n')
         g('add', 'board/orders.txt')
         g('commit', '-qm', 'orders')
         global TRUST_BASE
@@ -887,6 +887,9 @@ def selftest_authority():
         ok &= authority_action(commit('empire-app/data/site-registry.json', 'r\n\n'), '') == 'revert'
         # 9d. وكيل مش مسجّل على كود بهوية صالحة -> ريفورت
         ok &= authority_action(commit('ala-ras-build/gen.py', unreg_trailer), unreg) == 'revert'
+        # 12. أمر واحد على تغييرين حاكمين مختلفين -> التاني ريفورت
+        ok &= authority_action(commit('board/orders.txt', 'o1\n\nOrder: agentmsg-01MBSECONDORDER000000000\n'), '') == ''
+        ok &= authority_action(commit('board/orders.txt', 'o2\n\nOrder: agentmsg-01MBSECONDORDER000000000\n'), '') == 'revert'
         # 11. معرّف وكيل مش في السجل -> ريفورت، حتى على مسار عادي (c1b697928e)
         ghost = 'agent-01MA4NFW9T163YHP95C9502DNK'
         ok &= authority_action(commit('index.html', 'ghost\n\nAgent: %s\n' % ghost), ghost) == 'revert'
@@ -1081,6 +1084,45 @@ def human_orders():
     return {l.split('#', 1)[0].strip() for l in raw.splitlines() if l.split('#', 1)[0].strip()}
 
 
+def locked_fingerprint(rev):
+    """بصمة التغيير الحاكم: (المسار، blob) لكل ملف في LOCKED_PATHS جوّه الكوميت."""
+    import hashlib
+    parts = []
+    for _st, path in sorted(commit_files(rev)):
+        if path in LOCKED_PATHS:
+            blob = sh('git', 'rev-parse', '%s:%s' % (rev, path)).strip()
+            parts.append('%s %s' % (path, blob))
+    if not parts:
+        return ''
+    return hashlib.sha256('\n'.join(parts).encode('utf-8')).hexdigest()
+
+
+def order_reused(rev):
+    """أمر واحد مايتصرفش على أكتر من تغيير حاكم واحد (main، ٣٠/١٢).
+
+    `c1b697928e` استخدم أمر إصلاح البوابة في فتح صلاحيات: الأمر كان حقيقي، ومحتواه مش ده.
+    البصمة بتمنع ده: نفس الأمر على تغيير مختلف = رفض.
+    """
+    order = order_trailer(rev)
+    if not order:
+        return False
+    mine = locked_fingerprint(rev)
+    if not mine:
+        return False
+    log = sh('git', 'log', '--format=%H%x00%B%x01', '-n', '120', rev + '^')
+    for rec in log.split('\x01'):
+        if '\x00' not in rec:
+            continue
+        sha, body = rec.split('\x00', 1)
+        sha = sha.strip()
+        if not sha or sha == rev or order not in body:
+            continue
+        other = locked_fingerprint(sha)
+        if other and other != mine:
+            return True
+    return False
+
+
 def registered_order(rev):
     """الكوميت بيسمّي أمر مسجّل عند المالك — مش أي سطر Order: مكتوب صح.
 
@@ -1216,7 +1258,11 @@ def authority_action(rev, agent):
         # في board/orders.txt عند الـbase، حتى لو الكوميت من حساب المالك.
         locked = [p for p in sd if p in LOCKED_PATHS]
         if locked:
-            return '' if registered_order(rev) else 'revert'
+            if not registered_order(rev):
+                return 'revert'
+            if order_reused(rev):
+                return 'revert'
+            return ''
         if is_owner(rev):
             return '' if order_trailer(rev) else 'revert'
         if not kind:
