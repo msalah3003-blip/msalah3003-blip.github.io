@@ -1113,7 +1113,10 @@ def main():
         # is a headline with a URL. It does not get published at all - the rule is applied when the
         # page would be born, so the section never fills with cards that have to be un-indexed later.
         _brief = briefs.get(str(it.get("topic_id")))
-        if not ((_brief or {}).get("paragraphs") or (it.get("quote") or "").strip()):
+        # 2026-12-30 18:38 (A-132): الجسر لازم يعدّي البوابة دي كمان. صف عنده مقال مكتوب بإيد
+        # مالوش اقتباس في الفيد، وكان بيترفض «من غير اقتباس» قبل ما الكاتب يتسأل أصلًا.
+        if not ((_brief or {}).get("paragraphs") or (it.get("quote") or "").strip()
+                or (it.get("source_url") or "").strip() in _written_articles()):
             noquote += 1
             print("trends-pages: من غير اقتباس — مش هتتنشر %s" % slug)
             continue
