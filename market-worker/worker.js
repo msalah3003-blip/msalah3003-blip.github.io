@@ -51,7 +51,7 @@ var dict = {
     how_2_body: "\u0632\u0631 \xAB\u0627\u0634\u062A\u0631\u064A \u0645\u0646 \u0627\u0644\u0645\u062A\u062C\u0631\xBB \u0628\u064A\u062D\u0648\u0651\u0644\u0643 \u0644\u0645\u0643\u0627\u0646 \u0627\u0644\u0628\u064A\u0639 \u0627\u0644\u0623\u0635\u0644\u064A. \u0625\u062D\u0646\u0627 \u0628\u0646\u0633\u062C\u0651\u0644 \u0625\u0646 \u0627\u0644\u0636\u063A\u0637\u0629 \u062C\u062A \u0645\u0646 \u0647\u0646\u0627\u060C \u0648\u0628\u0646\u0627\u062E\u062F \u0639\u0645\u0648\u0644\u0629 \u0645\u0646 \u0627\u0644\u0645\u062A\u062C\u0631\u060C \u0645\u0634 \u0645\u0646\u0643.",
     how_3_title: "\u062A\u0643\u0645\u0651\u0644 \u0639\u0646\u062F \u0627\u0644\u0645\u062A\u062C\u0631",
     how_3_body: "\u0627\u0644\u062F\u0641\u0639 \u0648\u0627\u0644\u0634\u062D\u0646 \u0648\u0627\u0644\u0627\u0633\u062A\u0631\u062C\u0627\u0639 \u0643\u0644\u0647\u0645 \u0645\u0639 \u0627\u0644\u0645\u062A\u062C\u0631. \u0633\u0639\u0631\u0643 \u0632\u064A \u0645\u0627 \u0647\u0648 \u0639\u0644\u0649 \u0627\u0644\u0645\u062A\u062C\u0631.",
-    product_buy: "\u0627\u0634\u062A\u0631\u064A \u0645\u0646 \u0627\u0644\u0645\u062A\u062C\u0631",
+    product_buy: "\u0627\u0634\u062A\u0631\u064A \u0645\u0646",
     product_price: "\u0627\u0644\u0633\u0639\u0631",
     product_delivery: "\u0627\u0644\u062A\u0633\u0644\u064A\u0645",
     product_no_desc: "\u0627\u0644\u0648\u0635\u0641 \u0648\u0627\u0644\u062A\u0641\u0627\u0635\u064A\u0644 \u0627\u0644\u0643\u0627\u0645\u0644\u0629 \u0639\u0644\u0649 \u0635\u0641\u062D\u0629 \u0627\u0644\u0645\u0646\u062A\u062C \u0627\u0644\u0631\u0633\u0645\u064A\u0629.",
@@ -381,7 +381,7 @@ var dict = {
     how_2_body: "The buy button sends you to the store that sells it. We record that the click came from here and take a commission from the store, not from you.",
     how_3_title: "Buy at the store",
     how_3_body: "Payment, shipping and returns stay with the store. You pay the store price.",
-    product_buy: "Buy at the store",
+    product_buy: "Buy at",
     product_delivery: "Delivery",
     product_no_desc: "Full description and details are on the official product page.",
     product_cat_line: /* @__PURE__ */ __name2((c) => `A ${c} product. Full details and description are on the store page.`, "product_cat_line"),
@@ -1570,7 +1570,7 @@ function productPage({ lang, p, related = [], storeProducts = [], details = null
     <aside class="buybox">
       <p class="price">${esc(priceText(p, lang))}</p>
       <p class="small">${esc(t(lang, Number(p.price_verified) === 1 ? "price_pkg_note" : "price_check_store"))}</p>
-      <a class="btn" href="/go/${esc(p.slug)}?lang=${lang}" rel="nofollow noopener sponsored">${esc(t(lang, "product_buy"))}</a>
+      <a class="btn" href="/go/${esc(p.slug)}?lang=${lang}" rel="nofollow noopener sponsored">${esc(t(lang, "product_buy"))} ${esc(p.store_name)}</a>
       <p class="note">${esc(t(lang, "product_note"))}</p>
       <div style="border-top:1px solid var(--line-2);margin-top:var(--s-4);padding-top:var(--s-4)">
         ${p.vendor_id === "v_ds24" ? `<p style="font-size:var(--fs-xs);color:var(--muted);margin:0 0 4px">${esc(t(lang, "sold_via"))}</p>
