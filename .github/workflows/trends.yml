@@ -815,7 +815,7 @@ jobs:
           # المحاولات الأربع زي ما هي.
           # a push that reports success while leaving HEAD behind is undetectable without this check,
           # which is how the estate lost an hour tonight (ea899ab, ab5c1c2 added it to the live file).
-          if push_out=$(timeout 60 git push --porcelain 2>&1); then
+          if push_out=$(timeout 20 git push --porcelain 2>&1); then
             echo "$push_out"
             git fetch -q origin main
             if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
@@ -859,7 +859,7 @@ jobs:
           # rebuild inside each attempt took minutes and lost the race anyway; with the step capped at
           # five minutes, a second rebuild cannot fit, so the loop retries once on the cheap
           # rebase-replay path and fails loudly if that is rejected too.
-          for delay in 5 15 30 60; do
+          for delay in 3 6 9 12; do
             attempt=$((attempt + 1))
             sleep "$delay"
             git fetch -q origin main
@@ -887,7 +887,7 @@ jobs:
               fi
             fi
             if [ "$rebased" = "1" ]; then
-              if push_out=$(timeout 60 git push --porcelain 2>&1); then
+              if push_out=$(timeout 20 git push --porcelain 2>&1); then
                 echo "$push_out"
                 git fetch -q origin main
                 if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then
@@ -908,6 +908,44 @@ jobs:
             else
               git rebase --abort 2>/dev/null || true
             fi
+            # 2026-12-30 (main): الـfallback (إعادة البناء) اتنقل لخطوة تانية بسقفها.
+            # جوّه خطوة سقفها ٥ دقايق كان بيحوّل تصادم دفع نادر لفشل كامل بعد ٥ دقايق انتظار.
+            continue
+          done
+          echo "::error title=Push rejected::الدفع اتصادم ٤ مرات — الدورة الجاية هتنشر. (push rejected on all four cheap attempts; the rebuild now runs in its own step)"
+          echo "::error::last push error: $LAST_ERROR"
+          exit 1
+
+      # 25 Dec: the feed commit was waking nothing. A push made with GITHUB_TOKEN does not start
+      # another workflow, and this job commits with GITHUB_TOKEN, so "Deploy to GitHub Pages" was
+      # never triggered by it. Measured tonight: three feed commits (23:52:58Z, 00:18:02Z,
+      # 00:40:58Z) and zero deploys, so the served feed ran up to 66 minutes behind a repository
+      # that was current. A visitor was reading yesterday's news on a feed that had already moved.
+      #
+      # So the deploy is dispatched here, on purpose, and only when this run actually pushed a feed:
+      # a run that found nothing to publish must not spend a Pages build (the repository spent hours
+      # tonight learning that lesson the other way round).
+      - name: Republish after a lost push race
+        # 2026-12-30 (main): الـfallback (إعادة البناء) كان جوّه خطوة الدفع اللي سقفها ٥ دقايق، فكان
+        # بيحوّل تصادم دفع نادر لفشل كامل بعد ٥ دقايق انتظار (3112 · 3116 · 3121). بقى خطوة لوحده
+        # بسقف ٢٠ دقيقة: خطوة الدفع بتفشل في أقل من دقيقتين برسالة واحدة، والبناء بيكمّل هنا.
+        if: failure()
+        timeout-minutes: 20
+        env:
+          GIT_TERMINAL_PROMPT: "0"
+          GIT_ASKPASS: /bin/true
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -x
+          git config --global http.postBuffer 524288000
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git config user.name "one-world publisher"
+          git config user.email "publisher@users.noreply.github.com"
+          attempt=1
+          export ATTEMPT=1
+          export BUILD_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          export BUILD_STAMP="$BUILD_AT"
+          unset LAST_ERROR
             git reset --hard origin/main
             # The reset throws away everything the first pass wrote that was not committed, and the
             # wire reads were exactly that: on 2026-12-27T07:34Z the Arabic step had written 11 feeds
@@ -961,20 +999,7 @@ jobs:
             echo "::warning::attempt $attempt rejected: $push_out"
             export LAST_ERROR="attempt $attempt rejected: $(printf '%s' "$push_out" | head -1)"
             python3 -c 'import json,os,pathlib;p=pathlib.Path("empire-app/data/trends-status.json");d=json.loads(p.read_text()) if p.exists() else {};d.update({"schema":"empire.trends-status/1","what_ar":"حالة بناء التريندات لتُقرأ من بره الCI: آخر بناء، آخر دفع مؤكد، وآخر خطأ.","built_at":os.environ["BUILD_AT"],"built_stamp":os.environ["BUILD_STAMP"],"build_attempt":int(os.environ["ATTEMPT"])});d.setdefault("last_push_ok_at",None);d.setdefault("last_push_attempts",None);d["last_error"]=os.environ.get("LAST_ERROR") or None;p.write_text(json.dumps(d,ensure_ascii=False,indent=1),encoding="utf-8")'
-          done
-          echo "::error title=Push rejected::push rejected after 2 attempts; artifacts built but not committed. Run is red on purpose."
-          echo "::error::last push error: $LAST_ERROR"
-          exit 1
 
-      # 25 Dec: the feed commit was waking nothing. A push made with GITHUB_TOKEN does not start
-      # another workflow, and this job commits with GITHUB_TOKEN, so "Deploy to GitHub Pages" was
-      # never triggered by it. Measured tonight: three feed commits (23:52:58Z, 00:18:02Z,
-      # 00:40:58Z) and zero deploys, so the served feed ran up to 66 minutes behind a repository
-      # that was current. A visitor was reading yesterday's news on a feed that had already moved.
-      #
-      # So the deploy is dispatched here, on purpose, and only when this run actually pushed a feed:
-      # a run that found nothing to publish must not spend a Pages build (the repository spent hours
-      # tonight learning that lesson the other way round).
       - name: Deploy the pages that carry this feed
         if: always()
         env:
