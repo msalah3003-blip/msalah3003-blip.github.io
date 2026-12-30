@@ -10,6 +10,13 @@ on:
   # the same generator whenever a publish workflow finishes, so the data moves without waiting
   # for a cron slot. The cron above stays as the second line, not a replacement: if the heartbeat
   # never fires, the hour still does. Two clocks, one owner, one output.
+  # 2026-12-30 06:50 (main): the heartbeat trigger itself was gone - the comment above described it
+  # while `on:` only had schedule + workflow_dispatch, so the four day pages sat 3h41m old. Restored
+  # here, and the loop guard is explicit below (not only the `if:`): the run that triggers us must be
+  # a SUCCESS and must not itself have been started by workflow_run.
+  workflow_run:
+    workflows: ["ala-ras-kol-daqiqa"]
+    types: [completed]
   workflow_dispatch:
 permissions:
   contents: write
@@ -21,7 +28,15 @@ jobs:
   build:
     # Our own commit lands in "Deploy to GitHub Pages" too. Skip the run that our own commit
     # caused, or the heartbeat feeds itself: commit -> pages -> today pages -> commit.
-    if: "github.event_name != 'workflow_run' || !startsWith(github.event.workflow_run.head_commit.message, 'today pages: rebuilt')"
+    # 2026-12-30 06:50 (main): three conditions, all explicit, because `workflow_run` can chain.
+    # (1) the upstream run succeeded; (2) the upstream run was NOT itself started by workflow_run
+    # (that is the loop: a heartbeat started by a heartbeat); (3) the upstream commit is not our own
+    # "today pages: rebuilt" commit. Any one of them failing = this run does nothing.
+    if: >-
+      github.event_name != 'workflow_run'
+      || (github.event.workflow_run.conclusion == 'success'
+          && github.event.workflow_run.event != 'workflow_run'
+          && !startsWith(github.event.workflow_run.head_commit.message, 'today pages: rebuilt'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
