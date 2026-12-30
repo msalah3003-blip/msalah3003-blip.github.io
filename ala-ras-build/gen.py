@@ -4754,20 +4754,11 @@ def cmd_status(args):
     STALE_AFTER = 240          # two missed cycles
     SILENT_AFTER = 300         # feed fresh, but nothing published for five hours
 
-    state, reason = "ok", "الفيد جديد وفي صفحات بتتنشر"
-    if feed_age is not None and feed_age > STALE_AFTER:
-        state = "feed_stale"
-        reason = "الفيد نفسه متوقف: آخر نسخة عمرها %d دقيقة" % feed_age
-    elif last_page_dt and (now - last_page_dt).total_seconds() / 60.0 > SILENT_AFTER:
-        state = "silent"
-        reason = "الفيد شغال بس مفيش صفحة اتولدت من %d دقيقة" % round((now - last_page_dt).total_seconds() / 60.0)
-    elif not last_page_dt:
-        state = "silent"
-        reason = "مفيش أي صفحة منشورة"
-
-    # ٣٠/١٢ ٠٣:٥٧ (main): الحالة قالت `ok` والفحص عمره ساعتين و١٠ دقايق — يعني البوابة
-    # بتحكم على أحكام قديمة والمراقب بيقرا «تمام». الحالة هي الحاجة الوحيدة اللي كل واحد
-    # بيقراها، فما ينفعش تقول ok وفحصها قديم. عمر الفحص بالثانية، والسبب مكتوب.
+    # ٣٠/١٢ ٠٤:٠٠ (main): فحص كاش بيرجع صفر صفوف في صفر ثانية — ده كاش شغال، مش عطل.
+    # الغلط إن الختم ما بيتجددش، فالنظام بيفتكر الفحص قديم وهو اتأكد دلوقتي حالًا. فاصلين:
+    #   - last_validation: آخر مرة الفحص اشتغل وقَرر إن الكاش سليم — بيتجدد كل بناء.
+    #   - last_full_check: آخر مرة الصفوف كلها اتحكمت من جديد — ده اللي ليه عمر حقيقي.
+    # والحالة بتتحسب على الاتنين، عشان `degraded` تبقى معناها حاجة مش ضوضاء كل دورة.
     audit_age_seconds = None
     if quotecheck_ran_at:
         try:
@@ -4783,6 +4774,56 @@ def cmd_status(args):
         quotecheck_skipped_reason = "not_requested"
     elif _QUOTE_INFO.get("timed_out"):
         quotecheck_skipped_reason = "deadline_hit"
+
+    _QC_FULL_MAX_AGE_H = 24        # الكاش نفسه محتاج مراجعة كاملة كل يوم
+    # «الفحص جرى وما ضربش المهلة» = الكاش اتأكد، حتى لو رجع صفر صفوف جديدة (كاش كامل).
+    # صفر صفوف من غير مهلة بيفشّل البناء قبل هنا، فمفيش خطر إن صفر يعدّي كأنه تحقق.
+    _qc_validated_now = bool(_QUOTE_INFO.get("ran")) and not _QUOTE_INFO.get("timed_out")
+    audit_last_validation = None
+    _vp = os.path.join(HERE, "data", "quotecheck-validated.json")
+    if _qc_validated_now:
+        audit_last_validation = now.isoformat(timespec="seconds")
+        try:
+            with open(_vp, "w", encoding="utf-8") as _vf:
+                json.dump({"at": audit_last_validation,
+                           "rows_returned": _QUOTE_INFO.get("rows_returned"),
+                           "seconds": _QUOTE_INFO.get("seconds")}, _vf, ensure_ascii=False)
+        except OSError:
+            pass
+    else:
+        try:
+            audit_last_validation = (json.load(open(_vp, encoding="utf-8")) or {}).get("at")
+        except (OSError, ValueError):
+            audit_last_validation = None
+    # كاش اتأكد في البناء ده (أو في نفس الدورة قبله بلحظات — البناء وstatus عمليتين) ومافيش
+    # صف اتغير = مش قديم، مهما كان عمر آخر فحص كامل.
+    _val_age_s = None
+    if audit_last_validation:
+        try:
+            _vw = dt.datetime.fromisoformat(audit_last_validation)
+            if _vw.tzinfo is None:
+                _vw = _vw.replace(tzinfo=dt.timezone.utc)
+            _val_age_s = int((dt.datetime.now(dt.timezone.utc) - _vw).total_seconds())
+        except (ValueError, TypeError):
+            _val_age_s = None
+    if audit_stale and (_qc_validated_now or (_val_age_s is not None and _val_age_s <= 1800)) \
+            and not audit_changed_records:
+        audit_stale = False
+    # لكن الكاش نفسه ما ينفعش يفضل بلا مراجعة كاملة للأبد.
+    if audit_age_seconds is None or audit_age_seconds > _QC_FULL_MAX_AGE_H * 3600:
+        audit_stale = True
+
+    state, reason = "ok", "الفيد جديد وفي صفحات بتتنشر"
+    if feed_age is not None and feed_age > STALE_AFTER:
+        state = "feed_stale"
+        reason = "الفيد نفسه متوقف: آخر نسخة عمرها %d دقيقة" % feed_age
+    elif last_page_dt and (now - last_page_dt).total_seconds() / 60.0 > SILENT_AFTER:
+        state = "silent"
+        reason = "الفيد شغال بس مفيش صفحة اتولدت من %d دقيقة" % round((now - last_page_dt).total_seconds() / 60.0)
+    elif not last_page_dt:
+        state = "silent"
+        reason = "مفيش أي صفحة منشورة"
+
     if state == "ok" and audit_stale:
         state = "degraded"
         reason = ("فحص الاقتباسات قديم (%s) والبوابة بتحكم على أحكامه"
@@ -4848,6 +4889,10 @@ def cmd_status(args):
         # و`state: ok` كانوا تلات قيم متناقضة وكلها مقروءة. دلوقتي: عمر الفحص بالثانية،
         # سبب التخطي صريح، واللي رجع من الفحص نفسه.
         "audit_age_seconds": audit_age_seconds,
+        "audit_last_validation": audit_last_validation,
+        "audit_validation_age_seconds": _val_age_s,
+        "audit_validated_this_build": _qc_validated_now,
+        "audit_full_check_max_age_h": _QC_FULL_MAX_AGE_H,
         "quotecheck_skipped_reason": quotecheck_skipped_reason,
         "quotecheck_seconds": _QUOTE_INFO.get("seconds"),
         "quotecheck_rows_returned": _QUOTE_INFO.get("rows_returned"),
