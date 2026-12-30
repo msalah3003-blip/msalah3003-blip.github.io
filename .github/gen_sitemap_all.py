@@ -401,7 +401,7 @@ def main():
     # 2026-12-29 (A-03): a page whose canonical names another page is a duplicate; the map carries
     # the page it points at, not both. The list comes from seo.json, the same file build_seo reads,
     # so the map and the tag cannot disagree.
-    _dup = set()
+    _dup = {}
     try:
         _seo = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                            '..', 'ala-ras-build', 'tools', 'seo.json'),
@@ -409,18 +409,35 @@ def main():
         for _rel, _cfg in (_seo.get('pages') or {}).items():
             if isinstance(_cfg, dict) and _cfg.get('canonical'):
                 # seo.json paths are relative to the ala-ras site root
-                _dup.add('/ala-ras-kol-daqiqa/' + _rel.replace('index.html', '').strip('/'))
+                _dup['/ala-ras-kol-daqiqa/' + _rel.replace('index.html', '').strip('/')] = _cfg['canonical']
     except Exception as _e:
         print('canonical filter skipped: %s' % type(_e).__name__)
     if _dup:
         _before = len(urls)
-        _keys = {d.rstrip('/') for d in _dup}
         def _path(u):
             u = norm(u)
             return (u.split(HOST, 1)[-1] if HOST in u else u).rstrip('/')
-        urls = [u for u in urls if _path(u) not in _keys]
-        print('canonical filter: %d duplicate page(s) left out of the map (%d -> %d)'
-              % (len(_dup), _before, len(urls)))
+        # 2026-12-30 04:12 (main): a page leaves the map only when the page its canonical names is
+        # itself in this map. A dead or noindex target is a defect on the page, not a reason to hide
+        # it: keep the page, and record the defect by name so it is fixed instead of disappearing.
+        _present = {_path(u) for u in urls}
+        _drop = set()
+        _defects = []
+        for _p, _t in _dup.items():
+            if _path(_t) in _present:
+                _drop.add(_p.rstrip('/'))
+            else:
+                _defects.append('%s -> %s' % (_p, _t))
+        urls = [u for u in urls if _path(u) not in _drop]
+        if _defects:
+            _dp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'canonical_defects.txt')
+            try:
+                with open(_dp, 'w', encoding='utf-8') as _f:
+                    _f.write('\n'.join(sorted(_defects)) + '\n')
+            except Exception as _e2:
+                print('canonical defects not written: %s' % type(_e2).__name__)
+        print('canonical filter: %d duplicate page(s) left out of the map (%d -> %d); %d defect(s) kept'
+              % (len(_drop), _before, len(urls), len(_defects)))
     for u in rejected:
         print('guard drop (no page behind it): %s' % u)
     if len(rejected) > MAX_GUARD_DROPS:
