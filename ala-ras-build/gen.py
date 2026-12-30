@@ -2021,6 +2021,9 @@ def gate_record(rec, queue):
             bad.append("body_no_judgment")
         elif _bstat == "BODY_OVERLAP":
             bad.append("body_copied_from_source")
+        # 2026-12-30 20:50 (main): مصدره محجوب ومعندوش بديل عربي مقروء تاني = يستنى.
+        elif _bstat == "body_blocked_no_alternative":
+            bad.append("body_blocked_source_no_alternative")
         elif _bstat not in _BODY_JUDGED:
             bad.append("body_status_unknown:" + str(_bstat))
         elif _bstat in ("body_partial", "body_unchecked"):
