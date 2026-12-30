@@ -15,15 +15,17 @@ map, and how three noindex oneworld pages came back through their own section ma
 file in the checkout and the served map, over the union of their locs.
 
 Three outcomes, three places:
-  * dead     404/410, a redirect, or the page's own header says noindex -> dead_sitemap_paths.txt
+  * dead     404/410, a 500 twice, or the page's own header says noindex -> dead_sitemap_paths.txt
+             (a redirect is NOT death - the loc still reaches a live page; see check())
   * alias    the page's canonical points at another page that answers 200 and is indexable
              -> canonical_elsewhere.txt. REPORT ONLY: it is printed by name and decided one at a
              time, because a canonical on another path is sometimes the right answer
   * broken   the canonical points at a page that is noindex or dead: the page itself is the one
              google should index, so it stays in the map and is printed for a human to fix
 
-Only 404 and 410 are dead. A 403, a 429, a 5xx or a connection error is "we could not tell", and
-nothing is dropped on a could-not-tell - a rate-limited audit must not empty the map.
+Only 404, 410 and a 5xx that answers the same twice are dead. A 403, a 429, any other 5xx or a
+connection error is "we could not tell", and nothing is dropped on a could-not-tell - a
+rate-limited audit must not empty the map.
 
 RULE (main, 2026-12-28 09:22): the map in the repo is not the map google is given - the deploy
 step writes it again. So the check always reads the served map as well, and both over the union of
@@ -86,13 +88,25 @@ def check(url):
     try:
         code, final, body = fetch(url)
     except urllib.error.HTTPError as e:
+        # 500 is dead (main, 2026-12-30) - but one 500 is often a bad minute, so a 5xx is asked
+        # twice before the loc is dropped. 403, 429 and everything else is "could not tell".
+        if 500 <= e.code < 600:
+            try:
+                code2, _f2, _b2 = fetch(url)
+            except urllib.error.HTTPError as e2:
+                return ('dead' if e2.code == e.code else 'unknown'), str(e2.code), None
+            except Exception as exc2:
+                return 'unknown', type(exc2).__name__, None
+            return ('ok', '', None) if code2 == 200 else ('unknown', str(code2), None)
         return ('dead' if e.code in (404, 410) else 'unknown'), str(e.code), None
     except Exception as exc:
         return 'unknown', type(exc).__name__, None
     if code != 200:
         return 'unknown', str(code), None
-    if final.rstrip('/') != url.rstrip('/'):
-        return 'dead', 'redirect', None
+    # 2026-12-30 (coordination#1760): a redirect is not death. The daily job dropped 55 locs on
+    # 30/12 and an 8-of-8 sample of the dropped ones answered 200 index,follow after their hop.
+    # A loc that redirects still reaches a live page, so it stays in the map. Only 404, 410 and a
+    # repeated 500 are dead. The final url is available in `final` and is never acted on.
     if NOINDEX.search(body):
         return 'dead', 'noindex', None
     m = CANON.search(body)
