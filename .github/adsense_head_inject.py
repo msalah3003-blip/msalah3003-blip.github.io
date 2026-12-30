@@ -15,7 +15,7 @@ TAG = ('<script async crossorigin="anonymous" '
 SKIP = ('_src', '_i18n', 'ala-ras-build', 'empire-app', '.git', '.github', 'node_modules', '_site')
 NETWORK = re.compile(r'nap5k|bauval|atOptions|highperformanceformat|effectivegatecpm|monetag|adsterra', re.I)
 
-root = pathlib.Path('.')
+root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.')
 changed = already = total = 0
 skipped_net = False
 for f in sorted(root.rglob('*.html')):
