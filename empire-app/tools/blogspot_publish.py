@@ -25,6 +25,7 @@ from datetime import datetime, timezone
 import urllib.error
 import urllib.parse
 import urllib.request
+from html.parser import HTMLParser
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -61,42 +62,142 @@ def blog_id_for(host, token):
     return str(_call(BYURL % host, token).get("id") or "")
 
 
+def _property_language(rec, host=None):
+    """Return the content language selected by the destination property."""
+    prop = str(rec.get("property") or host or "").strip().lower()
+    if prop.endswith(".blogspot.com"):
+        prop = prop[:-len(".blogspot.com")]
+    # Arabic remains the compatibility default for existing Blogger properties.
+    return {"sekainosetsumei": "ja", "thiqa-oneworld": "ar"}.get(prop, "ar")
+
+
+class _ArticleHTMLValidator(HTMLParser):
+    """Reject malformed or active markup before handing a fragment to Blogger."""
+    VOID = {"area", "br", "col", "hr", "img", "wbr"}
+    ALLOWED_TAGS = {
+        "a", "b", "blockquote", "br", "cite", "code", "dd", "div", "dl",
+        "dt", "em", "figcaption", "figure", "h1", "h2", "h3", "h4", "hr",
+        "i", "img", "li", "ol", "p", "pre", "small", "span", "strong",
+        "sub", "sup", "table", "tbody", "td", "th", "thead", "tr", "u", "ul",
+    }
+    ALLOWED_ATTRS = {
+        "a": {"href", "title", "rel"},
+        "img": {"src", "alt", "title", "width", "height", "loading", "decoding"},
+        "*": {"class", "id", "lang", "dir"},
+    }
+
+    def __init__(self):
+        super().__init__(convert_charrefs=False)
+        self.stack = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag not in self.ALLOWED_TAGS:
+            raise ValueError("article HTML contains disallowed tag: " + tag)
+        allowed = self.ALLOWED_ATTRS.get(tag, set()) | self.ALLOWED_ATTRS["*"]
+        values = dict(attrs)
+        for name, value in attrs:
+            if name.lower().startswith("on") or name not in allowed:
+                raise ValueError("article HTML contains disallowed attribute: " + name)
+            if name in ("href", "src"):
+                url = (value or "").strip().lower()
+                schemes = ("https://", "mailto:", "#") if name == "href" else ("https://",)
+                if not url.startswith(schemes):
+                    raise ValueError("article HTML contains unsafe URL")
+        if tag == "img" and not (values.get("src") or "").strip().lower().startswith("https://"):
+            raise ValueError("article image must have an HTTPS source")
+        if tag not in self.VOID:
+            self.stack.append(tag)
+
+    def handle_startendtag(self, tag, attrs):
+        if tag not in self.ALLOWED_TAGS:
+            raise ValueError("article HTML contains disallowed tag: " + tag)
+        allowed = self.ALLOWED_ATTRS.get(tag, set()) | self.ALLOWED_ATTRS["*"]
+        for name, value in attrs:
+            if name.lower().startswith("on") or name not in allowed:
+                raise ValueError("article HTML contains disallowed attribute: " + name)
+            if name in ("href", "src"):
+                url = (value or "").strip().lower()
+                schemes = ("https://", "mailto:", "#") if name == "href" else ("https://",)
+                if not url.startswith(schemes):
+                    raise ValueError("article HTML contains unsafe URL")
+        if tag == "img" and not any(name == "src" and (value or "").strip().lower().startswith("https://")
+                                     for name, value in attrs):
+            raise ValueError("article image must have an HTTPS source")
+
+    def handle_endtag(self, tag):
+        if not self.stack or self.stack[-1] != tag:
+            raise ValueError("article HTML has mismatched closing tag: " + tag)
+        self.stack.pop()
+
+
+def validate_article_html(fragment):
+    if not isinstance(fragment, str) or not fragment.strip():
+        raise ValueError("article HTML body is required")
+    parser = _ArticleHTMLValidator()
+    parser.feed(fragment)
+    parser.close()
+    if parser.stack:
+        raise ValueError("article HTML has unclosed tag: " + parser.stack[-1])
+    return fragment
+
+
 def payload_for(rec, host=None):
-    """A post body from one editorial record. The Arabic copy is the record's; the page it came
-    from is linked once at the end, so a reader on the blog can reach the indexed page."""
-    ar = (rec.get("langs") or {}).get("ar") or {}
+    """Build a Blogger payload for either legacy paragraph records or HTML articles.
+
+    Legacy `body` lists retain the original renderer byte-for-byte. Authored HTML strings
+    are validated and kept intact, with the indexed page linked once at the end.
+    """
+    language = _property_language(rec, host)
+    localized = (rec.get("langs") or {}).get(language) or {}
     slug = rec.get("slug") or ""
     img = rec.get("image") or {}
-    parts = []
-    if img.get("src"):
-        _src = str(img["src"])
-        if not _src.startswith(("http://", "https://")):
-            _src = SITE + _src.lstrip("/")
-        parts.append('<figure><img src="%s" alt="%s" style="max-width:100%%;height:auto">'
-                     '<figcaption>%s</figcaption></figure>'
-                     % (esc(_src), esc(img.get("alt") or ""), esc(img.get("credit") or "")))
-    if ar.get("dek"):
-        parts.append("<p><strong>%s</strong></p>" % esc(ar["dek"]))
-    for p in (ar.get("body") or []):
-        parts.append("<p>%s</p>" % esc(p))
-    nums = ar.get("numbers") or []
-    if nums:
-        rows = "".join("<tr><th>%s</th><td>%s</td></tr>" % (esc(n.get("label")), esc(n.get("value")))
-                       for n in nums)
-        parts.append("<h2>الأرقام</h2><table>%s</table>" % rows)
-    q = ar.get("quote") or {}
-    if q.get("text"):
-        parts.append('<blockquote>%s</blockquote><p>%s — <a href="%s">%s</a></p>'
-                     % (esc(q["text"]), esc(q.get("speaker") or ""), esc(q.get("url") or ""),
-                        esc(q.get("outlet") or "")))
-    srcs = ar.get("sources") or []
-    if srcs:
-        parts.append("<h2>المصادر</h2><ol>%s</ol>"
-                     % "".join('<li><a href="%s">%s</a></li>' % (esc(s.get("url")), esc(s.get("outlet") or s.get("url")))
-                               for s in srcs))
-    parts.append('<p>الصفحة الأصلية: <a href="%s">%s</a></p>' % (ORIGIN % slug, ORIGIN % slug))
-    return {"kind": "blogger#post", "title": ar.get("title") or rec.get("slug"),
-            "content": "".join(parts)}
+    body = localized.get("body")
+
+    if isinstance(body, list):
+        # Keep the pre-existing payload construction unchanged for current records.
+        parts = []
+        if img.get("src"):
+            _src = str(img["src"])
+            if not _src.startswith(("http://", "https://")):
+                _src = SITE + _src.lstrip("/")
+            parts.append('<figure><img src="%s" alt="%s" style="max-width:100%%;height:auto">'
+                         '<figcaption>%s</figcaption></figure>'
+                         % (esc(_src), esc(img.get("alt") or ""), esc(img.get("credit") or "")))
+        if localized.get("dek"):
+            parts.append("<p><strong>%s</strong></p>" % esc(localized["dek"]))
+        for paragraph in (body or []):
+            parts.append("<p>%s</p>" % esc(paragraph))
+        nums = localized.get("numbers") or []
+        if nums:
+            rows = "".join("<tr><th>%s</th><td>%s</td></tr>" % (esc(n.get("label")), esc(n.get("value")))
+                           for n in nums)
+            parts.append("<h2>الأرقام</h2><table>%s</table>" % rows)
+        quote = localized.get("quote") or {}
+        if quote.get("text"):
+            parts.append('<blockquote>%s</blockquote><p>%s — <a href="%s">%s</a></p>'
+                         % (esc(quote["text"]), esc(quote.get("speaker") or ""), esc(quote.get("url") or ""),
+                            esc(quote.get("outlet") or "")))
+        sources = localized.get("sources") or []
+        if sources:
+            parts.append("<h2>المصادر</h2><ol>%s</ol>"
+                         % "".join('<li><a href="%s">%s</a></li>' % (esc(item.get("url")), esc(item.get("outlet") or item.get("url")))
+                                   for item in sources))
+        parts.append('<p>الصفحة الأصلية: <a href="%s">%s</a></p>' % (ORIGIN % slug, ORIGIN % slug))
+        return {"kind": "blogger#post", "title": localized.get("title") or rec.get("slug"),
+                "content": "".join(parts)}
+
+    if isinstance(body, str):
+        title = localized.get("title")
+        if not isinstance(title, str) or not title.strip():
+            raise ValueError("missing %s title for property %s" % (language, rec.get("property") or host or ""))
+        content = validate_article_html(body)
+        original_url = ORIGIN % slug
+        if original_url not in content:
+            content += '<p>الصفحة الأصلية: <a href="%s">%s</a></p>' % (original_url, original_url)
+        content = validate_article_html(content)
+        return {"kind": "blogger#post", "title": title, "content": content}
+
+    raise ValueError("%s body must be a legacy paragraph list or validated HTML string" % language)
 
 
 def ledger_write(slug, host, info):
