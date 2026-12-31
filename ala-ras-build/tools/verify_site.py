@@ -18,6 +18,7 @@ import sys
 import datetime as dt
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
 from bs4 import BeautifulSoup
@@ -148,14 +149,21 @@ def check_local(site):
             src = img.get("src") or ""
             if src.startswith(("http", "data:")):
                 continue
-            local = os.path.normpath(os.path.join(os.path.dirname(path), src))
+            # 2026-12-31 (main): same decoding as the links below - an Arabic src written
+            # percent-encoded is a file that exists, not a missing image.
+            local = os.path.normpath(os.path.join(os.path.dirname(path),
+                                                  urllib.parse.unquote(src)))
             if not os.path.exists(local):
                 problems.append(f"{rel}: صورة مش موجودة ({src})")
         for a in soup.find_all("a", href=True):
             href = a["href"]
             if href.startswith(("http", "#", "mailto:", "tel:", "javascript:", "data:")):
                 continue
-            raw = href.split("#")[0].split("?")[0]
+            # 2026-12-31 (main): 12 links to ai-cyber/index.html were reported broken while the
+            # target answered 200 on the served site. The href is percent-encoded and the check
+            # compared it to the raw file name, so an Arabic path that exists read as a 404. Decode
+            # before resolving - the checker was wrong, not the page.
+            raw = urllib.parse.unquote(href.split("#")[0].split("?")[0])
             # القالب بيركّب بادئة نسبية على لينك مطلق: ../../ /properties/ — نفك البادئة الأول
             # عشان اللينك المطلق يتحل على جذر الريبو زي ما بيتخدم فعلاً، مش على فولدر الموقع.
             rooted = re.sub(r"^(?:\.{1,2}/)+", "", raw)

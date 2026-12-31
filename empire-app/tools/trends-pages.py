@@ -17,6 +17,7 @@ wrote earlier for a row that is still single-source in the current feed.
 import datetime
 import html
 import html as html_mod
+import urllib.parse
 import urllib.request
 import json
 import os
@@ -637,7 +638,15 @@ def page_html(it, brief, index_rows, article=None, para_cap=12):
         related = ('<section class="trend-related"><h2>موضوعات ذات صلة</h2><ul>%s</ul></section>'
                    % "".join('<li><a href="%s">%s</a></li>' % (esc(l["url"]), esc(l["title"]))
                              for l in _rel))
-    others = [r for r in index_rows if r["slug"] != slug][:10]
+    # 2026-12-31 (main): the day's list under every page ("ترندات اليوم") carried the same fault as
+    # the related block - it linked rows that have no page on disk, and four of those links were
+    # pulled by hand from one page while the rule stayed out of the generator, so the next new page
+    # brought them back. index_rows is the list this run is building, and a row that gets skipped
+    # (thin, no quote, unclean source) stays in it with no page behind it. Same rule as above: a link
+    # is rendered only when the page behind it exists.
+    others = [r for r in index_rows
+              if r["slug"] != slug
+              and os.path.isfile(os.path.join(OUTDIR, r["slug"], "index.html"))][:10]
     more = "".join('<li><a href="../%s/">%s</a></li>' % (esc(r["slug"]), esc(r["title"]))
                    for r in others)
     out = """<!DOCTYPE html>
@@ -958,6 +967,59 @@ def related_block(it):
             % "".join('<li><a href="%s">%s</a></li>' % (esc(l["url"]), esc(l["title"])) for l in rel))
 
 
+def sweep_more_links(dry=False):
+    """Drop «ترندات اليوم» items whose page is not on disk, on the pages already written.
+
+    The generator fix above only reaches pages it renders, and a page whose row has left the feed is
+    never rendered again - so a dead item there would stay until somebody removed it by hand, which
+    is how four of them were removed before the rule existed. This walks the directory instead, and
+    like the related sweep it changes nothing else: the section text with the item removed must
+    restore the original page byte for byte, or the page is left alone.
+    """
+    if not os.path.isdir(OUTDIR):
+        return 0
+    pages = dropped = 0
+    for name in sorted(os.listdir(OUTDIR)):
+        path = os.path.join(OUTDIR, name, "index.html")
+        if not os.path.isfile(path):
+            continue
+        try:
+            have = open(path, encoding="utf-8").read()
+        except Exception:
+            continue
+        m = re.search(r'<section class="trend-more">.*?</section>', have, re.S)
+        if not m or have.count(m.group(0)) != 1:
+            continue
+        block = m.group(0)
+        inner = re.sub(r'^<section class="trend-more"><h2>[^<]*</h2><ul>|</ul></section>$', "",
+                       block)
+        parts, pos, cut, kept = [], 0, 0, 0
+        for mm in re.finditer(r'<li><a href="\.\./([^/"]+)/">.*?</a></li>', inner, re.S):
+            parts.append(inner[pos:mm.start()])
+            target = urllib.parse.unquote(mm.group(1))
+            if os.path.isfile(os.path.join(OUTDIR, target, "index.html")):
+                parts.append(mm.group(0)); kept += 1
+            else:
+                cut += 1
+            pos = mm.end()
+        parts.append(inner[pos:])
+        if not cut:
+            continue
+        if not kept:
+            want = have.replace(block, "", 1)
+        else:
+            new_block = block.replace(inner, "".join(parts), 1)
+            want = have.replace(block, new_block, 1)
+            if want.replace(new_block, block, 1) != have:
+                continue
+        if not dry:
+            open(path, "w", encoding="utf-8").write(want)
+        pages += 1; dropped += cut
+    if pages:
+        print("trends-pages: ترندات اليوم — %d لينك ميت اتشال من %d صفحة" % (dropped, pages))
+    return dropped
+
+
 def patch_related_pass(limit=None, dry=False):
     """Add the related section to pages already on disk, and change nothing else.
 
@@ -1276,6 +1338,8 @@ def main():
     # 2026-12-29 00:31: cards written before their article existed carry no link to it; the rows
     # have left the feed, so the loop below never reaches them.
     relink()
+    # 2026-12-31 (main): the day's list on the pages already on disk gets the same existence rule.
+    sweep_more_links()
     # 2026-12-27 (main 17:42): nothing is deleted from the server. A page that is a retail listing,
     # or a card with no summary and no source, keeps returning 200 and leaves the index instead. A
     # 404 is a broken link somebody has to find later; a 200 with noindex is a correction.
