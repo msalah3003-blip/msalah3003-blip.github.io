@@ -832,11 +832,11 @@ def check_all():
                 q = body.get("quote") or {}
                 if not q.get("text") or not q.get("url"):
                     rows.append({"via": "fetched", "slug": rec["slug"], "lang": code, "status": "no_quote",
-                                 "quote": q.get("text", "")[:60]})
+                                 "quote": (q.get("text") or "")[:60]})
                     continue
                 if q.get("translated"):
                     rows.append({"via": "fetched", "slug": rec["slug"], "lang": code, "status": "translated_skip",
-                                 "quote": q.get("text", "")[:60]})
+                                 "quote": (q.get("text") or "")[:60]})
                     continue
                 nq = norm(q["text"])
                 # ٣٠/١٢ ٠٦:٤٤ (main): نفس قاعدة المتن للاقتباس. اقتباس ما اتغيرش وحكمه
@@ -897,7 +897,7 @@ def check_all():
                     status = "NOT_FOUND"
                 # الحكم مربوط بنص الاقتباس نفسه: لو النص اتغير بعد التحقق، البصمة بتتغير والحكم
                 # القديم ما ينفعش يفضل معلّق عليه.
-                qhash = hashlib.sha1(norm(q.get("text", "")).encode()).hexdigest()[:16]
+                qhash = hashlib.sha1(norm(q.get("text") or "").encode()).hexdigest()[:16]
                 rows.append({"via": "fetched", "slug": rec["slug"], "lang": code, "status": status,
                              "quote": q.get("text")[:70], "quote_hash": qhash,
                              "speaker": q.get("speaker"),
