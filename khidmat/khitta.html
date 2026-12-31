@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>خطة المذاكرة — جدول يومي بالأيام لحد الامتحان، جاهز للطباعة</title>
+<meta name="description" content="اكتب تاريخ الامتحان والمواد وساعاتك في اليوم، وتطلع لك خطة مذاكرة يومية بالمادة والوقت، مع رابط صفحة صفك اللي فيها الشرح والملخصات. مجانية، بدون تسجيل، وتشتغل في متصفحك.">
+<link rel="canonical" href="https://msalah3003-blip.github.io/khidmat/khitta.html">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:title" content="خطة المذاكرة — جدول يومي لحد الامتحان">
+<meta property="og:description" content="خطة مذاكرة يومية تتوزّع على المواد، بوقت كل جلسة، وجاهزة للطباعة.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%D8%AE%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./"><span class="mark">خ</span> خدمات</a>
+    <nav class="site-nav" aria-label="التنقل">
+      <a href="./">الرئيسية</a>
+      <a href="dalil.html">دليل المحتوى</a>
+      <a href="khitta.html" aria-current="page">خطة المذاكرة</a>
+      <a href="nass.html">منسّق النص</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="hero">
+      <span class="eyebrow">مجانية · بدون تسجيل · بدون إعلانات</span>
+      <h1>خطة مذاكرة بالأيام، من النهاردة لحد الامتحان.</h1>
+      <p class="lead">
+        اختار صفك، واكتب تاريخ الامتحان والمواد اللي عليك، وكام ساعة تقدر تذاكر في اليوم. الخطة بتتوزّع على الأيام
+        بالتساوي، وكل يوم معاه المادة والوقت، وفي آخر الخطة مراجعة شاملة. تطبعها وتعلّقها.
+      </p>
+    </section>
+
+    <section class="tool no-print" aria-labelledby="form-h">
+      <h2 id="form-h" style="margin:0 0 16px;font-size:1.15rem">بيانات خطتك</h2>
+
+      <div class="row">
+        <div class="field">
+          <label for="grade">الصف</label>
+          <select id="grade">
+            <option value="g1-prim">الصف الأول الابتدائي</option>
+            <option value="g2-prim">الصف الثاني الابتدائي</option>
+            <option value="g3-prim">الصف الثالث الابتدائي</option>
+            <option value="g4-prim">الصف الرابع الابتدائي</option>
+            <option value="g5-prim" selected>الصف الخامس الابتدائي</option>
+            <option value="g6-prim">الصف السادس الابتدائي</option>
+            <option value="g1-prep">الصف الأول الإعدادي</option>
+            <option value="g2-prep">الصف الثاني الإعدادي</option>
+            <option value="g3-prep">الصف الثالث الإعدادي</option>
+            <option value="g1-sec">الصف الأول الثانوي</option>
+            <option value="g2-sec">الصف الثاني الثانوي</option>
+            <option value="g3-sec">الصف الثالث الثانوي</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="exam">تاريخ أول امتحان</label>
+          <input id="exam" type="date">
+        </div>
+
+        <div class="field">
+          <label for="hours">ساعات المذاكرة في اليوم</label>
+          <select id="hours">
+            <option value="1">ساعة واحدة</option>
+            <option value="2" selected>ساعتين</option>
+            <option value="3">3 ساعات</option>
+            <option value="4">4 ساعات</option>
+            <option value="5">5 ساعات</option>
+            <option value="6">6 ساعات</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="label">المواد اللي عليك</span>
+        <div class="chips" id="subjects"></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="go" type="button">اعمل الخطة</button>
+        <button class="btn ghost" id="print" type="button" hidden>اطبع الخطة</button>
+      </div>
+      <p class="stats" id="hint" aria-live="polite"></p>
+    </section>
+
+    <section id="out" class="result" aria-live="polite"></section>
+
+    <section class="band no-print">
+      <h2>إزاي الخطة بتتحسب</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>عدد الأيام</h3>
+          <p>من النهاردة لحد يوم الامتحان، من غير ما نحسب يوم الامتحان نفسه. لو الامتحان بكرة، الخطة بتبقى يوم واحد مكثّف.</p>
+        </div>
+        <div class="card">
+          <h3>توزيع المواد</h3>
+          <p>بنقسّم الأيام على المواد بالتساوي، وبندوّر عليهم بالترتيب عشان مفيش مادة تاخد يومين ورا بعض وتنسى الباقي.</p>
+        </div>
+        <div class="card">
+          <h3>جلسات اليوم</h3>
+          <p>لو عندك 3 ساعات أو أكتر، اليوم بيتقسم جلستين بمادتين مختلفتين، وكل جلسة بنص الساعات. أقل من كده جلسة واحدة.</p>
+        </div>
+        <div class="card">
+          <h3>آخر يومين</h3>
+          <p>بيتحوّلوا لمراجعة لكل المواد بدل مادة جديدة، لأن المراجعة قبل الامتحان أنفع من درس لسه ما اتذاكرش.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band no-print">
+      <div class="note">
+        الخطة أداة تنظيم، مش وعد بنتيجة. لو المادة محتاجة وقت أكتر، زوّد ساعاتك أو ابدأ قبلها بأيام.
+        صفحات الدروس والملخصات موجودة على موقع «ملخّص» لكل صف، والخطة بتوصّلك لصفحة صفك على طول.
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap cols">
+    <div><h3>خدمات</h3><p>ثلاث أدوات مجانية من غير إعلانات ولا تسجيل.</p></div>
+    <div>
+      <h3>الخدمات</h3>
+      <ul>
+        <li><a href="dalil.html">دليل المحتوى</a></li>
+        <li><a href="khitta.html">خطة المذاكرة</a></li>
+        <li><a href="nass.html">منسّق النص العربي</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>مواقعنا</h3>
+      <ul>
+        <li><a href="https://msalah3003-blip.github.io/molakhas/">ملخّص</a></li>
+        <li><a href="https://msalah3003-blip.github.io/waraqat-nahw/">ورقة نحو</a></li>
+        <li><a href="https://msalah3003-blip.github.io/khatawat-alsafha/">خطوات الصفحة</a></li>
+        <li><a href="https://msalah3003-blip.github.io/mokhtar-uloom/">مختبر العلوم</a></li>
+        <li><a href="https://msalah3003-blip.github.io/adawatik/">أدواتك</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+const GRADE_NAMES = {
+  "g1-prim": "الصف الأول الابتدائي", "g2-prim": "الصف الثاني الابتدائي",
+  "g3-prim": "الصف الثالث الابتدائي", "g4-prim": "الصف الرابع الابتدائي",
+  "g5-prim": "الصف الخامس الابتدائي", "g6-prim": "الصف السادس الابتدائي",
+  "g1-prep": "الصف الأول الإعدادي", "g2-prep": "الصف الثاني الإعدادي",
+  "g3-prep": "الصف الثالث الإعدادي", "g1-sec": "الصف الأول الثانوي",
+  "g2-sec": "الصف الثاني الثانوي", "g3-sec": "الصف الثالث الثانوي"
+};
+
+const SUBJECTS = [
+  {id: "ar",  name: "اللغة العربية",   link: "https://msalah3003-blip.github.io/waraqat-nahw/", linkText: "أوراق نحو بمفتاح إجابة"},
+  {id: "ma",  name: "الرياضيات",       link: "", linkText: "حلول صفحات كتاب التقييمات"},
+  {id: "sc",  name: "العلوم",          link: "", linkText: "أوراق علوم بمفتاح إجابة"},
+  {id: "en",  name: "اللغة الإنجليزية", link: "", linkText: ""},
+  {id: "so",  name: "الدراسات الاجتماعية", link: "", linkText: ""},
+  {id: "re",  name: "التربية الدينية", link: "", linkText: ""},
+  {id: "l2",  name: "لغة ثانية",       link: "", linkText: ""}
+];
+
+const MOLAKHAS = "https://msalah3003-blip.github.io/molakhas/";
+const KHATAWAT = "https://msalah3003-blip.github.io/khatawat-alsafha/";
+const MOKHTAR  = "https://msalah3003-blip.github.io/mokhtar-uloom/";
+
+const elSubjects = document.getElementById("subjects");
+const elOut = document.getElementById("out");
+const elHint = document.getElementById("hint");
+const elPrint = document.getElementById("print");
+const elExam = document.getElementById("exam");
+
+SUBJECTS.forEach(s => {
+  const label = document.createElement("label");
+  label.className = "chip";
+  const input = document.createElement("input");
+  input.type = "checkbox";
+  input.value = s.id;
+  input.checked = ["ar", "ma", "sc"].indexOf(s.id) !== -1;
+  label.appendChild(input);
+  label.appendChild(document.createTextNode(s.name));
+  elSubjects.appendChild(label);
+});
+
+// تاريخ النهاردة بالتوقيت المحلي، من غير ساعات
+function todayLocal(){
+  const d = new Date();
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+}
+function fmtDate(d){
+  return d.toLocaleDateString("ar-EG", {weekday: "long", day: "numeric", month: "long"});
+}
+function daysBetween(a, b){
+  return Math.round((b - a) / 86400000);
+}
+
+const t = todayLocal();
+const yyyy = t.getFullYear();
+const mm = String(t.getMonth() + 1).padStart(2, "0");
+const dd = String(t.getDate()).padStart(2, "0");
+elExam.min = yyyy + "-" + mm + "-" + dd;
+elHint.textContent = "النهاردة " + fmtDate(t) + " — اكتب تاريخ الامتحان عشان نبدأ.";
+
+function siteFor(subjectId, grade){
+  if (subjectId === "ar") return {url: "https://msalah3003-blip.github.io/waraqat-nahw/", text: "أوراق نحو بمفتاح إجابة"};
+  if (subjectId === "ma" && grade === "g5-prim") return {url: KHATAWAT, text: "حلول صفحات كتاب التقييمات"};
+  if (subjectId === "sc" && grade === "g4-prim") return {url: MOKHTAR, text: "أوراق علوم بمفتاح إجابة"};
+  return {url: MOLAKHAS + grade + "/", text: "شرح وملخص واختبار للمادة"};
+}
+
+function build(){
+  elOut.textContent = "";
+  elPrint.hidden = true;
+
+  const grade = document.getElementById("grade").value;
+  const hours = Number(document.getElementById("hours").value);
+  const picked = [...elSubjects.querySelectorAll("input:checked")].map(i => i.value);
+  const examVal = elExam.value;
+
+  if (!examVal){
+    elHint.textContent = "اكتب تاريخ الامتحان الأول.";
+    return;
+  }
+  const parts = examVal.split("-").map(Number);
+  const exam = new Date(parts[0], parts[1] - 1, parts[2]);
+  const total = daysBetween(t, exam);
+
+  if (total < 0){
+    elHint.textContent = "التاريخ ده فات. اختار تاريخ في المستقبل.";
+    return;
+  }
+  if (picked.length === 0){
+    elHint.textContent = "اختار مادة واحدة على الأقل.";
+    return;
+  }
+
+  const days = Math.max(1, total);
+  const sessionsPerDay = hours >= 3 ? 2 : 1;
+  const sessionMinutes = Math.round((hours * 60) / sessionsPerDay);
+  const revisionDays = days >= 4 ? 2 : (days >= 2 ? 1 : 0);
+  const studyDays = days - revisionDays;
+
+  // توزيع المواد بالتساوي على أيام المذاكرة، بالدور
+  const plan = [];
+  let si = 0;
+  for (let d = 0; d < studyDays; d++){
+    const daySubjects = [];
+    for (let s = 0; s < sessionsPerDay; s++){
+      daySubjects.push(picked[si % picked.length]);
+      si++;
+    }
+    plan.push({type: "study", subjects: daySubjects});
+  }
+  for (let r = 0; r < revisionDays; r++){
+    plan.push({type: "revision", subjects: picked.slice()});
+  }
+
+  // ---------- ملخص ----------
+  const kpis = document.createElement("div");
+  kpis.className = "kpis";
+  const kpiData = [
+    [days + " يوم", "من النهاردة لحد الامتحان"],
+    [hours * days + " ساعة", "إجمالي وقت المذاكرة"],
+    [sessionsPerDay + (sessionsPerDay === 1 ? " جلسة" : " جلستين"), "في اليوم، " + sessionMinutes + " دقيقة للجلسة"],
+    [revisionDays + (revisionDays === 1 ? " يوم" : " أيام"), "مراجعة شاملة في الآخر"]
+  ];
+  kpiData.forEach(([b, s]) => {
+    const k = document.createElement("div");
+    k.className = "kpi";
+    const bb = document.createElement("b");
+    bb.textContent = b;
+    const ss = document.createElement("span");
+    ss.textContent = s;
+    k.append(bb, ss);
+    kpis.appendChild(k);
+  });
+  elOut.appendChild(kpis);
+
+  const h = document.createElement("h2");
+  h.textContent = "خطة " + GRADE_NAMES[grade] + " — " + days + " يوم";
+  h.style.margin = "26px 0 6px";
+  elOut.appendChild(h);
+
+  const sub = document.createElement("p");
+  sub.className = "sub";
+  sub.textContent = "الامتحان: " + fmtDate(exam) + " · المواد: " + picked.map(id => SUBJECTS.find(s => s.id === id).name).join("، ");
+  elOut.appendChild(sub);
+
+  // ---------- الجدول ----------
+  const table = document.createElement("table");
+  const thead = document.createElement("thead");
+  const hr = document.createElement("tr");
+  ["اليوم", "التاريخ", "الجلسة الأولى", "الجلسة التانية", "المادة منين"].forEach(x => {
+    const th = document.createElement("th");
+    th.textContent = x;
+    hr.appendChild(th);
+  });
+  thead.appendChild(hr);
+  table.appendChild(thead);
+
+  const tbody = document.createElement("tbody");
+  plan.forEach((day, idx) => {
+    const date = new Date(t.getFullYear(), t.getMonth(), t.getDate() + idx);
+    const tr = document.createElement("tr");
+
+    const c1 = document.createElement("td");
+    c1.textContent = "يوم " + (idx + 1);
+    const c2 = document.createElement("td");
+    c2.textContent = fmtDate(date);
+
+    const c3 = document.createElement("td");
+    const c4 = document.createElement("td");
+    const c5 = document.createElement("td");
+
+    if (day.type === "revision"){
+      c3.textContent = "مراجعة شاملة";
+      c3.style.fontWeight = "700";
+      c4.textContent = "كل المواد: " + day.subjects.map(id => SUBJECTS.find(s => s.id === id).name).join("، ");
+      const a = document.createElement("a");
+      a.href = MOLAKHAS + grade + "/";
+      a.textContent = "ملخصات الصف ←";
+      c5.appendChild(a);
+    } else {
+      const first = SUBJECTS.find(s => s.id === day.subjects[0]);
+      c3.textContent = first.name + " · " + sessionMinutes + " دقيقة";
+      c3.style.fontWeight = "700";
+      if (day.subjects[1]){
+        const second = SUBJECTS.find(s => s.id === day.subjects[1]);
+        c4.textContent = second.name + " · " + sessionMinutes + " دقيقة";
+      } else {
+        c4.textContent = "—";
+      }
+      const site = siteFor(day.subjects[0], grade);
+      const a = document.createElement("a");
+      a.href = site.url;
+      a.textContent = site.text + " ←";
+      c5.appendChild(a);
+    }
+
+    tr.append(c1, c2, c3, c4, c5);
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+  elOut.appendChild(table);
+
+  // ---------- طباعة ----------
+  const p = document.createElement("p");
+  p.className = "print-only";
+  p.textContent = "خطة مذاكرة — " + GRADE_NAMES[grade] + " — اتعملت من msalah3003-blip.github.io/khidmat/khitta.html";
+  p.style.marginTop = "18px";
+  elOut.appendChild(p);
+
+  elPrint.hidden = false;
+  elHint.textContent = "الخطة جاهزة. تقدر تطبعها أو تصوّرها.";
+}
+
+document.getElementById("go").addEventListener("click", build);
+elPrint.addEventListener("click", () => window.print());
+</script>
+</body>
+</html>
