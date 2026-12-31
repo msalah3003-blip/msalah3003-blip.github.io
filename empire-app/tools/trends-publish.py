@@ -640,7 +640,7 @@ def is_arabic_language(label):
 # 2026-12-31 (main): the link reached 11 of 97 entries because the name had to match the Google News
 # <source> string letter for letter, and the engine's names are not spelled the same way. This keeps
 # a name -> domain map that every cycle adds to, and matches a name through a normalised key plus a
-# 0.8 similarity, so "اليوم السابع" and "www.youm7.com" end up on one domain.
+# 0.85 similarity, so "اليوم السابع" and "www.youm7.com" end up on one domain.
 OUTLET_MAP_PATH = os.path.join(pub, "outlet-domains.json")
 OUTLET_NAME_NOISE = ("أخبار", "اخبار", "نيوز", "news", "صحيفة", "جريدة", "بوابة", "موقع", "قناة", "مجلة")
 _OUTLET_MAP = {}
@@ -696,7 +696,10 @@ def _outlet_domain_for(name):
             best, second, score = v, score, r
         elif r > second:
             second = r
-    if score < 0.8:
+    # 2026-12-31 (main): the threshold is 0.85, not 0.80. Measured: "بانكير" matched "بنكي" at
+    # exactly 0.800 and would have taken another outlet's domain - the old threshold accepted the
+    # wrong answer at its own boundary. The 0.05 margin below stays.
+    if score < 0.85:
         return ""
     # 2026-12-31 (main): a winner that barely beats the runner-up is a coin toss between two real
     # outlets - اسبانيا بالعربي and اوكرانيا بالعربيه score 0.81 against each other, and both are
@@ -3065,7 +3068,7 @@ def enrich(payload):
             if not e["domain"]:
                 e["domain"] = _outlet_domain(e["url"])
             if not e["domain"]:
-                # 2026-12-31 (main): the name -> domain map, exact key then 0.8 similarity. Without
+                # 2026-12-31 (main): the name -> domain map, exact key then 0.85 similarity. Without
                 # it the link reached 11 of 97 entries; the engine's names never match Google's.
                 e["domain"] = _outlet_domain_for(e["name"])
                 _map_hit = _map_hit or bool(e["domain"])
