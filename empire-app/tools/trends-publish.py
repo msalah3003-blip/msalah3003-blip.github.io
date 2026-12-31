@@ -683,6 +683,12 @@ def _outlet_domain_for(name):
         return ""
     if key in _OUTLET_MAP:
         return _OUTLET_MAP[key]
+    # 2026-12-31 (main): a key shorter than 8 characters matches exactly only. Normalisation strips
+    # noise words ("نيوز", "بوابة"), which leaves generic keys like "الرئيس" or "مقالات"; a fuzzy
+    # match would later tie one of those to a different outlet, and a wrong domain is worse than no
+    # domain.
+    if len(key) < 8:
+        return ""
     best, score = "", 0.0
     for k, v in _OUTLET_MAP.items():
         r = difflib.SequenceMatcher(None, key, k).ratio()
