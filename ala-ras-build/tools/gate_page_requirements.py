@@ -63,6 +63,10 @@ def main():
             continue
         with open(p, encoding="utf-8", errors="ignore") as f:
             h = f.read()
+        # 2026-12-31 15:08: القاعدة على المقالات بس. صفحات الفهرس/الأدوات
+        # (`search` · `all-pages` · `trends` …) مش مقالات ومش مضروب لها صوت ولا إعلان.
+        if '"NewsArticle"' not in h:
+            continue
         no_ad = not any(m in h for m in AD_MARKERS)
         no_audio = "<audio" not in h
         if no_ad or no_audio:
