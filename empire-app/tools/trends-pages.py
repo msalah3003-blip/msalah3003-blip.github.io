@@ -814,10 +814,31 @@ def page_html(it, brief, index_rows, article=None, para_cap=12, is_article=False
     if _tl:
         body.append('<ul class="trend-timeline">%s</ul>'
                     % "".join("<li>%s</li>" % x for x in _tl))
+    # 2026-12-31 (main): الصفحة كانت بتطبع عدد المصادر وماتطبعهمش. البلوك ده بيطبع اللينكات
+    # نفسها من source_urls، واللافتة تحت بتتحسب من نطاقات اللينكات المطبوعة دي.
+    _srcs = [u for u in (it.get("source_urls") or []) if isinstance(u, str) and u.startswith("http")]
+    if not _srcs and src:
+        _srcs = [src]
+    _doms = []
+    for _u in _srcs:
+        _h = re.sub(r"^https?://(www\.)?", "", _u).split("/")[0].lower()
+        if _h and _h not in _doms:
+            _doms.append(_h)
+    if _srcs:
+        _items = "".join(
+            '<li><a href="%s" target="_blank" rel="noopener">%s</a></li>'
+            % (esc(_u), esc(re.sub(r"^https?://(www\.)?", "", _u).split("/")[0])) for _u in _srcs)
+        body.append('<div class="srcs"><h4>المصادر <span>%d مصادر</span></h4><ol>%s</ol></div>'
+                    % (len(_srcs), _items))
     _known, _unknown = [], []
     (_known if (brief and brief.get("paragraphs")) else _unknown).append("ملخص مكتوب من المصدر")
     (_known if quote else _unknown).append("اقتباس منسوب")
-    (_known if (it.get("outlet_count") or 0) >= 2 else _unknown).append("مصدرين مستقلين")
+    if len(_doms) >= 2:
+        _known.append("مصدرين مستقلين")
+    elif len(_doms) == 1:
+        _known.append("مصدر واحد")
+    else:
+        _unknown.append("مصدر")
     (_known if (brief and brief.get("numbers")) else _unknown).append("أرقام موثّقة")
     if _known or _unknown:
         _k = "".join("<li>%s</li>" % esc(x) for x in _known)
