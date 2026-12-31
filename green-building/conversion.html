@@ -15,7 +15,7 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="index.html">
-      <span class="dot"><svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Zm0 3.2 6 3.4v7.8l-6 3.4-6-3.4V8.6l6-3.4Zm0 3.3-3.6 2v4.9l3.6 2 3.6-2v-4.9l-3.6-2Z"/></svg></span>
+      <span class="dot"><svg viewBox="0 0 24 24" role="img" aria-label="شعار موسوعة المباني الخضراء"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Zm0 3.2 6 3.4v7.8l-6 3.4-6-3.4V8.6l6-3.4Zm0 3.3-3.6 2v4.9l3.6 2 3.6-2v-4.9l-3.6-2Z"/></svg></span>
       موسوعة المباني الخضراء
     </a>
     <nav>
@@ -30,7 +30,13 @@
 <section class="calc-hero">
   <div class="wrap">
     <h1>التحويل من التقليدي للمستدام</h1>
-    <p>المبنى القائم لا يُهدم ليصبح مستدامًا. التحويل عملية قياس وترتيب أولويات: تعرف الاستهلاك الحقيقي، تصلح الغلاف أولًا، ثم الأنظمة، ثم تثبت التوفير بالعداد. المنهجية هنا ستة خطوات وبوابات قرار، وكل خطوة مسنودة بمرجعها أو بحاسبة تحسبها.</p>
+    <p>المبنى القائم لا يُهدم ليصبح مستدامًا. التحويل عملية قياس وترتيب أولويات: تعرف الاستهلاك الحقيقي، تصلح الغلاف أولًا، ثم الأنظمة، ثم تثبت التوفير بالعداد. المنهجية هنا ستة خطوات وبوابات قرار، وكل خطوة مسنودة بمرجعها أو بحاسبة تحسبها.</p><div class="dash" style="margin-top:18px">
+      <div class="d"><div class="n">4,800 م²</div><div class="l">مساحة المبنى</div><div class="s">من الدراسة</div></div>
+      <div class="d"><div class="n">60 ك.و.</div><div class="l">طاقة شمسية</div><div class="s">من الدراسة</div></div>
+      <div class="d"><div class="n">95,506</div><div class="l">ك.و.س/سنة</div><div class="s">إنتاج تقديري · NASA POWER</div></div>
+      <div class="d"><div class="n">53.4 طن</div><div class="l">CO₂ متجنب سنويًا</div><div class="s">بمعامل Ember 2025</div></div>
+      <div class="d"><div class="n">12 كلفن</div><div class="l">ΔT التصميمي</div><div class="s">حالة الحاسبة الافتراضية</div></div>
+    </div>
   </div>
 </section>
 
@@ -121,7 +127,7 @@ const ICONS = {calc:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M
  projects:'<path d="M3 21h18"/><path d="M6 21V9l6-4 6 4v12"/>',
  tools:'<path d="M14 4l6 6-9 9H5v-6z"/>'};
 document.getElementById('steps').innerHTML = STEPS.map(s =>
-  '<div class="s-card" style="padding-bottom:20px"><span class="ic"><svg viewBox="0 0 24 24">'+(ICONS[s.icon]||ICONS.calc)+'</svg></span>'+
+  '<div class="s-card" style="padding-bottom:20px"><span class="ic"><svg viewBox="0 0 24 24" role="img" aria-label="'+s.t+'">'+(ICONS[s.icon]||ICONS.calc)+'</svg></span>'+
   '<h3>'+s.t+'</h3><p>'+s.d+'</p>'+
   '<div class="metric" style="font-size:12.5px"><b style="font-size:13px">'+s.o+'</b></div>'+
   '<p class="tiny muted" style="margin:0">'+s.r+'</p></div>'

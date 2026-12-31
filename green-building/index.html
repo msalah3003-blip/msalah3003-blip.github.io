@@ -11,6 +11,7 @@
 <meta property="og:title" content="موسوعة هندسة المباني الخضراء والمستدامة والذكية">
 <meta property="og:description" content="ضوابط وأكواد · مواد وكربون · حاسبات تعمل · مشاريع متحققة · شهادات. عربي، والجمهور المصري أولًا.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://msalah3003-blip.github.io/green-building/img/edge.jpg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,7 +19,7 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="index.html">
-      <span class="dot"><svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Zm0 3.2 6 3.4v7.8l-6 3.4-6-3.4V8.6l6-3.4Zm0 3.3-3.6 2v4.9l3.6 2 3.6-2v-4.9l-3.6-2Z"/></svg></span>
+      <span class="dot"><svg viewBox="0 0 24 24" role="img" aria-label="شعار موسوعة المباني الخضراء"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Zm0 3.2 6 3.4v7.8l-6 3.4-6-3.4V8.6l6-3.4Zm0 3.3-3.6 2v4.9l3.6 2 3.6-2v-4.9l-3.6-2Z"/></svg></span>
       موسوعة المباني الخضراء
     </a>
     <nav>
@@ -36,11 +37,12 @@
       <span class="kicker">● مرجع هندسي عربي · تحديث مستمر</span>
       <h1>هندسة المباني <span>الخضراء والمستدامة والذكية</span></h1>
       <p class="lead">ضوابط وأكواد، مواد ومواصفات وكربون متجسد، حسابات طاقة وتلوث ومياه، مشاريع عالمية متحققة، وتكنولوجيا إدارة المباني. كل رقم وكل ضابط مربوط بمصدره الرسمي، والجمهور المصري أولًا.</p>
-      <div class="chips">
-        <span class="chip"><b>7</b> أقسام</span>
-        <span class="chip"><b>3</b> حاسبات تعمل الآن</span>
-        <span class="chip"><b>33</b> مدخلًا موثقًا</span>
-        <span class="chip"><b>20+</b> مصدر رسمي</span>
+<div class="dash" style="margin-top:22px">
+        <div class="d"><div class="n">7</div><div class="l">أقسام</div><div class="s">حتى الآن</div></div>
+        <div class="d"><div class="n">33</div><div class="l">مدخلًا موثقًا</div><div class="s">كل مدخل بمصدره</div></div>
+        <div class="d"><div class="n">3</div><div class="l">حاسبات تعمل</div><div class="s">طاقة · عزل · كربون</div></div>
+        <div class="d"><div class="n">0.55891</div><div class="l">كجم CO₂e/ك.و.س</div><div class="s">شبكة مصر · Ember 2025</div></div>
+        <div class="d"><div class="n">5.4511</div><div class="l">ك.و.س/م²·يوم</div><div class="s">إشعاع الإسكندرية · NASA POWER</div></div>
       </div>
       <div class="cta">
         <a class="btn primary" href="calc.html">افتح الحاسبات ←</a>
@@ -48,8 +50,8 @@
       </div>
     </div>
     <figure class="photo">
-      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/TheEdge_03-2024.jpg?width=1200" alt="مبنى The Edge في أمستردام، أحد أعلى المباني تقييمًا في BREEAM-NL" loading="lazy">
-      <figcaption>The Edge · أمستردام · BREEAM-NL Outstanding 98.36% · صورة: Wikimedia Commons (CC BY-SA 4.0)</figcaption>
+      <img src="img/edge.jpg" width="1400" height="1120" alt="مبنى The Edge في أمستردام، من أعلى المباني تقييمًا في BREEAM-NL">
+      <figcaption>The Edge · أمستردام · BREEAM-NL Outstanding 98.36%<br>صورة <a href="https://commons.wikimedia.org/wiki/File:TheEdge_03-2024.jpg" target="_blank" rel="noopener">AValečka</a> · ويكيميديا كومنز · رخصة <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption>
     </figure>
   </div>
 </section>
@@ -480,7 +482,8 @@ add('conversion','دراسة حالة: مبنى إداري 4,800 م² — الإ
 
 /* ===== العرض ===== */
 const secName = k => (SECTIONS.find(s=>s.k===k)||{}).n || '';
-function icon(name,cls){return '<span class="'+cls+'"><svg viewBox="0 0 24 24">'+(ICONS[name]||ICONS.calc)+'</svg></span>'}
+const ICON_LABEL={rules:'ضوابط وقوانين',materials:'مواد البناء',calc:'حاسبة',conversion:'التحويل من التقليدي للمستدام',projects:'مشروع متحقق',tech:'تكنولوجيا',tools:'أدوات وشهادات'};
+function icon(name,cls){return '<span class="'+cls+'"><svg viewBox="0 0 24 24" role="img" aria-label="'+(ICON_LABEL[name]||'أيقونة')+'">'+(ICONS[name]||ICONS.calc)+'</svg></span>'}
 
 document.getElementById('secCards').innerHTML = SECTIONS.map(s=>{
   const n = E.filter(e=>e.s===s.k).length;

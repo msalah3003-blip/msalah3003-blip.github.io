@@ -57,8 +57,9 @@ p{margin:0 0 10px}
 .btn.ghost:hover{background:rgba(255,255,255,.08)}
 .hero .photo{position:relative;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.16);box-shadow:0 24px 60px rgba(0,0,0,.35)}
 .hero .photo img{width:100%;height:340px;object-fit:cover;display:block}
-.hero .photo figcaption{position:absolute;inset-inline:0;bottom:0;padding:10px 14px;font-size:11.5px;
-  background:linear-gradient(transparent,rgba(6,20,14,.85));color:#cfe6d8}
+.hero .photo figcaption{position:absolute;inset-inline:0;bottom:0;padding:22px 14px 10px;font-size:11.5px;line-height:1.9;
+  background:linear-gradient(transparent,rgba(6,20,14,.92));color:#dcefe3}
+.hero .photo figcaption a{color:#b8f178;text-decoration:none;border-bottom:1px dotted rgba(184,241,120,.6)}
 
 /* sections */
 section{padding:52px 0}
@@ -166,3 +167,12 @@ table.layers select,table.layers input{width:100%;padding:7px 8px;border:1px sol
   .top nav{display:none}
 }
 @media(max-width:560px){.cards6{grid-template-columns:1fr}.hero{padding:36px 0 30px}}
+
+.fig{margin:18px 0 6px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px}
+.fig svg{width:100%;height:auto;display:block;border-radius:12px}
+.fig figcaption{font-size:12px;color:var(--muted);padding:8px 6px 4px;line-height:1.7}
+.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:6px 0 4px}
+.dash .d{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px}
+.dash .d .n{font-family:'Cairo';font-size:26px;font-weight:800;color:#b8f178;line-height:1.2}
+.dash .d .l{font-size:12.5px;color:#c9ded3;margin-top:2px}
+.dash .d .s{font-size:11px;color:#8fb3a2;margin-top:4px}
