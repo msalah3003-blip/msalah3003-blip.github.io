@@ -146,9 +146,11 @@ def draw_card(it, out_path):
 
 
 def main():
+    import glob
     import json
     import sys
-    feed = json.load(open(sys.argv[1], encoding="utf-8"))
+    feed_path = sys.argv[1]
+    feed = json.load(open(feed_path, encoding="utf-8"))
     outdir = sys.argv[2]
     made = 0
     for it in feed.get("items") or []:
@@ -162,6 +164,36 @@ def main():
             print("trends-card: no page for %s - no card" % slug[:40])
             continue
         draw_card(it, os.path.join(outdir, slug, "card.png"))
+        made += 1
+    # 2026-12-31 (main): a page born from data/trends/written/<slug>.json is not in feed["items"], so
+    # it never got a card. Measured on the served tree: aswan-water-collectors-jobs-jan-2027 and
+    # minya-children-heart-committee-returns-weekly carried <img src="card.png"> and no file - a broken
+    # picture on a page that is otherwise fine. The written queue is walked too, under the same rule:
+    # a card only where a page already exists, and a card that exists is never redrawn.
+    written_dir = os.path.join(os.path.dirname(os.path.abspath(feed_path)), "written")
+    for path in sorted(glob.glob(os.path.join(written_dir, "*.json"))):
+        try:
+            rec = json.load(open(path, encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        slug = (rec.get("page_slug") or rec.get("slug") or os.path.basename(path)[:-len(".json")]).strip()
+        if not slug:
+            continue
+        page = os.path.join(outdir, slug, "index.html")
+        card = os.path.join(outdir, slug, "card.png")
+        if not os.path.exists(page):
+            print("trends-card: no page for %s - no card" % slug[:40])
+            continue
+        if os.path.exists(card):
+            continue
+        # the written record carries paragraphs, not a headline: the headline is the page's own h1
+        try:
+            html = open(page, encoding="utf-8").read()
+            m = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S)
+            title = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", m.group(1))).strip() if m else ""
+        except OSError:
+            title = ""
+        draw_card({"title_ar": title or slug, "slug": slug}, card)
         made += 1
     print("trends-card: %d cards" % made)
 
