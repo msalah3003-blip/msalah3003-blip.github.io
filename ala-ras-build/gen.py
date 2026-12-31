@@ -3625,46 +3625,11 @@ def _stage_seconds():
     return {str(r.get("name")): r.get("seconds") for r in (_d.get("stages") or []) if r.get("name")}
 
 
-def _bump_build_attempt():
-    """2026-12-31 10:47 (main): عدّاد فشل البناء لازم يكون **مخزّن**، مش مستنتج من الختم.
-
-    السبب: الحارس بيقرا آخر نجاح (الختم) فشاف الصف «حديث» وإحنا واقعين. العدّاد بيتزوّد
-    ويُكتب **قبل** أي شغل خطر في البناء، وبيتصفّر لما البناء يخلص ويكتب status.json.
-    يعني لو البناء وقع في النص، الرقم بيفضل متزوّد على القرص — وده اللي بيخلي العطل باين.
-    """
-    sp = os.path.join(HERE, "data", "status.json")
-    prev = {}
-    try:
-        if os.path.exists(sp):
-            prev = json.load(open(sp, encoding="utf-8")) or {}
-    except Exception:
-        prev = {}
-    try:
-        streak = int(prev.get("build_fail_streak") or 0) + 1
-    except Exception:
-        streak = 1
-    prev["build_fail_streak"] = streak
-    prev["build_attempt_at"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    prev["build_ok"] = False
-    try:
-        os.makedirs(os.path.dirname(sp), exist_ok=True)
-        with open(sp, "w", encoding="utf-8") as f:
-            json.dump(prev, f, ensure_ascii=False, indent=1)
-    except Exception as _e:  # noqa: BLE001
-        print("build_fail_streak not persisted:", _e)
-    return streak
-
-
 def cmd_build(args):
     global OUTDIR, TEMPLATE, PREVIEW
     OUTDIR = getattr(args, "outdir", "") or ""
     PREVIEW = bool(getattr(args, "preview", False))
     TEMPLATE = getattr(args, "template", "old") or "old"
-    # 2026-12-31 10:47 (main): العدّاد بيتزوّد على القرص قبل أي شغل، وبيتصفّر في status.json
-    # آخر البناء لو عدّى. بناء وقع في النص = الرقم فضل متزوّد، والحارس بيشوفه.
-    _attempt_streak = _bump_build_attempt()
-    if _attempt_streak > 1:
-        print("build_fail_streak: المحاولة رقم %d من غير بناء ناجح" % _attempt_streak)
     # فحص الاقتباس ما بيتشغّلش جوه البناء: البناء بيقرا الملف اللي الدورة كتبته في بيئة
     # بتعرف تفتح المصادر. تشغيله هنا كان بيمسح الأحكام المتحقّقة ويكتب مكانها
     # unverified_fetch، لأن الـrunner بياخد 403 من مواقع كتير.
@@ -4862,21 +4827,6 @@ def duplicate_pairs_live(root):
     return _m.duplicate_pairs_live(root)
 
 
-def _mark_build_ok():
-    """2026-12-31 10:49 (main): علامة نجاح يقراها `cmd_status`.
-
-    `status.json` بيتكتب من `gen.py status` مش من `gen.py build`، فمفيش طريقة في `cmd_status`
-    يعرف إن البناء اللي قبله نجح. العلامة دي بتتكتب **آخر** حاجة في البناء الناجح: بناء
-    وقع في النص ما بيوصلش لها، فالعدّاد بيفضل متزوّد.
-    """
-    mp = os.path.join(HERE, "data", ".build-ok")
-    try:
-        with open(mp, "w", encoding="utf-8") as f:
-            f.write(dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
-    except Exception as _e:  # noqa: BLE001
-        print("build-ok marker not written:", _e)
-
-
 def cmd_status(args):
     """Record the run, and say out loud when the system has stopped."""
     feed = load_feed(args.feed)
@@ -5510,21 +5460,6 @@ def cmd_status(args):
             prev = json.load(open(sp, encoding="utf-8"))
         except Exception:
             prev = {}
-    # 2026-12-31 10:49 (main): عدّاد فشل البناء المخزّن. بيتزوّد في أول `build`، وبيتصفّر هنا
-    # **بس** لو علامة النجاح أحدث من وقت المحاولة. بناء وقع في النص ما بيكتبش العلامة،
-    # فالرقم بيفضل متزوّد — والحارس بيشوفه بدل ما يشوف ختم قديم ويقول «تمام».
-    _streak = int(prev.get("build_fail_streak") or 0)
-    _attempt = str(prev.get("build_attempt_at") or "")
-    _okmark = ""
-    try:
-        _mp = os.path.join(HERE, "data", ".build-ok")
-        if os.path.exists(_mp):
-            _okmark = open(_mp, encoding="utf-8").read().strip()
-    except Exception:
-        _okmark = ""
-    _build_ok = bool(_okmark) and (not _attempt or _okmark >= _attempt)
-    if _build_ok:
-        _streak = 0
 
     feed_at = None
     feed_at_error = None
@@ -6139,11 +6074,6 @@ def cmd_status(args):
         "state": state,
         "state_reason": reason,
         "runs": runs,
-        # 2026-12-31 10:47 (main): العدّاد المخزّن — بيتصفّر هنا بس، لما البناء يخلص فعلًا.
-        "build_ok": _build_ok,
-        "build_fail_streak": _streak,
-        "last_build_ok_at": (_okmark or None),
-        "last_build_attempt_at": (_attempt or None),
     }
     os.makedirs(os.path.dirname(sp), exist_ok=True)
     with open(sp, "w", encoding="utf-8") as f:
@@ -6199,9 +6129,6 @@ def _dispatch(args):
         cmd_sources(args)
     if args.cmd in ("build", "all"):
         cmd_build(args)
-        # 2026-12-31 10:50 (main): علامة النجاح بتتكتب هنا — بعد ما `cmd_build` ترجع فعلًا.
-        # أي استثناء جوه البناء بيطلع من غير ما يوصل للسطر ده، فالعدّاد بيفضل متزوّد.
-        _mark_build_ok()
     if args.cmd in ("status", "all"):
         cmd_status(args)
     if args.cmd == "selftest":
