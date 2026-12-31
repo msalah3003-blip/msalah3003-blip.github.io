@@ -222,6 +222,10 @@ def main():
         "ala-ras-build/data/rss-pool.json",
         "ala-ras-build/data/rejected.json",
         ".github/workflows/ala-ras-kol-daqiqa.yml",
+        # 2026-12-31 08:19 (main): الـworkflow بقى فيه `- 'ala-ras-kol-daqiqa/**'` (كوميت
+        # 3a9b08789)، فكوميت الخريطة أو أي كوميت صفحات بقى بيشغّل push بنفسه. من غير السطر
+        # ده كوميت الخريطة كان بيعمل push run + dispatch = تشغيلين وواحد يتلغي.
+        "ala-ras-kol-daqiqa/",
     )
     paths = [e["path"] for e in entries]
     covered = any(any(q == p_ or (q.endswith("/") and p_.startswith(q)) for q in _PUSH_TRIGGERED)
