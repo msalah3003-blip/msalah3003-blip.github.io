@@ -56,8 +56,16 @@ def facts(page):
             t = html.unescape(re.sub(r'<[^>]+>', '', p)).strip()
             if len(t) >= 80:
                 prose += 1
+    links = []
+    seen = set()
+    for m in re.finditer(r'<a href="(https?://[^"]+)"', page):
+        u = html.unescape(m.group(1))
+        if 'msalah3003' in u or u in seen:
+            continue
+        seen.add(u)
+        links.append(u)
     return {'date': date.group(1) if date else '', 'src': src, 'quote': quote,
-            'outlets': outlets, 'summary': prose >= 2}
+            'outlets': outlets, 'summary': prose >= 2, 'links': links}
 
 
 def blocks(f):
@@ -70,14 +78,29 @@ def blocks(f):
         # "nothing to report" instead of "the page does not carry a date or a source".
         tl.append('مش معروف: تاريخ النشر والمصدر مش على الصفحة')
     if f['src']:
-        tl.append('المصدر الأصلي: <a href="%s" rel="nofollow noopener" target="_blank">%s</a>'
+        tl.append('المصدر الأصلي: <a href="%s" rel="noopener" target="_blank">%s</a>'
                   % (esc(f['src']), esc(re.sub(r'^https?://(www\.)?', '', f['src'])[:60])))
     known, unknown = [], []
     (known if f['summary'] else unknown).append('ملخص مكتوب من المصدر')
     (known if f['quote'] else unknown).append('اقتباس منسوب')
-    (known if f['outlets'] >= 2 else unknown).append('مصدرين مستقلين')
+    doms = []
+    for u in f['links']:
+        h = re.sub(r'^https?://(www\.)?', '', u).split('/')[0]
+        if h and h not in doms:
+            doms.append(h)
+    if len(doms) >= 2:
+        known.append('مصدرين مستقلين')
+    elif len(doms) == 1:
+        known.append('مصدر واحد')
+    else:
+        unknown.append('مصدرين مستقلين')
     unknown.append('أرقام موثّقة')
     out = ''
+    if f['links']:
+        items = ''.join('<li><a href="%s" target="_blank" rel="noopener">%s</a></li>'
+                        % (esc(u), esc(re.sub(r'^https?://(www\.)?', '', u).split('/')[0]))
+                        for u in f['links'])
+        out += '<section class="trend-sources"><h2>المصادر</h2><ul>%s</ul></section>' % items
     if tl:
         out += '<ul class="trend-timeline">%s</ul>' % ''.join('<li>%s</li>' % x for x in tl)
     k = ''.join('<li>%s</li>' % esc(x) for x in known)
