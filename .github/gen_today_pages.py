@@ -116,6 +116,7 @@ def sources_of(r):
 
 def page_shell(title, desc, slug, main_html, updated, extra_head=''):
     t = SHELL.read_text(encoding='utf-8')
+    t = re.sub(r'(<span class="date"><b>)[^<]*(</b>)', lambda m: m.group(1) + human(now_cairo().date()) + m.group(2), t, count=1)
     head, tail = t.split('<!--MAIN-->')
     head = head.replace('<!--HEAD-->\n', '')
     tail = tail.split('<!--TAIL-->\n', 1)[1]
