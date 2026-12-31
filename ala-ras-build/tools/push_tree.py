@@ -18,6 +18,29 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 AUTHOR = {"name": "عالم واحد", "email": "349231611+msalah3003-blip@users.noreply.github.com"}
+
+# ٣١/١٢ (main ٠٩:١٩): «أي أداة بتدفع بتوكن محمد لازم تعلن نفسها في الكوميت.»
+# الكوميت بيطلع باسم محمد لأن ده حساب الدفع، وده مش معناه إنه اللي كتبه. من غير سطر
+# `Agent:` الرقم اللي بيتكتب في `git log` بيبقى باسمه ومصدره مش معروف. الأداة بقت
+# ترفض تدفع من غير هوية معلنة: `AGENT_ID=agent-01…` في البيئة، أو `--agent agent-01…`.
+AGENT_ID_RE = __import__("re").compile(r"^agent-01[A-Z0-9]{24}$")
+
+
+def agent_trailer(explicit=None):
+    """سطر `Agent:` اللي بيتحط في نهاية رسالة الكوميت. مفيش هوية = مفيش دفع."""
+    who = (explicit or os.environ.get("AGENT_ID") or "").strip()
+    if not AGENT_ID_RE.match(who):
+        raise SystemExit(
+            "push_tree: مفيش هوية وكيل. حدّد AGENT_ID=agent-01… أو --agent agent-01… — "
+            "الأداة مش بتدفع كوميت باسم محمد من غير سطر Agent: يقول مين عمله.")
+    return "Agent: " + who
+
+
+def with_agent_trailer(message, trailer):
+    """رسالة الكوميت + سطر الهوية مرة واحدة، حتى لو الرسالة فيها سطر قديم."""
+    body = (message or "").rstrip()
+    lines = [ln for ln in body.split("\n") if not ln.strip().startswith("Agent:")]
+    return "\n".join(lines).rstrip() + "\n\n" + trailer
 OWNER = "msalah3003-blip"
 REPO = "msalah3003-blip.github.io"
 BRANCH = "main"
@@ -69,6 +92,7 @@ def served_ok(path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--message")
+    ap.add_argument("--agent", default=None, help="agent-01… (or set AGENT_ID); required")
     ap.add_argument("--map", action="append", default=[], help="localpath=repopath")
     ap.add_argument("--map-file", default=None, help="one localpath=repopath per line")
     ap.add_argument("--delete", action="append", default=[], help="repo path to delete")
@@ -79,6 +103,7 @@ def main():
     pairs = list(args.map)
     if args.map_file:
         pairs += [ln.strip() for ln in open(args.map_file, encoding="utf-8") if ln.strip()]
+    commit_message = with_agent_trailer(args.message, agent_trailer(args.agent))
     token = open(os.environ["ALA_TOKEN_FILE"], encoding="utf-8").read().strip()
 
     st, ref = call("GET", "/git/ref/heads/" + BRANCH, token)
@@ -151,7 +176,7 @@ def main():
         # الهوية: الاسم زي ما هو، والبريد noreply بتاع GitHub — عنوانه الشخصي ما يبقاش مؤلف
         # كوميتات في مستودع عام.
         st, new = call("POST", "/git/commits", token,
-                       {"message": args.message, "tree": tree["sha"], "parents": [base_commit],
+                       {"message": commit_message, "tree": tree["sha"], "parents": [base_commit],
                         "author": AUTHOR, "committer": AUTHOR})
         if st != 201:
             print("commit failed", st, new.get("message"))
