@@ -26,6 +26,7 @@ import re
 import subprocess
 import sys
 import urllib.parse
+import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -84,6 +85,18 @@ def read(p):
     return open(p, encoding="utf-8").read()
 
 
+def _http_status(url, timeout=6):
+    """كود الرد من المخدوم، أو None لو مفيش رد. 404 بتترجع كرقم مش استثناء."""
+    try:
+        req = urllib.request.Request(url, method="GET", headers={"User-Agent": "ala-ras-audit/1"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.getcode()
+    except urllib.error.HTTPError as e:
+        return e.code
+    except Exception:
+        return None
+
+
 # 2026-12-28 (main): الخمسة دول صفحات فهرس وأدوات، مش مقالات — ليها قالبها المختلف
 # المسموح، ومش مطلوب مننا ندوّبها على تصميم المقالات. السبب مكتوب لكل واحدة في سطر.
 ALLOWED_TEMPLATE = {
@@ -102,6 +115,7 @@ def audit():
     # 1. design
     stale = []
     allowed = []   # صفحات بقالب مختلف مسموح — السبب مطبوع في التقرير
+    canon_away = []  # صفحات canonical بتاعها بيشاور على صفحة تانية — مش مطلوبة في الخريطة
     for rel, path, kind in rows:
         html = read(path)
         marks = DESIGN_MARKS.get(kind, DESIGN_MARKS["article"])
@@ -123,8 +137,22 @@ def audit():
         if n < FLOOR:
             problems.append(("depth_floor", rec["slug"], "%d/%d حرف — إعادة كتابة" % (n, FLOOR)))
     # 3. links + images on every page
+    _abs_missing = {}   # href -> أول صفحة بتشاور عليه
     for rel, path, kind in rows:
         html = read(path)
+        # 2026-12-31 06:12: صفحة بتشاور بـcanonical على صفحة تانية (تكرار محسوم لصالح
+        # الأحدث) مش مطلوبة في الخريطة، ومينفعش تتحسب «ناقصة من الخريطة» كل يوم.
+        # الحكم من الصفحة نفسها (rel=canonical) مش من ملف وسيط، عشان ما يبقاش فيه
+        # مصدر حقيقة تاني. القياس 31/12: leapmotor-spain-assembly-eu-tariffs →
+        # china-evs-spain-assembly-bypass-eu-tariffs، ودي كانت الإنذار الوحيد غير التريند.
+        if kind == "article":
+            _cm = re.search(r'<link rel="canonical" href="([^"]+)"', html)
+            if _cm:
+                _seg = urllib.parse.unquote(_cm.group(1).rstrip("/").split("/")[-1])
+                _key = rel[:-len("/index.html")]
+                _mine = _key.split("/")[-1]
+                if _seg and _seg != _mine:
+                    canon_away.append(_key)
         base = os.path.dirname(path)
         for href in set(re.findall(r'href="([^"#:]+\.(?:html|xml)|[^"#:]+/)"', html)):
             if href.startswith(("http", "mailto", "//")):
@@ -148,13 +176,35 @@ def audit():
             else:
                 tgt = os.path.normpath(os.path.join(base, href_path))
             if not os.path.exists(tgt):
-                problems.append(("broken_link", rel, href))
+                if href_path.startswith("/"):
+                    # 2026-12-31 06:12: لينك مطلق مش في شجرة الريبو مش معناه مكسور —
+                    # /molakhas/ بيتخدم من ريبو تاني على نفس الدومين (اتمسح molakhas/
+                    # index.html من هنا 31/12 لأنه مش بتاعنا)، و/properties/ و/go/sub/
+                    # زيہ. الحكم من الشجرة كان بيدّي «مكسور» لصفحة بترجع 200. الفحص
+                    # بقى يسأل المخدوم نفسه: 200/3xx = متخدم من مكان تاني، 404 = مكسور،
+                    # وفشل الشبكة = «متحقَّقش» — بيتعلن، ومش بيتحوّل لنجاح ولا لكسر.
+                    _abs_missing.setdefault(href, rel)
+                else:
+                    problems.append(("broken_link", rel, href))
         for src in set(re.findall(r'src="([^":]+\.(?:webp|png|jpg|svg))"', html)):
             if src.startswith("http"):
                 continue
             tgt = os.path.normpath(os.path.join(base, src))
             if not os.path.exists(tgt):
                 problems.append(("broken_image", rel, src))
+    if _abs_missing:
+        _cap = 15
+        for href, rel in sorted(_abs_missing.items())[:_cap]:
+            st = _http_status("https://msalah3003-blip.github.io" + urllib.parse.quote(href, safe="/"))
+            if st is None:
+                problems.append(("absolute_link_unverified", rel,
+                                 "%s — مفيش رد من المخدوم، مش متحققش" % href))
+            elif st not in (200, 301, 302, 307, 308):
+                problems.append(("broken_link", rel, "%s — %d على المخدوم" % (href, st)))
+        if len(_abs_missing) > _cap:
+            problems.append(("absolute_link_cap", "-",
+                             "%d لينك مطلق مش في الشجرة · اتفحص أول %d"
+                             % (len(_abs_missing), _cap)))
     # 4. picture outcome + label
     for rel, path, kind in rows:
         if kind != "article":
@@ -212,8 +262,14 @@ def audit():
             if os.path.exists(os.path.join(_en, _d, "index.html")):
                 arts_set.add("en/" + _d)
     if sm_slugs:
-        _missing = sorted(arts_set - sm_slugs)
-        _extra = sorted(sm_slugs - arts_set)
+        # 2026-12-31 06:12: صفحات السحب (`kind=retraction`) موجودة على الديسك ومخدومة،
+        # بس مش في `arts_set` (اللي بيعدّ المقالات). فكانت الخريطة بتطلع «٢ لينك مفيش
+        # لهم صفحة» وهم موجودين — إنذار كاذب يومي. الـ`extra` بقى بيتقاس على كل صفحة
+        # مخدومة فعلًا، مش على المقالات بس. الـ`missing` سايبه على تعريف المقالات زي ما
+        # هو: مينفعش أفرض إن صفحة سحب لازم تبقى في الخريطة وهي `noindex`.
+        _served_set = arts_set | {r.split("/")[0] for r, _p, k in rows if k == "retraction"}
+        _missing = sorted(arts_set - sm_slugs - set(canon_away))
+        _extra = sorted(sm_slugs - _served_set)
         if _missing:
             problems.append(("sitemap_missing", "sitemap.xml",
                              "%d صفحة على الديسك ومش في الخريطة: %s" % (len(_missing), " · ".join(_missing[:6]))))
@@ -225,7 +281,17 @@ def audit():
     # العدّاد بيعدّ صفحات العدد (أخبارنا)، وصفحات `trend-*` منتج وكيل التريند — بتتحسب في
     # الخريطة كصفحات مخدومة، ومش جزء من عدد العدد. المقارنة لازم تبقى بنفس التعريف وإلا
     # الـmismatch يطلع كل يوم (قاس ٢٩/١٢: 154 في العداد · 183 بالتعريف القديم).
-    _counter_set = {x for x in arts_set if not x.startswith("trend-")}
+    #
+    # 2026-12-31 06:12: فضل فرق ٢ كل يوم (196 في العداد · 194 هنا). السبب اتنين مش واحد:
+    #   (أ) `live_pages` في render_design.py بتستثني مجلد `en` نفسه (فهرس النسخ الإنجليزية)
+    #       من العدّ، وسطر `arts_set.add("en/" + d)` فوق بيضيف الأبناء بس — فالفهرس كان
+    #       بيتحسب هنا ومش هناك. الفهرس مش مقال في أي لغة، فبيتشال من مجموعة المقارنة.
+    #   (ب) صفحات السحب (`kind=retraction`) بتتحسب في العدّاد — قرار مكتوب في
+    #       render_design.py: الصفحة مخدومة والقارئ بيشوفها — ومش بتتحسب هنا لأنها مش
+    #       `kind=article`. بنضيفها هنا بدل ما نغيّر العدّاد، لأن العدّاد هو اللي القارئ بيقراه.
+    # قاس ٣١/١٢ بعد التعديل: العداد 196 · المجموعة 196 · فرق 0.
+    _counter_set = {x for x in arts_set if not x.startswith("trend-") and x != "en"}
+    _counter_set |= {r.split("/")[0] for r, _p, k in rows if k == "retraction"}
     if counter != len(_counter_set):
         problems.append(("counter_mismatch", "index.html",
                          "%d في العداد · %d صفحة (من غير %d صفحة تريند)"
@@ -251,7 +317,7 @@ def audit():
         if img.get("generated"):
             problems.append(("period_review", rec["slug"],
                              "خبر عن %d وصورته مولّدة — تتشاف بالعين" % min(years)))
-    return rows, problems, fixable, stale, foreign, allowed
+    return rows, problems, fixable, stale, foreign, allowed, canon_away
 
 
 def foreign_edits(hours=24):
@@ -315,9 +381,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
-    rows, problems, fixable, stale, foreign, allowed = audit()
+    rows, problems, fixable, stale, foreign, allowed, canon_away = audit()
     if fixable and not a.check and fix(stale):
-        rows, problems, fixable, stale, foreign, allowed = audit()
+        rows, problems, fixable, stale, foreign, allowed, canon_away = audit()
     print("  · %d صفحة مفحوصة · %d مشكلة · %d صفحة قديمة التصميم"
           % (len(rows), len(problems), len(stale)))
     by_code = {}
@@ -327,6 +393,9 @@ def main():
         items = by_code[code]
         print("  ✗ %-20s %d — %s" % (code, len(items),
                                      "; ".join("%s (%s)" % (r, d) for r, d in items[:4])))
+    if canon_away:
+        print("  · %d صفحة canonical بتاعها بيشاور على صفحة تانية (مش مطلوبة في الخريطة): %s"
+              % (len(canon_away), " · ".join(sorted(canon_away)[:6])))
     if allowed:
         print("  · %d صفحة بقالب مختلف مسموح (فهرس/أدوات — مش مقالات):" % len(allowed))
         for rel, why in allowed:
@@ -338,6 +407,7 @@ def main():
     os.makedirs(out, exist_ok=True)
     json.dump({"pages": len(rows), "problems": problems, "stale": stale,
                "allowed_template": [{"page": r, "why": w} for r, w in allowed],
+               "canonical_elsewhere": sorted(canon_away),
                "other_writers": [{"commit": r, "message": d} for _, r, d in foreign]},
               open(os.path.join(out, "latest.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
