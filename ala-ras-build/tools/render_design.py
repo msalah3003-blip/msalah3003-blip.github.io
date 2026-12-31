@@ -1135,7 +1135,14 @@ def article_page(site, a, stories):
     def _src_item(s):
         # مصدر من غير رابط صالح بيتكتب نص عادي، مش لينك بيفتح صفحة عامة أو صفحة ميتة.
         u = (s.get("url") or "").strip()
-        t = esc(urllib.parse.unquote(s.get("title") or ""))
+        # 2026-12-31 10:08 (main): مفيش رابط مصدر بلا نص. العنوان لو موجود، وبعده اسم الجهة،
+        # وبعده النطاق. قبل كده كان العنوان بس، فسجل مصادره بلا `title` كان بيطلع <a></a>
+        # فاضي — 10 صفحات و18 رابط في الـ24 صفحة الجديدة. القارئ وجوجل بيشوفوا رابط من غير
+        # جهة، وده انطباع «محتوى منسوخ» — والخطر مع أدسنس.
+        _raw_u = s.get("url") or ""
+        _dom = urllib.parse.urlsplit(_raw_u).netloc.replace("www.", "") if _raw_u else ""
+        _label = (s.get("title") or "").strip() or (s.get("outlet") or "").strip() or _dom or _raw_u
+        t = esc(urllib.parse.unquote(_label))
         o = esc(s.get("outlet") or "")
         head = (f'<a href="{attr(u)}" rel="noopener nofollow" target="_blank">{t}</a>'
                 if u.startswith("http") else f'<span>{t}</span>')
