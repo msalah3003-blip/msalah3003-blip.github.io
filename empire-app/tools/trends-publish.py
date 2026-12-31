@@ -689,12 +689,22 @@ def _outlet_domain_for(name):
     # domain.
     if len(key) < 8:
         return ""
-    best, score = "", 0.0
+    best, score, second = "", 0.0, 0.0
     for k, v in _OUTLET_MAP.items():
         r = difflib.SequenceMatcher(None, key, k).ratio()
         if r > score:
-            best, score = v, r
-    return best if score >= 0.8 else ""
+            best, second, score = v, score, r
+        elif r > second:
+            second = r
+    if score < 0.8:
+        return ""
+    # 2026-12-31 (main): a winner that barely beats the runner-up is a coin toss between two real
+    # outlets - اسبانيا بالعربي and اوكرانيا بالعربيه score 0.81 against each other, and both are
+    # separate outlets. The winner has to beat the runner-up by 0.05, otherwise no domain: a wrong
+    # domain is worse than none. The map itself is not touched; the fault was in the matching.
+    if score - second < 0.05:
+        return ""
+    return best
 
 
 def _remember_outlet(name, domain):
