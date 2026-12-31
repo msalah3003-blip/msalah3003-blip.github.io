@@ -1026,13 +1026,17 @@ def page_html(it, brief, index_rows, article=None, para_cap=12):
 
 
 def index_html(rows, art_rows=None):
+    # 2026-12-31 16:00 (A-132): الصفحة صار لها مساران — الكارت في trends/<slug>/ والمقال في
+    # trends/trend-<slug>/ (أو المسار القديم اللي بره trends/). الـhref بقى بييجي مع الصف نفسه،
+    # ومفيش تخمين واحد لكل الصفحات.
     items = "".join('<li><a href="%s/">%s</a> <small>%s</small></li>'
-                    % (esc(r["slug"]), esc(r["title"]), esc(r["when"])) for r in rows)
+                    % (esc(r.get("href") or r["slug"]), esc(r["title"]), esc(r["when"])) for r in rows)
     # 2026-12-28 20:01: eighteen of the twenty-nine trend articles had no internal link anywhere,
     # which is why the hub listed the summary pages and pointed at none of the articles. Every
     # article that exists on disk gets one link from here, so none of them is an orphan.
-    arts = "".join('<li><a href="../%s/">%s</a> <small>%s</small></li>'
-                   % (esc(a["slug"]), esc(a["title"]), esc(a["when"])) for a in (art_rows or []))
+    arts = "".join('<li><a href="%s/">%s</a> <small>%s</small></li>'
+                   % (esc(a.get("href") or a["slug"]), esc(a["title"]), esc(a["when"]))
+                   for a in (art_rows or []))
     art_block = ('<h2>المقالات</h2><ul class="trend-list">%s</ul>' % arts) if arts else ""
     return """<!DOCTYPE html>
 <html dir="rtl" lang="ar"><head><meta charset="utf-8">
@@ -1830,22 +1834,48 @@ def main():
                 continue
             _t = re.search(r"<title>(.*?)</title>", _h, re.S)
             _ti = re.sub(r"\s*[|\u00b7]\s*.*$", "", _t.group(1)).strip() if _t else _name
-            disk_rows.append({"slug": _name, "title": _ti, "when": _git_date(_name)})
+            # 2026-12-31 16:00 (A-132): الكارت اللي له مقال بيشاور على المقال من الفهرس — الكارت
+            # noindex والوصول هو شغله، والفهرسة على المقال.
+            _href = _name
+            if os.path.isfile(os.path.join(OUTDIR, "trend-" + _name, "index.html")):
+                _href = "trend-" + _name
+            disk_rows.append({"slug": _name, "href": _href, "title": _ti,
+                              "when": _git_date(_name)})
     if disk_rows:
         os.makedirs(OUTDIR, exist_ok=True)
         # the articles live one level up, at ala-ras-kol-daqiqa/trend-<slug>/ - read them from the
         # queue and keep only the ones that actually have a page on disk
+        # 2026-12-31 16:00 (A-132): المقالات بقت في مكانين. القديمة في ala-ras-kol-daqiqa/<slug>/
+        # والجديدة في trends/trend-<slug>/، والمكتوبة بإيد في data/trends/written/ ومش في
+        # articles.json أصلاً. الفهرس كان بيقرا articles.json ويفترض المسار القديم لكل صف — فالمقال
+        # الجديد يا إما ما بيظهرش يا إما بيطلع برابط ميت. الـhref بيتقرر من مكان الصفحة الفعلي.
         _art_rows = []
         try:
-            _q = json.load(open(os.path.join(ROOT, "data", "trends", "articles.json"), encoding="utf-8"))
-            for _a in (_q.get("articles") or []):
+            _recs = []
+            try:
+                _q = json.load(open(os.path.join(ROOT, "data", "trends", "articles.json"),
+                                    encoding="utf-8"))
+                _recs += list(_q.get("articles") or [])
+            except Exception:
+                pass
+            for _w in (_written_articles() or {}).values():
+                _sl = (_w.get("slug") or "").strip()
+                if _sl:
+                    _recs.append({"slug": "trend-" + _sl, "title": _w.get("title") or ""})
+            _seen = set()
+            for _a in _recs:
                 _sl = (_a.get("slug") or "").strip()
-                if not _sl:
+                if not _sl or _sl in _seen:
                     continue
-                _dir = os.path.join(ROOT, "ala-ras-kol-daqiqa", _sl)
-                if os.path.isfile(os.path.join(_dir, "index.html")):
-                    _art_rows.append({"slug": _sl, "title": _a.get("title") or _sl,
-                                      "when": ""})
+                if os.path.isfile(os.path.join(OUTDIR, _sl, "index.html")):
+                    _href = _sl
+                elif os.path.isfile(os.path.join(ROOT, "ala-ras-kol-daqiqa", _sl, "index.html")):
+                    _href = "../" + _sl
+                else:
+                    continue
+                _seen.add(_sl)
+                _art_rows.append({"slug": _sl, "href": _href,
+                                  "title": _a.get("title") or _sl, "when": ""})
         except Exception:
             _art_rows = []
         with open(os.path.join(OUTDIR, "index.html"), "w", encoding="utf-8") as f:
