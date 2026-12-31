@@ -897,6 +897,17 @@ def home_page(site, stories):
             + '<main id="main">' + ''.join(body) + PRO_MOTION_JS + footer(prefix, present))
 
 
+def _audio_present(src):
+    """الملف الصوتي موجود فعلًا؟ مشغّل على ملف مش موجود = رابط ميت على الصفحة."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    root = os.path.dirname(here)
+    dirs = [os.path.join(root, os.path.dirname(src)),
+            os.path.join(os.path.dirname(root), 'ala-ras-kol-daqiqa', os.path.dirname(src))]
+    if not any(os.path.isdir(d) for d in dirs):
+        return True
+    return any(os.path.exists(os.path.join(d, os.path.basename(src))) for d in dirs)
+
+
 def listen_block(a, prefix='../'):
     """مشغّل الصوت للمقالة — ماركب الخط الصوتي (ala-listen)، بيظهر بس للسجلات اللي ليها audio.
 
@@ -907,6 +918,8 @@ def listen_block(a, prefix='../'):
     au = a.get('audio') or {}
     src = (au.get('src') or '').strip()
     if not src:
+        return ''
+    if not _audio_present(src):
         return ''
     # ٣١/١٢: ٢٥ صفحة كانت بتطلع بمشغّل صوت وملفه ٤٠٤ — المشغّل بيعمل زرار وما بيسمعش حاجة،
     # وده أسوأ من مفيش مشغّل. مايتركبش غير لما الملف يكون موجود فعلاً على القرص.
@@ -1175,8 +1188,13 @@ def article_page(site, a, stories):
             return abs((dt(x) - dt(a)).total_seconds())
         except Exception:
             return 9e18
-    related = sorted(same, key=_gap)[:3]
-    if len(related) < 3:
+    try:
+        from related_map import pick as _pick_related
+        _mapped = _pick_related(a['slug'], others)
+    except Exception:
+        _mapped = None
+    related = _mapped if _mapped else sorted(same, key=_gap)[:3]
+    if not _mapped and len(related) < 3:
         related = related + sorted([x for x in others if x['section'] != a['section']],
                                    key=_gap)[:3 - len(related)]
     more = ''.join(f'<li><a href="{prefix}{x["slug"]}/index.html">{esc(x["title"])}'
