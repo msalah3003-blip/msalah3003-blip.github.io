@@ -396,7 +396,7 @@ def build_from_written(prop=None):
         # المقال مكانه <property>/trend-<slug>/ — نفس اللي _card_article بيدوّر عليه ونفس
         # اللي الـcanonical بيعلن عليه. اتقاس: أسوان، الكارت index والمقال 404، والمقال مكتوب
         # في data/trends/written (٥٨٦ كلمة) وبيتخطى كل تشغيل.
-        d = os.path.join(os.path.dirname(OUTDIR), "trend-" + sl)
+        d = os.path.join(OUTDIR, "trend-" + sl)
         idx = os.path.join(d, "index.html")
         if os.path.exists(idx):
             continue
@@ -474,17 +474,33 @@ def page_html(it, brief, index_rows, article=None, para_cap=12):
     # competing in the index with the article that has the reporting. The card keeps its own URL
     # and stays indexable; it points its canonical at the article and links to it, so the two
     # rank as one page instead of two thin ones. A card with no article keeps a self-canonical.
+    # 2026-12-31 (وكيل ١٣٨، main 13:31): المقال بقى <property>/trends/trend-<slug>/ — جوه المجلد
+    # اللي الـgit add بياخده. كان <property>/trend-<slug>/ بره الـadd، فبيتكتب في الشجرة ويضيع
+    # عند الكوميت (اتقاس: ٥ كروت index ومقالها 404 والملفات مش في origin/main بعد نشر 11:21Z).
+    # المسار القديم بيفضل مقروء — ١٧ مقال موجودين هناك — بس الجديد بيتقدّم عليه.
     article_rel = "../../trend-" + slug + "/"
-    # 2026-12-31 (وكيل ١٣٨): المقال بيتحسب بالـslugين — trend-<slug> و<slug> (main، ٣٠/١٢ ٢٠:٥١).
     _prop_dir = os.path.dirname(OUTDIR)
-    _art_name = next((_n for _n in ("trend-" + slug, slug)
-                      if os.path.isfile(os.path.join(_prop_dir, _n, "index.html"))), "")
+    _art_name = ""
+    _art_in_trends = False
+    for _n in ("trend-" + slug,):
+        if os.path.isfile(os.path.join(OUTDIR, _n, "index.html")):
+            _art_name, _art_in_trends = _n, True
+            break
+    if not _art_name:
+        for _n in ("trend-" + slug, slug):
+            if os.path.isfile(os.path.join(_prop_dir, _n, "index.html")):
+                _art_name = _n
+                break
     has_article = bool(_art_name)
     canon_self = canon
     if has_article:
-        # الـcanonical على الاسم اللي موجود فعلًا — لو المقال <slug>/ مش trend-<slug>،
-        # الكتابة القديمة كانت بتعلن canonical على صفحة ٤٠٤.
-        canon = SITE.replace("/trends/", "/") + _art_name + "/"
+        # الـcanonical على المسار اللي المقال موجود فيه فعلًا.
+        if _art_in_trends:
+            article_rel = "../" + _art_name + "/"
+            canon = SITE + _art_name + "/"
+        else:
+            article_rel = "../../" + _art_name + "/"
+            canon = SITE.replace("/trends/", "/") + _art_name + "/"
     # 2026-12-29 00:06 (main): الوصف كان اقتطاع للاقتباس، فصفحة اقتباسها ٣٤ حرف طلعت بوصف ٣٤ حرف
     # (١١ من ١٢ صفحة في عيّنة قياس كانت تحت ٩٠ حرف). الوصف بيتكتب من القصة: أول فقرتين برييف،
     # وبعدهم الاقتباس، وبعدهم العنوان، وبيتكمّل بسطر وصفي لو لسه قصير — بحد أدنى ١٢٠ وسقف ١٥٥،
@@ -929,7 +945,10 @@ def relink():
     for name in sorted(os.listdir(OUTDIR)):
         d = os.path.join(OUTDIR, name)
         idx = os.path.join(d, "index.html")
-        art = os.path.join(ROOT, "ala-ras-kol-daqiqa", "trend-" + name, "index.html")
+        art = os.path.join(OUTDIR, "trend-" + name, "index.html")
+        _art_in_trends = os.path.exists(art)
+        if not _art_in_trends:
+            art = os.path.join(ROOT, "ala-ras-kol-daqiqa", "trend-" + name, "index.html")
         if not os.path.isdir(d) or not os.path.exists(idx):
             continue
         target = "trend-" + name if os.path.exists(art) else ""
@@ -943,11 +962,12 @@ def relink():
             have = f.read()
         if ("/" + target + "/") in have:
             continue
-        rel = "../../" + target + "/"
+        rel = ("../" + target + "/") if _art_in_trends else ("../../" + target + "/")
         line = ('<p class="trend-readmore"><a href="%s">اقرأ التحقيق كامل</a></p>' % rel)
         new = have.replace("</main>", line + "</main>", 1) if "</main>" in have else have + line
+        _canon_base = SITE if _art_in_trends else SITE.replace("/trends/", "/")
         new = re.sub(r'<link rel="canonical" href="[^"]*/trends/' + re.escape(name) + r'/">',
-                     '<link rel="canonical" href="%s%s/">' % (SITE.replace("/trends/", "/"), target),
+                     '<link rel="canonical" href="%s%s/">' % (_canon_base, target),
                      new, count=1)
         if new != have:
             with open(idx, "w", encoding="utf-8") as f:
@@ -1171,8 +1191,11 @@ _ARTLESS_MARK = "<!--trend-articleless-->"
 def _card_article(slug):
     """مسار المقال بتاع الكارت: trend-<slug> أو <slug> — الاتنين (main، ٢٠:٥١)."""
     prop_dir = os.path.dirname(OUTDIR)
-    for name in ("trend-" + slug, slug):
-        p = os.path.join(prop_dir, name, "index.html")
+    # 2026-12-31 (وكيل ١٣٨): <property>/trends/trend-<slug>/ هو المكان الجديد (جوه الـgit add)،
+    # والمسارين القديمين بيفضلوا مقروءين عشان المقالات السبعتاشر اللي على الجذر.
+    for p in (os.path.join(OUTDIR, "trend-" + slug, "index.html"),
+              os.path.join(prop_dir, "trend-" + slug, "index.html"),
+              os.path.join(prop_dir, slug, "index.html")):
         if os.path.isfile(p):
             return p
     return ""
