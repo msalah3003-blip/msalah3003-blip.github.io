@@ -1518,7 +1518,13 @@ def qism_page(site, name, key, stories):
     if not sec:
         return None  # قسم فاضي: مفيش صفحة، والمحرّك بيشيل المجلد القديم
     lead = sec[0]
-    rest = sec[1:]
+    # 2026-12-31 (main 16:30): سجل بلا تاريخ نشر بيسقّط القسم كله في dt(). بنشيله من الصفوف
+    # ونعدّه ونطبعه — البناء بيكمّل، ومفيش تاريخ بديل.
+    rest = [a for a in sec[1:] if (a.get('first_published') or a.get('published'))]
+    _nodate = [a.get('slug') for a in sec[1:] if not (a.get('first_published') or a.get('published'))]
+    for _s in _nodate:
+        SKIPPED_NO_DATE.append(_s or '?')
+        print('[skip] %s — no publish date' % (_s or '?'))
     rows = ''.join(
         f'<li><a href="{prefix}{a["slug"]}/index.html">'
         f'<span class="shot">{img_tag(site, a, "96px", prefix, "lazy", widths=(400,))}</span>'

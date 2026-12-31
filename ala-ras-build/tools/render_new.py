@@ -191,6 +191,14 @@ def _with_unread_note(html, slug, code="ar"):
 def write_pages(published, site_dir, write, all_recs=None, roundup_writer=None):
     """بيرسم كل الصفحات من السجلات المقبولة. write(path, text) هي كتابة gen.py نفسها."""
     recs = [r for r in published if r.get("kind") != "roundup"]
+    # 2026-12-31 (main 16:30): سجل بلا تاريخ نشر بيسقّط البناء كله في dt()
+    # (TypeError: fromisoformat: argument must be str). بنستبعده مرة واحدة هنا — قبل
+    # stories_of وكل صفحة قسم — ونعدّه ونطبعه. مفيش تاريخ بديل، والبناء بيكمّل.
+    _nodate = [r for r in recs if not (r.get("first_published_at") or r.get("published_at"))]
+    if _nodate:
+        for _r in _nodate:
+            print("[skip] %s — no publish date" % (_r.get("slug") or "?"))
+        recs = [r for r in recs if (r.get("first_published_at") or r.get("published_at"))]
     # 2026-12-28 (main): المشغّل بيظهر بس لما السجل فيه audio، ومفيش خط في الريبو
     # بيولّد الملفات — فالصفحات بتتنشر من غير صوت من 25/12. التعديل: أي ملف موجود
     # في <site>/audio/<slug>.mp3 بيتركّب على سجله قبل الرسم، من غير ما حد يلمس السجل.
