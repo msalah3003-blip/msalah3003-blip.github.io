@@ -17,6 +17,7 @@ wrote earlier for a row that is still single-source in the current feed.
 import datetime
 import html
 import html as html_mod
+import hashlib
 import urllib.parse
 import urllib.request
 import json
@@ -342,11 +343,60 @@ def esc(s):
     return html.escape(str(s or ""), quote=True)
 
 
+# 2026-12-31 (main): an Arabic slug is not a slug for the site that consumes these pages. The record
+# that ala-ras builds from a trend page is named "trend-" + this page's slug, and its plate path is
+# "img/<slug>-1200.webp" - so an Arabic slug becomes a local image path with non-ASCII characters and
+# no scheme, and gen.py's check_image crashes the whole build on it (run 52970484945, 13:09:56Z:
+# ValueError at url.split("://", 1)). The root fix is in gen.py; until it lands, a new page is named in
+# ASCII. A page that already exists under an Arabic name keeps it - renaming a live page would move a
+# URL that is already served and linked, so only new slugs are transliterated.
+_AR2LAT = {
+    "ا": "a", "أ": "a", "إ": "e", "آ": "aa", "ب": "b", "ت": "t", "ث": "th", "ج": "j",
+    "ح": "h", "خ": "kh", "د": "d", "ذ": "dh", "ر": "r", "ز": "z", "س": "s", "ش": "sh",
+    "ص": "s", "ض": "d", "ط": "t", "ظ": "z", "ع": "a", "غ": "gh", "ف": "f", "ق": "q",
+    "ك": "k", "ل": "l", "م": "m", "ن": "n", "ه": "h", "و": "w", "ي": "y", "ى": "a",
+    "ة": "a", "ء": "", "ئ": "e", "ؤ": "o", "ـ": "",
+    "٠": "0", "١": "1", "٢": "2", "٣": "3", "٤": "4", "٥": "5", "٦": "6", "٧": "7",
+    "٨": "8", "٩": "9", "؟": "-",
+}
+
+
+def _ascii_slug(s):
+    """Arabic -> readable Latin, then anything that is not a-z0-9 becomes a single dash."""
+    out = []
+    for ch in (s or ""):
+        if ch in _AR2LAT:
+            out.append(_AR2LAT[ch])
+        elif ord(ch) < 128:
+            out.append(ch)
+        else:
+            out.append("-")
+    t = re.sub(r"[^a-z0-9]+", "-", "".join(out).lower()).strip("-")[:70].strip("-")
+    return t
+
+
+def _slug_fallback(it):
+    """A name that always exists: the topic id when there is one, otherwise a hash of the title."""
+    tid = str(it.get("topic_id") or "")[:8]
+    if tid:
+        return "trend-" + tid
+    seed = str(it.get("title_ar") or it.get("title") or it.get("source_url") or "")
+    return "trend-" + hashlib.sha1(seed.encode("utf-8")).hexdigest()[:8]
+
+
 def slugify(it):
     s = (it.get("slug") or "").strip()
     if not s:
         s = re.sub(r"[^\w\u0600-\u06FF]+", "-", (it.get("title_ar") or "")).strip("-")[:70]
-    return s.strip("-") or ("trend-" + str(it.get("topic_id") or "")[:8])
+    s = s.strip("-")
+    if not s:
+        return _slug_fallback(it)
+    if all(ord(c) < 128 for c in s):
+        return s
+    # the page may already be on disk under the Arabic name: it stays, and its row keeps pointing at it
+    if os.path.isfile(os.path.join(OUTDIR, s, "index.html")):
+        return s
+    return _ascii_slug(s) or _slug_fallback(it)
 
 
 def when(iso):
