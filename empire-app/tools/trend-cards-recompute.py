@@ -14,9 +14,11 @@ the body carries a written summary (two or more paragraphs of 80 characters outs
 Usage:  python3 .github/trend-cards-migrate.py [tree]     (default: .)
 """
 import html
+import json
 import os
 import re
 import sys
+import urllib.parse
 
 RECOMPUTE = '--recompute' in sys.argv
 
@@ -73,7 +75,9 @@ def facts(page):
                 continue
             seen.add(u)
             links.append(u)
-    return {'date': date.group(1) if date else '', 'src': src, 'quote': quote,
+    m_slug = re.search(r'msalah3003-blip\.github\.io/ala-ras-kol-daqiqa/trends/([^/"]+)/', page)
+    slug = urllib.parse.unquote(m_slug.group(1)) if m_slug else ''
+    return {'slug': slug, 'date': date.group(1) if date else '', 'src': src, 'quote': quote,
             'outlets': outlets, 'summary': prose >= 2, 'links': links}
 
 
@@ -97,6 +101,9 @@ def blocks(f):
         h = re.sub(r'^https?://(www\.)?', '', u).split('/')[0]
         if h and h not in doms:
             doms.append(h)
+    if f.get('ovr_sources'):
+        known.append('تغطية صحفية' if any(s.get('kind') == 'press' for s in f['ovr_sources'])
+                     else 'المصدر الأصلي')
     if len(doms) >= 2:
         known.append('مصدرين مستقلين')
     elif len(doms) == 1:
@@ -106,8 +113,18 @@ def blocks(f):
     unknown.append('أرقام موثّقة')
     out = ''
     if f['links']:
+        _ovr = {s['url']: s for s in (f.get('ovr_sources') or []) if s.get('url')}
+        def _label(u):
+            s = _ovr.get(u)
+            if not s:
+                return esc(re.sub(r'^https?://(www\.)?', '', u).split('/')[0])
+            who = s.get('outlet') or re.sub(r'^https?://(www\.)?', '', u).split('/')[0]
+            bits = ['تغطية صحفية' if s.get('kind') == 'press' else 'المصدر الأصلي', who]
+            if s.get('date'):
+                bits.append(s['date'])
+            return esc(' · '.join(bits))
         items = ''.join('<li><a href="%s" target="_blank" rel="noopener">%s</a></li>'
-                        % (esc(u), esc(re.sub(r'^https?://(www\.)?', '', u).split('/')[0]))
+                        % (esc(u), _label(u))
                         for u in f['links'])
         out += '<section class="trend-sources"><h2>المصادر</h2><ul>%s</ul></section>' % items
     if tl:
@@ -119,9 +136,26 @@ def blocks(f):
     return out
 
 
+_HERE = os.path.dirname(os.path.abspath(__file__))
+OVR_PATH = os.path.join(os.path.dirname(_HERE), 'data', 'source-overrides.json')
+try:
+    with open(OVR_PATH, encoding='utf-8') as _f:
+        OVERRIDES = (json.load(_f) or {}).get('pages') or {}
+except Exception:
+    OVERRIDES = {}
+# 2026-12-31 (main): a card born with no source_url has no link to recover from the page. The
+# overrides file is committed, survives every publish, and is the record: slug -> sources with
+# kind (primary|press), outlet and date. A press source is a report of a statement, not the
+# statement, and the label has to say so.
+
+
 def recompute_blocks(f):
     """srcs + trend-state من لينكات الصفحة نفسها. للصفحات اللي عندها البلوكين بالفعل."""
     esc = html.escape
+    ovr = OVERRIDES.get(f.get('slug') or '')
+    if ovr and not f.get('links'):
+        f['links'] = [s['url'] for s in (ovr.get('sources') or []) if s.get('url')]
+        f['ovr_sources'] = ovr.get('sources') or []
     doms = []
     for u in f['links']:
         h = re.sub(r'^https?://(www\.)?', '', u).split('/')[0]
@@ -132,8 +166,18 @@ def recompute_blocks(f):
         srcs = ('<div class="srcs none"><h4>المصادر <span>مفيش مصدر</span></h4>'
                 '<p>الكارت ده اتولّد من غير لينك مصدر مسجّل.</p></div>')
     if f['links']:
+        _ovr = {s['url']: s for s in (f.get('ovr_sources') or []) if s.get('url')}
+        def _label(u):
+            s = _ovr.get(u)
+            if not s:
+                return esc(re.sub(r'^https?://(www\.)?', '', u).split('/')[0])
+            who = s.get('outlet') or re.sub(r'^https?://(www\.)?', '', u).split('/')[0]
+            bits = ['تغطية صحفية' if s.get('kind') == 'press' else 'المصدر الأصلي', who]
+            if s.get('date'):
+                bits.append(s['date'])
+            return esc(' · '.join(bits))
         items = ''.join('<li><a href="%s" target="_blank" rel="noopener">%s</a></li>'
-                        % (esc(u), esc(re.sub(r'^https?://(www\.)?', '', u).split('/')[0]))
+                        % (esc(u), _label(u))
                         for u in f['links'])
         n = len(f['links'])
         num = ('مصدر واحد' if n == 1 else 'مصدران' if n == 2 else
@@ -178,8 +222,10 @@ def main(root='.'):
             f2 = facts(old)
             srcs2, state2 = recompute_blocks(f2)
             new = old
-            if '<div class="srcs">' in new:
-                new = re.sub(r'(?s)<div class="srcs">.*?</div>', srcs2, new, 1)
+            # 2026-12-31 (main): a page whose block was written as "srcs none" never matched
+            # '<div class="srcs">', so it kept that block forever even after a source was found.
+            if '<div class="srcs' in new:
+                new = re.sub(r'(?s)<div class="srcs[^"]*">.*?</div>', srcs2, new, 1)
             elif srcs2:
                 new = new.replace('<section class="trend-state">', srcs2 + '<section class="trend-state">', 1)
             new = re.sub(r'(?s)<section class="trend-state">.*?</section>', state2, new, 1)
