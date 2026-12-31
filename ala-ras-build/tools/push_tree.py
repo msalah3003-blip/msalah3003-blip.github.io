@@ -198,22 +198,39 @@ def main():
         state["updated_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
         os.makedirs(os.path.dirname(state_path), exist_ok=True)
         json.dump(state, open(state_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    # The workflow only builds on data/trends/latest.json and editorial/**. Anything else —
-    # tools/, img/, share/, style.css — lands and is never rendered, so dispatch explicitly.
+    # الـworkflow بيتبني على قايمة مسارات محددة (on.push.paths في
+    # .github/workflows/ala-ras-kol-daqiqa.yml): data/trends/latest.json · editorial/** ·
+    # gen.py · tools/** · src/** · بعض دفاتر data/ · الـworkflow نفسه.
     #
-    # 2026-12-31 07:14 (main): data/trends/latest.json مبيتعملوش dispatch. الـpush trigger في
-    # الـworkflow بيغطيه أصلًا، فكل دورة كانت بتعمل **تشغيلين** (واحد من push وواحد من
-    # dispatch) في نفس الـconcurrency group، وجيت هاب بيلغي الزيادة قبل ما تبدأ.
-    # القياس اللي اتبلّغ (50 تشغيل): 28 نجح · 20 ملغي بـ0 jobs · صفر فشل · صفر timeout.
-    # المسار ده بيتبني بالـpush trigger، فإحنا بنشيله من قايمة الـdispatch.
-    _PUSH_COVERED = ("ala-ras-build/data/trends/latest.json",)
-    outside = [e["path"] for e in entries
-               if not e["path"].startswith("ala-ras-build/editorial/")
-               and e["path"] not in _PUSH_COVERED]
+    # 2026-12-31 07:14 (main): كان بيتبعت dispatch لأي مسار بره editorial/ — يعني كل دفعة
+    # فيها tools/ أو data/ أو img/ كانت بتعمل **تشغيلين**: واحد من push وواحد من dispatch،
+    # في نفس الـconcurrency group، وجيت هاب بيلغي الزيادة قبل ما تبدأ.
+    # القياس قبل الإصلاح (40 تشغيل من API الـworkflow): 20 push + 20 workflow_dispatch ·
+    # 18 ملغي · 20 نجح · 2 شغال. يعني نص التشغيلات كانت بتتلغي.
+    # القاعدة الجديدة: dispatch بس لما الكوميت ملمسش أي مسار الـpush trigger بيغطيه.
+    # لو فيه مسار واحد مغطّى، الـpush بيكفي — والـdispatch الزيادة بتتلغي.
+    _PUSH_TRIGGERED = (
+        "data/trends/latest.json",
+        "ala-ras-build/editorial/",
+        "ala-ras-build/gen.py",
+        "ala-ras-build/tools/",
+        "ala-ras-build/src/",
+        "ala-ras-build/data/quote-audit.json",
+        "ala-ras-build/data/seen.json",
+        "ala-ras-build/data/published.json",
+        "ala-ras-build/data/novelty.json",
+        "ala-ras-build/data/rss-pool.json",
+        "ala-ras-build/data/rejected.json",
+        ".github/workflows/ala-ras-kol-daqiqa.yml",
+    )
+    paths = [e["path"] for e in entries]
+    covered = any(any(q == p_ or (q.endswith("/") and p_.startswith(q)) for q in _PUSH_TRIGGERED)
+                  for p_ in paths)
+    outside = [] if covered else paths
     if outside and st in (200, 201):
         dst, _ = call("POST", "/actions/workflows/ala-ras-kol-daqiqa.yml/dispatches", token,
                       {"ref": BRANCH})
-        print("dispatch: %s (paths outside editorial/)" % ("ok" if dst == 204 else "FAILED %s" % dst))
+        print("dispatch: %s (مفيش مسار في الكوميت بيشغّل الـpush trigger)" % ("ok" if dst == 204 else "FAILED %s" % dst))
     return 0 if st in (200, 201) else 1
 
 
