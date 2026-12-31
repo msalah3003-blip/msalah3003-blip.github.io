@@ -484,8 +484,10 @@ def build_from_written(prop=None):
         # في data/trends/written (٥٨٦ كلمة) وبيتخطى كل تشغيل.
         d = os.path.join(OUTDIR, "trend-" + sl)
         idx = os.path.join(d, "index.html")
-        if os.path.exists(idx):
-            continue
+        # 2026-12-31 17:06 (A-132): الصفحة الموجودة كانت بتتخطى بلا قراءة، فصفحة اتكتبت بقالب قديم
+        # بتفضل بقالبها للأبد — الستة القديمة على trends.jpg وصفر figcaption وسجلها فيه صورة وكريدت.
+        # بنرندر اللي المولّد هيكتبه دلوقتي ونكتب بس لو اختلف، نفس قاعدة مسار الفيد.
+        _exists = os.path.exists(idx)
         ww = sum(len(str(x).split()) for x in ps)
         if ww < MIN_ARTICLE_WORDS:
             print("trends-pages: written/%s %d كلمة — مش هتتنشر" % (sl, ww))
@@ -501,18 +503,34 @@ def build_from_written(prop=None):
               "quote_source": u,
               "first_published": w.get("written_at") or "",
               "outlet_count": 1}
-        art = {"paragraphs": ps, "source_line": w.get("source_line") or ""}
-        html = page_html(it, None, [], art, para_cap=len(ps), is_article=True)
-        if article_words(html) < MIN_ARTICLE_WORDS:
-            print("trends-pages: written/%s صفحة رقيقة — مش هتتنشر" % sl)
-            continue
-        os.makedirs(d, exist_ok=True)
-        with open(idx, "w", encoding="utf-8") as f:
-            f.write(html)
+        # 2026-12-31 17:06 (A-132): الصورة كانت في _written_articles() وبتضيع هنا — الـart بيتبني
+        # من الأول ومش بينسخ image، فالصفحة بتطلع بلا <figure> وبـcard.png في الميتا رغم إن السجل
+        # فيه src/alt/credit. اتأكدت بتشغيل حقيقي على clone: poultry طلع ١٠٠٥ كلمة + figure + figcaption.
+        art = {"paragraphs": ps, "source_line": w.get("source_line") or "",
+               "image": w.get("image") or None}
+        if not _exists:
+            html = page_html(it, None, [], art, para_cap=len(ps), is_article=True)
+            if article_words(html) < MIN_ARTICLE_WORDS:
+                print("trends-pages: written/%s صفحة رقيقة — مش هتتنشر" % sl)
+                continue
+            os.makedirs(d, exist_ok=True)
+            with open(idx, "w", encoding="utf-8") as f:
+                f.write(html)
         # 2026-12-31 (وكيل ١٣٨): page_html بيقرا هل المقال موجود من الديسك، وأول مرة بيكتب
         # الملف مش موجود بعد — فالصفحة بتطلع noindex وcanonical على الكارت. الكتابة التانية
         # بعد وجود الملف بتطلع index وcanonical على المقال. رندر تاني مش كتابة تانية.
         html = page_html(it, None, [], art, para_cap=len(ps), is_article=True)
+        if _exists:
+            try:
+                _have = open(idx, encoding="utf-8").read()
+            except OSError:
+                _have = ""
+            if _have != html:
+                with open(idx, "w", encoding="utf-8") as f:
+                    f.write(html)
+                made.append(sl)
+                print("trends-pages: written/%s -> صفحة اتحدّثت بالقالب الحالي (%d كلمة)" % (sl, ww))
+            continue
         with open(idx, "w", encoding="utf-8") as f:
             f.write(html)
         made.append(sl)
