@@ -880,7 +880,10 @@ def _html_noindex(site, p):
 # Utility pages, not content: they stay linked from every page (AdSense review needs privacy
 # reachable) and stay at 200, but they are not stories and do not belong in the map. The list is
 # three filenames that will not grow.
-UTILITY = {"about.html", "privacy.html", "terms.html", "contact.html", "share-cards.html"}
+# 2026-12-31 11:27 (قرار main): about · contact · privacy · share-cards صفحات حقيقية ومفهرسة
+# وبتتخدم 200 — مكانها في الخريطة. كانت مستبعدة بقاعدة «مش محتوى» و`check_seo` كان بيعدّها
+# «ناقصة من الخريطة» كل دورة. `terms.html` لسه مستبعد (الصفحة مش موجودة على الشجرة).
+UTILITY = {"terms.html"}
 # صفحات ثابتة/أدوات: مش محتوى، ومش بتتعلن في الخريطة — وgate_sitemap بيعرفها من هنا
 # بدل ما يبقى فيه تعريفين متعارضين.
 
