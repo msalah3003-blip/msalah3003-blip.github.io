@@ -29,6 +29,19 @@ UA = "Mozilla/5.0 (compatible; AlaRasNewsdesk/1.0; +https://msalah3003-blip.gith
 BASE = "https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/"
 BLOGGER = "https://ala-ras-kol-daqiqa.blogspot.com/"
 
+# 2026-12-31 (main): a link to another project site on the same domain is not a dead link. Each of
+# these is served from its own repo at /<slug>/, so it is absent from this repo's tree by design.
+# /molakhas/ answered 200 on the served site while this checker called it broken. Broken now means
+# one thing only: the target is inside this repo and is not there. Anything under a prefix below is
+# reported as outside the repo, by name, in the warnings.
+OUTSIDE_PREFIXES = {
+    "molakhas", "adawatik", "simple-science", "history-civilizations", "little-hearts-world",
+    "khatawat-alsafha", "mozakra", "future-world", "thikaa", "arabic-animal-world",
+    "waraqat-nahw", "lisan", "architecture-engineer", "sharh-bebasata", "oneworld-explained",
+    "mystery-puzzles", "laab", "mokhtar-uloom", "english-bel-arabiyy", "star-stories", "brands",
+    "fiqh-bebasata", "simple-explainers", "qasas-al-anbiya", "trend-engine", "fb-groups",
+}
+
 
 def pages_of(site):
     out = []
@@ -178,7 +191,14 @@ def check_local(site):
             if os.path.isdir(target):
                 target = os.path.join(target, "index.html")
             if not os.path.exists(target):
-                problems.append(f"{rel}: لينك داخلي مكسور ({href})")
+                # 2026-12-31 (main): "broken" is only for a target inside this repo. A link under
+                # another project site's prefix lives in that site's own repo, so it is named as
+                # outside the repo in the warnings instead of counted as a dead link.
+                seg = raw.lstrip("/").split("/")[0]
+                if seg in OUTSIDE_PREFIXES:
+                    warnings.append(f"{rel}: لينك خارج الريبو (/{seg}/) - مخدوم من ريبو تاني")
+                else:
+                    problems.append(f"{rel}: لينك داخلي مكسور ({href})")
     if skipped:
         print("· %d صفحة noindex اتخطت (مش محتوى قارئ): %s" % (len(skipped), ", ".join(skipped)))
     return problems, warnings, pages
