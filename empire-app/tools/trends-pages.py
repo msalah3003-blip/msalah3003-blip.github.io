@@ -461,6 +461,147 @@ def fallback_brief(it, facts):
                            "والمصدر مذكور تحت."}
 
 
+_ART_BY_SOURCE = None
+
+
+def _article_by_source():
+    """2026-12-31 (main 14:26): a card's canonical points at its article only when it is the same
+    story. The old lookup matched the slug (trend-<slug> or <slug>), so an article written under a
+    different slug was invisible and the card kept a self-canonical - and trends.yml rewrites the
+    cards, so a repoint done anywhere else is undone on its next run. The identifier both sides
+    carry is the source URL: the article page cites it. Match the exact URL, and only when exactly
+    one article cites it; two candidates is ambiguous and keeps the self-canonical rather than
+    guessing (main's rule 3)."""
+    global _ART_BY_SOURCE
+    if _ART_BY_SOURCE is not None:
+        return _ART_BY_SOURCE
+    idx = {}
+    prop_dir = os.path.dirname(OUTDIR)
+    try:
+        names = sorted(os.listdir(prop_dir))
+    except OSError:
+        names = []
+    for name in names:
+        if name in ("trends", "qism", "en", "audio", "assets", "author"):
+            continue
+        # 2026-12-31 14:31 (A-119): `trend-<slug>` صفحات بيبنيها gen.py، والـcanonical بتاعها
+        # بتشاور على كارت `trends/<slug>` (gen.py:3177-3179). لو الكارت بيشاور عليها بالمقابل
+        # بنعمل حلقة متبادلة. الأصل في الاتجاه ده مش محسوم (11:17 ضد 14:26) — فبنستثنيها.
+        if name.startswith("trend-"):
+            continue
+        page = os.path.join(prop_dir, name, "index.html")
+        if not os.path.isfile(page):
+            continue
+        try:
+            h = open(page, encoding="utf-8", errors="replace").read()
+        except OSError:
+            continue
+        for m in re.finditer(r'href="(https?://[^"]+)"', h):
+            k = re.sub(r"^https?://(www\.)?", "", m.group(1).strip().rstrip("/"))
+            idx.setdefault(k, set()).add(name)
+    _ART_BY_SOURCE = {k: next(iter(v)) for k, v in idx.items() if len(v) == 1}
+    return _ART_BY_SOURCE
+
+
+_GENERIC_TITLE_WORDS = {
+    "مصر", "بورصة", "اسعار", "سعر", "اليوم", "الان", "الانخفاض", "الارتفاع", "جديد", "جديدة",
+    "بعد", "قبل", "خلال", "حتى", "عام", "عاما", "سنة", "شهر", "جنيه", "دولار", "مليون", "مليار",
+    "تقرير", "خبر", "اخبار", "صور", "فيديو", "اول", "اخير", "اخيرة", "الاول", "الثاني", "بين",
+    "على", "في", "من", "الى", "عن", "مع", "هذا", "هذه", "ذلك", "التى", "الذي", "كما", "لكن",
+}
+
+
+def _title_tokens(text):
+    """كلمات العنوان بعد التطبيع، من غير الأرقام والكلمات العامة."""
+    t = re.sub(r"[\u064B-\u065F\u0670\u06D6-\u06ED]", "", text or "")
+    out = set()
+    for w in re.findall(r"[\w\u0600-\u06FF]+", t):
+        if re.fullmatch(r"[0-9٠-٩]+", w):
+            continue
+        w = w.strip("_")
+        if w.startswith("ال") and len(w) > 4:
+            w = w[2:]
+        w = w.replace("ة", "ه").replace("ى", "ي")
+        if len(w) < 3 or w in _GENERIC_TITLE_WORDS:
+            continue
+        out.add(w)
+    return out
+
+
+def _same_subject(title_a, title_b):
+    """2026-12-31 (main 14:29): نفس المصدر مش دليل كفاية. لازم كلمة دالة مشتركة في العنوان -
+    مش كلمة عامة زي «مصر» أو «بورصة» أو «أسعار». من غيرها الكارت يفضل على نفسه."""
+    return bool(_title_tokens(title_a) & _title_tokens(title_b))
+
+
+def _page_title(path):
+    try:
+        h = open(path, encoding="utf-8", errors="replace").read()
+    except OSError:
+        return ""
+    m = re.search(r"<title>([^<]*)", h)
+    return m.group(1) if m else ""
+
+
+# 2026-12-31 14:33 (main، المرحلة ١): الكارتين اللي المقال بتاعهم canonical على نفسه — دول بس
+# اللي بيتغيّروا النهاردة. الـ8 أزواج `trend-*` مؤجلة لحد ما يتقرر مين الأصل بالدليل، والاسم
+# هنا هو المفتاح: شيل الـset ده (خليه None) لما يتقرر، والقاعدة العامة تحت هتشتغل لوحدها.
+_PHASE1_SLUGS = {
+    "جامعة-أسوان-تعلن-القائمة-المبدئية-للمتقدمين-لمنصب-عميد-كلية",
+    "طيران-الإمارات-تدعو-المسافرين-للحضور-إلى-المطار-قبل-4-ساعات",
+}
+
+
+def fix_card_canonicals(dry=True):
+    """2026-12-31 (main 14:27): cards already on disk were written by the old slug-only lookup, so a
+    card whose article lives under a different slug still points at itself. Idempotent: read each
+    card, work out the canonical the current rule gives, rewrite only the canonical line when it
+    differs, touch nothing else. An ambiguous card keeps what it has. Returns (total, changes)."""
+    idx = _article_by_source()
+    changed = []
+    try:
+        import glob as _glob
+        cards = sorted(_glob.glob(os.path.join(OUTDIR, "*", "index.html")))
+    except OSError:
+        return 0, []
+    for path in cards:
+        slug = os.path.basename(os.path.dirname(path))
+        if _PHASE1_SLUGS and slug not in _PHASE1_SLUGS:
+            continue
+        try:
+            h = open(path, encoding="utf-8", errors="replace").read()
+        except OSError:
+            continue
+        m = re.search(r'<link[^>]*\brel=["\']canonical["\'][^>]*>', h, re.I)
+        if not m:
+            continue
+        mm = re.search(r'href=["\']([^"\']+)["\']', m.group(0))
+        if not mm:
+            continue
+        cur = mm.group(1)
+        keys = {re.sub(r"^https?://(www\.)?", "", u.strip().rstrip("/"))
+                for u in re.findall(r'href="(https?://[^"]+)"', h)}
+        cands = {idx[k] for k in keys if k in idx}
+        cands.discard(slug)
+        if len(cands) != 1:
+            continue
+        art = next(iter(cands))
+        _art_title = _page_title(os.path.join(os.path.dirname(OUTDIR), art, "index.html"))
+        if not _same_subject(_page_title(path), _art_title):
+            continue
+        want = SITE.replace("/trends/", "/") + art + "/"
+        if cur.rstrip("/") == want.rstrip("/"):
+            continue
+        changed.append((slug, cur, want))
+        if not dry:
+            new = re.sub(r'(<link[^>]*\brel=["\']canonical["\'][^>]*\bhref=["\'])([^"\']+)(["\'])',
+                         lambda mm2: mm2.group(1) + want + mm2.group(3), h, count=1, flags=re.I)
+            if new != h:
+                with open(path, "w", encoding="utf-8") as f:
+                    f.write(new)
+    return len(cards), changed
+
+
 def page_html(it, brief, index_rows, article=None, para_cap=12):
     title = (it.get("title_ar") or "").strip()
     quote = (it.get("quote") or "").strip()
@@ -493,6 +634,18 @@ def page_html(it, brief, index_rows, article=None, para_cap=12):
                 break
     has_article = bool(_art_name)
     canon_self = canon
+    if not has_article:
+        # 2026-12-31 (main 14:26): نفس القصة، slug مختلف. المطابقة برابط المصدر نفسه،
+        # ولو أكتر من مقال بيذكر نفس الرابط المطابقة غامضة → الكارت يفضل على نفسه.
+        _src_key = re.sub(r"^https?://(www\.)?", "",
+                          (it.get("source_url") or "").strip().rstrip("/"))
+        _by_src = _article_by_source().get(_src_key) if _src_key else None
+        if _by_src and _by_src != slug and _same_subject(
+                it.get("title_ar") or "",
+                _page_title(os.path.join(os.path.dirname(OUTDIR), _by_src, "index.html"))):
+            _art_name = _by_src
+            _art_in_trends = False
+            has_article = True
     if has_article:
         # الـcanonical على المسار اللي المقال موجود فيه فعلًا.
         if _art_in_trends:
@@ -1588,6 +1741,10 @@ def main():
     print("trends-pages: على الديسك %d غنية · %d رقيقة · تخطّي النسخة الأرقّ في التشغيل ده: %d · "
           "من غير اقتباس ومتنشرتش: %d" % (_rich, _thin_n, skipped_thin, noquote))
     write_gate(_gate)
+    _fc_total, _fc_changed = fix_card_canonicals(dry=False)
+    if _fc_changed:
+        print("trends-pages: canonical المطابق لرابط المصدر — %d من %d كارت اتصلّح"
+              % (len(_fc_changed), _fc_total))
     print("trends-pages: %s: %d eligible rows, %d pages written, %d already there, "
           "%d single-source queued, %d under %d words refused, %d unclean source refused, %d written from facts, %d no route, cards %s -> %s"
           % (_prop, len(rows), made, skipped, queued, thin_born, MIN_ARTICLE_WORDS, unclean, written,
@@ -1598,6 +1755,13 @@ def main():
 
 
 if __name__ == "__main__":
+    if "--fix-canon-dry" in sys.argv or "--fix-canon" in sys.argv:
+        _dry = "--fix-canon-dry" in sys.argv
+        _total, _changed = fix_card_canonicals(dry=_dry)
+        print("cards on disk: %d · would change: %d%s" % (_total, len(_changed), " (dry run)" if _dry else ""))
+        for _s, _was, _want in _changed[:20]:
+            print("   %s -> %s" % (_s[:70], _want.split("/ala-ras-kol-daqiqa/")[-1]))
+        sys.exit(0)
     if "--apply-card-rules" in sys.argv:
         # python3 trends-pages.py --apply-card-rules — لأي مسار بيكتب كارت أو خريطة
         print("trends-pages: %s" % (apply_card_rules_all(),))
