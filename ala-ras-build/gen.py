@@ -5150,40 +5150,15 @@ def cmd_status(args):
                 _canon_cache[_slug] = _tgt
                 return _tgt
 
-            # 2027-01-01 (main): «متعالج» كان بيطلب إشارة مباشرة من طرف للتاني، فالعنقود
-            # اللي كل أعضائه بيشاوروا على صفحة تالتة كان بيتحسب مفتوح (٤ أزواج مقاسة).
-            # القاعدة بقت على مستوى العنقود: الزوج متعالج لو الطرفين بيوصلوا لنفس الصفحة
-            # اللي بتعلن نفسها (سلسلة الـcanonical، مش خطوة واحدة).
-            def _canon_resolve(_slug):
-                """آخر صفحة في سلسلة الـcanonical (اللي بتعلن نفسها)، أو None لو مقطوعة/دائرية."""
-                _s = str(_slug).strip("/")
-                _seen = set()
-                while _s and _s not in _seen and len(_seen) < 6:
-                    _seen.add(_s)
-                    _t = _canon_target(_s)
-                    if _t is None:
-                        return None
-                    _t = str(_t).strip("/")
-                    if _t == _s:
-                        return _s
-                    _s = _t
-                return None
-
             for _k in sorted(_dp_keys):
                 if _k in _excl_keys:
                     continue
                 _ca, _cb = _canon_target(_k[0]), _canon_target(_k[1])
-                _why = None
-                if _ca and _cb and _ca == _cb:
-                    # الاتنين بيشاوروا على نفس الصفحة — على الموقع أو على بلوجر.
-                    _why = "الطرفين بيشاوروا على نفس الصفحة — متعالج"
-                else:
-                    _ra, _rb = _canon_resolve(_k[0]), _canon_resolve(_k[1])
-                    if _ra and _rb and _ra == _rb:
-                        _why = "عنقود مقفول: كل الأعضاء بيوصلوا لـ%s — متعالج" % _ra
-                if _why:
+                if _cb == str(_k[0]).strip("/") or _ca == str(_k[1]).strip("/"):
                     duplicate_pairs_handled += 1
-                    duplicate_pairs_handled_list.append({"pair": [_k[0], _k[1]], "why": _why})
+                    duplicate_pairs_handled_list.append(
+                        {"pair": [_k[0], _k[1]],
+                         "why": "canonical الطرف التاني بيشاور على الأول — متعالج"})
             duplicate_pairs_unhandled = (len(_dp_keys) - len(duplicate_pairs_excluded)
                                          - duplicate_pairs_handled)
         except Exception as _dpe:  # noqa: BLE001
@@ -6002,7 +5977,7 @@ def cmd_status(args):
             "duplicate_pairs_live": "أزواج صفحات حيّة بتشترك مصدر (الطرفين index,follow، مش بديلين بـhreflang، نفس اللغة) — null لما ما اتقاسش، مش صفر",
             "duplicate_pairs_excluded": "أزواج اتأكد إنها مش تكرار (قايمة الاستثناءات في gen.py) — طولها هو الرقم",
             "duplicate_pairs_confirmed": "duplicate_pairs_live − طول duplicate_pairs_excluded — الرقم اللي يتصرف عليه، وnull لما live ما اتقاسش",
-            "duplicate_pairs_handled": "أزواج حيّة مش في قايمة الاستثناءات، والطرفين بيوصلوا لنفس الصفحة اللي بتعلن نفسها (سلسلة canonical، مش خطوة واحدة) — متعالجة، مش تكرار مفتوح",
+            "duplicate_pairs_handled": "أزواج حيّة مش في قايمة الاستثناءات، وcanonical طرف منها بيشاور على التاني — متعالجة، مش تكرار مفتوح",
             "duplicate_pairs_unhandled": "duplicate_pairs_live − excluded − handled — التكرار المفتوح اللي البوابة بتتحاسب عليه",
         },
         "stage_seconds": _stage_seconds(),
