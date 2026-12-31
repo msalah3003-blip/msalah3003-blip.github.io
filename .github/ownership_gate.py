@@ -1684,7 +1684,15 @@ def main():
             acts.append((rev, action))
             why = refusal_reason(rev) if action == 'revert' else ''
             REFUSALS[rev] = why
-            print('authority-action: %s %s reason=%s' % (action, rev, why))
+            if action == 'revert':
+                # ٣١/١٢ (main): الريفورت يبقى على المسار الممنوع لوحده، مش على الكوميت كله —
+                # كوميت مختلط كان بيرمي شغل الوكيل الشرعي مع الملف الغلط.
+                _refused = [p for _, p in commit_files(rev)
+                            if deny_hit(p, agent_of(rev)) or grant_accounting(rev, p) == 'would-refuse']
+                print('authority-action: %s %s reason=%s paths=%s'
+                      % (action, rev, why, ','.join(_refused)))
+            else:
+                print('authority-action: %s %s reason=%s' % (action, rev, why))
             # 2026-12-30 (main, 13:49): الرفض كان بيطلع rc=0، فالسجل بيكتب «محكوم»
             # والـ[CONFLICT] ما بتفتحش. الرفض بقى مشكلة، ومشكلة = rc 1.
             if action == 'revert':
@@ -1718,6 +1726,7 @@ def main():
 
 if __name__ == '__main__':
     sys.exit(main())
+
 
 
 
