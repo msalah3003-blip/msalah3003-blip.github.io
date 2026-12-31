@@ -84,9 +84,14 @@ def main():
             if len(title) > TITLE_MAX:
                 warnings.append(f"{rel}: العنوان {len(title)} حرف (الحد {TITLE_MAX})")
 
-        if not d:
+        # 2026-12-31 11:13 (pass التحسين اليومي): صفحة `noindex` مش محتاجة description
+        # ولا canonical — مش هتتفهرس أصلًا. كانوا بيتحسبوا «مشاكل»، و6 من 40 مشكلة كانت
+        # على صفحات noindex (منها search/index.html ×2) — رقم بيقول 40 وفيه 6 مش حقيقية،
+        # وده بيخلي الحارس يفتح الملف ويقفل عشان حاجة مش عيب. القاعدة: الشرط يخص الصفحات
+        # اللي بتتفهرس. canonical غلط على noindex بقى تحذير بالاسم، مش مشكلة.
+        if not d and not noindex:
             problems.append(f"{rel}: مفيش meta description")
-        else:
+        elif d:
             desc = d.group(1).strip()
             if desc in descs and not noindex and descs[desc][1] is False:
                 problems.append(f"{rel}: وصف مكرر مع {descs[desc][0]}")
@@ -97,12 +102,16 @@ def main():
                 warnings.append(f"{rel}: الوصف قصير ({len(desc)} حرف)")
 
         if not c:
-            problems.append(f"{rel}: مفيش canonical")
+            if not noindex:
+                problems.append(f"{rel}: مفيش canonical")
         else:
             want = base if rel == "index.html" else (base + rel[: -len("index.html")] if rel.endswith("/index.html") else base + rel)
             want = OVERRIDES.get(rel, want)
             if c.group(1) != want:
-                problems.append(f"{rel}: canonical غلط\n    عندنا: {c.group(1)}\n    المتوقع: {want}")
+                if noindex:
+                    warnings.append(f"{rel}: canonical غلط على صفحة noindex (مش حاجز)")
+                else:
+                    problems.append(f"{rel}: canonical غلط\n    عندنا: {c.group(1)}\n    المتوقع: {want}")
 
         if not noindex:
             for m in re.findall(r'<meta property="og:image" content="(.*?)">', head):
