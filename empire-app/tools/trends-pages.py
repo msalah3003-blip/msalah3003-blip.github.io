@@ -45,6 +45,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 FEED = os.path.join(ROOT, "data", "trends", "latest.json")
 OUTDIR = os.path.join(ROOT, "ala-ras-kol-daqiqa", "trends")
 SITE = "https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/trends/"
+ORIGIN = "https://msalah3003-blip.github.io"
 
 # 2026-12-30 18:40 (A-132): الخاصية بقت مدخل، مش ثابت في الكود. المقيس على فيد 16:09:06Z:
 # ١١ صف publishable على ٨ خصائص، وكلهم كانوا بيتكتبوا في مجلد ala-ras-kol-daqiqa/trends لأن
@@ -1071,6 +1072,11 @@ def apply_card_rules():
         m = re.search(r'http-equiv="refresh" content="\d+;\s*url=([^"]+)"', h)
         if m:
             target = m.group(1)
+            # 2026-12-31 (main 09:56): وسم العنوان في الـrefresh مسار نسبي، والكتابة كانت بتحطه
+            # في الـcanonical زي ما هو — canonical نسبي بيسيب لمحرك البحث تفسير مكانش المفروض.
+            # الأصل بيتحط هنا مرة واحدة، والباقي بيفضل زي ما هو.
+            if target.startswith("/") and not target.startswith("//"):
+                target = ORIGIN + target
             new = re.sub(r'(<link rel="canonical" href=")[^"]*(")',
                          lambda mm: mm.group(1) + target + mm.group(2), h, count=1)
             if 'content="index,follow' in new:
