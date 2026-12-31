@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-31T07:22:39+00:00",
+ "updated_at": "2026-12-31T07:35:33+00:00",
  "depth": {
   "pages": 217,
   "depth_floor": 1000,
@@ -108,7 +108,7 @@
   "latest": []
  },
  "feed_generated_at": "2026-12-31T06:59:32Z",
- "feed_age_measured_at": "2026-12-31T07:22:39+00:00",
+ "feed_age_measured_at": "2026-12-31T07:35:33+00:00",
  "feed_age_hint": "العمر = دلوقتي − feed_generated_at، مش الرقم المخزّن",
  "expected_interval_minutes": 90,
  "stale_after_minutes": 480,
@@ -149,23 +149,23 @@
   "duplicate_pairs_unhandled": "duplicate_pairs_live − excluded − handled — التكرار المفتوح اللي البوابة بتتحاسب عليه"
  },
  "stage_seconds": {
-  "quote-audit": 0.69,
-  "feed+editorial": 0.02,
-  "gates": 0.13,
+  "quote-audit": 5.99,
+  "feed+editorial": 0.03,
+  "gates": 0.16,
   "images": 0.02,
   "sections": 0.02,
-  "render": 1.33,
+  "render": 1.94,
   "update-log": 0.0,
-  "home+docs": 0.03,
+  "home+docs": 0.05,
   "feed": 0.0,
   "sitemap": 0.0,
-  "layers": 10.27,
+  "layers": 5.13,
   "hub-links": 0.0,
-  "search": 0.12,
-  "guards": 0.08,
-  "share-cards": 0.07,
+  "search": 0.13,
+  "guards": 0.1,
+  "share-cards": 0.1,
   "rejected-log": 0.0,
-  "search-links": 0.13,
+  "search-links": 0.1,
   "read-also": 0.06
  },
  "pages_in_editorial": 218,
@@ -199,18 +199,20 @@
  ],
  "gate_failures_by_reason": {
   "sources_below_two": 9,
-  "body_source_unreachable": 46,
+  "body_source_unreachable": 24,
   "sources_not_same_event": 14,
   "no_quote_link": 16,
   "no_arabic_source": 18,
   "quote_no_context": 1,
+  "body_blocked_source_no_alternative": 1,
+  "quote_not_verbatim": 1,
   "translation_not_declared": 4,
   "translation_source_not_cited": 2,
   "below_depth_floor": 1
  },
  "short_source_verified_pages": 8,
- "sources_blocked": 50,
- "sources_unmeasured": 2,
+ "sources_blocked": 26,
+ "sources_unmeasured": 3,
  "dead_source_links": 1,
  "records_in_two_places": [
   "gemini-paid-model-auto-switch-thinking-level"
@@ -331,9 +333,9 @@
  "records_without_page": 0,
  "pages_undated": 0,
  "rejected_total": 8,
- "body_checked": 166,
+ "body_checked": 187,
  "body_unchecked": 0,
- "body_partial": 51,
+ "body_partial": 29,
  "body_partial_recovered": 0,
  "plates": {
   "generated": 0,
@@ -341,30 +343,71 @@
   "failed": 0
  },
  "records_since_audit": 0,
- "quotecheck_ran_at": "2026-12-31T07:22:26+00:00",
+ "quotecheck_ran_at": "2026-12-31T07:35:24+00:00",
  "quotecheck_timed_out": false,
  "quotecheck_deadline_s": null,
  "quotecheck_judged_this_round": null,
- "audit_age_seconds": 13,
- "audit_last_validation": "2026-12-31T07:22:38+00:00",
+ "audit_age_seconds": 9,
+ "audit_last_validation": "2026-12-31T07:35:32+00:00",
  "audit_validation_age_seconds": 1,
  "audit_validated_this_build": false,
  "audit_full_check_max_age_h": 24,
  "quotecheck_skipped_reason": null,
- "quotecheck_seconds": 0.68,
+ "quotecheck_seconds": 5.97,
  "quotecheck_rows_returned": 434,
- "gate_events_today": 49,
+ "gate_events_today": 53,
  "audit_stale": false,
  "audit_changed_records": 0,
- "audit_mismatched_rows": 0,
- "audit_mismatched_slugs": [],
- "audit_sources_changed_rows": 1,
+ "audit_mismatched_rows": 1,
+ "audit_mismatched_slugs": [
+  {
+   "slug": "iraq-delegation-tehran-tanker-losses-700m",
+   "why": "quote_NOT_FOUND"
+  }
+ ],
+ "audit_sources_changed_rows": 10,
  "audit_matched_by_article_id_rows": 2,
  "audit_matched_by_article_id_slugs": [
   "cairo-saqqara-tremor-1-5",
   "trend-applied-tech-schools-225-to-300"
  ],
  "audit_sources_changed_slugs": [
+  {
+   "slug": "beirut-dahieh-hezbollah-mp-shoe-factory-chemical-reaction",
+   "why": "sources_changed"
+  },
+  {
+   "slug": "bethlehem-christmas-manger-square-economy",
+   "why": "sources_changed"
+  },
+  {
+   "slug": "egypt-national-transformation-program-2027-2030",
+   "why": "sources_changed"
+  },
+  {
+   "slug": "finland-second-airspace-violation-porvoo",
+   "why": "sources_changed"
+  },
+  {
+   "slug": "haftar-hands-command-to-son",
+   "why": "sources_changed"
+  },
+  {
+   "slug": "hezbollah-suspends-street-protests-christmas",
+   "why": "sources_changed"
+  },
+  {
+   "slug": "hormuz-traffic-80-percent-below-iran-announces-blasts",
+   "why": "sources_changed"
+  },
+  {
+   "slug": "irgc-hormuz-warning-shipping-beyond-strait",
+   "why": "sources_changed"
+  },
+  {
+   "slug": "israel-evacuation-warning-nabi-sheet-bekaa",
+   "why": "sources_changed"
+  },
   {
    "slug": "trump-announces-precision-strike-cuba-havana-port",
    "why": "sources_changed"
@@ -399,8 +442,10 @@
  "body_overlap": 0,
  "body_overlap_slugs": [],
  "body_missing_judgment": 0,
- "body_status_unknown": 0,
- "body_status_unknown_values": [],
+ "body_status_unknown": 1,
+ "body_status_unknown_values": [
+  "body_blocked_no_alternative"
+ ],
  "quote_audit_body_rows": 217,
  "orphan_rows": 4,
  "same_source_pairs": 10,
@@ -487,22 +532,6 @@
  "state": "ok",
  "state_reason": "الفيد جديد وفي صفحات بتتنشر",
  "runs": [
-  {
-   "at": "2026-12-30T23:20:55+00:00",
-   "feed": "2026-12-30T22:25:34Z",
-   "candidates_in": 28,
-   "passed_ar": 12,
-   "published_today": 2,
-   "pages_total": 221
-  },
-  {
-   "at": "2026-12-30T23:40:21+00:00",
-   "feed": "2026-12-30T23:20:52Z",
-   "candidates_in": 28,
-   "passed_ar": 12,
-   "published_today": 2,
-   "pages_total": 211
-  },
   {
    "at": "2026-12-30T23:40:22+00:00",
    "feed": "2026-12-30T23:20:52Z",
@@ -881,6 +910,22 @@
   },
   {
    "at": "2026-12-31T07:22:39+00:00",
+   "feed": "2026-12-31T06:59:32Z",
+   "candidates_in": 28,
+   "passed_ar": 12,
+   "published_today": 9,
+   "pages_total": 228
+  },
+  {
+   "at": "2026-12-31T07:35:32+00:00",
+   "feed": "2026-12-31T06:59:32Z",
+   "candidates_in": 28,
+   "passed_ar": 12,
+   "published_today": 9,
+   "pages_total": 218
+  },
+  {
+   "at": "2026-12-31T07:35:33+00:00",
    "feed": "2026-12-31T06:59:32Z",
    "candidates_in": 28,
    "passed_ar": 12,
