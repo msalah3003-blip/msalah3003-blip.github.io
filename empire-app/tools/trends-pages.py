@@ -424,6 +424,31 @@ def build_from_written(prop=None):
     return len(made)
 
 
+def fallback_brief(it, facts):
+    """2026-12-31 (main 11:08): a row with a rich source and no brief produced a page built on the
+    quote alone (89 words) and was refused as thin. When no brief and no written article exist, the
+    body is assembled from the sentences the source extractor already returned - labelled on the page
+    as a roundup of the source, not as our own writing. Capped so the page stays a summary."""
+    q = (it.get("quote") or "").strip()
+    seen, picked, words = set(), [], 0
+    for s in (facts or []):
+        s = re.sub(r"\s+", " ", s).strip()
+        if not s or s == q or s[:40] in seen:
+            continue
+        n = len(s.split())
+        if words + n > 320:
+            break
+        seen.add(s[:40])
+        picked.append(s)
+        words += n
+    if len(picked) < 2:
+        return None
+    paras = [" ".join(picked[i:i + 2]) for i in range(0, len(picked), 2)]
+    return {"paragraphs": paras, "source": "extracted",
+            "source_line": "الفقرات دي تجميع لجُمل من نص المصدر نفسه — مش كتابة تحريرية من عندنا، "
+                           "والمصدر مذكور تحت."}
+
+
 def page_html(it, brief, index_rows, article=None, para_cap=12):
     title = (it.get("title_ar") or "").strip()
     quote = (it.get("quote") or "").strip()
@@ -480,6 +505,8 @@ def page_html(it, brief, index_rows, article=None, para_cap=12):
     elif brief and brief.get("paragraphs"):
         for p in brief["paragraphs"][:8]:
             body.append("<p>%s</p>" % esc(p))
+        if brief.get("source_line"):
+            body.append('<p class="src">%s</p>' % esc(brief["source_line"]))
     if quote and not (article and article.get("paragraphs")):
         body.append('<blockquote><p>%s</p><footer>المصدر: <a href="%s" rel="nofollow noopener" '
                     'target="_blank">%s</a></footer></blockquote>'
@@ -1215,6 +1242,8 @@ def main():
              "refused_total": 0}
     thin_born = 0
     _noroute = 0
+    already = 0
+    fb = 0
     for it in feed.get("items") or []:
         # 2026-12-30 18:40 (A-132): الصف بيتكتب على خاصيته، والصف اللي مالهوش route_to
         # مبيتعملوش صفحة أصلًا (قاعدة main 18:21). قبل كده كل صف كان بيروح مجلد ala-ras.
@@ -1243,6 +1272,11 @@ def main():
             queued += 1
         if len(rows) >= LIMIT:
             break
+        # 2026-12-31 (main 11:08): the feed says this story already has a page under another slug.
+        # Writing the feed slug as well would publish the same source twice.
+        if it.get("page_exists"):
+            already += 1
+            continue
         slug = slugify(it)
         d = os.path.join(OUTDIR, slug)
         rows.append({"slug": slug, "title": it.get("title_ar"), "when": when(it.get("published_at"))})
@@ -1305,6 +1339,11 @@ def main():
         _article = written_article_for(it, _clean["facts"])
         if _article:
             written += 1
+        if not (_brief and _brief.get("paragraphs")) and not (_article and _article.get("paragraphs")):
+            _fb = fallback_brief(it, _clean["facts"])
+            if _fb:
+                _brief = _fb
+                fb += 1
         _want = page_html(it, _brief, rows, _article)
         _words = article_words(_want)
         if _words < MIN_ARTICLE_WORDS:
@@ -1391,6 +1430,8 @@ def main():
           "%d single-source queued, %d under %d words refused, %d unclean source refused, %d written from facts, %d no route, cards %s -> %s"
           % (_prop, len(rows), made, skipped, queued, thin_born, MIN_ARTICLE_WORDS, unclean, written,
              _noroute, "on" if draw_card else "OFF (no pillow)", os.path.relpath(OUTDIR, ROOT)))
+    print("trends-pages: منشور بالفعل تحت slug تاني: %d · صفحات اتبنت من نص المصدر (مفيش برييف): %d"
+          % (already, fb))
     return 0
 
 
