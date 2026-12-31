@@ -254,11 +254,13 @@ def main():
             continue
         if re.search(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\'][^"\']*noindex', head, re.I):
             noindex_paths.add('/' + f)
+            noindex_paths.add('/' + urllib.parse.quote(f))
             # 2026-12-27 04:26: the urls in the map are directory style
             # (/section/slug/) but this set held /section/slug/index.html, so the two never
             # matched and a noindex page stayed in the sitemap. Add both spellings.
             if f.endswith('/index.html'):
                 noindex_paths.add('/' + f[:-len('index.html')])
+                noindex_paths.add('/' + urllib.parse.quote(f[:-len('index.html')]))
         # 2026-12-28 21:03 (main): the canonical filter lived only in gen_sitemap.py, which
         # writes a file that gen_sitemap_all.py then overwrites - so the served map had no
         # canonical filter at all. A page whose canonical points at a different URL is a
@@ -283,8 +285,10 @@ def main():
             if (_target.startswith('https://msalah3003-blip.github.io')
                     and _cn(_target) != _cn('https://msalah3003-blip.github.io' + _own)):
                 dup_canonical.add(_own)
+                dup_canonical.add(urllib.parse.quote(_own))
                 if f.endswith('/index.html'):
                     dup_canonical.add('/' + f)
+                    dup_canonical.add('/' + urllib.parse.quote(f))
 
     # 2026-12-27 04:41: some section sitemaps in other repos carry raw Arabic locs (the trends
     # pages). A raw loc is not a valid sitemap entry; the served page is the percent-encoded
@@ -351,6 +355,11 @@ def main():
         # 2026-12-27 00:27: /market/static/app.css?v=89e8ffdc was in the map - a stylesheet with a
         # cache-buster. A sitemap lists pages: no query string, no extension other than .html.
         if '?' in u or '#' in u:
+            return False
+        # 31 Dec (main): one spelling per page. sitemap_finalize writes the directory form
+        # (line ~406), so a loc that still ends in /index.html is a second URL for a page that
+        # already has one - and its own canonical points at the directory form.
+        if path.rstrip('/').endswith('/index.html'):
             return False
         last = path.rstrip('/').rsplit('/', 1)[-1]
         if '.' in last and not last.lower().endswith(('.html', '.htm')):
