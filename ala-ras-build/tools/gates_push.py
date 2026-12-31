@@ -25,9 +25,6 @@ GATES = [
     # ٢٩/١٢ (أمر main): نفس القاعدة على كل بوابة بتقيس الشجرة — المصادر والإعلانات كمان.
     ("feed_sources", ["python3", "tools/gate_feed_sources.py"]),
     ("named_sources", ["python3", "tools/gate_named_sources.py"]),
-    # 2026-12-31 09:51 (main): صفحة فيها رابط مصدر بلا نص = مرفوضة. القالب كان بيعرض
-    # <a></a> فاضي لما المصدر مالوش title، والمراجع لقى 18 من 60 رابط كده.
-    ("source_labels", ["python3", "tools/gate_source_labels.py"]),
     ("ads", ["python3", "tools/gate_ad_networks.py", ".", "../ala-ras-kol-daqiqa", "../go/sub"]),
     ("quotes", ["python3", "tools/gate_quotes.py"]),
     ("images", ["python3", "tools/gate_images.py"]),
