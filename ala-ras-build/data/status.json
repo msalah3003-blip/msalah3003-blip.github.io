@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-31T14:38:29+00:00",
+ "updated_at": "2026-12-31T15:05:55+00:00",
  "depth": {
   "pages": 228,
   "depth_floor": 1000,
@@ -149,19 +149,19 @@
   "items": 0,
   "latest": []
  },
- "feed_generated_at": "2026-12-31T14:06:31Z",
- "feed_age_measured_at": "2026-12-31T14:38:29+00:00",
+ "feed_generated_at": "2026-12-31T14:48:34Z",
+ "feed_age_measured_at": "2026-12-31T15:05:55+00:00",
  "feed_age_hint": "العمر = دلوقتي − feed_generated_at، مش الرقم المخزّن",
  "expected_interval_minutes": 90,
  "stale_after_minutes": 480,
  "silent_after_minutes": 300,
  "gate": {
-  "eligible": 0,
+  "eligible": 1,
   "refused_clean_words": 0,
   "refused_facts": 0,
   "refused_fetch": 0,
   "refused_total": 0,
-  "generated_at": "2026-12-31T14:14:24Z",
+  "generated_at": "2026-12-31T14:56:08Z",
   "is_build": true,
   "measured_by": null,
   "source": "data/trends/gate.json"
@@ -191,24 +191,24 @@
   "duplicate_pairs_unhandled": "duplicate_pairs_live − excluded − handled — التكرار المفتوح اللي البوابة بتتحاسب عليه"
  },
  "stage_seconds": {
-  "quote-audit": 15.48,
+  "quote-audit": 1.24,
   "feed+editorial": 0.02,
-  "gates": 0.11,
-  "images": 0.26,
+  "gates": 0.09,
+  "images": 0.02,
   "sections": 0.01,
-  "render": 1.3,
+  "render": 1.31,
   "update-log": 0.0,
-  "home+docs": 0.03,
+  "home+docs": 0.02,
   "feed": 0.0,
   "sitemap": 0.0,
-  "layers": 3.6,
+  "layers": 2.99,
   "hub-links": 0.0,
-  "search": 0.09,
-  "guards": 0.06,
-  "share-cards": 0.06,
+  "search": 0.07,
+  "guards": 0.05,
+  "share-cards": 0.05,
   "rejected-log": 0.0,
-  "search-links": 0.05,
-  "read-also": 0.05
+  "search-links": 0.07,
+  "read-also": 0.04
  },
  "pages_in_editorial": 230,
  "pages_without_page": [
@@ -305,7 +305,7 @@
  "duplicate_pairs_live": 20,
  "duplicate_pairs_live_root": {
   "resolved": "/home/runner/work/msalah3003-blip.github.io/msalah3003-blip.github.io/ala-ras-kol-daqiqa",
-  "index_html": 519,
+  "index_html": 524,
   "candidates": [
    {
     "path": "/home/runner/work/msalah3003-blip.github.io/msalah3003-blip.github.io/ala-ras-build/ala-ras-kol-daqiqa",
@@ -314,12 +314,12 @@
    {
     "path": "/home/runner/work/msalah3003-blip.github.io/msalah3003-blip.github.io/ala-ras-kol-daqiqa",
     "exists": true,
-    "index_html": 519
+    "index_html": 524
    },
    {
     "path": "/home/runner/work/msalah3003-blip.github.io/msalah3003-blip.github.io/ala-ras-kol-daqiqa",
     "exists": true,
-    "index_html": 519
+    "index_html": 524
    }
   ],
   "outdir_arg": "ala-ras-kol-daqiqa"
@@ -449,28 +449,23 @@
   "failed": 0
  },
  "records_since_audit": 0,
- "quotecheck_ran_at": "2026-12-31T14:38:22+00:00",
+ "quotecheck_ran_at": "2026-12-31T15:05:50+00:00",
  "quotecheck_timed_out": false,
  "quotecheck_deadline_s": null,
  "quotecheck_judged_this_round": null,
- "audit_age_seconds": 7,
- "audit_last_validation": "2026-12-31T14:38:28+00:00",
+ "audit_age_seconds": 6,
+ "audit_last_validation": "2026-12-31T15:05:55+00:00",
  "audit_validation_age_seconds": 1,
  "audit_validated_this_build": false,
  "audit_full_check_max_age_h": 24,
  "quotecheck_skipped_reason": null,
- "quotecheck_seconds": 15.47,
+ "quotecheck_seconds": 1.24,
  "quotecheck_rows_returned": 456,
- "gate_events_today": 414,
+ "gate_events_today": 420,
  "audit_stale": false,
  "audit_changed_records": 0,
- "audit_mismatched_rows": 1,
- "audit_mismatched_slugs": [
-  {
-   "slug": "trend-education-ministry",
-   "why": "quote_unverified_fetch"
-  }
- ],
+ "audit_mismatched_rows": 0,
+ "audit_mismatched_slugs": [],
  "audit_sources_changed_rows": 10,
  "audit_matched_by_article_id_rows": 2,
  "audit_matched_by_article_id_slugs": [
@@ -519,8 +514,10 @@
    "why": "sources_changed"
   }
  ],
- "quote_empty_rows": 0,
- "quote_empty_slugs": [],
+ "quote_empty_rows": 1,
+ "quote_empty_slugs": [
+  "trend-education-ministry"
+ ],
  "quote_intentional_rows": 27,
  "quote_intentional_slugs": [
   "al-hilal-al-nassr-derby-190-matches-history",
@@ -642,22 +639,6 @@
  "state": "ok",
  "state_reason": "الفيد جديد وفي صفحات بتتنشر",
  "runs": [
-  {
-   "at": "2026-12-31T09:16:25+00:00",
-   "feed": "2026-12-31T08:31:07Z",
-   "candidates_in": 28,
-   "passed_ar": 12,
-   "published_today": 10,
-   "pages_total": 229
-  },
-  {
-   "at": "2026-12-31T09:19:07+00:00",
-   "feed": "2026-12-31T08:31:07Z",
-   "candidates_in": 28,
-   "passed_ar": 12,
-   "published_today": 10,
-   "pages_total": 229
-  },
   {
    "at": "2026-12-31T09:21:27+00:00",
    "feed": "2026-12-31T08:31:07Z",
@@ -1037,6 +1018,22 @@
   {
    "at": "2026-12-31T14:38:29+00:00",
    "feed": "2026-12-31T14:06:31Z",
+   "candidates_in": 28,
+   "passed_ar": 12,
+   "published_today": 15,
+   "pages_total": 234
+  },
+  {
+   "at": "2026-12-31T15:05:55+00:00",
+   "feed": "2026-12-31T14:48:34Z",
+   "candidates_in": 28,
+   "passed_ar": 12,
+   "published_today": 15,
+   "pages_total": 230
+  },
+  {
+   "at": "2026-12-31T15:05:55+00:00",
+   "feed": "2026-12-31T14:48:34Z",
    "candidates_in": 28,
    "passed_ar": 12,
    "published_today": 15,
