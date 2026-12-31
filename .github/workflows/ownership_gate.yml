@@ -288,16 +288,40 @@ jobs:
           set -uo pipefail
           git config user.name "ownership-gate"
           git config user.email "ownership-gate@users.noreply.github.com"
-          pairs=$(awk '/^authority-action: revert /{print $3, $4}' /tmp/gate.out 2>/dev/null || true)
+          pairs=$(awk '/^authority-action: revert /{print $3, $4, $5}' /tmp/gate.out 2>/dev/null || true)
           [ -z "${pairs}" ] && exit 0
-          echo "${pairs}" | while read -r sha kv; do
+          echo "${pairs}" | while read -r sha kv pv; do
             [ -z "$sha" ] && continue
             for i in 1 2 3; do
               git fetch origin main -q || true
               git reset --hard -q origin/main
-              if ! git revert --no-edit "$sha" >/tmp/revert.out 2>&1; then
-                echo "::warning::could not revert ${sha} (conflict) — the file stays; see the run log"
-                break
+              # ٣١/١٢ (main): الريفورت على المسار الممنوع بس — المسارات المسموحة في نفس الكوميت بتعدّي.
+              refused="${pv#paths=}"
+              if [ -n "$refused" ] && [ "$refused" != "$pv" ]; then
+                old_ifs="$IFS"; IFS=','
+                for p in $refused; do
+                  if git cat-file -e "${sha}^:${p}" 2>/dev/null; then
+                    git checkout "${sha}^" -- "$p" || true
+                  else
+                    git rm -q -f --ignore-unmatch "$p" || true
+                  fi
+                done
+                IFS="$old_ifs"
+                if git diff --cached --quiet && git diff --quiet; then
+                  echo "::warning::partial revert of ${sha} produced no change — falling back to full revert"
+                  if ! git revert --no-edit "$sha" >/tmp/revert.out 2>&1; then
+                    echo "::warning::could not revert ${sha} (conflict) — the file stays"
+                    break
+                  fi
+                else
+                  git add -A -- $refused 2>/dev/null || true
+                  git -c user.name="ownership-gate" -c user.email="ownership-gate@users.noreply.github.com" commit -q -m "revert: ${sha} (ownership gate: ${kv#reason=}) — paths: ${refused}" -m "Agent: ownership-gate" || true
+                fi
+              else
+                if ! git revert --no-edit "$sha" >/tmp/revert.out 2>&1; then
+                  echo "::warning::could not revert ${sha} (conflict) — the file stays; see the run log"
+                  break
+                fi
               fi
               git -c user.name="ownership-gate" -c user.email="ownership-gate@users.noreply.github.com" commit --amend -q -m "revert: ${sha} (ownership gate: ${kv#reason=})" -m "Agent: ownership-gate" || true
               rsha=$(git rev-parse HEAD)
@@ -425,3 +449,4 @@ jobs:
             echo "::error title=ownership::${why}: ${sha} (NOT reverted - reported only)"
           done
           exit 1
+
