@@ -66,6 +66,13 @@ def facts(page):
             continue
         seen.add(u)
         links.append(u)
+    if not links:
+        for m in re.finditer(r'"isBasedOn"\s*:\s*(?:\{[^{}]*?"url"\s*:\s*)?"(https?://[^"]+)"', page):
+            u = html.unescape(m.group(1))
+            if 'msalah3003' in u or u in seen:
+                continue
+            seen.add(u)
+            links.append(u)
     return {'date': date.group(1) if date else '', 'src': src, 'quote': quote,
             'outlets': outlets, 'summary': prose >= 2, 'links': links}
 
@@ -121,6 +128,9 @@ def recompute_blocks(f):
         if h and h not in doms:
             doms.append(h)
     srcs = ''
+    if not f['links']:
+        srcs = ('<div class="srcs none"><h4>المصادر <span>مفيش مصدر</span></h4>'
+                '<p>الكارت ده اتولّد من غير لينك مصدر مسجّل.</p></div>')
     if f['links']:
         items = ''.join('<li><a href="%s" target="_blank" rel="noopener">%s</a></li>'
                         % (esc(u), esc(re.sub(r'^https?://(www\.)?', '', u).split('/')[0]))
@@ -224,3 +234,4 @@ def main(root='.'):
 
 if __name__ == '__main__':
     sys.exit(main(sys.argv[1] if len(sys.argv) > 1 else '.'))
+
