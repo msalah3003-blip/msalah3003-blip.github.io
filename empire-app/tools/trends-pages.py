@@ -611,7 +611,28 @@ def page_html(it, brief, index_rows, article=None, para_cap=12):
     # links the publisher computes - two in the same field and at most one from a neighbour - are the
     # ones with a measured relationship, so they get their own section above the day's list.
     related = ""
-    _rel = [l for l in (it.get("topic_links") or []) if l.get("url") and l.get("title")][:3]
+    # 2026-12-31 (main): 66 internal links on the served site pointed at nothing. Two shapes, one
+    # cause: the target was written as ../trends/<slug>/ - which resolves to trends/trends/<slug>/
+    # from a page that is already inside trends/ - or as ../<slug>/ for a story that was never built.
+    # Measured on the served tree: 20 targets, 8 of them with no page anywhere, and those 8 are the
+    # ones main named (adab-al-awam, al-ikhwan-wal-sulta, tarikh-min-al-tawattur, rasd-zahira-falakiya,
+    # sarukh-houthi, handaset-al-baqaa, half-life-2-pc, nasa-artemis-iii). A link to a 404 spends the
+    # click and tells the crawler the site is broken, so a related link is rendered only when the page
+    # behind it exists, and always at ../<slug>/.
+    _rel = []
+    _root = os.path.dirname(OUTDIR)
+    for _l in (it.get("topic_links") or []):
+        if not (_l.get("url") and _l.get("title")):
+            continue
+        _name = urllib.parse.unquote(str(_l["url"])).rstrip("/").split("/")[-1]
+        if not _name or _name == slug:
+            continue
+        if not (os.path.isfile(os.path.join(_root, _name, "index.html"))
+                or os.path.isfile(os.path.join(OUTDIR, _name, "index.html"))):
+            continue
+        _rel.append({"url": "../%s/" % _name, "title": _l["title"]})
+        if len(_rel) >= 3:
+            break
     if _rel:
         related = ('<section class="trend-related"><h2>موضوعات ذات صلة</h2><ul>%s</ul></section>'
                    % "".join('<li><a href="%s">%s</a></li>' % (esc(l["url"]), esc(l["title"]))
