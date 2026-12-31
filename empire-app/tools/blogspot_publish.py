@@ -16,9 +16,12 @@
 """
 import argparse
 import json
+import math
 import os
 import sys
+import tempfile
 import time
+from datetime import datetime, timezone
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -30,6 +33,8 @@ OUTDIR = os.path.join(ROOT, "empire-app", "out", "blogspot")
 API = "https://www.googleapis.com/blogger/v3/blogs"
 BYURL = API + "/byurl?url=https://%s.blogspot.com/"
 POSTS = API + "/%s/posts"
+BSKY_QUEUE_PATH = os.path.join(ROOT, "data", "social", "bsky-queue.json")
+BSKY_QUEUE_CUTOVER = "2026-12-31T08:32:16+02:00"
 UA = "Mozilla/5.0 (compatible; AlaRasNewsdesk/1.0)"
 SITE = "https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/"
 ORIGIN = SITE + "%s/"
@@ -148,6 +153,167 @@ def record_mark_published(path, rec, res):
     return rec
 
 
+def _parse_bsky_datetime(value):
+    """Parse an aware ISO8601 timestamp. Naive timestamps are not safe cursors."""
+    if not isinstance(value, str) or not value.strip():
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        return None
+    return parsed.astimezone(timezone.utc)
+
+
+def bsky_queue_write_enabled():
+    """Queue writing stays off unless the workflow explicitly opens its flag."""
+    return os.environ.get("BSKY_QUEUE_WRITE", "false").strip().lower() in {
+        "1", "true", "yes", "on"
+    }
+
+
+def plan_bsky_queue_posts(posts, queue, cutover=BSKY_QUEUE_CUTOVER):
+    """Plan exact-URL additions without changing the queue.
+
+    Existing URLs are classified as duplicates first. Remaining posts at or before
+    max(queue.generated_at, cutover) are old and are not backfilled.
+    """
+    if not isinstance(queue, dict) or not isinstance(queue.get("items"), list):
+        raise ValueError("Bluesky queue must contain an items list")
+    queue_time = _parse_bsky_datetime(queue.get("generated_at"))
+    cutover_time = _parse_bsky_datetime(cutover)
+    if queue_time is None or cutover_time is None:
+        raise ValueError("Bluesky generated_at and cutover must be aware ISO8601 timestamps")
+    cursor = max(queue_time, cutover_time)
+
+    seen_urls = {
+        item.get("blog_url") for item in queue["items"]
+        if isinstance(item, dict) and isinstance(item.get("blog_url"), str)
+    }
+    used_ids = {
+        item.get("id") for item in queue["items"]
+        if isinstance(item, dict) and isinstance(item.get("id"), str)
+    }
+    numeric_ids = []
+    for value in used_ids:
+        if value.startswith("bsky-") and value[5:].isdigit():
+            numeric_ids.append(int(value[5:]))
+    next_id = max(numeric_ids, default=0) + 1
+
+    counts = {
+        "added": 0,
+        "skipped_before_cutover": 0,
+        "skipped_duplicate": 0,
+        "skipped_invalid": 0,
+    }
+    additions = []
+    for post in posts:
+        if not isinstance(post, dict):
+            counts["skipped_invalid"] += 1
+            continue
+        url = post.get("blog_url") or post.get("url")
+        if not isinstance(url, str) or not url.strip():
+            counts["skipped_invalid"] += 1
+            continue
+        url = url.strip()
+        parsed_url = urllib.parse.urlparse(url)
+        if parsed_url.scheme not in ("http", "https") or not parsed_url.netloc:
+            counts["skipped_invalid"] += 1
+            continue
+        if url in seen_urls:
+            counts["skipped_duplicate"] += 1
+            continue
+
+        published = post.get("blog_published") or post.get("published")
+        published_time = _parse_bsky_datetime(published)
+        if published_time is None:
+            counts["skipped_invalid"] += 1
+            continue
+        if published_time <= cursor:
+            counts["skipped_before_cutover"] += 1
+            continue
+
+        title = post.get("title")
+        if not isinstance(title, str) or not title.strip():
+            counts["skipped_invalid"] += 1
+            continue
+        title = title.strip()
+        caption = title + "\n\n" + url
+        while "bsky-%03d" % next_id in used_ids:
+            next_id += 1
+        item_id = "bsky-%03d" % next_id
+        next_id += 1
+        used_ids.add(item_id)
+        seen_urls.add(url)
+        additions.append({
+            "id": item_id,
+            "title": title,
+            "blog_url": url,
+            "blog_published": published,
+            "caption": caption,
+            "caption_chars": len(caption),
+            "state": "queued",
+        })
+
+    counts["added"] = len(additions)
+    return {"cursor": cursor.isoformat(), "counts": counts, "items": additions}
+
+
+def write_bsky_queue_posts(posts, queue_path=BSKY_QUEUE_PATH, dry_run=False):
+    """Write newly published Blogger posts only when BSKY_QUEUE_WRITE is true."""
+    enabled = bsky_queue_write_enabled()
+    if not enabled and not dry_run:
+        return {"status": "disabled", "added": 0}
+    try:
+        with open(queue_path, encoding="utf-8") as f:
+            queue = json.load(f)
+        plan = plan_bsky_queue_posts(posts, queue)
+        summary = {"cursor": plan["cursor"], **plan["counts"]}
+        if dry_run:
+            return {"status": "dry_run", **summary}
+        if not enabled:
+            return {"status": "disabled", **summary}
+        if not plan["items"]:
+            return {"status": "skipped", **summary}
+
+        queue["items"].extend(plan["items"])
+        generated = datetime.now(timezone.utc)
+        published_times = [
+            _parse_bsky_datetime(item.get("blog_published"))
+            for item in plan["items"]
+        ]
+        published_times = [value for value in published_times if value is not None]
+        if published_times:
+            generated = max([generated] + published_times)
+        queue["generated_at"] = generated.isoformat(timespec="seconds")
+
+        counters = queue.setdefault("counters", {})
+        if isinstance(counters, dict):
+            queued = sum(1 for item in queue["items"] if item.get("state") == "queued")
+            counters["queued"] = queued
+            gap = counters.get("min_gap_seconds", 60)
+            if isinstance(gap, (int, float)) and gap >= 0:
+                counters["expected_drain_minutes"] = math.ceil(queued * gap / 60)
+
+        directory = os.path.dirname(os.path.abspath(queue_path))
+        os.makedirs(directory, exist_ok=True)
+        fd, temp_path = tempfile.mkstemp(prefix=".bsky-queue-", suffix=".tmp", dir=directory)
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as f:
+                json.dump(queue, f, ensure_ascii=False, indent=2)
+                f.write("\n")
+                f.flush()
+                os.fsync(f.fileno())
+            os.replace(temp_path, queue_path)
+        finally:
+            if os.path.exists(temp_path):
+                os.unlink(temp_path)
+        return {"status": "written", **summary}
+    except Exception as e:
+        return {"status": "error", "added": 0, "reason": str(e)[:160]}
+
+
 def iter_records(only=None):
     """كل السجلات على القرص، خاصية واحدة أو الكل.
 
@@ -226,8 +392,11 @@ def publish_one(rec, host, token, publish=False):
                     "reason": "blogger byurl مرجّعش id لـ%s" % host}
         res = _call(POSTS % bid + "?isDraft=false", token, data=body)
         ledger_write(slug, host, res)
+        queue_result = write_bsky_queue_posts([{"title": res.get("title") or body.get("title"),
+                                                 "blog_url": res.get("url"),
+                                                 "blog_published": res.get("published")}])
         return {"status": "published", "url": res.get("url"), "post_id": res.get("id"),
-                "payload": path}
+                "payload": path, "bsky_queue": queue_result}
     except urllib.error.HTTPError as e:
         return {"status": "error", "url": None, "post_id": None,
                 "reason": "HTTP %s %s" % (e.code, e.read()[:160])}
