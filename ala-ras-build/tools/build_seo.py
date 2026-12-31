@@ -222,7 +222,10 @@ def _trend_has_article(page):
     slug = page.rel[:-len("/index.html")].split("/")[-1]
     root = page.path[: -len(page.rel)].rstrip("/")
     for name in ("trend-" + slug, slug):
-        if os.path.isfile(os.path.join(root, name, "index.html")):
+        cand = os.path.join(root, name, "index.html")
+        # 2026-12-31 11:29: لصفحة `trends/index.html` المرشّح الثاني هو الصفحة نفسها،
+        # فكانت بتقول إن ليها مقال وبقت «الترند — متابعة». الصفحة مش مقال جنبها.
+        if cand != page.path and os.path.isfile(cand):
             return True
     return False
 
@@ -304,10 +307,15 @@ class Page:
         override = cfg["pages"].get(self.rel, {}).get("title")
         if override:
             return override
+        # 2026-12-31 (main): the trend page and the article beside it carried the same headline, so
+        # two served pages had the same <title> (measured: 5 pairs, every one a trends/<slug> and its
+        # trend-<slug>). The article keeps the headline because it is the story; the trend page says
+        # it is the follow-up. Written as a rule, not five edits, so the next pair is born right.
+        suffix = " — متابعة" if (self.rel.startswith("trends/") and _trend_has_article(self)) else ""
         if not self.is_article:
             # 2026-12-29 01:18 (main): when the page's own heading is the site name, "X · X" is not
             # a title. Say it once.
-            base = (self.h1 or cfg["site"]["name"]).strip()
+            base = (self.h1 or cfg["site"]["name"]).strip() + suffix
             name = cfg["site"]["name"].strip()
             return base if base == name else f"{base} · {name}"
         # 2026-12-29 (A-03): عنوان المقال كامل + اسم الموقع، من غير قص.
@@ -316,7 +324,8 @@ class Page:
         head = (self.headline or "").strip()
         name = cfg["site"]["name"].strip()
         if not head:
-            return name
+            return name + suffix if suffix else name
+        head = head + suffix
         return head if head == name else f"{head} · {name}"
 
     def seo_description(self, cfg):
