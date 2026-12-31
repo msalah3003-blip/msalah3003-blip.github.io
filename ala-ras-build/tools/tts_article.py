@@ -363,8 +363,32 @@ def voice_one(slug, engine, voice, rate, force=False):
     path = os.path.join(EDITORIAL, slug + ".json")
     out = os.path.join(AUDIO, slug + ".mp3")
     if not os.path.exists(path):
-        _log({"slug": slug, "status": "no_record"})
-        return "no_record"
+        # 2026-12-31 14:29 (main): اسم السجل مش دايمًا اسم الصفحة — صفحة زي
+        # `uk-fca-ai-agents-bank-passwords` سجلها `uk-fca-ai-agents.json` (الاسم اتطوّل بعد
+        # الكتابة). السكربت كان بيرجع no_record بهدوء والصفحة تنشر بمشغّل مخفي. بنوّر على
+        # السجل بأطول بادئة مطابقة، ولو فيه أكتر من واحد بنرفض بدل ما نخمّن.
+        _cands = []
+        try:
+            for _f in os.listdir(EDITORIAL):
+                if not _f.endswith(".json") or _f.startswith("_"):
+                    continue
+                _s = _f[:-len(".json")]
+                # الاتنين ممكن يكونوا أطول: الصفحة أطول من السجل، أو السجل أطول من الصفحة
+                # (زي `yemen-fourth-...-shukri-killed-aa150dfc.json`).
+                if _s == slug or slug.startswith(_s + "-") or _s.startswith(slug + "-"):
+                    _cands.append((len(_s), os.path.join(EDITORIAL, _f)))
+        except OSError:
+            _cands = []
+        _cands.sort(reverse=True)
+        if not _cands:
+            _log({"slug": slug, "status": "no_record"})
+            return "no_record"
+        if len(_cands) > 1 and _cands[0][0] == _cands[1][0]:
+            _log({"slug": slug, "status": "record_ambiguous",
+                  "candidates": [os.path.basename(c[1]) for c in _cands[:3]]})
+            return "record_ambiguous"
+        path = _cands[0][1]
+        _log({"slug": slug, "status": "record_by_prefix", "record": os.path.basename(path)})
     rec = json.load(open(path, encoding="utf-8"))
     # 2026-12-31 09:53 (main): المفتاح `audio` مش دليل إن الملف موجود. سجلات كتير عندها
     # المفتاح والـmp3 مش متولّد، فالسكربت كان بيرجع "exists" والقالب بيخفي المشغّل لأن
