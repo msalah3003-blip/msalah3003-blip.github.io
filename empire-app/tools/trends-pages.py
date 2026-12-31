@@ -236,6 +236,38 @@ def write_gate(counter):
 _WRITER_STATE = ""  # "off" once the writer has said why it cannot run
 
 _WRITTEN = None
+# 2026-12-31 15:58 (A-132): عدّاد المقالات اللي بقت من غير صورة في الصفحة، بعد ما بطّلنا
+# نحطّ card.png في <figure> على مقال. بيتطبع في اللوج بدل ما يفضل مخفي في الصفحة.
+MISSING_IMAGE = []
+
+
+def _image_size(src):
+    """أبعاد الصورة من الملف نفسه. (0, 0) لما مش مقروءة — والسكربت بيشيل الأبعاد ساعتها."""
+    try:
+        if re.match(r"^https?://", src or ""):
+            _p = os.path.join(ROOT, "ala-ras-kol-daqiqa", src.split("/ala-ras-kol-daqiqa/")[-1])
+        else:
+            _p = src
+        if not (os.path.isfile(_p) and os.path.getsize(_p) > 24):
+            return (0, 0)
+        with open(_p, "rb") as f:
+            head = f.read(64)
+            if head[:8] == b"\x89PNG\r\n\x1a\n":
+                return (int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big"))
+            if head[:4] == b"RIFF" and head[8:12] == b"WEBP":
+                _c = head[12:16]
+                if _c == b"VP8X":
+                    return (int.from_bytes(head[24:27], "little") + 1,
+                            int.from_bytes(head[27:30], "little") + 1)
+                if _c == b"VP8 ":
+                    return (int.from_bytes(head[26:28], "little") & 0x3FFF,
+                            int.from_bytes(head[28:30], "little") & 0x3FFF)
+                if _c == b"VP8L":
+                    _b = int.from_bytes(head[21:25], "little")
+                    return ((_b & 0x3FFF) + 1, ((_b >> 14) & 0x3FFF) + 1)
+        return (0, 0)
+    except Exception:  # noqa: BLE001
+        return (0, 0)
 
 
 def _written_articles():
@@ -277,7 +309,11 @@ def _written_articles():
                                # مسار البناء من المقال لما الصف يخرج من الفيد.
                                "title": a.get("title") or "",
                                "written_at": a.get("written_at") or "",
-                               "property": a.get("property") or ""}
+                               "property": a.get("property") or "",
+                               # 2026-12-31 15:58 (A-132): الصورة كانت في السجل وبتضيع هنا —
+                               # الجسر كان بيبني paragraphs/source_line/slug/title/written_at/property
+                               # وبس، والقالب بيكتب card.png في كل مقال. src/alt/credit بتمرّ زي ما هي.
+                               "image": a.get("image") or None}
     return _WRITTEN
 
 
@@ -802,6 +838,47 @@ def page_html(it, brief, index_rows, article=None, para_cap=12):
         labels.append("ملخص أولي من المصدر")
     label_html = "".join('<span class="trend-label">%s</span>' % esc(l) for l in labels)
     alt = alt_text(it) if alt_text else (title or "بطاقة الخبر")
+    # 2026-12-31 15:58 (A-132): صورة المقال من السجل. src اسم ملف مجرد بيتحوّل لـimg/ على
+    # الموقع، والـURL الكامل بيفضل زي ما هو. والكريدت بيطلع ظاهر تحت الصورة مش في الـalt.
+    # 2026-12-31 16:00 (main): مفيش أبعاد ثابتة على صورة المقال — صور الكاتب -800.webp عرضها
+    # ٨٠٠، و1200×630 كانت هتكوّنها. البعد من الملف وقت البناء، ولو مش مقروء الأبعاد بتتشال
+    # وسايبينها للـCSS. card.png وحدها تاخد 1200×630 لأنها هي كده فعلًا.
+    # ومقال من غير صورة: مفيش <figure> في الصفحة، بس card.png تفضل صورة مشاركة في الميتا
+    # (كارت عنوان مولّد للصفحة نفسها، مش صورة منسوبة لحد) — وبيتعدّ في MISSING_IMAGE.
+    _img = (article or {}).get("image") or {}
+    if not isinstance(_img, dict):
+        _img = {}
+    _img_src = str(_img.get("src") or "").strip()
+    if _img_src and not re.match(r"^https?://", _img_src):
+        _img_src = SITE.replace("/trends/", "/") + "img/" + _img_src.lstrip("/")
+    _img_credit = str(_img.get("credit") or "").strip()
+    _is_written = bool(article and article.get("paragraphs"))
+    if _img_src:
+        _dim = ""
+        try:
+            _w, _h = _image_size(_img_src)
+            if _w and _h:
+                _dim = ' width="%d" height="%d"' % (_w, _h)
+        except Exception:  # noqa: BLE001
+            _dim = ""
+        _fig = ('<figure class="trend-figure"><img src="%s" alt="%s"%s>%s</figure>'
+                % (esc(_img_src), esc(alt), _dim,
+                   ('<figcaption class="trend-credit">%s</figcaption>' % esc(_img_credit))
+                   if _img_credit else ""))
+        _og = '<meta property="og:image" content="%s">' % esc(_img_src)
+        _tw = '<meta name="twitter:image" content="%s">' % esc(_img_src)
+        _ld_img = _img_src
+    else:
+        if _is_written:
+            _fig = ""
+            if slug not in MISSING_IMAGE:
+                MISSING_IMAGE.append(slug)
+        else:
+            _fig = ('<figure class="trend-figure"><img src="card.png" alt="%s" width="1200" '
+                    'height="630"></figure>' % esc(alt))
+        _og = '<meta property="og:image" content="%scard.png">' % esc(canon_self)
+        _tw = '<meta name="twitter:image" content="%scard.png">' % esc(canon_self)
+        _ld_img = canon_self + "card.png"
     # 2026-12-31 (main): a new trend page shipped with a NewsArticle that had no image, no
     # dateModified, no author and no description (trends/جامعة-أسوان-تعلن-القائمة-المبدئية…, 09:33Z).
     # Google reads a NewsArticle as a story only when those four are there; without them the page is
@@ -815,7 +892,7 @@ def page_html(it, brief, index_rows, article=None, para_cap=12):
     ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": title,
           "inLanguage": "ar", "url": canon_self,
           "description": desc,
-          "image": [{"@type": "ImageObject", "url": canon_self + "card.png",
+          "image": [{"@type": "ImageObject", "url": _ld_img,
                      "width": 1200, "height": 630}],
           "datePublished": _dp,
           "dateModified": _dm,
@@ -881,12 +958,12 @@ def page_html(it, brief, index_rows, article=None, para_cap=12):
 <meta property="og:title" content="%s">
 <meta property="og:description" content="%s">
 <meta property="og:url" content="%s">
-<meta property="og:image" content="%scard.png">
+%s
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="%s">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="%scard.png">
+%s
 <meta name="twitter:image:alt" content="%s">
 <link rel="stylesheet" href="../../style.css">
 <style>
@@ -898,6 +975,7 @@ def page_html(it, brief, index_rows, article=None, para_cap=12):
 .trend-meta{color:#555;font-size:.9em;margin:0 0 14px}
 .trend-figure{margin:0 0 14px}
 .trend-figure img{display:block;width:100%%;height:auto;border-radius:10px}
+.trend-credit{color:#666;font-size:.85em;margin:6px 0 0}
 </style>
 <script type="application/ld+json">%s</script>
 </head>
@@ -906,7 +984,7 @@ def page_html(it, brief, index_rows, article=None, para_cap=12):
 <main class="trend-main">
 <article>
 <h1>%s</h1>
-<figure class="trend-figure"><img src="card.png" alt="%s" width="1200" height="630"></figure>
+%s
 <p class="trend-labels">%s</p>
 <p class="trend-meta">%s%s%s</p>
 %s
@@ -920,9 +998,9 @@ def page_html(it, brief, index_rows, article=None, para_cap=12):
 </body>
 </html>
 """ % (esc(title), esc(desc), esc(canon),
-       esc(title), esc(desc), esc(canon_self), esc(canon_self), esc(alt), esc(canon_self), esc(alt),
+       esc(title), esc(desc), esc(canon_self), _og, esc(alt), _tw, esc(alt),
        json.dumps(ld, ensure_ascii=False),
-       esc(title), esc(alt), label_html, (esc(pubs) + " · ") if pubs else "",
+       esc(title), _fig, label_html, (esc(pubs) + " · ") if pubs else "",
        (esc(str(outlets)) + " مصدر · ") if outlets else "", esc(field),
        "\n".join(body), read_more, related, more)
     # 2026-12-31 (وكيل ١٣٨): القاعدة بتتولد مع الصفحة، مش sweep بعد الكتابة — أي مسار بيولّد كارت
@@ -1801,6 +1879,9 @@ def main():
              _noroute, "on" if draw_card else "OFF (no pillow)", os.path.relpath(OUTDIR, ROOT)))
     print("trends-pages: منشور بالفعل تحت slug تاني: %d · صفحات اتبنت من نص المصدر (مفيش برييف): %d"
           % (already, fb))
+    # 2026-12-31 15:58 (A-132): مقال من غير صورة صار له عدّاد.
+    print("trends-pages: مقالات بلا صورة: %d%s"
+          % (len(MISSING_IMAGE), (" — " + ", ".join(sorted(MISSING_IMAGE)[:8])) if MISSING_IMAGE else ""))
     return 0
 
 
