@@ -79,6 +79,15 @@ def _judge(audit_path):
             site = alt
     def _published(slug):
         return os.path.exists(os.path.join(site, slug, "index.html"))
+    # صف بلا سجل = يتيم: السجل اتمسح/اتغيّر اسمه والصف فضل. مش عيب في محتوى، ومش بوابة.
+    import glob as _gg
+    _have = {os.path.basename(f)[:-5] for f in (_gg.glob(os.path.join(ROOT, "editorial", "*.json"))
+                                                + _gg.glob(os.path.join(ROOT, "src", "editorial", "*.json")))}
+    _orphans = [x for x in rows if x.get("slug") and x.get("slug") not in _have]
+    if _orphans:
+        print("  · %d صف لسجل مش موجود (يتيم) — متخطّى: %s"
+              % (len(_orphans), ", ".join(sorted({x["slug"] for x in _orphans})[:3])))
+    rows = [x for x in rows if not (x.get("slug") and x.get("slug") not in _have)]
     allbad = [x for x in rows if x.get("status") in BAD]
     bad = [x for x in allbad if not _published(x["slug"])]
     known = [x for x in allbad if _published(x["slug"])]
@@ -103,6 +112,25 @@ def _judge(audit_path):
              and len((x.get("quote") or "").split()) > LONGQ]
     longq_block = [x for x in longq if not _published(x["slug"])]
     for x in longq_block:
+        if x not in bad:
+            bad.append(x)
+    # main، ٣١/١٢ ٠٤:٤٤: «أي سجل stale يتعاد قبل النشر، مش في الدورة الجاية».
+    # القاعدة هنا: أي سجل في الدفعة اللي هتتنشر، آخر قراءة فعلية لاقتباسه/متنه أقدم من ٢٤ ساعة
+    # = stale = بيحجب، وبيتعاد فحصه في الدورة المخصصة قبل ما يتنشر.
+    import datetime as _dt
+    _cut = (_dt.datetime.now(_dt.timezone.utc) - _dt.timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    _scoped = {x.strip() for x in (os.environ.get("QUOTE_SLUGS") or "").split(",") if x.strip()}
+    stale = []
+    for x in rows:
+        if _scoped and x.get("slug") not in _scoped:
+            continue
+        if x.get("status") in BAD:
+            continue
+        if (x.get("at") or "") < _cut and not _published(x.get("slug", "")):
+            stale.append(x)
+    for x in stale:
+        print("  ✗ stale      %-42s %-2s آخر قراءة فعلية %s"
+              % ((x.get("slug") or "")[:42], x.get("lang"), x.get("at") or "مفيش"))
         if x not in bad:
             bad.append(x)
     for x in longq:

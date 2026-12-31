@@ -12,6 +12,7 @@ Usage: python3 quotecheck.py [--strict]
 import glob
 import hashlib
 import json
+import datetime as dt
 import os
 import re
 import sys
@@ -688,6 +689,15 @@ def _write_audit(rows, source):
     وبيكتب معاه ختم التشغيل، وبيمسح دليل الحجب لو كان موجود. بيرجّع True لو كتب.
     """
     out = os.path.join(ROOT, "data", "quote-audit.json")
+    # main، ٣١/١٢ ٠٤:٤٤: كل حكم لازم يكون معاه وقت آخر قراءة فعلية، عشان دورة الفحص النضيف
+    # تعرف تبدأ بالأقدم. الصف اللي اتقرا دلوقتي بياخد الوقت ده؛ الصف المعاد من الكاش
+    # بيحتفظ بوقته القديم (ده وقت آخر قراءة حقيقية).
+    _now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    for _row in rows:
+        if _row.get("via") == "fetched":
+            _row["at"] = _now
+        elif not _row.get("at"):
+            _row["at"] = _now
     try:
         prev = json.load(open(out, encoding="utf-8"))
     except Exception:  # noqa: BLE001
