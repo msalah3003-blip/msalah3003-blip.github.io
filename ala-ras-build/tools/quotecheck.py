@@ -1217,9 +1217,9 @@ def main():
     for r in rows:
         if r.get("kind") == "body":
             print("%-12s %-42s %-3s run=%-3s %s" % (r["status"], r["slug"][:42], r["lang"],
-                                                    r["longest_run"], r["snippet"][:50]))
+                                                    r.get("longest_run", 0), (r.get("snippet") or "")[:50]))
         else:
-            print("%-12s %-42s %-3s %s" % (r["status"], r["slug"][:42], r["lang"], r["quote"][:60]))
+            print("%-12s %-42s %-3s %s" % (r["status"], r["slug"][:42], r["lang"], (r.get("quote") or "")[:60]))
     unv = [r for r in rows if r["status"] in ("unverified_fetch", "BODY_OVERLAP")]
     print("blocked_domain: %d رابط اتشال من العدّ (نطاق محجوب)" % len(BLOCKED_SKIPPED))
     print("alt_fetch: %d رابط اتقرأ بالجالب البديل · %d اتخطّى (%s)"
@@ -1239,3 +1239,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
