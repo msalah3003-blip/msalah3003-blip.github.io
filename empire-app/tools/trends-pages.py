@@ -571,12 +571,28 @@ def page_html(it, brief, index_rows, article=None, para_cap=12):
         labels.append("ملخص أولي من المصدر")
     label_html = "".join('<span class="trend-label">%s</span>' % esc(l) for l in labels)
     alt = alt_text(it) if alt_text else (title or "بطاقة الخبر")
+    # 2026-12-31 (main): a new trend page shipped with a NewsArticle that had no image, no
+    # dateModified, no author and no description (trends/جامعة-أسوان-تعلن-القائمة-المبدئية…, 09:33Z).
+    # Google reads a NewsArticle as a story only when those four are there; without them the page is
+    # a headline with no publisher, no date and no picture. They are written here, in the generator,
+    # so every page after this one is born whole instead of being repaired later.
+    _dp = it.get("first_published") or it.get("published_at") or ""
+    _dm = it.get("published_at") or _dp
+    if _dp and _dm and _dm < _dp:
+        _dm = _dp
+    _site_root = SITE.replace("/trends/", "/")
     ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": title,
           "inLanguage": "ar", "url": canon_self,
-          "datePublished": (it.get("first_published") or it.get("published_at") or ""),
+          "description": desc,
+          "image": [{"@type": "ImageObject", "url": canon_self + "card.png",
+                     "width": 1200, "height": 630}],
+          "datePublished": _dp,
+          "dateModified": _dm,
+          "author": {"@type": "Person", "name": "محمد صلاح",
+                     "url": _site_root + "author/mohamed-salah/"},
           "isBasedOn": src or None,
           "publisher": {"@type": "Organization", "name": "آخر كول دقيقة",
-                        "url": "https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/"}}
+                        "url": _site_root}}
     ld = {k: v for k, v in ld.items() if v}
     read_more = ('<p class="trend-readmore"><a href="%s">اقرأ التحقيق كامل</a></p>' % esc(article_rel)
                  if has_article else "")
