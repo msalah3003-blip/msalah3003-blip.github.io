@@ -1,0 +1,79 @@
+name: trend cards - sources and labels pass
+# 2026-12-31 (main): الـ275 صفحة كلهم عندهم trend-timeline + trend-state، فالمسار الافتراضي
+# لـtrend-cards-migrate.py بيتخطاهم. الـworkflow ده بيشغّله بـ--recompute: بيعيد كتابة اللافتة
+# من نطاقات اللينكات اللي على الصفحة، وبيضيف srcs من نفس اللينكات. مابيخترعش مصدر.
+on:
+  push:
+    paths:
+      - '.github/workflows/trend-sources-pass.yml'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'sample3 = 3 صفحات بس · all = الـ275'
+        required: true
+        default: 'sample3'
+permissions:
+  contents: write
+jobs:
+  pass:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: recompute
+        run: |
+          set -e
+          MODE="${{ github.event.inputs.mode }}"
+          if [ "$MODE" = "" ]; then MODE="sample3"; fi
+          echo "mode: $MODE"
+          if [ "$MODE" = "sample3" ]; then
+            rm -rf /tmp/t && mkdir -p /tmp/t/ala-ras-kol-daqiqa/trends
+            n=0
+            for d in ala-ras-kol-daqiqa/trends/*/; do
+              f="$d/index.html"
+              [ -f "$f" ] || continue
+              grep -q 'class="srcs"' "$f" && continue
+              grep -q 'href="http' "$f" || continue
+              cp -r "$d" /tmp/t/ala-ras-kol-daqiqa/trends/
+              n=$((n+1))
+              [ "$n" -ge 3 ] && break
+            done
+            echo "sample dirs: $n"
+            python3 .github/trend-cards-migrate.py /tmp/t --recompute | tee /tmp/out.txt
+            for d in /tmp/t/ala-ras-kol-daqiqa/trends/*/; do
+              b=$(basename "$d")
+              cp "$d/index.html" "ala-ras-kol-daqiqa/trends/$b/index.html"
+            done
+          else
+            python3 .github/trend-cards-migrate.py . --recompute | tee /tmp/out.txt
+          fi
+          echo "--- changed files:"
+          git status --porcelain | wc -l
+          echo "--- content level:"
+          echo -n "pages with srcs now: "; grep -l 'class="srcs"' ala-ras-kol-daqiqa/trends/*/index.html 2>/dev/null | wc -l
+          echo -n "pages with nofollow inside srcs: "; grep -c 'srcs.*nofollow' ala-ras-kol-daqiqa/trends/*/index.html 2>/dev/null | grep -v ':0' | wc -l
+          echo -n "pages still claiming two independent sources: "; grep -l 'مصدرين مستقلين' ala-ras-kol-daqiqa/trends/*/index.html 2>/dev/null | wc -l
+      - name: commit and push
+        run: |
+          set -e
+          n=$(git status --porcelain | wc -l)
+          echo "changed: $n"
+          if [ "$n" = "0" ]; then echo "nothing to change"; exit 0; fi
+          if [ "$n" -gt 600 ]; then echo "REFUSED: $n files changed, expected at most 275 pages"; exit 1; fi
+          git config user.name "Instinct Agent"
+          git config user.email "agent@instinct.com"
+          git add ala-ras-kol-daqiqa
+          printf 'trends: اللافتة من نطاقات الصفحة والمصادر من لينكاتها\n\nصفحة كانت بتقول «مصدرين مستقلين» وهي عندها نطاق واحد. البلوك بقى\nبيطبع لينكات المصادر اللي على الصفحة، واللافتة بتتحسب من نطاقاتها.\n\nAgent: agent-01MA4NFW9T163YHP95C9502DNK\n' > /tmp/msg.txt
+          git commit -F /tmp/msg.txt
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            if git push origin HEAD:main; then
+              echo "pushed on attempt $attempt"
+              exit 0
+            fi
+            echo "push attempt $attempt failed"
+            sleep 5
+          done
+          echo "FAILED: five push attempts did not land"
+          exit 1
