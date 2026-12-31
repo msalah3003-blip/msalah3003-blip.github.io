@@ -906,12 +906,16 @@ def page_html(it, brief, index_rows, article=None, para_cap=12, is_article=False
         _img_src = SITE.replace("/trends/", "/") + "img/" + _img_src.lstrip("/")
     _img_credit = str(_img.get("credit") or "").strip()
     _is_written = bool(article and article.get("paragraphs"))
+    # أبعاد الـImageObject في الـld+json كانت 1200×630 ثابتة، وصورة السجل 800×450 — رقم غلط
+    # على صورة حقيقية. بقت من الملف زي الـ<img>، والـcard.png وحدها تفضل 1200×630.
+    _iw, _ih = 1200, 630
     if _img_src:
         _dim = ""
         try:
             _w, _h = _image_size(_img_src)
             if _w and _h:
                 _dim = ' width="%d" height="%d"' % (_w, _h)
+                _iw, _ih = _w, _h
         except Exception:  # noqa: BLE001
             _dim = ""
         _fig = ('<figure class="trend-figure"><img src="%s" alt="%s"%s>%s</figure>'
@@ -946,7 +950,7 @@ def page_html(it, brief, index_rows, article=None, para_cap=12, is_article=False
           "inLanguage": "ar", "url": canon_self,
           "description": desc,
           "image": [{"@type": "ImageObject", "url": _ld_img,
-                     "width": 1200, "height": 630}],
+                     "width": _iw, "height": _ih}],
           "datePublished": _dp,
           "dateModified": _dm,
           "author": {"@type": "Person", "name": "محمد صلاح",
@@ -1138,7 +1142,12 @@ def backfill():
             continue
         with open(idx, encoding="utf-8") as f:
             html = f.read()
-        if "card.png" in html:
+        # 2026-12-31 18:03 (A-132، main 18:01): الصفحة اللي فيها <figure> أصلًا مش محتاجة كارت.
+        # المقال بقى له figure بصورة السجل الساعة 17:06، وبعدها الخطوة دي (بتتنادى من trends.yml
+        # كخطوة لوحدها) كانت بتحطّ كارت فوقها وتستبدل og:image/twitter بالـcard.png — فالصفحة
+        # طلعت بصورتين، والكريدت تحت الصورة الصح، والميتا للكارت. القاعدة: اللي عنده صورة ما
+        # بيتلمسش. والكروت القديمة فيها card.png فبتتخطى من الأول، فمفيش تغيير في سلوكها.
+        if "card.png" in html or "<figure" in html:
             skipped += 1
             continue
         m = re.search(r"<h1>(.*?)</h1>", html, re.S)
