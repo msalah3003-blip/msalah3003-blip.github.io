@@ -260,6 +260,10 @@ def nav(prefix, active='', present=None):
     # 2026-12-25: لينك الفهرس في الهيدر على كل صفحة: جوجل مبتجيبش الخريطة من الهوست،
     # فالاكتشاف بيبقى باللينكات واللينك ده هو الباب.
     links.append(f'<a class="s idx" href="{prefix}all/">كل الصفحات</a>')
+    # 2026-12-31 (مسار ١٠، وكيل ١٢٤): لينك «الفهرس الكامل» (all-pages.html) بيتولّد هنا مع الـnav.
+    # قبل كده كان بيتحط بعد البناء بسكربت .github/ala_ras_all_pages.py، وأي rebuild بيعيد توليد
+    # الـnav فبيمسحه — قياس 31/12: اللينك موجود 8:56م ومختفي 9:57م. توليده هنا بيخليه ثابت.
+    links.append(f'<a class="s idx" href="{prefix}all-pages.html">الفهرس الكامل</a>')
     return (f'<nav aria-label="الأقسام" class="nav"><div class="wrap">' + ''.join(links)
             + f'<span class="grow">{THEME_BTN}{SEARCH_ICON.format(p=prefix)}</span></div></nav>')
 
