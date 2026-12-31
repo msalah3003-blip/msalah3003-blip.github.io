@@ -200,8 +200,16 @@ def main():
         json.dump(state, open(state_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     # The workflow only builds on data/trends/latest.json and editorial/**. Anything else —
     # tools/, img/, share/, style.css — lands and is never rendered, so dispatch explicitly.
+    #
+    # 2026-12-31 07:14 (main): data/trends/latest.json مبيتعملوش dispatch. الـpush trigger في
+    # الـworkflow بيغطيه أصلًا، فكل دورة كانت بتعمل **تشغيلين** (واحد من push وواحد من
+    # dispatch) في نفس الـconcurrency group، وجيت هاب بيلغي الزيادة قبل ما تبدأ.
+    # القياس اللي اتبلّغ (50 تشغيل): 28 نجح · 20 ملغي بـ0 jobs · صفر فشل · صفر timeout.
+    # المسار ده بيتبني بالـpush trigger، فإحنا بنشيله من قايمة الـdispatch.
+    _PUSH_COVERED = ("ala-ras-build/data/trends/latest.json",)
     outside = [e["path"] for e in entries
-               if not e["path"].startswith("ala-ras-build/editorial/")]
+               if not e["path"].startswith("ala-ras-build/editorial/")
+               and e["path"] not in _PUSH_COVERED]
     if outside and st in (200, 201):
         dst, _ = call("POST", "/actions/workflows/ala-ras-kol-daqiqa.yml/dispatches", token,
                       {"ref": BRANCH})
