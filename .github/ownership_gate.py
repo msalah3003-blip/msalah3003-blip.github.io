@@ -214,7 +214,9 @@ DENY = [
     # 2026-12-28 19:38: بصمة الباني. الحارس بيقارن بنسخة المالك من الكوميتات الموقّعة، والملف
     # بديل مؤقت لحد أول كوميت من المالك — ومينفعش يكون هو نفسه بلا حماية.
     ('ala-ras-build/gen.py.sha256', {'A-14', 'agent-01MAYKG8S6QVKKVHYQ2RPF75RY'}),
-    ('.github/', {'A-14', 'agent-01MAN1KX8Q4ECPHZF1DPH49SP1', 'agent-01MAVAQEGFY027E91946DHW2GY'}),
+    # ٣١/١٢ (main): `*` مش بيفتح `.github/`. اسم الوكيل اللي منحته `*` اتشال من هنا —
+    # الحارس بيتفحص قبل المنحة، فالاسم في الليستة دي كان بيفتح `.github/` في ٢٧ ريبو بمنحة `*`.
+    ('.github/', {'A-14', 'agent-01MAN1KX8Q4ECPHZF1DPH49SP1'}),
     ('sitemap*.xml', {'A-14', 'A-08', 'agent-01M9SJKDCYXAN7SS1GYZMKA83K'}),
     ('sitemap*.py', {'A-14', 'agent-01M9SJKDCYXAN7SS1GYZMKA83K'}),
     # 2026-12-30 (phase-1): the owner's order registry for the two governing paths. Owner only.
@@ -1716,5 +1718,6 @@ def main():
 
 if __name__ == '__main__':
     sys.exit(main())
+
 
 
