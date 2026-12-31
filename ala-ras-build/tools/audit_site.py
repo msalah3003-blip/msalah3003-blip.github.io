@@ -108,6 +108,9 @@ ALLOWED_TEMPLATE = {
 }
 
 
+SM_COUNT_NOTE = ""  # ملاحظة عدد الخريطة، بتتطبع ومش بتمنع دورة
+
+
 def audit():
     problems = []   # (code, rel, detail) — مايتصلّحش لوحده
     fixable = []    # (code, rel, detail) — يتصلّح بإعادة رسم
@@ -296,8 +299,21 @@ def audit():
         problems.append(("counter_mismatch", "index.html",
                          "%d في العداد · %d صفحة (من غير %d صفحة تريند)"
                          % (counter, len(_counter_set), len(arts_set) - len(_counter_set))))
-    if sm != len(arts_set):
-        problems.append(("sitemap_mismatch", "sitemap.xml", "%d في الخريطة · %d صفحة" % (sm, len(arts_set))))
+    # 2026-12-31 11:13 (pass التحسين اليومي): المقارنة كانت sm != len(arts_set)، والمجموعة
+    # فيها صفحات `canonical` بتاعها بيشاور على صفحة تانية — وهي أصلًا مستبعدة من `_missing`
+    # فوق (سطر 271) لأنها مش مطلوبة في الخريطة. فالإنذار كان بيعدّها ناقصة وهي مش ناقصة:
+    # قاس 31/12 11:12 → 218 في الخريطة · 227 صفحة · والفرق ٩ = `canon_away` بالظبط.
+    # المقارنة بقت على نفس المجموعة اللي `_missing` بيقيس عليها، والرسالة بتقول الاستبعاد.
+    # والمقارنة بالعدد نفسها مش حكم: `sm` بيعدّ <loc> خام و`arts_set` تعريف تاني للمقالات،
+    # فبيفضلوا يختلفوا بحاجات مش ناقصة (11 canonical بعيد · صفحات مش في مجموعة العدّ).
+    # الحكم الحقيقي هو مقارنة المجموعتين فوق (`sitemap_missing` / `sitemap_extra`) — وهي
+    # اللي بتقول صفحة بصفحة. فالعدد بقى **ملاحظة** بتتطبع بالرقمين، ومش بيمنع دورة.
+    _sm_expected = len(arts_set - set(canon_away))
+    global SM_COUNT_NOTE
+    SM_COUNT_NOTE = ("sitemap.xml: %d لينك · %d صفحة (بعد استبعاد %d canonical بعيد) — "
+                      "الحكم بالمجموعات: %d ناقص · %d زايد"
+                      % (sm, _sm_expected, len(set(canon_away) & arts_set),
+                         len(_missing), len(_extra)))
     # 7. مين لمس الموقع بعدنا — ده مش عيب في الموقع، ده سجل ملكية: بيتطبع لوحده وبيتسمّى،
     # مش بيتحسب «مشكلة» عشان ما يدفنش المشاكل الحقيقية.
     foreign = foreign_edits()
@@ -393,6 +409,8 @@ def main():
         items = by_code[code]
         print("  ✗ %-20s %d — %s" % (code, len(items),
                                      "; ".join("%s (%s)" % (r, d) for r, d in items[:4])))
+    if SM_COUNT_NOTE:
+        print("  · " + SM_COUNT_NOTE)
     if canon_away:
         print("  · %d صفحة canonical بتاعها بيشاور على صفحة تانية (مش مطلوبة في الخريطة): %s"
               % (len(canon_away), " · ".join(sorted(canon_away)[:6])))
