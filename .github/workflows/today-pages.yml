@@ -91,14 +91,14 @@ jobs:
         if: steps.throttle.outputs.skip != 'true'
         run: |
           set -e
-          git config user.name "A-14"
+          git config user.name "today-pages bot"
           git config user.email "agents@msalah3003-blip.github.io"
           PATHS="ala-ras-kol-daqiqa/akhbar-misr-al-yom ala-ras-kol-daqiqa/al-ahly-heylab-emta ala-ras-kol-daqiqa/al-taqs-fi-al-qahira ala-ras-kol-daqiqa/al-dollar-bkam-al-yom ala-ras-kol-daqiqa/qism/egypt/index.html ala-ras-kol-daqiqa/qism/sport/index.html ala-ras-kol-daqiqa/qism/money/index.html ala-ras-build/data/dollar-history.json"
           commit() {
             git add $PATHS
             if git diff --cached --quiet; then echo "nothing changed"; return 1; fi
             STAMP=$(date -u +%Y-%m-%dT%H:%MZ)
-            git commit -m "today pages: rebuilt $STAMP" -m "Agent: A-14 (agent-01MAF4N09QRP0YYR0RX94ECTFT)"
+            git commit -m "today pages: rebuilt $STAMP" -m "Agent: agent-01MAF4N09QRP0YYR0RX94ECTFT"
           }
           # 2026-12-28 20:25Z: three identical pushes under peak load was #1398. Each retry now
           # rebuilds on the remote head instead of retrying the same rejected commit.
@@ -121,3 +121,4 @@ jobs:
           gh issue create --repo "${{ github.repository }}" \
             --title "[TODAY-PAGES-FAILED] ${{ github.event_name }} $(date -u +%Y-%m-%dT%H:%MZ)" \
             --body "Today pages did not publish. Run: $RUN" || true
+
