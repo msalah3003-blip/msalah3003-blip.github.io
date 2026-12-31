@@ -111,6 +111,10 @@ def main():
             report.append((name, "اتخطّت: الدفعة مالهاش سجلات — مفيش اقتباس جديد"))
             continue
         _env = dict(os.environ)
+        # 2026-12-31 14:44: بوابة page_requirements لازم تقيس صفحات الدفعة بس. من غير
+        # الخريطة كانت بتقرا `git status` وتعدّ صفحات متعدّلة عند وكلاء تانيين «دفعة».
+        if a.map:
+            _env["PUSH_MAP"] = a.map
         if name == "quotes":
             # أمر main ٢٩/١٢ ٠٥:٢٤ — بوابة الاقتباس تقيس سجلات الدفعة بس، والأرشيف له تدقيق يومي.
             _env["QUOTE_SLUGS"] = ",".join(sorted(slugs))

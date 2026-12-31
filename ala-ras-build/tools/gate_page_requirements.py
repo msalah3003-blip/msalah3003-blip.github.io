@@ -23,6 +23,20 @@ def batch_slugs():
     env = (os.environ.get("GATE_SLUGS") or "").strip()
     if env:
         return [s.strip() for s in env.split(",") if s.strip()]
+    mp = (os.environ.get("PUSH_MAP") or "").strip()
+    if mp:
+        try:
+            slugs = set()
+            for line in open(mp, encoding="utf-8").read().splitlines():
+                if "=" not in line:
+                    continue
+                repo = line.split("=", 1)[1].strip()
+                m = re.match(r"ala-ras-kol-daqiqa/([^/]+)/index\.html$", repo)
+                if m:
+                    slugs.add(m.group(1))
+            return sorted(slugs)
+        except OSError:
+            pass
     try:
         out = subprocess.run(["git", "-C", ROOT, "status", "--porcelain", "-uall"],
                              capture_output=True, text=True, timeout=30).stdout
