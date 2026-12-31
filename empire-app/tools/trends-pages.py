@@ -437,11 +437,16 @@ def page_html(it, brief, index_rows, article=None, para_cap=12):
     # and stays indexable; it points its canonical at the article and links to it, so the two
     # rank as one page instead of two thin ones. A card with no article keeps a self-canonical.
     article_rel = "../../trend-" + slug + "/"
-    has_article = os.path.exists(os.path.join(ROOT, "ala-ras-kol-daqiqa", "trend-" + slug,
-                                              "index.html"))
+    # 2026-12-31 (وكيل ١٣٨): المقال بيتحسب بالـslugين — trend-<slug> و<slug> (main، ٣٠/١٢ ٢٠:٥١).
+    _prop_dir = os.path.dirname(OUTDIR)
+    _art_name = next((_n for _n in ("trend-" + slug, slug)
+                      if os.path.isfile(os.path.join(_prop_dir, _n, "index.html"))), "")
+    has_article = bool(_art_name)
     canon_self = canon
     if has_article:
-        canon = SITE.replace("/trends/", "/") + "trend-" + slug + "/"
+        # الـcanonical على الاسم اللي موجود فعلًا — لو المقال <slug>/ مش trend-<slug>،
+        # الكتابة القديمة كانت بتعلن canonical على صفحة ٤٠٤.
+        canon = SITE.replace("/trends/", "/") + _art_name + "/"
     # 2026-12-29 00:06 (main): الوصف كان اقتطاع للاقتباس، فصفحة اقتباسها ٣٤ حرف طلعت بوصف ٣٤ حرف
     # (١١ من ١٢ صفحة في عيّنة قياس كانت تحت ٩٠ حرف). الوصف بيتكتب من القصة: أول فقرتين برييف،
     # وبعدهم الاقتباس، وبعدهم العنوان، وبيتكمّل بسطر وصفي لو لسه قصير — بحد أدنى ١٢٠ وسقف ١٥٥،
@@ -616,6 +621,12 @@ def page_html(it, brief, index_rows, article=None, para_cap=12):
        esc(title), esc(alt), label_html, (esc(pubs) + " · ") if pubs else "",
        (esc(str(outlets)) + " مصدر · ") if outlets else "", esc(field),
        "\n".join(body), read_more, related, more)
+    # 2026-12-31 (وكيل ١٣٨): القاعدة بتتولد مع الصفحة، مش sweep بعد الكتابة — أي مسار بيولّد كارت
+    # (منها build-missing-cards.yml اللي بينادي الدوال من غير main) لازم ياخدها. كارت بلا مقال
+    # بيوعد بحاجة مش موجودة، وده أسوأ من مفيش كارت. العلامة بتخلي الرجوع لـindex تلقائي لما المقال يتولد.
+    if not has_article:
+        out = out.replace('<meta name="robots" content="index,follow',
+                          '<!--trend-articleless--><meta name="robots" content="noindex,follow', 1)
     if thin_card:
         # 2026-12-27 (main 17:00): a card with no summary and no source is a stored guess. It stays
         # reachable at 200 and leaves the index. A card that gains a brief flips back on the next
