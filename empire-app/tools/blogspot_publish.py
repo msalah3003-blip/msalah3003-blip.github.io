@@ -19,6 +19,7 @@ import json
 import math
 import os
 import sys
+import struct
 import tempfile
 import time
 from datetime import datetime, timezone
@@ -44,6 +45,117 @@ ORIGIN = SITE + "%s/"
 def esc(s):
     return (s or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
+
+def _image_dimensions_from_bytes(data):
+    """Read pixel dimensions from common original image headers without extra packages."""
+    if data.startswith(bytes((137, 80, 78, 71, 13, 10, 26, 10))) and len(data) >= 24:
+        return struct.unpack(">II", data[16:24])
+    if data[:3] == b"GIF" and len(data) >= 10:
+        return struct.unpack("<HH", data[6:10])
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        offset = 12
+        while offset + 8 <= len(data):
+            kind = data[offset:offset + 4]
+            size = int.from_bytes(data[offset + 4:offset + 8], "little")
+            start = offset + 8
+            chunk = data[start:start + size]
+            if kind == b"VP8X" and len(chunk) >= 10:
+                width = 1 + int.from_bytes(chunk[4:7], "little")
+                height = 1 + int.from_bytes(chunk[7:10], "little")
+                return width, height
+            if kind == b"VP8L" and len(chunk) >= 5 and chunk[0] == 0x2f:
+                b1, b2, b3, b4 = chunk[1:5]
+                width = 1 + b1 + ((b2 & 0x3f) << 8)
+                height = 1 + (b2 >> 6) + (b3 << 2) + ((b4 & 0x0f) << 10)
+                return width, height
+            if kind == b"VP8 " and len(chunk) >= 10 and chunk[3:6] == bytes((0x9d, 0x01, 0x2a)):
+                width = int.from_bytes(chunk[6:8], "little") & 0x3fff
+                height = int.from_bytes(chunk[8:10], "little") & 0x3fff
+                return width, height
+            offset = start + size + (size & 1)
+    if data[:2] == bytes((0xff, 0xd8)):
+        offset = 2
+        sof = {0xc0, 0xc1, 0xc2, 0xc3, 0xc5, 0xc6, 0xc7,
+               0xc9, 0xca, 0xcb, 0xcd, 0xce, 0xcf}
+        while offset + 4 <= len(data):
+            if data[offset] != 0xff:
+                offset += 1
+                continue
+            while offset < len(data) and data[offset] == 0xff:
+                offset += 1
+            if offset >= len(data):
+                break
+            marker = data[offset]
+            offset += 1
+            if marker in (0xd8, 0xd9, 0x01) or 0xd0 <= marker <= 0xd7:
+                continue
+            if offset + 2 > len(data):
+                break
+            length = int.from_bytes(data[offset:offset + 2], "big")
+            if length < 2 or offset + length > len(data):
+                break
+            if marker in sof and length >= 7:
+                height = int.from_bytes(data[offset + 3:offset + 5], "big")
+                width = int.from_bytes(data[offset + 5:offset + 7], "big")
+                return width, height
+            if marker == 0xda:
+                break
+            offset += length
+    return None
+
+
+def _image_dimensions(rec, img):
+    """Use explicit original dimensions, or read them from the original local asset."""
+    for width_key, height_key in (("original_width", "original_height"),
+                                  ("data-original-width", "data-original-height"),
+                                  ("width", "height")):
+        try:
+            width, height = int(img.get(width_key)), int(img.get(height_key))
+        except (TypeError, ValueError):
+            continue
+        if width > 0 and height > 0:
+            return width, height
+
+    src = str(img.get("src") or "")
+    if src and not src.startswith(("http://", "https://")):
+        relative = os.path.normpath(src.lstrip("/"))
+        if relative != ".." and not relative.startswith(".." + os.sep):
+            path = os.path.join(ROOT, "ala-ras-kol-daqiqa", relative)
+            try:
+                with open(path, "rb") as f:
+                    dimensions = _image_dimensions_from_bytes(f.read(1024 * 1024))
+            except OSError:
+                dimensions = None
+            if dimensions and dimensions[0] > 0 and dimensions[1] > 0:
+                return dimensions
+    raise ValueError("original image dimensions are unavailable for %s" % (rec.get("slug") or "record"))
+
+
+def _blogger_image_src(src):
+    """Upgrade a Blogger thumbnail URL to s1200; preserve original and local URLs."""
+    src = str(src or "")
+    if not src.startswith(("http://", "https://")):
+        return SITE + src.lstrip("/")
+    if re.search(r"(?:blogspot\.com|googleusercontent\.com)", src, re.I):
+        src = re.sub(r"/s\d+(?=/)", "/s1200", src, count=1, flags=re.I)
+    return src
+
+
+def _standard_image_tag(rec, localized, img):
+    title = localized.get("title") or rec.get("slug")
+    if not isinstance(title, str) or not title.strip():
+        raise ValueError("missing article title for image alt text")
+    original_src = img.get("original_src") or img.get("original_url") or img.get("src")
+    if not original_src:
+        raise ValueError("article image source is required")
+    src = _blogger_image_src(original_src)
+    width, height = _image_dimensions(rec, img)
+    return ('<figure><img src="%s" border="0" alt="%s" '
+            'data-original-width="%d" data-original-height="%d" '
+            'width="%d" height="%d" style="max-width:100%%;height:auto">'
+            '<figcaption>%s</figcaption></figure>'
+            % (esc(src), esc(title.strip()), width, height, width, height,
+               esc(img.get("credit") or "")))
 
 def _call(url, token, data=None, timeout=45):
     headers = {"Authorization": "Bearer " + token, "User-Agent": UA}
@@ -157,12 +269,7 @@ def payload_for(rec, host=None):
         # Keep the pre-existing payload construction unchanged for current records.
         parts = []
         if img.get("src"):
-            _src = str(img["src"])
-            if not _src.startswith(("http://", "https://")):
-                _src = SITE + _src.lstrip("/")
-            parts.append('<figure><img src="%s" alt="%s" style="max-width:100%%;height:auto">'
-                         '<figcaption>%s</figcaption></figure>'
-                         % (esc(_src), esc(img.get("alt") or ""), esc(img.get("credit") or "")))
+            parts.append(_standard_image_tag(rec, localized, img))
         if localized.get("dek"):
             parts.append("<p><strong>%s</strong></p>" % esc(localized["dek"]))
         for paragraph in (body or []):
