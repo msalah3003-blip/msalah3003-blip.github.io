@@ -3984,6 +3984,7 @@ def cmd_build(args):
             roundup_writer=lambda rec: write(
                 rec["slug"] + "/index.html", render_roundup(rec, feed.get("generated_at"))),
         )
+        subprocess.run([sys.executable, os.path.join(HERE, "tools", "merge_duplicate_cards.py")], check=False)
         for rec in published:
             if rec.get("kind") == ROUNDUP_KIND:
                 continue
