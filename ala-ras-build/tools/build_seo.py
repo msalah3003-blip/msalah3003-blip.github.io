@@ -165,10 +165,16 @@ def ld_type(obj, wanted):
 
 # ---------------------------------------------------------------- page model
 
-def _twin_url(page, base):
+def _twin_url(page, base, cfg=None):
     """رابط المقال اللي الكارت بيشاور عليه، أو None لو مفيش توأم مسجّل."""
     global _TWIN_HITS
     if not _TWINS or not page.rel.endswith("/index.html"):
+        return None
+    # 2026-12-31 11:17 (main): صفحات `trends/*` ملك محرك الترند، وبيتولّد لها canonical
+    # بيشاور على نفسها. `_twin_url` كان بيقلبها على مقالنا (`trend-<slug>/`)، وده عكس
+    # اتجاه seo.json (المقال هو اللي بيشاور على صفحة الترند). النتيجة كانت ٨ صفحات
+    # `trends/*` بـcanonical غلط في `check_seo` كل دورة. البوابة تخص صفحاتنا بس.
+    if page.rel.startswith("trends/"):
         return None
     _t = _TWINS.get(page.rel[:-len("/index.html")])
     if not _t:
@@ -178,6 +184,20 @@ def _twin_url(page, base):
     # الرندر، وإلا الصفحة بتشاور على نفسها (page.url) بدل عنوان مش موجود.
     _root = page.path[:-len(page.rel)].rstrip("/") if page.path.endswith(page.rel) else ""
     if not _root or not os.path.isfile(os.path.join(_root, _t, "index.html")):
+        return None
+    # 2026-12-31 11:17 (main، طلب مباشر): التوأم لازم يكون صفحة بتتفهرس. لو الهدف `noindex`،
+    # الكانونيكال بيبعت الإشارة لصفحة مش في الفهرس — فالاتنين بيخرجوا من النتيجة، والصفحة
+    # بتشاور على توأم مش موجود في جوجل. الهدف noindex → مفيش توأم، والصفحة بتشاور على نفسها.
+    # بنقيس من حاجتين: override في seo.json (مش معتمد على ترتيب الرندر) و`robots` في الملف نفسه.
+    _rob = (((cfg or {}).get("pages") or {}).get(_t + "/index.html") or {}).get("robots") or ""
+    if "noindex" in _rob:
+        return None
+    try:
+        with open(os.path.join(_root, _t, "index.html"), encoding="utf-8", errors="ignore") as _f:
+            _head = _f.read().split("</head>")[0]
+        if 'name="robots" content="noindex' in _head:
+            return None
+    except OSError:
         return None
     _TWIN_HITS += 1
     return base + _t + "/"
@@ -550,7 +570,7 @@ def build_head(page, cfg, base):
         f'<meta name="robots" content="{robots}">',
         # 2026-12-29 (A-03): a page that duplicates another can point at it. seo.json
         # carries the override per page; without it the page canonicalises itself.
-        f'<link rel="canonical" href="{cfg["pages"].get(page.rel, {}).get("canonical") or _twin_url(page, base) or page.url}">',
+        f'<link rel="canonical" href="{cfg["pages"].get(page.rel, {}).get("canonical") or _twin_url(page, base, cfg) or page.url}">',
         f'<link rel="alternate" hreflang="ar" href="{_ar_url}">',
         *([f'<link rel="alternate" hreflang="en" href="{_en_url}">'] if _en_url else []),
         f'<link rel="alternate" hreflang="x-default" href="{_ar_url}">',
