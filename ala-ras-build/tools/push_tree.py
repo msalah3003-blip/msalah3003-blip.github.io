@@ -236,10 +236,31 @@ def main():
                   for p_ in paths)
     log_only = bool(paths) and all(p_ in _NO_BUILD for p_ in paths)
     outside = [] if (covered or log_only) else paths
+    # 2026-12-31 09:10 (main): مفيش dispatch وإنت مش متأكد إن مفيش تشغيل شغال.
+    # run 1796 (fd46efdc2) اتبعت 07:05:32 و1795 كان لسه شغال، فاتلغي في نفس الـconcurrency
+    # group. الهدف «٠ cancelled» مش «٠ dispatch». بنسأل الـAPI الأول، ولو فيه تشغيل
+    # queued/in_progress بنسيب الـdispatch — الـpush اللي بعده أو الحارس في الدورة الجاية
+    # هيغطي الكوميت ده.
+    _RUNNING = ("queued", "in_progress", "requested", "waiting", "pending")
     if outside and st in (200, 201):
+        _busy = None
+        try:
+            _rc, _d = call("GET", "/actions/workflows/ala-ras-kol-daqiqa.yml/runs?per_page=10", token)
+            for _r in ((_d or {}).get("workflow_runs") or []):
+                if _r.get("status") in _RUNNING:
+                    _busy = _r
+                    break
+        except Exception as _e:  # noqa: BLE001
+            print("dispatch: متخطّي — مقدرتش أقرا حالة التشغيلات (%s)" % type(_e).__name__)
+            return 0 if st in (200, 201) else 1
+        if _busy:
+            print("dispatch: متخطّي — فيه تشغيل شغال (%s · %s · %s)، والـdispatch التاني بيتلغي"
+                  % (_busy.get("status"), _busy.get("event"), _busy.get("created_at")))
+            return 0 if st in (200, 201) else 1
         dst, _ = call("POST", "/actions/workflows/ala-ras-kol-daqiqa.yml/dispatches", token,
                       {"ref": BRANCH})
-        print("dispatch: %s (مفيش مسار في الكوميت بيشغّل الـpush trigger ومش سجل)" % ("ok" if dst == 204 else "FAILED %s" % dst))
+        print("dispatch: %s (مفيش مسار بيشغّل الـpush trigger ومش سجل · مفيش تشغيل شغال)"
+              % ("ok" if dst == 204 else "FAILED %s" % dst))
     return 0 if st in (200, 201) else 1
 
 
