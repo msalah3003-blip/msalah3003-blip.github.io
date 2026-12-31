@@ -3073,10 +3073,15 @@ def enrich(payload):
                 rows.append(extra)
                 _bing_used += 1
                 _bing_hit = True
+        # 2026-12-31 (main): nothing in this file ever set single_source back to False, so a row
+        # the engine read as one-outlet stayed labelled that way after the extraction found it two
+        # domains (measured: 3 of 9 rows mislabelled). The label is the fact, computed here once,
+        # before either branch writes a reason, and both branches read it.
+        _verified = sorted({r["domain"] for r in rows if r["domain"]})
         if not rows and not dropped:
             # 2026-12-31 (main): a row with no outlet at all was skipped before it could say why.
             # Measured on the 23:20Z cycle: 15 single-source rows, one of them with no reason.
-            it["single_source"] = True
+            it["single_source"] = len(_verified) < MIN_OUTLETS
             it["single_source_reason"] = it.get("single_source_reason") or (
                 "0 verified outlets; google news %s, bing %s, map %s"
                 % ("found" if _google_hit else "none", "found" if _bing_hit else "none",
@@ -3088,9 +3093,8 @@ def enrich(payload):
         # row that fails the outlets gate is not publishable. Measured on the 21:38Z feed: five
         # single-source rows, all five carried why_not="ready" and three of them said
         # publishable=true while page_gates.outlets was false - the reason existed nowhere.
-        _verified = sorted({r["domain"] for r in rows if r["domain"]})
-        if len(_verified) < 2:
-            it["single_source"] = True
+        it["single_source"] = len(_verified) < MIN_OUTLETS
+        if it["single_source"]:
             it["single_source_reason"] = "%d verified outlet%s%s; google news %s, bing %s, map %s" % (
                 len(_verified), "" if len(_verified) == 1 else "s",
                 (" (" + ", ".join(_verified) + ")") if _verified else "",
