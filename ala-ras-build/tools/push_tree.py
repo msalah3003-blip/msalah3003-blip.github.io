@@ -227,14 +227,19 @@ def main():
         # ده كوميت الخريطة كان بيعمل push run + dispatch = تشغيلين وواحد يتلغي.
         "ala-ras-kol-daqiqa/",
     )
+    # 2026-12-31 09:05: سجلات مش محتاجة بناء خالص: كوميت فيه سطر سجل دورة كان بياخد
+    # dispatch وبيتبني الموقع كله عشان سطر لوج. لو كل المسارات في الكوميت من النوع ده،
+    # مفيش dispatch — البناء مالوش لازمة على تغيير مش بيأثر على صفحة.
+    _NO_BUILD = ("ala-ras-build/data/cycle-log.jsonl",)
     paths = [e["path"] for e in entries]
     covered = any(any(q == p_ or (q.endswith("/") and p_.startswith(q)) for q in _PUSH_TRIGGERED)
                   for p_ in paths)
-    outside = [] if covered else paths
+    log_only = bool(paths) and all(p_ in _NO_BUILD for p_ in paths)
+    outside = [] if (covered or log_only) else paths
     if outside and st in (200, 201):
         dst, _ = call("POST", "/actions/workflows/ala-ras-kol-daqiqa.yml/dispatches", token,
                       {"ref": BRANCH})
-        print("dispatch: %s (مفيش مسار في الكوميت بيشغّل الـpush trigger)" % ("ok" if dst == 204 else "FAILED %s" % dst))
+        print("dispatch: %s (مفيش مسار في الكوميت بيشغّل الـpush trigger ومش سجل)" % ("ok" if dst == 204 else "FAILED %s" % dst))
     return 0 if st in (200, 201) else 1
 
 
