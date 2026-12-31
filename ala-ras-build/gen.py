@@ -835,7 +835,7 @@ def check_image(url, timeout=8):
     # 2026-12-27 (main): a card path with Arabic characters is a valid URL on the web; a
     # checker that cannot fetch it is wrong, not the URL. Encode the non-ASCII part before asking.
     # ENCODE_NON_ASCII
-    if any(ord(ch) > 127 for ch in url):
+    if "://" in url and any(ord(ch) > 127 for ch in url):
         _scheme, _rest = url.split("://", 1)
         _host, _, _path = _rest.partition("/")
         url = _scheme + "://" + _host + "/" + urllib.parse.quote(_path)
