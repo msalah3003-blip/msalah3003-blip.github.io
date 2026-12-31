@@ -993,7 +993,16 @@ def updates_block(ups):
             '<a class="umorelink" href="#story">اقرأ التفاصيل</a></section>' % (shown, extra))
 
 
+SKIPPED_NO_DATE = []   # سجلات اتخطّت لعدم وجود تاريخ نشر — تُطبع في اللوج
+
+
 def article_page(site, a, stories):
+    # 2026-12-31 (main 16:30): سجل بلا تاريخ نشر كان بيسقّط البناء كله في dt()
+    # (TypeError: fromisoformat: argument must be str). بنتخطاه ونعدّه ونطبعه — مفيش تاريخ بديل.
+    if not (a.get('first_published') or a.get('published')):
+        SKIPPED_NO_DATE.append(a.get('slug') or '?')
+        print('[skip] %s — no publish date' % (a.get('slug') or '?'))
+        return None
     global SENSITIVE_PAGE
     SENSITIVE_PAGE = False
     global POPUNDER_OK

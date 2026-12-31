@@ -207,6 +207,8 @@ def write_pages(published, site_dir, write, all_recs=None, roundup_writer=None):
         if not ar:
             continue
         _html = RD.article_page(site_dir, to_story(rec), stories)
+        if _html is None:            # سجل بلا تاريخ نشر: اتخطى واتطبع، البناء بيكمّل
+            continue
         _html = _with_unread_note(_html, rec.get("slug"), "ar")
         if str(rec.get("slug") or "").startswith("trend-"):
             _html = _with_trend_badge(_html)
