@@ -366,7 +366,11 @@ def voice_one(slug, engine, voice, rate, force=False):
         _log({"slug": slug, "status": "no_record"})
         return "no_record"
     rec = json.load(open(path, encoding="utf-8"))
-    if rec.get("audio") and not force:
+    # 2026-12-31 09:53 (main): المفتاح `audio` مش دليل إن الملف موجود. سجلات كتير عندها
+    # المفتاح والـmp3 مش متولّد، فالسكربت كان بيرجع "exists" والقالب بيخفي المشغّل لأن
+    # الملف مش على الديسك — 14 من 24 صفحة جديدة بلا مشغّل. الشرط بقى: المفتاح **و**
+    # الملف موجود. لو المفتاح لوحده، بنولّد.
+    if rec.get("audio") and _existing_audio(slug) and not force:
         return "exists"
     existing = _existing_audio(slug)
     if existing and not force:
