@@ -1092,6 +1092,33 @@ def _retraction_page(path):
     return _RETRACT_WORD in h and 'content="noindex' in h
 
 
+def apply_card_rules_all():
+    """القواعد على كل خاصية — عشان أي مسار يقدر يناديها من غير ما يبني صفحة.
+
+    2026-12-31 (main): القاعدة في المولّد مش في المخرج. `build-missing-cards.yml` بينادي
+    `page_html` مباشرة من غير `main()`، فكان بيكتب كروت ومبيمرّش على الـsweep — وكارت أسوان
+    فضل `index` ومقاله ٤٠٤. الدالة دي بتلف على الخصائص كلها وبتنادي القواعد على كل واحدة.
+    """
+    global OUTDIR, SITE
+    _keep = (OUTDIR, SITE)
+    total = {"removed": 0, "noindex": 0, "restored": 0, "redirect": 0}
+    for _prop in PROPERTY_SITES:
+        try:
+            use_property(_prop)
+        except SystemExit:
+            continue
+        try:
+            _r = apply_card_rules()
+        except Exception as _e:  # noqa: BLE001
+            print("trends-pages: قواعد الكروت فشلت على %s (%s)" % (_prop, _e))
+            continue
+        for _k in total:
+            total[_k] += _r.get(_k, 0)
+        print("trends-pages: قواعد الكروت على %s — %s" % (_prop, _r))
+    OUTDIR, SITE = _keep
+    return total
+
+
 def apply_card_rules():
     """القواعد التلاتة على الكروت اللي على الديسك، مش على صفوف الفيد."""
     if not os.path.isdir(OUTDIR):
@@ -1452,6 +1479,10 @@ def main():
 
 
 if __name__ == "__main__":
+    if "--apply-card-rules" in sys.argv:
+        # python3 trends-pages.py --apply-card-rules — لأي مسار بيكتب كارت أو خريطة
+        print("trends-pages: %s" % (apply_card_rules_all(),))
+        sys.exit(0)
     if "--backfill" in sys.argv:
         sys.exit(backfill())
     if "--related-pass" in sys.argv:
