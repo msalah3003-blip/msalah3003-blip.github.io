@@ -39,6 +39,7 @@ INDEXNOW = "https://api.indexnow.org/indexnow"
 KEY = "c9020452ce434411ba17ab17d90c1843"
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATE = os.path.join(HERE, "state.json")
+SETS = os.path.join(HERE, "sitemap-sets.json")
 REPORT = os.path.join(HERE, "last-report.json")
 UA = "ONE-WORLD-crawl-queue/1.0"
 # Hosts that are not blogs in sites.txt: the repo's own GitHub Pages site.
@@ -272,6 +273,8 @@ def main():
         return
 
     state = load(STATE, {"sites": [], "submitted": {}})
+    prev_sets = load(SETS, {})
+    sets_out = {}
     blogs, extras = site_list()
     sites = blogs + extras
     # The split must hold: no github.io host may ever reach Google.
@@ -283,8 +286,12 @@ def main():
     for site in sites:
         entries = sitemap_entries(site)
         urls = sorted({u for u, _ in entries})
+        old = set(prev_sets.get(site) or [])
+        cur = set(urls)
+        sets_out[site] = sorted(cur)
         ready = indexnow_ready(site)
         row = {"site": site, "urls": len(urls), "indexnow_ready": ready, "submitted": None,
+               "entered": len(cur - old) if old else 0, "left": len(old - cur) if old else 0,
                "dropped_dead": 0, "dropped_404": 0, "unreadable": 0,
                "no_lastmod": sum(1 for _, lm in entries if not lm), "note": ""}
         if not urls:
@@ -362,10 +369,14 @@ def main():
         "dropped_404": sum(r.get("dropped_404", 0) for r in rows),
         "no_lastmod": sum(r.get("no_lastmod", 0) for r in rows),
         "sent_changed": sum(r.get("sent_changed", 0) for r in rows),
+        "entered": sum(r.get("entered", 0) for r in rows),
+        "left": sum(r.get("left", 0) for r in rows),
         "coverage": coverage,
         "rows": rows,
     }
     if not args.dry_run:
+        with open(SETS, "w", encoding="utf-8") as f:
+            json.dump(sets_out, f, ensure_ascii=False)
         state["sites"] = sites
         with open(STATE, "w", encoding="utf-8") as f:
             json.dump(state, f, ensure_ascii=False, indent=1)
@@ -373,11 +384,11 @@ def main():
         json.dump(report, f, ensure_ascii=False, indent=1)
 
     print("sites=%d (blogs=%d, github.io=%d) new=%d indexnow_ready=%d submitted_ok=%d urls=%d"
-          " dropped_dead=%d dropped_404=%d sent_changed=%d no_lastmod=%d"
+          " dropped_dead=%d dropped_404=%d sent_changed=%d no_lastmod=%d entered=%d left=%d"
           % (report["sites"], report["blogs"], report["github_io"], len(new_sites),
              report["indexnow_ready"], report["submitted_ok"], report["urls_total"],
              report["dropped_dead"], report["dropped_404"],
-             report["sent_changed"], report["no_lastmod"]))
+             report["sent_changed"], report["no_lastmod"], report["entered"], report["left"]))
     if new_sites:
         print("NEW:", ", ".join(new_sites))
     print("--- engine coverage (google = blogs only; everything else = blogs + github.io) ---")
