@@ -484,10 +484,8 @@ def build_from_written(prop=None):
         # في data/trends/written (٥٨٦ كلمة) وبيتخطى كل تشغيل.
         d = os.path.join(OUTDIR, "trend-" + sl)
         idx = os.path.join(d, "index.html")
-        # 2026-12-31 17:06 (A-132): الصفحة الموجودة كانت بتتخطى بلا قراءة، فصفحة اتكتبت بقالب قديم
-        # بتفضل بقالبها للأبد — الستة القديمة على trends.jpg وصفر figcaption وسجلها فيه صورة وكريدت.
-        # بنرندر اللي المولّد هيكتبه دلوقتي ونكتب بس لو اختلف، نفس قاعدة مسار الفيد.
-        _exists = os.path.exists(idx)
+        if os.path.exists(idx):
+            continue
         ww = sum(len(str(x).split()) for x in ps)
         if ww < MIN_ARTICLE_WORDS:
             print("trends-pages: written/%s %d كلمة — مش هتتنشر" % (sl, ww))
@@ -503,34 +501,18 @@ def build_from_written(prop=None):
               "quote_source": u,
               "first_published": w.get("written_at") or "",
               "outlet_count": 1}
-        # 2026-12-31 17:06 (A-132): الصورة كانت في _written_articles() وبتضيع هنا — الـart بيتبني
-        # من الأول ومش بينسخ image، فالصفحة بتطلع بلا <figure> وبـcard.png في الميتا رغم إن السجل
-        # فيه src/alt/credit. اتأكدت بتشغيل حقيقي على clone: poultry طلع ١٠٠٥ كلمة + figure + figcaption.
-        art = {"paragraphs": ps, "source_line": w.get("source_line") or "",
-               "image": w.get("image") or None}
-        if not _exists:
-            html = page_html(it, None, [], art, para_cap=len(ps), is_article=True)
-            if article_words(html) < MIN_ARTICLE_WORDS:
-                print("trends-pages: written/%s صفحة رقيقة — مش هتتنشر" % sl)
-                continue
-            os.makedirs(d, exist_ok=True)
-            with open(idx, "w", encoding="utf-8") as f:
-                f.write(html)
+        art = {"paragraphs": ps, "source_line": w.get("source_line") or ""}
+        html = page_html(it, None, [], art, para_cap=len(ps), is_article=True)
+        if article_words(html) < MIN_ARTICLE_WORDS:
+            print("trends-pages: written/%s صفحة رقيقة — مش هتتنشر" % sl)
+            continue
+        os.makedirs(d, exist_ok=True)
+        with open(idx, "w", encoding="utf-8") as f:
+            f.write(html)
         # 2026-12-31 (وكيل ١٣٨): page_html بيقرا هل المقال موجود من الديسك، وأول مرة بيكتب
         # الملف مش موجود بعد — فالصفحة بتطلع noindex وcanonical على الكارت. الكتابة التانية
         # بعد وجود الملف بتطلع index وcanonical على المقال. رندر تاني مش كتابة تانية.
         html = page_html(it, None, [], art, para_cap=len(ps), is_article=True)
-        if _exists:
-            try:
-                _have = open(idx, encoding="utf-8").read()
-            except OSError:
-                _have = ""
-            if _have != html:
-                with open(idx, "w", encoding="utf-8") as f:
-                    f.write(html)
-                made.append(sl)
-                print("trends-pages: written/%s -> صفحة اتحدّثت بالقالب الحالي (%d كلمة)" % (sl, ww))
-            continue
         with open(idx, "w", encoding="utf-8") as f:
             f.write(html)
         made.append(sl)
@@ -846,8 +828,13 @@ def page_html(it, brief, index_rows, article=None, para_cap=12, is_article=False
         _items = "".join(
             '<li><a href="%s" target="_blank" rel="noopener">%s</a></li>'
             % (esc(_u), esc(re.sub(r"^https?://(www\.)?", "", _u).split("/")[0])) for _u in _srcs)
-        body.append('<div class="srcs"><h4>المصادر <span>%d مصادر</span></h4><ol>%s</ol></div>'
-                    % (len(_srcs), _items))
+        # 2026-12-31 (main): «1 مصادر» غلط نحويًا، و«2 مصادر» غلط زيها. العربي فيه مثنى.
+        _n = len(_srcs)
+        _num = ("مصدر واحد" if _n == 1 else
+                "مصدران" if _n == 2 else
+                "%d مصادر" % _n if _n <= 10 else "%d مصدرًا" % _n)
+        body.append('<div class="srcs"><h4>المصادر <span>%s</span></h4><ol>%s</ol></div>'
+                    % (_num, _items))
     _known, _unknown = [], []
     (_known if (brief and brief.get("paragraphs")) else _unknown).append("ملخص مكتوب من المصدر")
     (_known if quote else _unknown).append("اقتباس منسوب")
@@ -1574,50 +1561,6 @@ def apply_card_rules_all():
     return total
 
 
-def enforce_robots():
-    """robots في مكان واحد لكل صفحة على الديسك: المقال index، وأي صفحة تانية noindex.
-
-    2026-12-31 17:07 (A-132، main 17:03): الديف السابق حطّ القاعدة جوه page_html، ونفع على ٢٠
-    صفحة ومكسبش ١٨ كارت. السبب إن page_html بيترندر للصفوف اللي لسه في الفيد بس — والكارت اللي
-    صفه خرج من الفيد ما بيترندرش تاني أبدًا، فبيفضل على robots قديم. القاعدة هنا بتلف على الديسك
-    كله بعد كل كتابة، فمهما كان المسار اللي كتب الصفحة، النتيجة واحدة. والمجلدات اللي مالهاش
-    index.html (٢٣٦ فيها صور) مش بتتلمس.
-    """
-    if not os.path.isdir(OUTDIR):
-        return 0
-    arts = set()
-    for _w in (_written_articles() or {}).values():
-        _sl = (_w.get("slug") or "").strip()
-        if _sl:
-            arts.add("trend-" + _sl)
-    changed = 0
-    for _name in sorted(os.listdir(OUTDIR)):
-        _p = os.path.join(OUTDIR, _name, "index.html")
-        if not os.path.isfile(_p):
-            continue
-        try:
-            _h = open(_p, encoding="utf-8").read()
-        except OSError:
-            continue
-        _want = "index,follow" if _name in arts else "noindex,follow"
-        # أول توكن بس هو اللي بيتغيّر، والباقي (max-image-preview… إلخ) بيفضل زي ما هو،
-        # والقاعدة idempotent: تشغيل تاني على نفس الصفحة ما بيكتبش حاجة.
-        def _fix(_m):
-            # القيمة كلها بتتقرا، وأول توكنين بيتبدّلوا بـ_want، والباقي (max-image-preview…)
-            # بيفضل زي ما هو. كده القاعدة idempotent: تشغيل تاني ما بيكتبش حاجة.
-            _rest = [x for x in _m.group(2).split(",")[2:] if x]
-            return _m.group(1) + _want + (("," + ",".join(_rest)) if _rest else "") + '"'
-        _new = re.sub(r'(<meta name="robots" content=")([^"]*)"', _fix, _h, count=1)
-        if _new != _h:
-            try:
-                with open(_p, "w", encoding="utf-8") as _f:
-                    _f.write(_new)
-                changed += 1
-            except OSError:
-                pass
-    return changed
-
-
 def apply_card_rules():
     """القواعد التلاتة على الكروت اللي على الديسك، مش على صفوف الفيد."""
     if not os.path.isdir(OUTDIR):
@@ -1919,11 +1862,6 @@ def main():
     # قواعد الكروت بتتطبّق بعد ما الصفحات اتكتبت وقبل الفهرس/الخريطة، عشان الـnoindex
     # واللي اتشال ما يدخلوش الـsitemap في نفس التشغيل.
     apply_card_rules()
-    # 2026-12-31 17:07 (A-132): القاعدة بعد كل كتابة، قبل الفهرس والخريطة — عشان اللي بيتحسب
-    # في الاتنين يكون اللي على الديسك فعلًا.
-    _rb = enforce_robots()
-    if _rb:
-        print("trends-pages: robots اتظبط على %d صفحة (المقال index، وغيره noindex)" % _rb)
     disk_rows = []
     if os.path.isdir(OUTDIR):
         for _name in sorted(os.listdir(OUTDIR)):
