@@ -502,7 +502,7 @@ def build_from_written(prop=None):
               "first_published": w.get("written_at") or "",
               "outlet_count": 1}
         art = {"paragraphs": ps, "source_line": w.get("source_line") or ""}
-        html = page_html(it, None, [], art, para_cap=len(ps))
+        html = page_html(it, None, [], art, para_cap=len(ps), is_article=True)
         if article_words(html) < MIN_ARTICLE_WORDS:
             print("trends-pages: written/%s صفحة رقيقة — مش هتتنشر" % sl)
             continue
@@ -512,7 +512,7 @@ def build_from_written(prop=None):
         # 2026-12-31 (وكيل ١٣٨): page_html بيقرا هل المقال موجود من الديسك، وأول مرة بيكتب
         # الملف مش موجود بعد — فالصفحة بتطلع noindex وcanonical على الكارت. الكتابة التانية
         # بعد وجود الملف بتطلع index وcanonical على المقال. رندر تاني مش كتابة تانية.
-        html = page_html(it, None, [], art, para_cap=len(ps))
+        html = page_html(it, None, [], art, para_cap=len(ps), is_article=True)
         with open(idx, "w", encoding="utf-8") as f:
             f.write(html)
         made.append(sl)
@@ -688,7 +688,10 @@ def fix_card_canonicals(dry=True):
     return len(cards), changed
 
 
-def page_html(it, brief, index_rows, article=None, para_cap=12):
+def page_html(it, brief, index_rows, article=None, para_cap=12, is_article=False):
+    # 2026-12-31 16:22 (A-132): المقال هو اللي بيتفهرس، والكارت بيوصّل له. قبل كده الكارت اللي
+    # له مقال كان بياخد index,follow كمان — اتقاس ١٢ كارت index,follow في المخدوم مقابل ٢١٣
+    # noindex. الفهرسة على المقال بس، والقرار في المولّد مش في الصفحة.
     title = (it.get("title_ar") or "").strip()
     quote = (it.get("quote") or "").strip()
     src = it.get("quote_source") or it.get("source_url") or ""
@@ -1016,6 +1019,11 @@ def page_html(it, brief, index_rows, article=None, para_cap=12):
         out = out.replace(
             '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">',
             '<meta name="robots" content="noindex,follow,max-image-preview:large">')
+    # 2026-12-31 16:22 (A-132): أي صفحة مش مقال تبقى noindex,follow — مهما كان مصدرها (فيد،
+    # articles.json، أي مسار جديد). المولّد بيحسمها، فمفيش مسار بيولّد كارت مفهرس.
+    if not is_article:
+        out = out.replace('<meta name="robots" content="index,follow',
+                          '<meta name="robots" content="noindex,follow', 1)
     # 2026-12-30 18:32 (A-132): الستايلين الزيادة بتوع ala-ras مش موجودين على الخصائص التانية
     # (قياس 18:30: /akhbar/ala-share.css و/akhbar/ala-extra.css = 404، و/akhbar/style.css = 200)،
     # وطلب 404 على كل صفحة ضوضاء مش ستايل.
