@@ -254,12 +254,15 @@
    "endpoint": "https://www.arabnews.com/rss.xml",
    "kind": "desk",
    "publisher": "arabnews_ar",
-   "status": "blocked",
+   "status": "dead",
    "verified_at": "2026-12-30T10:54:37Z",
    "items": 50,
    "newest_age_hours": null,
    "note": "403 to our user agent; the engine's own read returned 50 items, so this is a UA/edge rule not a dead feed",
-   "last_error": "HTTP Error 403: Forbidden"
+   "last_error": "HTTP Error 403: Forbidden",
+   "dead_kind": "403",
+   "dead_checked_at": "2026-12-31T07:26Z",
+   "dead_evidence": "GET https://www.arabnews.com/rss.xml → 403 with both the engine UA and a Chrome UA"
   },
   {
    "id": "alarabiya",
@@ -269,12 +272,15 @@
    "endpoint": "https://www.alarabiya.net/feed/rss2/ar.xml",
    "kind": "desk",
    "publisher": "alarabiya",
-   "status": "blocked",
+   "status": "dead",
    "verified_at": "2026-12-30T10:54:37Z",
    "items": null,
    "newest_age_hours": null,
    "note": "403 on both /feed/rss2/ar.xml and /.mrss/ar.xml",
-   "last_error": "HTTP Error 403: Forbidden"
+   "last_error": "HTTP Error 403: Forbidden",
+   "dead_kind": "403",
+   "dead_checked_at": "2026-12-31T07:26Z",
+   "dead_evidence": "GET https://www.alarabiya.net/feed/rss2/ar.xml → 403 with both the engine UA and a Chrome UA"
   },
   {
    "id": "independent_arabia",
@@ -284,12 +290,15 @@
    "endpoint": "https://www.independentarabia.com/rss",
    "kind": "desk",
    "publisher": "independent_arabia",
-   "status": "blocked",
+   "status": "dead",
    "verified_at": "2026-12-30T10:54:37Z",
    "items": null,
    "newest_age_hours": null,
    "note": "403",
-   "last_error": "HTTP Error 403: Forbidden"
+   "last_error": "HTTP Error 403: Forbidden",
+   "dead_kind": "403",
+   "dead_checked_at": "2026-12-31T07:26Z",
+   "dead_evidence": "GET https://www.independentarabia.com/rss → 403 with both the engine UA and a Chrome UA"
   },
   {
    "id": "alghad",
@@ -299,12 +308,15 @@
    "endpoint": "https://alghad.com/feed",
    "kind": "desk",
    "publisher": "alghad",
-   "status": "blocked",
+   "status": "dead",
    "verified_at": "2026-12-30T10:54:37Z",
    "items": null,
    "newest_age_hours": null,
    "note": "403",
-   "last_error": "HTTP Error 404: Not Found"
+   "last_error": "HTTP Error 404: Not Found",
+   "dead_kind": "403",
+   "dead_checked_at": "2026-12-31T07:26Z",
+   "dead_evidence": "GET https://alghad.com/feed → 403 with both the engine UA and a Chrome UA"
   },
   {
    "id": "alkhaleej",
@@ -314,12 +326,15 @@
    "endpoint": "https://www.alkhaleej.ae/rss",
    "kind": "desk",
    "publisher": "alkhaleej",
-   "status": "blocked",
+   "status": "dead",
    "verified_at": "2026-12-30T10:54:37Z",
    "items": null,
    "newest_age_hours": null,
    "note": "403",
-   "last_error": "HTTP Error 403: Forbidden"
+   "last_error": "HTTP Error 403: Forbidden",
+   "dead_kind": "403",
+   "dead_checked_at": "2026-12-31T07:26Z",
+   "dead_evidence": "GET https://www.alkhaleej.ae/rss → 403 with both the engine UA and a Chrome UA"
   },
   {
    "id": "alriyadh",
@@ -329,12 +344,15 @@
    "endpoint": "https://www.alriyadh.com/rss",
    "kind": "desk",
    "publisher": "alriyadh",
-   "status": "blocked",
+   "status": "dead",
    "verified_at": "2026-12-30T10:54:37Z",
    "items": null,
    "newest_age_hours": null,
    "note": "TLS certificate verification failed",
-   "last_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get l"
+   "last_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get l",
+   "dead_kind": "dns",
+   "dead_checked_at": "2026-12-31T07:26Z",
+   "dead_evidence": "GET https://www.alriyadh.com/rss → dns with both the engine UA and a Chrome UA"
   },
   {
    "id": "trtarabi",
@@ -344,12 +362,15 @@
    "endpoint": "https://www.trtarabi.com/rss",
    "kind": "desk",
    "publisher": "trtarabi",
-   "status": "blocked",
+   "status": "dead",
    "verified_at": "2026-12-30T10:54:37Z",
    "items": null,
    "newest_age_hours": null,
    "note": "404: the endpoint moved",
-   "last_error": "HTTP Error 404: Not Found"
+   "last_error": "HTTP Error 404: Not Found",
+   "dead_kind": "404",
+   "dead_checked_at": "2026-12-31T07:26Z",
+   "dead_evidence": "GET https://www.trtarabi.com/rss → 404 with both the engine UA and a Chrome UA"
   },
   {
    "id": "albayan",
@@ -359,12 +380,15 @@
    "endpoint": "https://www.albayan.ae/feed",
    "kind": "desk",
    "publisher": "albayan",
-   "status": "blocked",
+   "status": "dead",
    "verified_at": "2026-12-30T10:54:37Z",
    "items": null,
    "newest_age_hours": null,
    "note": "404",
-   "last_error": "HTTP Error 404: Not Found"
+   "last_error": "HTTP Error 404: Not Found",
+   "dead_kind": "404",
+   "dead_checked_at": "2026-12-31T07:26Z",
+   "dead_evidence": "GET https://www.albayan.ae/feed → 404 with both the engine UA and a Chrome UA"
   },
   {
    "id": "youm7",
@@ -374,12 +398,15 @@
    "endpoint": "https://www.youm7.com/rss/SectionRss?SectionID=0",
    "kind": "desk",
    "publisher": "youm7",
-   "status": "stale",
+   "status": "dead",
    "verified_at": "2026-12-30T10:54:37Z",
    "items": 0,
    "newest_age_hours": null,
    "note": "answered 200 with zero items",
-   "measured_note": "answered 200 with zero items"
+   "measured_note": "answered 200 with zero items",
+   "dead_kind": "not-rss",
+   "dead_checked_at": "2026-12-31T07:26Z",
+   "dead_evidence": "GET https://www.youm7.com/rss/SectionRss?SectionID=0 → not-rss with both the engine UA and a Chrome UA"
   },
   {
    "id": "okaz",
@@ -389,12 +416,15 @@
    "endpoint": "https://www.okaz.com.sa/rss",
    "kind": "desk",
    "publisher": "okaz",
-   "status": "stale",
+   "status": "dead",
    "verified_at": "2026-12-30T10:54:37Z",
    "items": 0,
    "newest_age_hours": null,
    "note": "answered 200 with zero items",
-   "measured_note": "answered 200 with zero items"
+   "measured_note": "answered 200 with zero items",
+   "dead_kind": "not-rss",
+   "dead_checked_at": "2026-12-31T07:26Z",
+   "dead_evidence": "GET https://www.okaz.com.sa/rss → not-rss with both the engine UA and a Chrome UA"
   },
   {
    "id": "almasryalyoum",
@@ -702,6 +732,13 @@
     "albayan"
    ],
    "new_blocks": []
+  },
+  "dead_pass": {
+   "at": "2026-12-31T07:26Z",
+   "rule": "a desk that does not answer is marked dead, not removed: the entry stays so a recovery shows up in the same place",
+   "counts": {
+    "dead": 10
+   }
   }
  }
 }
