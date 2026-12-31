@@ -1630,6 +1630,13 @@ def write_ledger(base, head, agent, problems):
     rows = [(st, p) for st, p in rows if (head, p) not in seen]
     if not rows:
         return ''
+    # 2026-12-31 (main, via the queue owner): الدفع اللي ملمسش غير ملفات اللوج نفسها ميتسجلش،
+    # لأن سطر السجل بيفتح دفع، والدفع بيفتح تشغيل، والتشغيل بيكتب سطر — حلقة مالهاش آخر.
+    # المقيس: ٨٣٩ كوميت من البوابة في ٢٤ ساعة، ٨٢٢ منهم سطر لوج لوحده.
+    log_paths = {'ledger/pushes.jsonl', 'gate-exits.jsonl'}
+    if all(p in log_paths for _st, p in rows):
+        print('ledger: log-only push, nothing recorded')
+        return ''
     try:
         d = os.path.dirname(LEDGER_PATH)
         if d:

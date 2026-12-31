@@ -9,6 +9,14 @@ name: ownership gate
 on:
   push:
     branches: [main]
+    # 2026-12-31 (main, via the queue owner): الحلقة. كل كوميت سطر لوج بيفتح تشغيل بوابة،
+    # والتشغيل بيكتب سطر لوج تاني، فالموقع بيعيد بناء نفسه كل ٣٣ ثانية في الوسيط.
+    # مقيس ٣٠/١٢ ٧:٥٠ → ٣١/١٢ ٧:٥٠: ٨٣٩ كوميت من البوابة، ٨٢٢ منهم سطر لوج لوحده
+    # (٥٦٧ gate-exits.jsonl · ٢٥٥ ledger/pushes.jsonl)، و١٧ بس لمستوا حاجة تانية.
+    # سطر اللوج مش محتاج يتحاكم، والدفع الحقيقي بيفتح التشغيل زي ما هو.
+    paths-ignore:
+      - 'gate-exits.jsonl'
+      - 'ledger/pushes.jsonl'
   workflow_dispatch:
     inputs:
       base:
