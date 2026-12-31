@@ -56,16 +56,8 @@ def facts(page):
             t = html.unescape(re.sub(r'<[^>]+>', '', p)).strip()
             if len(t) >= 80:
                 prose += 1
-    # 2026-12-31: الحكم بيتحسب من الصفحة نفسها، مش من عدّ الصفوف اللي في الفيد.
-    # 'N مصدر' في الـmeta بيعدّ صفوف، والصفين من نفس المنفذ بيبقوا «٢ مصدر» وهما منفذ واحد.
-    doms = set()
-    if art:
-        for _u in re.findall(r'href="(https?://[^"]+)"', art.group(1)):
-            _m = re.match(r'https?://(?:www\.)?([^/]+)', _u)
-            if _m:
-                doms.add(_m.group(1).lower())
     return {'date': date.group(1) if date else '', 'src': src, 'quote': quote,
-            'outlets': outlets, 'summary': prose >= 2, 'domains': len(doms)}
+            'outlets': outlets, 'summary': prose >= 2}
 
 
 def blocks(f):
@@ -83,13 +75,7 @@ def blocks(f):
     known, unknown = [], []
     (known if f['summary'] else unknown).append('ملخص مكتوب من المصدر')
     (known if f['quote'] else unknown).append('اقتباس منسوب')
-    # 2026-12-31: العدد من النطاقات اللي على الصفحة، مش من f['outlets'] اللي جاي من الفيد.
-    if f['domains'] >= 2:
-        known.append('مصدرين مستقلين')
-    elif f['domains'] == 1:
-        known.append('مصدر واحد')
-    else:
-        unknown.append('مصدر')
+    (known if f['outlets'] >= 2 else unknown).append('مصدرين مستقلين')
     unknown.append('أرقام موثّقة')
     out = ''
     if tl:
