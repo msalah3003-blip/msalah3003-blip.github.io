@@ -1810,6 +1810,18 @@ def dup_note(it):
 
 def enrich(payload):
     items = payload.get("items") or []
+    # 2026-12-31 13:22 (A-132): عدّاد واحد لكل صف بيخرج من الفيد بعد ما المحرك سلّمه.
+    # المحرك عنده dropped_after_build؛ الناشر مالوش حاجة مقابلة، فالفجوة ٦٠ → ٢٧ كانت
+    # بتتوزّع على ٣ مواضع مختلفة وواحد منها مش مكتوب. العدّاد بيعدّ، مش بيغيّر أي فلترة.
+    # القايمة مغلقة: أي حاجة مش فيها تبقى "other" ولازم تفضل صفر.
+    dropped_in_publish = []
+    _input_items = len(items)
+
+    def _dip(reason, it, detail=None):
+        dropped_in_publish.append({"reason": reason,
+                                   "title_ar": (it or {}).get("title_ar"),
+                                   "url": (it or {}).get("source_url"),
+                                   "detail": detail})
     rmap = radar_first_seen()
     ledger_p = os.path.join(pub, "topics.json")
     try:
@@ -1903,6 +1915,9 @@ def enrich(payload):
             if verdict in ("drop", "unverified"):
                 dropped_no_body.append({"title_ar": it.get("title_ar"), "url": it.get("source_url"),
                                         "status": pr.get("status"), "verdict": verdict})
+                _st = pr.get("status") or 0
+                _dip("source_refused" if _st in (401, 403, 429, 451)
+                     else ("source_unreachable" if not _st else "source_error"), it, _st)
                 continue
         kept.append(it)
     if dropped_no_body:
@@ -2540,6 +2555,9 @@ def enrich(payload):
     # only a row we can prove is past the ceiling leaves: "unverified" means no date was readable, and
     # dropping those emptied the feed on the smoke fixture and turned five runs red (01:52-02:07Z).
     pruned_from_pool = len([it for it in items if it.get("freshness") == "stale"])
+    for it in items:
+        if it.get("freshness") == "stale":
+            _dip("stale", it, it.get("age_hours_true"))
     items = [it for it in items if it.get("freshness") != "stale"]
     # the served payload is this dict, so the cut has to happen there too: pruning only the local list
     # left the feed at 41 items while the summary said 29 were pruned (00:49:15Z).
@@ -3166,6 +3184,21 @@ def enrich(payload):
         "with_story_first_seen": sum(1 for i in items if i.get("story_first_seen")),
         "from_radar": sum(1 for i in items if i.get("story_first_seen_source") == "radar"),
         "status_counts": counts,
+        "dropped_in_publish": {
+            "input_items": _input_items,
+            "published_items": len(items),
+            "count": len(dropped_in_publish),
+            "unaccounted": _input_items - len(items) - len(dropped_in_publish),
+            "by_reason": {r: sum(1 for d in dropped_in_publish if d["reason"] == r)
+                          for r in sorted({d["reason"] for d in dropped_in_publish})},
+            "rows": dropped_in_publish[:20],
+            "closed_reasons": ["source_refused", "source_unreachable", "source_error",
+                               "no_body", "stale", "title_fragment", "other"],
+            "note": ("input_items is what the engine handed over, published_items is what the feed "
+                     "carries, count is every row removed between them with a reason from "
+                     "closed_reasons, and unaccounted must be 0. A non-zero unaccounted is a removal "
+                     "point with no reason written, not a rounding difference."),
+        },
         "age_ceiling": {"hours": AGE_CEILING_HOURS, "labelled_new_to_stale": aged_out,
                         "followup_hours": FOLLOWUP_MAX_AGE_HOURS, "labelled_followup": followups,
                         "pruned_from_pool": pruned_from_pool},
