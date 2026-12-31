@@ -29,6 +29,9 @@ GATES = [
     # <a></a> فاضي لما المصدر مالوش title، والمراجع لقى 18 من 60 رابط كده.
     ("source_labels", ["python3", "tools/gate_source_labels.py"]),
     ("ads", ["python3", "tools/gate_ad_networks.py", ".", "../ala-ras-kol-daqiqa", "../go/sub"]),
+    # 2026-12-31 14:26 (main): كل صفحة تنشر لازم فيها إعلان واحد وصوت. صفحة ناقصة واحدة
+    # منهم = تتنشر ناقصة، فالقاعدة تتحوّل بوابة على الدفعة.
+    ("page_requirements", ["python3", "tools/gate_page_requirements.py"]),
     ("quotes", ["python3", "tools/gate_quotes.py"]),
     ("images", ["python3", "tools/gate_images.py"]),
     ("seo", ["python3", "tools/check_seo.py", "--site", "../ala-ras-kol-daqiqa",
