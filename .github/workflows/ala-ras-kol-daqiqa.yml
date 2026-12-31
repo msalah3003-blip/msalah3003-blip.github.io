@@ -38,6 +38,9 @@ on:
       # اللي اتصلح بيقعد على main ومحدش بينفذه — حصل مع إصلاح الـfallback (8b848e521)
       # واضطريت أعمل dispatch بالإيد. تعديل الحارس لازم يشغّل الحارس.
       - '.github/workflows/ala-ras-kol-daqiqa.yml'
+      # 2026-12-31 (main): كوميت الخريطة (sitemap.xml) بيتدفع لوحده، والمسار ده ما كانش في
+      # القايمة، فما كانش بيطلق push وكان بيتبعتله dispatch بدله.
+      - 'ala-ras-kol-daqiqa/**'
   workflow_dispatch:
 
 concurrency:
