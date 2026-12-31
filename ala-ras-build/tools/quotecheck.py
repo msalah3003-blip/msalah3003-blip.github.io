@@ -781,7 +781,12 @@ def check_all():
     global PREV_BODY
     PREV_BODY = {}
     REUSED[0] = 0
+    # main، ٣١/١٢ ٠٤:٣٩: `--fresh` = فحص ٢٤ ساعة. التحقق بيتعمل هنا لأن الدالة دي هي اللي
+    # بتحمّل الأحكام القديمة، ومسحها في main() كان بيتمسح قبل التحميل.
+    _fresh_mode = ("--fresh" in sys.argv) or (os.environ.get("QUOTE_FRESH") == "1")
     try:
+        if _fresh_mode:
+            raise ValueError("fresh")
         for _r in json.load(open(os.path.join(ROOT, "data", "quote-audit.json"), encoding="utf-8")):
             PREV_ALL[(_r.get("slug"), _r.get("lang"), (_r.get("kind") or "quote"))] = _r
             if (_r.get("kind") or "quote") == "body":
@@ -816,11 +821,11 @@ def check_all():
             for code, body in (rec.get("langs") or {}).items():
                 q = body.get("quote") or {}
                 if not q.get("text") or not q.get("url"):
-                    rows.append({"slug": rec["slug"], "lang": code, "status": "no_quote",
+                    rows.append({"via": "fetched", "slug": rec["slug"], "lang": code, "status": "no_quote",
                                  "quote": q.get("text", "")[:60]})
                     continue
                 if q.get("translated"):
-                    rows.append({"slug": rec["slug"], "lang": code, "status": "translated_skip",
+                    rows.append({"via": "fetched", "slug": rec["slug"], "lang": code, "status": "translated_skip",
                                  "quote": q.get("text", "")[:60]})
                     continue
                 nq = norm(q["text"])
@@ -834,6 +839,7 @@ def check_all():
                         "verbatim", "verbatim_evidence", "verbatim_manual", "translated_skip"):
                     _qr = dict(_prev_q)
                     _qr["reused_from_previous_run"] = True
+                    _qr["via"] = "cached"
                     rows.append(_qr)
                     REUSED[0] += 1
                     QUOTE_REUSED[0] += 1
@@ -882,7 +888,7 @@ def check_all():
                 # الحكم مربوط بنص الاقتباس نفسه: لو النص اتغير بعد التحقق، البصمة بتتغير والحكم
                 # القديم ما ينفعش يفضل معلّق عليه.
                 qhash = hashlib.sha1(norm(q.get("text", "")).encode()).hexdigest()[:16]
-                rows.append({"slug": rec["slug"], "lang": code, "status": status,
+                rows.append({"via": "fetched", "slug": rec["slug"], "lang": code, "status": status,
                              "quote": q.get("text")[:70], "quote_hash": qhash,
                              "speaker": q.get("speaker"),
                              "outlet": q.get("outlet"), "found_in": found_in,
@@ -902,6 +908,8 @@ def check_all():
                     _row = dict(_prev_row)
                     _row["reused_from_previous_run"] = True
                     _row["reused_at"] = _prev_row.get("at", "")
+                    # main، ٣١/١٢ ٠٤:٣٩: كل حكم لازم يقول اتقرا فعلًا ولا اتعاد من الكاش.
+                    _row["via"] = "cached"
                     rows.append(_row)
                     REUSED[0] += 1
                     BODY_REUSED[0] += 1
@@ -984,7 +992,7 @@ def check_all():
                         _same = bool(_prev.get("body_sha1")) and _prev.get("body_sha1") == _bsha
                         status = "BODY_OVERLAP"
                         REUSED[0] += 1
-                        rows.append({"slug": rec["slug"], "lang": code, "kind": "body",
+                        rows.append({"via": "fetched", "slug": rec["slug"], "lang": code, "kind": "body",
                                      "status": status, "body_sha1": _bsha,
                                      "longest_run": _prev_run if _same else n,
                                      "previous_run": _prev_run,
@@ -1002,7 +1010,7 @@ def check_all():
                 # المتن النضيف والتداخل ما كانوش بيتسجلوا خالص. النتيجة: السجل الجديد يرجع
                 # «مفيش صف»، وgen.py يقراها «مفيش فحص» فيحجب. ١٩٠ صف اقتباس مقابل ١٨٨ صف
                 # متن = صفين ناقصين، وهما بالظبط السجلات الجديدة.
-                rows.append({"slug": rec["slug"], "lang": code, "kind": "body", "status": status,
+                rows.append({"via": "fetched", "slug": rec["slug"], "lang": code, "kind": "body", "status": status,
                              "body_sha1": _bsha, "longest_run": n, "snippet": snippet,
                              "found_in": url, "sources_fetched": len(texts),
                              "sources_declared": len(declared),
@@ -1164,6 +1172,12 @@ def _write_timeout_rows(cap, stage):
 
 def main():
     strict = "--strict" in sys.argv
+    # main، ٣١/١٢ ٠٤:٣٩: «مرة كل ٢٤ ساعة على الأقل كل الصفحات المنشورة تتفچ من جديد».
+    # `--fresh` بيمنع إعادة استخدام أي حكم قديم، فكل صف بيتجلب ويتفحص من جديد.
+    if "--fresh" in sys.argv:
+        PREV_BODY.clear()
+        PREV_ALL.clear()
+        print("quotecheck: --fresh — مفيش إعادة استخدام، كل صف بيتجلب من جديد")
     # سقف إجباري: ٢٥ ثانية للدفعة، و٣٠٠ للفحص الكامل (تدقيق ٠٤:٠٠).
     # السقف من البيئة مش من _ONLY_SLUGS: المتغير ده بيتظبط جوه check_all اللي بيلف في thread،
     # فقراءته هنا كانت بتدّي 300 دايما (قاس ٢٩/١٢: الدفعة قعدت ٦٠ ثانية بلا حكم).
@@ -1201,6 +1215,9 @@ def main():
     print("alt_fetch: %d رابط اتقرأ بالجالب البديل · %d اتخطّى (%s)"
           % (len(ALT_FETCHED), len(ALT_SKIPPED),
              ", ".join(sorted({r for _, r in ALT_SKIPPED})) or "-"))
+    _cached = sum(1 for r in rows if r.get("via") == "cached")
+    _fresh = sum(1 for r in rows if r.get("via") == "fetched")
+    print("قراءة فعلية: %d · من الكاش: %d" % (_fresh, _cached))
     print("verdicts_reused: %d" % REUSED[0])
     print("body_rows_reused: %d" % BODY_REUSED[0])
     print("quote_rows_reused: %d" % QUOTE_REUSED[0])
