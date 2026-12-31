@@ -62,7 +62,14 @@ def main():
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
 
-    rows = load_rows()
+    all_rows = load_rows()
+    # main (٣١/١٢ ٢١:٣٢): السجل اليتيم (صفحته مش موجودة/مسحوبة) بيتشال من الكوربس،
+    # مش بيفضل يخلي النسبة أقل من ١٠٠٪ للأبد. quotecheck بيعلّم الصفوف دي `orphan`.
+    rows = [r for r in all_rows if not r.get("orphan")]
+    dropped = len(all_rows) - len(rows)
+    if dropped:
+        print("fresh_audit: %d صف يتيم مستبعد (سجله مش في editorial/) — الكوربس %d صف"
+              % (dropped, len(rows)))
     batch, last = pick(rows, args.limit)
     if not batch:
         print("fresh_audit: مفيش سجلات في سجل الفحص")
@@ -82,7 +89,7 @@ def main():
     for line in (p.stdout or "").splitlines():
         if line.startswith("قراءة فعلية"):
             fresh_line = line
-    rows_after = load_rows()
+    rows_after = [r for r in load_rows() if not r.get("orphan")]
     last_after = freshness(rows_after)
     all_slugs = {r.get("slug") for r in rows_after if r.get("slug")}
     _cut = (now - dt.timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ")
