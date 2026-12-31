@@ -2234,9 +2234,11 @@ def enrich(payload):
         "money": "money", "business": "money", "economy": "money", "cars": "money", "home": "money",
         "egypt": "egypt", "culture": "culture", "mystery": "culture", "food": "culture",
         "sport": "sport", "faith": "faith", "religion": "faith",
-        # travel and education are deliberately absent: the first two rows they would have claimed were a
-        # child-trafficking case and a university cheating punishment, and neither belongs under ثقافة. A
-        # field that needs a stretch to map is a field that should stay parked.
+        # 2026-12-31 11:10 (main): travel and education are in. The old note parked them because the
+        # first two rows they would have claimed did not belong under ثقافة - that is a rule for a
+        # niche property, and this is a news site whose job is to cover every field. The gates are
+        # unchanged: a thin source is refused by CLEAN_MIN_WORDS / CLEAN_MIN_FACTS like any other row.
+        "travel": "world", "education": "culture",
     }
     # The payload marks a story with no property by the literal string "needs a new property", not by an
     # empty route - five rows carried it on the 04:59Z feed. Both spellings mean the same thing here.
