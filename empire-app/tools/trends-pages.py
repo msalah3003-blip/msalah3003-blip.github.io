@@ -390,7 +390,12 @@ def build_from_written(prop=None):
                 print("trends-pages: written/%s لمخاصية %s — بيتنشر في تشغيلها" % (
                     sl, w.get("property") or DEFAULT_PROPERTY))
             continue
-        d = os.path.join(OUTDIR, sl)
+        # 2026-12-31 (وكيل ١٣٨، main 12:01): الوجهة كانت OUTDIR/<slug> — نفس مسار الكارت.
+        # فكل كارت موجود كان بيخلي المقال يتخطى، والمقال يتكتب فوق الكارت لو الكارت مش موجود.
+        # المقال مكانه <property>/trend-<slug>/ — نفس اللي _card_article بيدوّر عليه ونفس
+        # اللي الـcanonical بيعلن عليه. اتقاس: أسوان، الكارت index والمقال 404، والمقال مكتوب
+        # في data/trends/written (٥٨٦ كلمة) وبيتخطى كل تشغيل.
+        d = os.path.join(os.path.dirname(OUTDIR), "trend-" + sl)
         idx = os.path.join(d, "index.html")
         if os.path.exists(idx):
             continue
@@ -415,6 +420,12 @@ def build_from_written(prop=None):
             print("trends-pages: written/%s صفحة رقيقة — مش هتتنشر" % sl)
             continue
         os.makedirs(d, exist_ok=True)
+        with open(idx, "w", encoding="utf-8") as f:
+            f.write(html)
+        # 2026-12-31 (وكيل ١٣٨): page_html بيقرا هل المقال موجود من الديسك، وأول مرة بيكتب
+        # الملف مش موجود بعد — فالصفحة بتطلع noindex وcanonical على الكارت. الكتابة التانية
+        # بعد وجود الملف بتطلع index وcanonical على المقال. رندر تاني مش كتابة تانية.
+        html = page_html(it, None, [], art, para_cap=len(ps))
         with open(idx, "w", encoding="utf-8") as f:
             f.write(html)
         made.append(sl)
