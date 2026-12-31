@@ -334,6 +334,13 @@ class Page:
             return clip_sentence(self.dek, 158)
         if self.is_article:
             return clip_sentence(self.headline, 158)
+        # 2026-12-31 11:26: صفحة مش مقال وليها وصفها الخاص في الملف (فهرس، أرشيف، أداة) —
+        # سيبها. الـfallback للـtagline كان بيكتب وصف الموقع فوق وصفها، و`all-pages.html`
+        # خسر وصفه («فهرس كامل لكل صفحات قسم…» بقى وصف الموقع) في بناء 11:21.
+        # الوصف الموجود بيتغيّر بس لو فاضي أو هو نفسه الـtagline.
+        _own = (first(r'<meta name="description" content="([^"]*)"', self.head) or "").strip()
+        if _own and _own != cfg["site"]["tagline"].strip():
+            return _own
         return cfg["site"]["tagline"]
 
     def og_image(self, cfg):
