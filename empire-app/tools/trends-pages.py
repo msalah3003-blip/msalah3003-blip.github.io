@@ -836,15 +836,21 @@ def page_html(it, brief, index_rows, article=None, para_cap=12, is_article=False
     if len(_doms) >= 2:
         _known.append("مصدرين مستقلين")
     elif len(_doms) == 1:
-        _known.append("مصدر واحد")
+        _known.append("مصدر واحد (%d روابط)" % len(_srcs) if len(_srcs) > 1 else "مصدر واحد")
     else:
         _unknown.append("مصدر")
     (_known if (brief and brief.get("numbers")) else _unknown).append("أرقام موثّقة")
     if _known or _unknown:
         _k = "".join("<li>%s</li>" % esc(x) for x in _known)
         _u = "".join("<li>%s</li>" % esc(x) for x in _unknown)
-        body.append('<section class="trend-state"><h2>اللي عندنا</h2><ul>%s</ul>%s</section>'
-                    % (_k, ('<h2>اللي لسه مش معروف</h2><ul>%s</ul>' % _u) if _u else ""))
+        # 2026-12-31 (main): قائمة فاضية تحت عنوان «اللي عندنا» بتقول للقارئ «عندنا حاجات»
+        # وهو مش عنده. العنوان بيطلع بس لما تبقى تحته حاجة.
+        _parts = []
+        if _k:
+            _parts.append("<h2>اللي عندنا</h2><ul>%s</ul>" % _k)
+        if _u:
+            _parts.append("<h2>اللي لسه مش معروف</h2><ul>%s</ul>" % _u)
+        body.append('<section class="trend-state">%s</section>' % "".join(_parts))
     labels = []
     if it.get("freshness") == "followup":
         # 27 Dec: a story past the twelve-hour window is published as a follow-up and says how old it
