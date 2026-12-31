@@ -1880,15 +1880,7 @@ def enrich(payload):
         except Exception:
             probes = {}
     dropped_no_body, kept = [], []
-    _no_source = 0
     for it in items:
-        # 2026-12-31 (main): a card born without a source_url does not get a page and a repair later.
-        # It leaves the feed here, before any page exists: a fix written onto the page is wiped by the
-        # next publish, so the gate belongs at generation.
-        if not (it.get("source_url") or "").strip():
-            _dip("source_missing", it)
-            _no_source += 1
-            continue
         pr = probes.get((it.get("source_url") or "").strip())
         verdict = source_verdict(pr)
         if pr:
@@ -1928,10 +1920,8 @@ def enrich(payload):
                      else ("source_unreachable" if not _st else "source_error"), it, _st)
                 continue
         kept.append(it)
-    if dropped_no_body or _no_source:
+    if dropped_no_body:
         items = kept
-    if _no_source:
-        print("publish: %d row(s) dropped with no source_url at generation" % _no_source)
 
     counts = {"fresh": 0, "stale": 0, "no_date": 0}
     for it in items:
