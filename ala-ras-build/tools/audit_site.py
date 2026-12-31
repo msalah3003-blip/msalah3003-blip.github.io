@@ -271,7 +271,22 @@ def audit():
         # مخدومة فعلًا، مش على المقالات بس. الـ`missing` سايبه على تعريف المقالات زي ما
         # هو: مينفعش أفرض إن صفحة سحب لازم تبقى في الخريطة وهي `noindex`.
         _served_set = arts_set | {r.split("/")[0] for r, _p, k in rows if k == "retraction"}
-        _missing = sorted(arts_set - sm_slugs - set(canon_away))
+        # 2026-12-31 14:07: صفحة `noindex` مش مطلوبة في الخريطة (build_seo بيستبعدها)،
+        # فعدّها «ناقصة» إنذار كاذب — `search/` كانت بتطلع كده بعد ما الخريطة بقت تستبعد
+        # صفحات canonical بعيد. بنستبعد noindex هنا بنفس قاعدة الباني.
+        _noindex_now = set()
+        for _r in arts_set:
+            for _cand in (_r + "/index.html", _r):
+                _p = os.path.join(SITE, _cand)
+                if os.path.isfile(_p):
+                    try:
+                        with open(_p, encoding="utf-8", errors="ignore") as _f:
+                            if 'name="robots" content="noindex' in _f.read().split("</head>")[0]:
+                                _noindex_now.add(_r)
+                    except OSError:
+                        pass
+                    break
+        _missing = sorted(arts_set - sm_slugs - set(canon_away) - _noindex_now)
         _extra = sorted(sm_slugs - _served_set)
         if _missing:
             problems.append(("sitemap_missing", "sitemap.xml",

@@ -907,11 +907,23 @@ def _trend_path(url):
 
 
 def write_sitemaps(site, cfg, base, pages):
+    # 2026-12-31 14:06: صفحة `canonical` بتاعها بيشاور على صفحة تانية **مش** مكانها الخريطة:
+    # إعلانها في الخريطة بيبعت لجوجل عنوانين لنفس المحتوى، وجوجل بيختار الكانونيكال ويرمي
+    # التاني («Submitted URL not selected as canonical»). القياس 14:06: ١٠ صفحات من الـ١١
+    # اللي `audit_site` بيسميها `canon_away` كانت معلنة في `sitemap.xml` (281 loc).
+    def _canonical_away(p):
+        _ov = (cfg["pages"].get(p.rel) or {}).get("canonical")
+        if _ov:
+            return _ov != p.url
+        _tw = _twin_url(p, base)
+        return bool(_tw and _tw != p.url)
+
     indexable = [
         p for p in pages
         if not cfg["pages"].get(p.rel, {}).get("robots", "").startswith("noindex")
         and not _html_noindex(site, p)
         and os.path.basename(p.rel) not in UTILITY
+        and not _canonical_away(p)
     ]
     dates = [p.date_published[:10] for p in pages if p.date_published]
     newest = max(dates) if dates else datetime.now().strftime("%Y-%m-%d")

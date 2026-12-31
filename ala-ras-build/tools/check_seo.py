@@ -176,7 +176,18 @@ def main():
                 _h = read(os.path.join(site, _r)).split("</head>")[0]
                 if 'name="robots" content="noindex' in _h:
                     noindex_pages.add(_r)
-            missing = [r for r in pages if r not in ("search.html",) and r not in noindex_pages and
+            # 2026-12-31 14:06: نفس قاعدة الخريطة: صفحة `canonical` بتاعها بيشاور على صفحة
+            # تانية مش «ناقصة» — مكانها مش في الخريطة أصلًا.
+            canon_away_pages = set()
+            for _r in pages:
+                _h = read(os.path.join(site, _r)).split("</head>")[0]
+                _c = re.search(r'<link rel="canonical" href="(.*?)"', _h)
+                if not _c:
+                    continue
+                _want = base if _r == "index.html" else (base + _r[: -len("index.html")] if _r.endswith("/index.html") else base + _r)
+                if _c.group(1) != _want:
+                    canon_away_pages.add(_r)
+            missing = [r for r in pages if r not in ("search.html",) and r not in noindex_pages and r not in canon_away_pages and
                        (base if r == "index.html" else (base + r[: -len("index.html")] if r.endswith("/index.html") else base + r)) not in locs_cmp]
             if missing:
                 problems.append("sitemap.xml: ناقص صفحات: " + ", ".join(missing[:5]))
