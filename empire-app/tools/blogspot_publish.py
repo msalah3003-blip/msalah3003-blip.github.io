@@ -42,6 +42,24 @@ SITE = "https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/"
 ORIGIN = SITE + "%s/"
 
 
+class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """A redirect is not a verified 200 at the requested origin URL."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def origin_page_is_live(url):
+    """Return true only for a direct HTTP 200; failures fail closed."""
+    try:
+        opener = urllib.request.build_opener(_NoRedirectHandler())
+        req = urllib.request.Request(url, headers={"User-Agent": UA}, method="GET")
+        with opener.open(req, timeout=5) as response:
+            return response.getcode() == 200
+    except Exception:
+        return False
+
+
 def esc(s):
     return (s or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
@@ -289,7 +307,10 @@ def payload_for(rec, host=None):
             parts.append("<h2>المصادر</h2><ol>%s</ol>"
                          % "".join('<li><a href="%s">%s</a></li>' % (esc(item.get("url")), esc(item.get("outlet") or item.get("url")))
                                    for item in sources))
-        parts.append('<p>الصفحة الأصلية: <a href="%s">%s</a></p>' % (ORIGIN % slug, ORIGIN % slug))
+        original_url = ORIGIN % slug
+        if origin_page_is_live(original_url):
+            parts.append('<p>الصفحة الأصلية: <a href="%s">%s</a></p>'
+                         % (original_url, original_url))
         return {"kind": "blogger#post", "title": localized.get("title") or rec.get("slug"),
                 "content": "".join(parts)}
 
@@ -299,7 +320,7 @@ def payload_for(rec, host=None):
             raise ValueError("missing %s title for property %s" % (language, rec.get("property") or host or ""))
         content = validate_article_html(body)
         original_url = ORIGIN % slug
-        if original_url not in content:
+        if original_url not in content and origin_page_is_live(original_url):
             content += '<p>الصفحة الأصلية: <a href="%s">%s</a></p>' % (original_url, original_url)
         content = validate_article_html(content)
         return {"kind": "blogger#post", "title": title, "content": content}
