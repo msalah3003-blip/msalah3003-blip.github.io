@@ -353,11 +353,26 @@ def build_head(page, cfg, base):
     org_id = base + "#org"
     site_id = base + "#website"
 
-    title = page.seo_title(cfg)
-    desc = page.seo_description(cfg)
+    # 2026-12-31 06:16: صفحة السحب (قالب gen.py بيكتب class="kick">تصحيح) لازم تفضل
+    # noindex,nofollow وبعنوان السحب. اللي كان بيحصل: tools/seo.json فيه override بعنوان
+    # المقال المسحوب ووصفه، والـrobots الافتراضي (index,follow) بيتكتب فوق noindex بتاع
+    # القالب — فالصفحة كانت بتتخدم قابلة للفهرسة، وفي الخريطة، وبعنوان الخبر المسحوب.
+    # قاس 31/12: egx30-record-turnover-quarter-august كانت index,follow + عنوان الخبر.
+    # مفيش override من seo.json بيكسب صفحة سحب.
+    _is_retraction_page = 'class="kick">تصحيح' in (page.body or "")
+    if _is_retraction_page:
+        _h1 = (page.h1 or "").strip() or "تصحيح"
+        title = _h1 if _h1 == name else "%s · %s" % (_h1, name)
+        desc = ("صفحة اتصححت: الخبر اللي كان منشور هنا اتسحب، والمتن الأصلي مش معروض. "
+                "السبب مكتوب في الصفحة.")
+    else:
+        title = page.seo_title(cfg)
+        desc = page.seo_description(cfg)
     og = base + page.og_image(cfg)
     rel_prefix = "../" * page.depth
     robots = cfg["pages"].get(page.rel, {}).get("robots", "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1")
+    if _is_retraction_page:
+        robots = "noindex,nofollow"
     # 2026-12-31 (A-119، main 01:17): شرط الـnoindex لصفحات trends بيتحسب هنا، لأن ده آخر مكان
     # بيكتب الوسم: apply_card_rules() في trends-pages.py بتحط noindex، والديبلوي بيكتب فوقه
     # index,follow من الافتراضي — فالحالة كانت بتتقلب كل تشغيل وكل الصفحات بقت index.
@@ -384,7 +399,7 @@ def build_head(page, cfg, base):
     # with no article body (privacy, standards, archives), for retraction notices, and for the
     # rotating trend pages themselves.
     _is_trend = _rel.startswith('/trends/') or '/trends/' in _rel or re.search(r'/trend-[^/]+/index\.html$', _rel)
-    _is_retraction = str(title).startswith('تصحيح:')
+    _is_retraction = _is_retraction_page or str(title).startswith('تصحيح:')
     if str(robots).startswith('noindex') and page.is_article and not _is_trend and not _is_retraction:
         print('robots: %s مقال مبيتعلّمش noindex — اتساب index,follow' % page.rel)
         robots = 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'
