@@ -358,6 +358,39 @@ def _existing_audio(slug):
     return None
 
 
+def _page_body_text(slug):
+    """نص المتن من الصفحة المرسومة نفسها.
+
+    قرار main (31/12 14:31): الصوت يتولّد من الصفحة اللي بتتنشر، مش من سجل التحرير —
+    السجل اسمه ممكن يختلف عن اسم الصفحة (أو يبقى جوه حزمة قديمة)، والصفحة هي الحقيقة.
+    المتن بس: مش العنوان ولا بلوك المصادر ولا «ذات صلة» ولا الفوتر.
+    """
+    import re as _re
+    import html as html_module
+    p = os.path.join(ROOT, "..", "ala-ras-kol-daqiqa", slug, "index.html")
+    if not os.path.isfile(p):
+        return ""
+    try:
+        with open(p, encoding="utf-8", errors="ignore") as f:
+            h = f.read()
+    except OSError:
+        return ""
+    # نهاية المتن: بلوك المصادر أو نهاية المقال — مش أول <aside> جوه المتن (إعلان/اقتباس
+    # مسحوب كان بيقطع النص عند ٤٠٠ حرف).
+    m = _re.search(r'(?s)<div class="prose">(.*?)(?:<div class="srcs"|<section class="sources"|</article>)', h)
+    if not m:
+        return ""
+    box = m.group(1)
+    # بلوكات مش متن: أرقام، اقتباس مسحوب، صور
+    box = _re.sub(r"(?is)<(script|style|figure|aside)\b.*?</\1>", " ", box)
+    box = _re.sub(r'(?is)<div class="(pull|figures|context|adslot|ala-listen|sharebar)\b.*?</div>', " ", box)
+    box = _re.sub(r"(?is)</p>", "\n", box)
+    box = _re.sub(r"(?s)<[^>]+>", " ", box)
+    box = html_module.unescape(box)
+    lines = [" ".join(l.split()) for l in box.split("\n")]
+    return "\n".join(l for l in lines if len(l) > 40)
+
+
 def voice_one(slug, engine, voice, rate, force=False):
     """يولّد صوت سجل واحد (أو يربط ملف موجود). بيرجّع حالة نصية، وما بيرفعش استثناء."""
     path = os.path.join(EDITORIAL, slug + ".json")
@@ -381,15 +414,23 @@ def voice_one(slug, engine, voice, rate, force=False):
             _cands = []
         _cands.sort(reverse=True)
         if not _cands:
-            _log({"slug": slug, "status": "no_record"})
-            return "no_record"
+            # مفيش سجل مطابق → المتن من الصفحة المرسومة (قرار main 14:31).
+            _txt = _page_body_text(slug)
+            if len(_txt) < 400:
+                _log({"slug": slug, "status": "no_record", "page_text_chars": len(_txt)})
+                return "no_record"
+            _log({"slug": slug, "status": "record_from_page", "chars": len(_txt)})
+            rec = {"slug": slug, "langs": {"ar": {"body": _txt.split("\n"), "title": ""}}}
+            path = None
         if len(_cands) > 1 and _cands[0][0] == _cands[1][0]:
             _log({"slug": slug, "status": "record_ambiguous",
                   "candidates": [os.path.basename(c[1]) for c in _cands[:3]]})
             return "record_ambiguous"
-        path = _cands[0][1]
-        _log({"slug": slug, "status": "record_by_prefix", "record": os.path.basename(path)})
-    rec = json.load(open(path, encoding="utf-8"))
+        if _cands:
+            path = _cands[0][1]
+            _log({"slug": slug, "status": "record_by_prefix", "record": os.path.basename(path)})
+    if path is not None:
+        rec = json.load(open(path, encoding="utf-8"))
     # 2026-12-31 09:53 (main): المفتاح `audio` مش دليل إن الملف موجود. سجلات كتير عندها
     # المفتاح والـmp3 مش متولّد، فالسكربت كان بيرجع "exists" والقالب بيخفي المشغّل لأن
     # الملف مش على الديسك — 14 من 24 صفحة جديدة بلا مشغّل. الشرط بقى: المفتاح **و**
@@ -401,7 +442,8 @@ def voice_one(slug, engine, voice, rate, force=False):
         ext = os.path.splitext(existing)[1]
         rec["audio"] = {"src": "audio/%s%s" % (slug, ext),
                         "download": "%s%s" % (slug, ext)}
-        json.dump(rec, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        if path is not None:
+            json.dump(rec, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         _log({"slug": slug, "status": "attached", "bytes": os.path.getsize(existing),
               "container": ext.lstrip(".")})
         return "attached"
@@ -429,7 +471,9 @@ def voice_one(slug, engine, voice, rate, force=False):
             rec["audio"] = {"src": "audio/%s%s" % (slug, ext),
                             "download": "%s%s" % (slug, ext),
                             "duration": int(round(_dur or 0))}
-            json.dump(rec, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            # مسار الصفحة (مفيش سجل) مالوش ملف نكتب فيه — الملف الصوتي نفسه هو الناتج.
+            if path is not None:
+                json.dump(rec, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             _log({"slug": slug, "status": "ok", "engine": name, "bytes": size,
                   "chars": len(text), "voice": voice, "normalize": norm,
                   "container": ext.lstrip("."),
