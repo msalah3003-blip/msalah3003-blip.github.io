@@ -18,8 +18,6 @@ import os
 import re
 import sys
 
-RECOMPUTE = '--recompute' in sys.argv
-
 META = re.compile(r'<p class="trend-meta">([^<]*)</p>')
 DATE = re.compile(r'(\d{4}-\d{2}-\d{2})')
 EXT = re.compile(r'<a href="(https?://[^"]+)"[^>]*>([^<]*)</a>')
@@ -58,16 +56,8 @@ def facts(page):
             t = html.unescape(re.sub(r'<[^>]+>', '', p)).strip()
             if len(t) >= 80:
                 prose += 1
-    links = []
-    seen = set()
-    for m in re.finditer(r'<a href="(https?://[^"]+)"', page):
-        u = html.unescape(m.group(1))
-        if 'msalah3003' in u or u in seen:
-            continue
-        seen.add(u)
-        links.append(u)
     return {'date': date.group(1) if date else '', 'src': src, 'quote': quote,
-            'outlets': outlets, 'summary': prose >= 2, 'links': links}
+            'outlets': outlets, 'summary': prose >= 2}
 
 
 def blocks(f):
@@ -80,29 +70,14 @@ def blocks(f):
         # "nothing to report" instead of "the page does not carry a date or a source".
         tl.append('مش معروف: تاريخ النشر والمصدر مش على الصفحة')
     if f['src']:
-        tl.append('المصدر الأصلي: <a href="%s" rel="noopener" target="_blank">%s</a>'
+        tl.append('المصدر الأصلي: <a href="%s" rel="nofollow noopener" target="_blank">%s</a>'
                   % (esc(f['src']), esc(re.sub(r'^https?://(www\.)?', '', f['src'])[:60])))
     known, unknown = [], []
     (known if f['summary'] else unknown).append('ملخص مكتوب من المصدر')
     (known if f['quote'] else unknown).append('اقتباس منسوب')
-    doms = []
-    for u in f['links']:
-        h = re.sub(r'^https?://(www\.)?', '', u).split('/')[0]
-        if h and h not in doms:
-            doms.append(h)
-    if len(doms) >= 2:
-        known.append('مصدرين مستقلين')
-    elif len(doms) == 1:
-        known.append('مصدر واحد')
-    else:
-        unknown.append('مصدرين مستقلين')
+    (known if f['outlets'] >= 2 else unknown).append('مصدرين مستقلين')
     unknown.append('أرقام موثّقة')
     out = ''
-    if f['links']:
-        items = ''.join('<li><a href="%s" target="_blank" rel="noopener">%s</a></li>'
-                        % (esc(u), esc(re.sub(r'^https?://(www\.)?', '', u).split('/')[0]))
-                        for u in f['links'])
-        out += '<section class="trend-sources"><h2>المصادر</h2><ul>%s</ul></section>' % items
     if tl:
         out += '<ul class="trend-timeline">%s</ul>' % ''.join('<li>%s</li>' % x for x in tl)
     k = ''.join('<li>%s</li>' % esc(x) for x in known)
@@ -110,43 +85,6 @@ def blocks(f):
     out += ('<section class="trend-state"><h2>اللي عندنا</h2><ul>%s</ul>%s</section>'
             % (k, ('<h2>اللي لسه مش معروف</h2><ul>%s</ul>' % u) if u else ''))
     return out
-
-
-def recompute_blocks(f):
-    """srcs + trend-state من لينكات الصفحة نفسها. للصفحات اللي عندها البلوكين بالفعل."""
-    esc = html.escape
-    doms = []
-    for u in f['links']:
-        h = re.sub(r'^https?://(www\.)?', '', u).split('/')[0]
-        if h and h not in doms:
-            doms.append(h)
-    srcs = ''
-    if f['links']:
-        items = ''.join('<li><a href="%s" target="_blank" rel="noopener">%s</a></li>'
-                        % (esc(u), esc(re.sub(r'^https?://(www\.)?', '', u).split('/')[0]))
-                        for u in f['links'])
-        n = len(f['links'])
-        num = ('مصدر واحد' if n == 1 else 'مصدران' if n == 2 else
-               '%d مصادر' % n if n <= 10 else '%d مصدرًا' % n)
-        srcs = '<div class="srcs"><h4>المصادر <span>%s</span></h4><ol>%s</ol></div>' % (num, items)
-    known, unknown = [], []
-    (known if f['summary'] else unknown).append('ملخص مكتوب من المصدر')
-    (known if f['quote'] else unknown).append('اقتباس منسوب')
-    if len(doms) >= 2:
-        known.append('مصدرين مستقلين')
-    elif len(doms) == 1:
-        known.append('مصدر واحد' if len(f['links']) == 1 else 'مصدر واحد (%d روابط)' % len(f['links']))
-    else:
-        unknown.append('مصدر')
-    unknown.append('أرقام موثّقة')
-    parts = []
-    k = ''.join('<li>%s</li>' % esc(x) for x in known)
-    u2 = ''.join('<li>%s</li>' % esc(x) for x in unknown)
-    if k:
-        parts.append('<h2>اللي عندنا</h2><ul>%s</ul>' % k)
-    if u2:
-        parts.append('<h2>اللي لسه مش معروف</h2><ul>%s</ul>' % u2)
-    return srcs, '<section class="trend-state">%s</section>' % ''.join(parts)
 
 
 def main(root='.'):
@@ -162,22 +100,7 @@ def main(root='.'):
         have_tl = 'trend-timeline' in old
         have_st = 'trend-state' in old
         if have_tl and have_st:
-            if not RECOMPUTE:
-                skipped += 1
-                continue
-            f2 = facts(old)
-            srcs2, state2 = recompute_blocks(f2)
-            new = old
-            if '<div class="srcs">' in new:
-                new = re.sub(r'(?s)<div class="srcs">.*?</div>', srcs2, new, 1)
-            elif srcs2:
-                new = new.replace('<section class="trend-state">', srcs2 + '<section class="trend-state">', 1)
-            new = re.sub(r'(?s)<section class="trend-state">.*?</section>', state2, new, 1)
-            if new != old:
-                open(p, 'w', encoding='utf-8').write(new)
-                done += 1
-            else:
-                skipped += 1
+            skipped += 1
             continue
         if have_st and not have_tl:
             # an earlier pass wrote the state block on a page whose timeline list was empty; the
