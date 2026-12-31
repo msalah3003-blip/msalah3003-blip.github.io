@@ -2295,15 +2295,8 @@ def render_page(rec, code, all_langs, feed_stamp):
     parts.append(ART_AD_SCRIPT)
     parts.append('  <section class="sources"><h2>%s</h2><ul>\n' % esc(ui["sources"]))
     for s in body.get("sources") or []:
-        # 2026-12-31 10:14 (main، بعد ما gen.py دخل صلاحيتي): مفيش رابط مصدر بلا نص.
-        # النص = العنوان → اسم الجهة → النطاق. نفس قاعدة tools/render_design.py.
-        _u = s.get("url") or ""
-        _dom = urllib.parse.urlsplit(_u).netloc.replace("www.", "") if _u else ""
-        _name = (s.get("title") or "").strip() or (s.get("outlet") or "").strip() or _dom or _u
-        _out = (s.get("outlet") or "").strip()
-        _span = _out if (_out and _out != _name) else ""
         parts.append('    <li><a href="%s" rel="noopener nofollow" target="_blank">%s</a> <span class="dim">%s</span></li>\n'
-                     % (esc(_u), esc(_name), esc(_span)))
+                     % (esc(s.get("url")), esc(s.get("title") or s.get("outlet") or ""), esc(s.get("outlet") or "")))
     parts.append("  </ul></section>\n")
 
     if others:
@@ -2462,13 +2455,8 @@ def render_roundup(rec, feed_stamp):
 
     out.append('  <section class="sources"><h2>المصادر</h2><ul>\n')
     for src in (ar.get("sources") or []):
-        _u2 = src.get("url") or ""
-        _d2 = urllib.parse.urlsplit(_u2).netloc.replace("www.", "") if _u2 else ""
-        _n2 = (src.get("title") or "").strip() or (src.get("outlet") or "").strip() or _d2 or _u2
-        _o2 = (src.get("outlet") or "").strip()
-        _s2 = _o2 if (_o2 and _o2 != _n2) else ""
         out.append('    <li><a href="%s" rel="noopener nofollow" target="_blank">%s</a> <span class="dim">%s</span></li>\n'
-                   % (esc(_u2), esc(_n2), esc(_s2)))
+                   % (esc(src.get("url") or ""), esc(src.get("title") or ""), esc(src.get("outlet") or "")))
     out.append("""  </ul></section>
   <p class="back"><a href="../">→ كل الصفحات</a></p>
 </main>

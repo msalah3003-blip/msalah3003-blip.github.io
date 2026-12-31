@@ -53,12 +53,8 @@ def main():
             html = open(path, encoding="utf-8").read()
         except OSError:
             continue
-        # ماركبين في القالب، والبوابة لازم تغطي الاتنين:
-        #   <div class="srcs"><h4>المصادر …</h4><ol>…</ol></div>   (tools/render_design.py)
-        #   <section class="sources"><h2>المصادر</h2><ul>…</ul></section>  (gen.py: صفحة المقال
-        #   القديمة وصفحات الراوند أب) — اتضافت 31/12 بعد ما main دخل gen.py في صلاحيتي.
-        m = re.search(r'<div class="srcs">(.*?)</ol>', html, re.S) or \
-            re.search(r'<section class="sources">(.*?)</section>', html, re.S)
+        # الماركب الحقيقي في القالب: <div class="srcs"><h4>المصادر …</h4><ol>…</ol></div>
+        m = re.search(r'<div class="srcs">(.*?)</ol>', html, re.S)
         if not m:
             continue
         links = re.findall(r'<a\b[^>]*>(.*?)</a>', m.group(1), re.S)
