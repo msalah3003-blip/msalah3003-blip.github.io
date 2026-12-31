@@ -705,7 +705,7 @@ jobs:
           # 2026-12-30 (main): مفتاح الكاتب. من غير المفتاح الصفحة بتتكتب زي النهاردة (بطاقة
           # وقائع) والخطوة بتقول في اللوج إن المفتاح مش موجود - مش بتقع.
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          TREND_WRITER_MODEL: gemini-2.0-flash
+          TREND_WRITER_MODEL: gemini-3.8-flash
         run: python3 empire-app/tools/trends-pages.py
 
       # 2026-12-30 18:45 (A-132): المولّد بقى بياخد خاصية. المقيس على فيد 16:09:06Z: ١١ صف
@@ -717,7 +717,7 @@ jobs:
         continue-on-error: true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          TREND_WRITER_MODEL: gemini-2.0-flash
+          TREND_WRITER_MODEL: gemini-3.8-flash
         run: |
           for p in architecture-engineer thikaa akhbar; do
             echo "--- pages: $p"
