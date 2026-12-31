@@ -1574,6 +1574,50 @@ def apply_card_rules_all():
     return total
 
 
+def enforce_robots():
+    """robots في مكان واحد لكل صفحة على الديسك: المقال index، وأي صفحة تانية noindex.
+
+    2026-12-31 17:07 (A-132، main 17:03): الديف السابق حطّ القاعدة جوه page_html، ونفع على ٢٠
+    صفحة ومكسبش ١٨ كارت. السبب إن page_html بيترندر للصفوف اللي لسه في الفيد بس — والكارت اللي
+    صفه خرج من الفيد ما بيترندرش تاني أبدًا، فبيفضل على robots قديم. القاعدة هنا بتلف على الديسك
+    كله بعد كل كتابة، فمهما كان المسار اللي كتب الصفحة، النتيجة واحدة. والمجلدات اللي مالهاش
+    index.html (٢٣٦ فيها صور) مش بتتلمس.
+    """
+    if not os.path.isdir(OUTDIR):
+        return 0
+    arts = set()
+    for _w in (_written_articles() or {}).values():
+        _sl = (_w.get("slug") or "").strip()
+        if _sl:
+            arts.add("trend-" + _sl)
+    changed = 0
+    for _name in sorted(os.listdir(OUTDIR)):
+        _p = os.path.join(OUTDIR, _name, "index.html")
+        if not os.path.isfile(_p):
+            continue
+        try:
+            _h = open(_p, encoding="utf-8").read()
+        except OSError:
+            continue
+        _want = "index,follow" if _name in arts else "noindex,follow"
+        # أول توكن بس هو اللي بيتغيّر، والباقي (max-image-preview… إلخ) بيفضل زي ما هو،
+        # والقاعدة idempotent: تشغيل تاني على نفس الصفحة ما بيكتبش حاجة.
+        def _fix(_m):
+            # القيمة كلها بتتقرا، وأول توكنين بيتبدّلوا بـ_want، والباقي (max-image-preview…)
+            # بيفضل زي ما هو. كده القاعدة idempotent: تشغيل تاني ما بيكتبش حاجة.
+            _rest = [x for x in _m.group(2).split(",")[2:] if x]
+            return _m.group(1) + _want + (("," + ",".join(_rest)) if _rest else "") + '"'
+        _new = re.sub(r'(<meta name="robots" content=")([^"]*)"', _fix, _h, count=1)
+        if _new != _h:
+            try:
+                with open(_p, "w", encoding="utf-8") as _f:
+                    _f.write(_new)
+                changed += 1
+            except OSError:
+                pass
+    return changed
+
+
 def apply_card_rules():
     """القواعد التلاتة على الكروت اللي على الديسك، مش على صفوف الفيد."""
     if not os.path.isdir(OUTDIR):
@@ -1875,6 +1919,11 @@ def main():
     # قواعد الكروت بتتطبّق بعد ما الصفحات اتكتبت وقبل الفهرس/الخريطة، عشان الـnoindex
     # واللي اتشال ما يدخلوش الـsitemap في نفس التشغيل.
     apply_card_rules()
+    # 2026-12-31 17:07 (A-132): القاعدة بعد كل كتابة، قبل الفهرس والخريطة — عشان اللي بيتحسب
+    # في الاتنين يكون اللي على الديسك فعلًا.
+    _rb = enforce_robots()
+    if _rb:
+        print("trends-pages: robots اتظبط على %d صفحة (المقال index، وغيره noindex)" % _rb)
     disk_rows = []
     if os.path.isdir(OUTDIR):
         for _name in sorted(os.listdir(OUTDIR)):
