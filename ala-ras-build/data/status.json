@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-31T22:59:29+00:00",
+ "updated_at": "2026-12-31T23:02:06+00:00",
  "depth": {
   "pages": 236,
   "depth_floor": 1000,
@@ -52,7 +52,7 @@
   "latest": []
  },
  "feed_generated_at": "2026-12-31T22:44:43Z",
- "feed_age_measured_at": "2026-12-31T22:59:29+00:00",
+ "feed_age_measured_at": "2026-12-31T23:02:06+00:00",
  "feed_age_hint": "العمر = دلوقتي − feed_generated_at، مش الرقم المخزّن",
  "expected_interval_minutes": 90,
  "stale_after_minutes": 480,
@@ -77,7 +77,7 @@
   "pages_without_record": "مجلد صفحة حيّة مالوش سجل — بيستثني صفحات الهَب والمسحوبة",
   "thin_pages": "صفحات النهاردة اللي نصها المخدوم أقل من ٤٠٠ كلمة. المقياس: كلمات ما بين <article> و</article> في ملف الصفحة المولّدة (أو <main> لو مفيش article) بعد شيل الوسوم والسكربتات — مش متن السجل. 30/12 19:25: تسلا كانت 167 كلمة في السجل و550 على الصفحة.",
   "thin_slugs": "أسماء صفحات النهاردة الرقيقة، بحد أقصى 20 (العدد الكامل في thin_pages).",
-  "auto_canonical_pages": "صفحات اتحدد لها canonical تلقائيًا (تشابه عناوين >= 0.5 مع صفحة أحدث، من ala-ras-build/data/auto-canonical.json). التشابه 0.2-0.5 بلاغ مش تعديل، ومفيش مسح.",
+  "auto_canonical_pages": "معطّل بالتصميم (قرار main ١/١). postrender_dup.py --apply بيوحّد أي زوج شبه متشابه بلا تمييز، فمش بيشتغل؛ التوحيد بيتعمل بقاعدة العنقود في duplicate_pairs_handled وقت البناء. القيمة نص: \"not run — disabled by design\".",
   "feed_age_measured_at": "وقت قياس عمر الفيد = وقت البناء. مفيش عمر مخزّن: العمر الحقيقي = دلوقتي − feed_generated_at.",
   "quote_audit_body_rows": "صفوف kind=body في data/quote-audit.json من غير اللي عليها flag orphan",
   "orphan_rows": "صفوف kind=body في data/quote-audit.json اللي عليها flag orphan — منفصلة عن العدّ الأساسي، ومش بتتشال من الملف",
@@ -137,54 +137,7 @@
   "jurf-al-sakhar-drone-strike",
   "stand-mixer-55-liter-egypt-price"
  ],
- "canonical_mismatch_pages": [
-  "trend-china-industrial-profits-14-8-november-4-9/index.html",
-  "trend-egypt-population-31-percent-under-15-109-million/index.html",
-  "trend-iberia-baggage-breach-phishing/index.html",
-  "trend-us-chinese-ev-ban-2042-congress/index.html",
-  "trend-البورصة-السعودية-تستهل-آخر-أسابيع-العام-على-تراجع-بضغط-من-قط/index.html",
-  "trend-بورصة-الدواجن-الآن-بعد-الانخفاض-الأخير-سعر-كيلو-الفراخ-البيض/index.html",
-  "trend-مخيم-دبي-الشتوي-يختتم-فعالياته-بتجارب-تنمي-مهارات-الأطفال/index.html",
-  "trend-إيران-ترفع-ميزانية-الدفاع-وتعلن-تكثيف-صناعة-الصواريخ-والمسير/index.html",
-  "ai-cyber/index.html",
-  "trends/ملياردير-بريطانى-يحذر-من-انهيار-الشركات-الناشئة-فى-الذكاء-ال/index.html",
-  "trends/الإفتاء-نسب-محتوى-أنشأه-الذكاء-الاصطناعي-بالكامل-للنفس-غش-وت/index.html",
-  "trends/فاتورة-الغذاء-تلتهم-40-من-ميزانية-المصريين-كيف-تغيرت-مائدة-ا/index.html",
-  "trends/أبو-عيسى-إسرائيل-تقتل-قائد-حزب-الله-العسكري،-ومطار-بيروت-يست/index.html",
-  "trends/المؤشرات-اليابانية-خضراء-بدعم-من-مكاسب-شركات-الذكاء-الاصطناع/index.html",
-  "trends/بعد-الضربات-العسكرية-واشنطن-تحظر-الطيران-فوق-كوبا/index.html",
-  "trends/ملياردير-بريطانى-يحذر-من-انهيار-شركات-الذكاء-الاصطناعى-الناش/index.html",
-  "riyadh-derby-190-matches-balance-flip-2009/index.html",
-  "trends/2026-مشروعات-مياه-الشرب-والصرف-الصحي-ترسم-خريطة-التنمية-بالأ/index.html",
-  "trends/وزير-الصحة-31-من-سكان-مصر-أطفال-والاستثمار-يحول-التركيبة-الس/index.html",
-  "trends/egypt-ai-30000-specialists-10000-gpus/index.html",
-  "trends/نمو-أرباح-الصناعة-الصينية-بين-الذكاء-الاصطناعي-والتحديات-الا/index.html",
-  "trends/on-this-day-in-space-dec-26-1974-the-soviet-union-launches-t/index.html",
-  "trends/egypt-fertility-2-3-first-time/index.html",
-  "trends/لأول-مرة-في-تاريخ-مصر-وزير-الصحة-يعلن-تراجع-معدل-الإنجاب-إلى/index.html",
-  "trends/iss-spacewalk-pump-module-replaced-third-tuesday/index.html",
-  "trends/minya-children-heart-committee-returns-weekly/index.html",
-  "trends/عودة-لجنة-فحص-قلب-الأطفال-بالمنيا-لتخفيف-معاناة-المرضى/index.html",
-  "trends/applied-tech-schools-225-to-300/index.html",
-  "trends/السيطرة-على-حريق-بمخزن-إطارات-سيارات-في-طما-بسوهاج-دون-إصابا/index.html",
-  "trends/january-full-moon-2027-when-where-and-how-to-see-the-wolf-mo/index.html",
-  "trends/اختراق-نظام-الأمتعة-في-طيران-إيبيريا-الإسباني-يكشف-بيانات-رك/index.html",
-  "trends/أمريكا-تغلق-الباب-أمام-السيارات-الكهربائية-الصينية-والمستهلك/index.html",
-  "trends/اختراق-شركة-مدفوعات-أوروبية-يطال-بيانات-بطاقات-ورموز-أمان/index.html",
-  "trends/حل-لغز-اختفاء-مراهقة-كانت-عائدة-لمنزلها-سيرا-العام-1970-بأمر/index.html",
-  "trends/menoufia-doctor-car-threat-video/index.html",
-  "trends/ai-pace-quitting-16-vs-24/index.html",
-  "trends/facestealer-400m-vs-6-3b/index.html",
-  "trends/artemis-3-short-stack-rollout-not-the-moon/index.html",
-  "trends/يوسف-فخر-الدين-أبرز-الوجوه-التي-تركت-بصمة-خاصة-في-تاريخ-السي/index.html",
-  "trends/رئيس-الذكاء-الاصطناعي-بمايكروسوفت-ذاكرة-الذكاء-الاصطناعي-قد/index.html",
-  "trends/التموين-توفير-267-سيارة-لتوصيل-السلع-للقرى-والمناطق-الأكثر-ا/index.html",
-  "trends/noreaster-62-million-flood-alerts/index.html",
-  "trends/nature-10-2026-mohamed-khallaf/index.html",
-  "trends/مضلل-ما-صحة-الفيديو-عن-تجول-الزيدي-في-بغداد-ردا-على-التهديدا/index.html",
-  "trends/بريطانيا-تحذر-هل-تشارك-بيانات-مصرفية-مع-وكلاء-الذكاء-الاصطنا/index.html",
-  "trends/phone-prices-ai-memory-586-to-682/index.html"
- ],
+ "canonical_mismatch_pages": [],
  "gate_failures_by_reason": {
   "sources_below_two": 9,
   "body_source_unreachable": 16,
@@ -207,59 +160,129 @@
  ],
  "duplicate_pairs_live": 29,
  "duplicate_pairs_live_root": {
-  "resolved": "/home/runner/work/msalah3003-blip.github.io/msalah3003-blip.github.io/ala-ras-kol-daqiqa",
+  "resolved": "/tmp/repo2/ala-ras-kol-daqiqa",
   "index_html": 535,
   "candidates": [
    {
-    "path": "/home/runner/work/msalah3003-blip.github.io/msalah3003-blip.github.io/ala-ras-build/ala-ras-kol-daqiqa",
+    "path": "/tmp/repo2/ala-ras-build/ala-ras-kol-daqiqa",
     "exists": false
    },
    {
-    "path": "/home/runner/work/msalah3003-blip.github.io/msalah3003-blip.github.io/ala-ras-kol-daqiqa",
+    "path": "/tmp/repo2/ala-ras-kol-daqiqa",
     "exists": true,
     "index_html": 535
    },
    {
-    "path": "/home/runner/work/msalah3003-blip.github.io/msalah3003-blip.github.io/ala-ras-kol-daqiqa",
+    "path": "/tmp/repo2/ala-ras-kol-daqiqa",
     "exists": true,
     "index_html": 535
    }
   ],
   "outdir_arg": "ala-ras-kol-daqiqa"
  },
- "duplicate_pairs_confirmed": 15,
- "duplicate_pairs_handled": 4,
+ "duplicate_pairs_confirmed": 14,
+ "duplicate_pairs_handled": 14,
  "duplicate_pairs_handled_list": [
   {
    "pair": [
     "al-hilal-al-nassr-derby-190-matches-history",
     "riyadh-derby-190-matches-balance-flip-2009"
    ],
-   "why": "canonical الطرف التاني بيشاور على الأول — متعالج"
+   "why": "الطرفين بيشاوروا على نفس الصفحة — متعالج"
+  },
+  {
+   "pair": [
+    "aswan-specific-education-deanship-shortlist",
+    "trends/جامعة-أسوان-تعلن-القائمة-المبدئية-للمتقدمين-لمنصب-عميد-كلية"
+   ],
+   "why": "الطرفين بيشاوروا على نفس الصفحة — متعالج"
+  },
+  {
+   "pair": [
+    "canal-water-illegal-4-inch-line-qantara-east",
+    "trends/myah-alqnaa-tdbt-kht-myah-reysya-mkhalfa-balqntra-shrq-wtthfz-a"
+   ],
+   "why": "الطرفين بيشاوروا على نفس الصفحة — متعالج"
+  },
+  {
+   "pair": [
+    "children-university-11th-round-seats-numbers",
+    "trends/tnmy-mharat-alatfal-wttwr-khbrathm-tfasyl-mbadra-jamaa-altfl"
+   ],
+   "why": "الطرفين بيشاوروا على نفس الصفحة — متعالج"
   },
   {
    "pair": [
     "china-evs-spain-assembly-bypass-eu-tariffs",
     "leapmotor-spain-assembly-eu-tariffs"
    ],
-   "why": "canonical الطرف التاني بيشاور على الأول — متعالج"
+   "why": "الطرفين بيشاوروا على نفس الصفحة — متعالج"
+  },
+  {
+   "pair": [
+    "emirates-dubai-airport-four-hours-new-year-rush",
+    "trends/طيران-الإمارات-تدعو-المسافرين-للحضور-إلى-المطار-قبل-4-ساعات"
+   ],
+   "why": "الطرفين بيشاوروا على نفس الصفحة — متعالج"
   },
   {
    "pair": [
     "minya-children-heart-committee-returns-87-health-units",
     "trends/minya-children-heart-committee-returns-weekly"
    ],
-   "why": "canonical الطرف التاني بيشاور على الأول — متعالج"
+   "why": "الطرفين بيشاوروا على نفس الصفحة — متعالج"
+  },
+  {
+   "pair": [
+    "minya-children-heart-committee-returns-87-health-units",
+    "trends/trend-minya-children-heart-committee-returns-weekly"
+   ],
+   "why": "الطرفين بيشاوروا على نفس الصفحة — متعالج"
   },
   {
    "pair": [
     "minya-children-heart-committee-returns-87-health-units",
     "trends/عودة-لجنة-فحص-قلب-الأطفال-بالمنيا-لتخفيف-معاناة-المرضى"
    ],
-   "why": "canonical الطرف التاني بيشاور على الأول — متعالج"
+   "why": "الطرفين بيشاوروا على نفس الصفحة — متعالج"
+  },
+  {
+   "pair": [
+    "sohag-water-3bn-2026-2-6bn-sanitation-iwsp2",
+    "trends/3-mlyarat-jnyh-tghyr-khryta-myah-alshrb-walsrf-alshy-fy-swhaj-h"
+   ],
+   "why": "الطرفين بيشاوروا على نفس الصفحة — متعالج"
+  },
+  {
+   "pair": [
+    "trends/aswan-water-collectors-jobs-jan-2027",
+    "trends/trend-aswan-water-collectors-jobs-jan-2027"
+   ],
+   "why": "الطرفين بيشاوروا على نفس الصفحة — متعالج"
+  },
+  {
+   "pair": [
+    "trends/minya-children-heart-committee-returns-weekly",
+    "trends/trend-minya-children-heart-committee-returns-weekly"
+   ],
+   "why": "الطرفين بيشاوروا على نفس الصفحة — متعالج"
+  },
+  {
+   "pair": [
+    "trends/minya-children-heart-committee-returns-weekly",
+    "trends/عودة-لجنة-فحص-قلب-الأطفال-بالمنيا-لتخفيف-معاناة-المرضى"
+   ],
+   "why": "الطرفين بيشاوروا على نفس الصفحة — متعالج"
+  },
+  {
+   "pair": [
+    "trends/trend-minya-children-heart-committee-returns-weekly",
+    "trends/عودة-لجنة-فحص-قلب-الأطفال-بالمنيا-لتخفيف-معاناة-المرضى"
+   ],
+   "why": "الطرفين بيشاوروا على نفس الصفحة — متعالج"
   }
  ],
- "duplicate_pairs_unhandled": 11,
+ "duplicate_pairs_unhandled": 1,
  "duplicate_pairs_excluded": [
   {
    "pair": [
@@ -362,7 +385,7 @@
  ],
  "duplicate_pairs_excluded_retracted": 0,
  "pages_today": 1,
- "auto_canonical_pages": 0,
+ "auto_canonical_pages": "not run — disabled by design",
  "thin_pages": 0,
  "thin_slugs": [],
  "thin_unmeasured": [],
@@ -372,7 +395,7 @@
   "thin_pages": "كلمات نص الصفحة المولّدة بين <article> و</article> (أو <main> لو مفيش article) بعد شيل الوسوم والسكربتات — الحد 400",
   "records_without_page": "سجلات في editorial/ مالها مجلد صفحة على القرص",
   "pages_without_record": "مجلدات صفحة حيّة مالهاش سجل في editorial/",
-  "auto_canonical_pages": "صفوف auto-canonical.json اللي action=auto"
+  "auto_canonical_pages": "معطّل بالتصميم — نص ثابت، مش عدّاد (قرار main ١/١)"
  },
  "records_without_page": 6,
  "pages_undated": 6,
@@ -391,9 +414,9 @@
  "quotecheck_timed_out": false,
  "quotecheck_deadline_s": null,
  "quotecheck_judged_this_round": null,
- "audit_age_seconds": 7,
+ "audit_age_seconds": 163,
  "audit_last_validation": "2026-12-31T22:59:29+00:00",
- "audit_validation_age_seconds": 1,
+ "audit_validation_age_seconds": 157,
  "audit_validated_this_build": false,
  "audit_full_check_max_age_h": 24,
  "quotecheck_skipped_reason": null,
@@ -623,22 +646,6 @@
  "state": "ok",
  "state_reason": "الفيد جديد وفي صفحات بتتنشر",
  "runs": [
-  {
-   "at": "2026-12-31T12:51:57+00:00",
-   "feed": "2026-12-31T12:21:10Z",
-   "candidates_in": 28,
-   "passed_ar": 12,
-   "published_today": 13,
-   "pages_total": 223
-  },
-  {
-   "at": "2026-12-31T12:51:58+00:00",
-   "feed": "2026-12-31T12:21:10Z",
-   "candidates_in": 28,
-   "passed_ar": 12,
-   "published_today": 13,
-   "pages_total": 232
-  },
   {
    "at": "2026-12-31T13:22:31+00:00",
    "feed": "2026-12-31T12:21:10Z",
@@ -1017,6 +1024,22 @@
   },
   {
    "at": "2026-12-31T22:59:29+00:00",
+   "feed": "2026-12-31T22:44:43Z",
+   "candidates_in": 28,
+   "passed_ar": 12,
+   "published_today": 1,
+   "pages_total": 242
+  },
+  {
+   "at": "2026-12-31T23:01:48+00:00",
+   "feed": "2026-12-31T22:44:43Z",
+   "candidates_in": 28,
+   "passed_ar": 12,
+   "published_today": 1,
+   "pages_total": 242
+  },
+  {
+   "at": "2026-12-31T23:02:06+00:00",
    "feed": "2026-12-31T22:44:43Z",
    "candidates_in": 28,
    "passed_ar": 12,
