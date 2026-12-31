@@ -526,6 +526,14 @@ jobs:
             # لنسخة HEAD اللي مولّدها كتبها قبل الـadd، فالتعديل اللي البناء عمله عليها
             # مابيدخلش الكوميت. مفيش حذف، ومفيش لمس لأي ملف محروس.
             git checkout -- ala-ras-kol-daqiqa/al-taqs-fi-al-qahira ala-ras-kol-daqiqa/al-dollar-bkam-al-yom ala-ras-kol-daqiqa/al-ahly-heylab-emta ala-ras-kol-daqiqa/akhbar-misr-al-yom || true
+            # 2026-12-31 (main): الفقدان المتكرر لـall-pages.html. خطوة «Full section index»
+            # (سطر 469-470) بتشتغل قبل خطوة الكوميت دي، والـreset --hard فوق بيمسح اللي
+            # كتبته، وإعادة البناء (gen.py + status) ما بتعيدش توليد الفهرس. فالنتيجة إن
+            # الفهرس بيضيع في كل مرة يمشي فيها المسار ده، والنسخة اللي على الموقع بتقعد
+            # على آخر بناء مااحتجش rebuild. إعادة التوليد هنا — بعد الريست وبعد استرجاع
+            # صفحات اليوم، وقبل الـadd — بتخلي اللي بيتدفع يشمل الفهرس زي المسار العادي.
+            python3 .github/ala_ras_all_pages.py --site ala-ras-kol-daqiqa \
+              || echo "::warning::الفهرس ما اتولّدش بعد إعادة البناء — الكوميت هيمشي من غيره"
             git add ala-ras-kol-daqiqa ala-ras-build
             if git diff --cached --quiet; then
               echo "رأس الريموت شايل الدورة دي بالفعل — مفيش حاجة تتدفع"
