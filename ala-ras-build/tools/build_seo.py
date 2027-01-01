@@ -233,6 +233,7 @@ def _trend_has_article(page):
 class Page:
     def __init__(self, site, rel, base):
         self.rel = rel
+        self.site_dir = site
         self.path = os.path.join(site, rel)
         self.html = read(self.path)
         self.head, self.body = split_head(self.html)
@@ -250,6 +251,15 @@ class Page:
         self.dek = re.sub(r"<[^>]+>", "", self.dek).strip()
 
         self.ld = parse_ld(self.head)
+        # 2027-01-01 (A-119، main 13:47): صفحة عرض سعري بيكتب الريندرر @graph فيه
+        # Product + Offer + validThrough. بنمسك العقدة هنا عشان (أ) الـog يستخدم لوحة
+        # العرض، (ب) الـgraph بتاع الـhead يضمها بدل ما يعوّضها.
+        self.product = None
+        for _o in self.ld:
+            _p = ld_type(_o, "Product")
+            if _p:
+                self.product = _p
+                break
         self.article = None
         for obj in self.ld:
             a = ld_type(obj, "NewsArticle")
@@ -362,6 +372,13 @@ class Page:
         own = self.own_card()
         if own:
             return own
+        # 2027-01-01 (A-119، main 13:47): صفحة العرض السعري مش article، فكانت بتاخد
+        # img/og/default.jpg واللوحة بتاعتها موجودة ومخدومة 200. القاعدة: الصفحة اللي
+        # الريندرر كتب لها Product وليها لوحة img/og/<slug>.jpg على القرص بتاخد لوحتها.
+        if self.product is not None and self.slug:
+            _plate = os.path.join(self.site_dir, "img", "og", self.slug + ".jpg")
+            if os.path.exists(_plate):
+                return f"img/og/{self.slug}.jpg"
         if self.is_article:
             return f"img/og/{self.slug}.jpg"
         return cfg["site"]["default_og"]
@@ -579,6 +596,18 @@ def build_head(page, cfg, base):
     else:
         _ar_url = _self
         _en_url = (base + "en/" + page.rel.replace("index.html", "")) if getattr(page, "has_en", False) else None
+
+    # 2027-01-01 (A-119، main 13:47): الـhead ده بيتبني من الصفر، فالـ@graph اللي
+    # الريندرر كتبه (Product/Offer/validThrough) كان بيتشال والنتيجة WebPage لوحدها.
+    # بنضم عقدة الريندرر بدل ما نرميها، والـWebPage بيشاور عليها كـmainEntity.
+    if getattr(page, "product", None) is not None:
+        graph.append(page.product)
+        for _n in graph:
+            if (isinstance(_n, dict) and _n.get("@type") == "WebPage"
+                    and _n.get("url") == page.url):
+                _n["mainEntity"] = {"@id": page.product.get("@id")
+                                    or (page.url + "#product")}
+                break
 
     lines = [
         f"<title>{title}</title>",
