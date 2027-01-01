@@ -69,7 +69,12 @@ PROPERTY_SITES = {
 # 2027-01-01: وجهات Blogger الحية — مصدرها `_BLOG_HOSTS` في trends-publish.py. مش مواقع
 # GitHub، فمش مكانها في PROPERTY_SITES، وبتتنشر من مسار تاني. القايمة دي للعدّ بس.
 BLOG_PROPERTIES = {"arabeytak", "alamaq-albihar", "hekayat-alnojoom", "little-hearts-world-tv",
-                   "matbakh-elbait", "simple-science-explained", "mostaqbal-alalam"}
+                   "matbakh-elbait", "simple-science-explained", "mostaqbal-alalam",
+                   # 2027-01-01 (main 11:04): arabic-animal-world-ar بلوج حيّ — blogspot 200،
+                   # ومسجّل في data/audience/blogs-2026-12-31.json وdata/posts/feed.json. كان ناقص
+                   # من السجل، فصفوفه كانت بتتحسب route_404. وsharh-bebasata بلوج حيّ برضه
+                   # (blogspot 200) وهو الوجهة اللي /simple-explainers/ اتقفل عليها في sitemap_finalize.py.
+                   "arabic-animal-world-ar", "sharh-bebasata"}
 
 DEFAULT_PROPERTY = "ala-ras-kol-daqiqa"
 
@@ -1896,7 +1901,12 @@ def main():
     # 2027-01-01 (main 10:44): وفصلناهم. معظمهم رايح لبلوجات Blogger حية (مش مواقع GitHub)،
     # و`mostaqbal-alalam` محبوس بقرار main لحد 6 يناير. رقم واحد بيخلط الاتنين بيخوّف من غير
     # ما يشرح. فـ`route_blog` للبلوجات المعروفة، و`route_404` للوجهات اللي محدش يعرفها.
-    _route = lambda _i: (_i.get("route_to") or "").strip()
+    # 2027-01-01 (main 11:04): simple-explainers مسار GitHub مقفول، والوجهة الحية اللي
+    # اتقفل عليها هي sharh-bebasata (sitemap_finalize.py). الاسم القديم بيتطبع، فالعدّاد
+    # كان بيقراه وجهة مجهولة وهو وجهة معروفة باسم تاني.
+    _ROUTE_ALIAS = {"simple-explainers": "sharh-bebasata"}
+    _norm_route = lambda _v: _ROUTE_ALIAS.get((_v or "").strip(), (_v or "").strip())
+    _route = lambda _i: _norm_route(_i.get("route_to"))
     _gate["route_blog"] = sum(
         1 for _i in (feed.get("items") or [])
         if _route(_i) in BLOG_PROPERTIES)
@@ -1914,7 +1924,7 @@ def main():
     for it in feed.get("items") or []:
         # 2026-12-30 18:40 (A-132): الصف بيتكتب على خاصيته، والصف اللي مالهوش route_to
         # مبيتعملوش صفحة أصلًا (قاعدة main 18:21). قبل كده كل صف كان بيروح مجلد ala-ras.
-        _row_prop = (it.get("route_to") or "").strip()
+        _row_prop = _norm_route(it.get("route_to"))
         if not _row_prop:
             _noroute += 1
             continue

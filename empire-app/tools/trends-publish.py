@@ -2512,7 +2512,10 @@ def enrich(payload):
     # غايب من السيت دي ومن `_NO_SITE` في نفس الوقت، فصفوفه كانت بتموت بلا مسار نشر. اتضاف هنا
     # تحضيرًا، والنشر مقفول عليه بالثابت اللي تحت.
     _BLOG_HOSTS = {"arabeytak", "alamaq-albihar", "hekayat-alnojoom", "little-hearts-world-tv",
-                   "matbakh-elbait", "simple-science-explained", "mostaqbal-alalam"}
+                   "matbakh-elbait", "simple-science-explained", "mostaqbal-alalam",
+                   # 2027-01-01 (main 11:04): الاتنين بلوجات حية على blogspot (200 مقيسة).
+                   # sharh-bebasata هي الوجهة اللي /simple-explainers/ اتقفل عليها.
+                   "arabic-animal-world-ar", "sharh-bebasata"}
     _EXTRA_BASES = {
         "architecture-engineer": "https://msalah3003-blip.github.io/architecture-engineer/",
         "thikaa": "https://msalah3003-blip.github.io/thikaa/",
