@@ -379,6 +379,16 @@ def publishable_verdict(it, gates=None):
     _words = int(it.get("body_words") or 0)
     _q = str(it.get("quote") or "").strip()
 
+    # 2027-01-01 23:05 (main): a held row is held whatever its body says. Measured on the 20:46:55Z
+    # feed: 7 rows carried held.rule=held_for_blog and a `publishable_reason` of "192 body words" -
+    # a reader would fix the words and expect the row to publish, when the calendar holds it until
+    # 6 January. The hold is written first because it is the one blocker the writer cannot clear.
+    _held = it.get("held") if isinstance(it.get("held"), dict) else {}
+    if _held.get("rule") == "held_for_blog":
+        it["page_gates"] = _g
+        _block("held_for_blog until %s" % (_held.get("held_until") or "?"))
+        return False
+
     # A page needs a body, not a headline and a route. Measured on 13:31:07Z: one publishable row
     # carried 91 body words.
     if _words < MIN_PUBLISH_WORDS:
@@ -411,12 +421,9 @@ def publishable_verdict(it, gates=None):
     # holding it". Everything that holds it is named here, once, in the order it takes effect.
     # Measured on the 19:51:59Z feed: all 3 rows called publishable carried held.rule=held_for_blog
     # with held_until 2027-01-06 - held for the Blogger freeze and counted as ready at the same time.
-    _held = it.get("held") if isinstance(it.get("held"), dict) else {}
-    if _held.get("rule") == "held_for_blog":
-        _why = "held_for_blog until %s" % (_held.get("held_until") or "?")
     # 2027-01-01 22:12 (main): single_source is a label, not a gate - the 26 Dec decision stands.
     # A one-source story with the label on the page is worth more than a story that never runs.
-    elif it.get("why_not") != "ready":
+    if it.get("why_not") != "ready":
         _why = "why_not=%s" % it.get("why_not")
     elif not str(it.get("route_to") or "").strip():
         _why = "no route"
