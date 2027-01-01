@@ -3011,7 +3011,16 @@ def enrich(payload):
         _NO_SITE = ("tarikh-hadarat", "atlas-water", "mostaqbal-alalam")
         _tb = str(it.get("target_blog") or "").strip()
         _rt = str(it.get("route_to") or "").strip()
-        if _tb and _rt and _tb != _rt:
+        # 2027-01-01 (main 10:46): قرار «الصف ده للموقع» اللي اتاخد فوق (site:top5-by-score)
+        # كان بيتمسح هنا، والصف يرجع بلوج — والعلامة تفضل. مقيس على فيد 08:28Z: صف ai
+        # route_to=mostaqbal-alalam وroute_source=site:top5-by-score وscore 50.0. القاعدة
+        # اللي اختارت الموقع بتيجي قبل السطر ده بـ237 سطر، فكانت بتتكتب وتتمسح في نفس الدورة.
+        # الحكم: اختيار الموقع ما يتلمسش من هنا. التعارض بيتسجل برضه عشان يبان.
+        _site_choice = str(it.get("route_source") or "").startswith("site:")
+        if _site_choice and _tb and _rt and _tb != _rt:
+            it["route_kept"] = {"target_blog": _tb, "route_to": _rt,
+                                "why": "site-choice-not-overridden"}
+        if _tb and _rt and _tb != _rt and not _site_choice:
             it["route_conflict"] = {"target_blog": _tb, "route_to": _rt, "resolved_by": "target_blog"}
             it["route_to"] = _tb
             _rt = _tb
