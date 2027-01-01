@@ -11,6 +11,10 @@ name: akhbar build
 on:
   push:
     paths:
+      # 2027-01-01: ci-paths-guard requires a workflow with a paths filter to watch its own file,
+      # or an edit to this workflow never runs it. Measured: run 53166382267, "akhbar-build.yml ->
+      # ملفه مش في paths:".
+      - '.github/workflows/akhbar-build.yml'
       - 'akhbar/content/**'
       - 'akhbar/build.py'
       - 'akhbar/splice.py'
