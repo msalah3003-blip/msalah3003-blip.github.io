@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://msalah3003-blip.github.io/green-building/calc.html">
+<link rel="alternate" hreflang="ar" href="https://msalah3003-blip.github.io/green-building/calc.html">
+<link rel="alternate" hreflang="x-default" href="https://msalah3003-blip.github.io/green-building/calc.html">
 <meta property="og:url" content="https://msalah3003-blip.github.io/green-building/calc.html">
 <title>حاسبات المباني الخضراء: الطاقة · العزل · الكربون</title>
 <meta name="description" content="ثلاث حاسبات هندسية تعمل مباشرة: حمل التبريد والطاقة السنوية، معامل انتقال الحرارة U للعزل، والكربون التشغيلي والمتجسد. كل معادلة مكتوبة وكل ثابت بمصدره.">
@@ -12,7 +14,7 @@
 <meta property="og:image" content="https://msalah3003-blip.github.io/green-building/img/edge.jpg"/>
 <meta property="og:image:width" content="1400"><meta property="og:image:height" content="1120">
 <meta property="og:title" content="حاسبات المباني الخضراء: الطاقة · العزل · الكربون"/>
-</head>
+<meta name="twitter:card" content="summary_large_image"/><script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3196295792867801"></script></head>
 <body>
 
 <header class="top">
@@ -61,7 +63,7 @@
         <div class="field"><label>معامل انتقال الحرارة للغلاف U (W/m²K)</label><input id="e_u" type="number" value="0.6" min="0.05" max="5" step="0.05">
           <div class="hint">احسبه بدقة من حاسبة العزل (رقم 2) وضع الناتج هنا.</div></div>
         <div class="field"><label>فرق الحرارة التصميمي ΔT (K)</label><input id="e_dt" type="number" value="12" min="1" max="30" step="1">
-          <div class="hint">الفرق بين حرارة الخارج التصميمية وحرارة الداخل المطلوبة. حدده من بيانات المناخ لمشروعك.</div></div>
+          <div class="hint"><p>الفرق بين حرارة الخارج التصميمية وحرارة الداخل المطلوبة. حدده من بيانات المناخ لمشروعك.</p></div></div>
         <div class="field"><label>الأحمال الداخلية والشمسية (W/m²)</label><input id="e_q" type="number" value="35" min="0" max="200" step="5">
           <div class="hint">إضاءة وأجهزة وأشخاص وحرارة شمسية. القيمة الافتراضية لمكتب مزدحم نسبيًا.</div></div>
         <div class="field"><label>ساعات التشغيل في اليوم</label><input id="e_h" type="number" value="10" min="1" max="24" step="1"></div>
@@ -79,7 +81,7 @@
         <div class="panel" style="margin-top:12px">
           <h3>المعادلة</h3>
           <div class="formula">Q_env = U × A_env × ΔT<br>Q_int = q_int × A_floor<br>Q_total = Q_env + Q_int  [W]<br>E_year = Q_total × h/day × days/year ÷ COP ÷ 1000  [kWh]<br>CO₂e = E_year × 0.55891  [kg]</div>
-          <div class="note" style="margin-top:10px">هذا تقدير أولي (steady-state) للمقارنة بين بدائل الغلاف والزجاج، وليس بديلًا عن محاكاة ساعية كاملة. الحمل الذروي يحتاج حساب أحمال تفصيليًا وفق الكود الساري.</div>
+          <div class="note" style="margin-top:10px"><p>هذا تقدير أولي (steady-state) للمقارنة بين بدائل الغلاف والزجاج، وليس بديلًا عن محاكاة ساعية كاملة. الحمل الذروي يحتاج حساب أحمال تفصيليًا وفق الكود الساري.</p></div>
         </div>
       </div>
     </div>
@@ -88,7 +90,7 @@
 <figure class="fig">
 <svg viewBox="0 0 880 430" role="img" aria-labelledby="sunTitle sunDesc" xmlns="http://www.w3.org/2000/svg">
   <title id="sunTitle">مسار الشمس فوق الإسكندرية في ثلاثة أيام من السنة</title>
-  <desc id="sunDesc">زوايا ارتفاع الشمس عند الظهيرة على خط عرض الإسكندرية 31.2 شمالًا: 82.2 درجة في 21 يونيو، و58.8 درجة في الاعتدالين، و35.4 درجة في 21 ديسمبر. الفرق بين الصيف والشتاء 46.8 درجة يحدد عمق التظليل المطلوب.</desc>
+  <desc id="sunDesc"><p>زوايا ارتفاع الشمس عند الظهيرة على خط عرض الإسكندرية 31.2 شمالًا: 82.2 درجة في 21 يونيو، و58.8 درجة في الاعتدالين، و35.4 درجة في 21 ديسمبر. الفرق بين الصيف والشتاء 46.8 درجة يحدد عمق التظليل المطلوب.</p></desc>
   <rect x="0" y="0" width="880" height="430" fill="#fbfaf6"/>
   <text x="850" y="34" text-anchor="start" font-family="Cairo,Tajawal" font-size="19" font-weight="700" fill="#0c3a2c">مسار الشمس فوق الإسكندرية (31.2° شمالًا)</text>
   <text x="850" y="58" text-anchor="start" font-family="Tajawal" font-size="12.5" fill="#5b6b64">الارتفاع عند الظهيرة = 90 − |خط العرض − ميل الشمس|</text>
@@ -114,7 +116,7 @@
 <figure class="fig">
 <svg viewBox="0 0 880 330" role="img" aria-labelledby="balTitle balDesc" xmlns="http://www.w3.org/2000/svg">
   <title id="balTitle">توازن حمل التبريد في الحالة الافتراضية للحاسبة</title>
-  <desc id="balDesc">مبنى 1000 متر مربع: حمل الغلاف 4.32 كيلوواط أي 11% من الحمل، والأحمال الداخلية والشمسية 35 كيلوواط أي 89%. الإجمالي 39.32 كيلوواط، أي 32,767 كيلوواط ساعة سنويًا و18,314 كيلوجرام ثاني أكسيد كربون.</desc>
+  <desc id="balDesc"><p>مبنى 1000 متر مربع: حمل الغلاف 4.32 كيلوواط أي 11% من الحمل، والأحمال الداخلية والشمسية 35 كيلوواط أي 89%. الإجمالي 39.32 كيلوواط، أي 32,767 كيلوواط ساعة سنويًا و18,314 كيلوجرام ثاني أكسيد كربون.</p></desc>
   <rect x="0" y="0" width="880" height="330" fill="#fbfaf6"/>
   <text x="850" y="34" text-anchor="start" font-family="Cairo,Tajawal" font-size="18" font-weight="700" fill="#0c3a2c">توازن حمل التبريد: من أين يأتي الحمل فعلًا</text>
   <text x="850" y="58" text-anchor="start" font-family="Tajawal" font-size="12.5" fill="#5b6b64">الحالة الافتراضية: 1,000 م² · U = 0.6 · ΔT = 12 · أحمال داخلية 35 W/m²</text>
@@ -166,7 +168,7 @@
         <div class="field"><label>أيام في السنة</label><input id="i_d" type="number" value="250" min="1" max="365" step="5"></div>
         <div class="field"><label>COP للتكييف (لتحويل الحمل إلى كهرباء)</label><input id="i_cop" type="number" value="3" min="1" max="8" step="0.1"></div>
         <div class="field"><label>قيمة U المستهدفة (W/m²K) · اختيارية</label><input id="i_target" type="number" value="" placeholder="اكتب حد الكود الساري" min="0.05" max="3" step="0.01">
-          <div class="hint">لا توجد قيمة افتراضية هنا بقصد: الحد الآلي يُقرأ من نسخة الكود السارية على مشروعك (في مصر: ECP 306، الصادر بقرار 482/2005 والمُلزِم بقرار 190/2009). لا تستخدم حد كود بلد آخر.</div></div>
+          <div class="hint"><p>لا توجد قيمة افتراضية هنا بقصد: الحد الآلي يُقرأ من نسخة الكود السارية على مشروعك (في مصر: ECP 306، الصادر بقرار 482/2005 والمُلزِم بقرار 190/2009). لا تستخدم حد كود بلد آخر.</p></div></div>
       </div>
       <div>
         <div class="out"><div class="k">المقاومة الحرارية الكلية R</div><div><span class="v" id="i_r">—</span> <span class="u">m²K/W</span></div><div class="u">تشمل مقاومة السطح الداخلي والخارجي</div></div>
@@ -178,10 +180,10 @@
           <div class="formula">R_layer = d [m] ÷ λ [W/mK]<br>R_total = Rsi + Σ R_layer + Rse<br>U = 1 ÷ R_total<br>q = U × ΔT<br>E_year = q × A × h × days ÷ COP ÷ 1000</div>
           <ul class="small" style="padding-inline-start:18px;margin-top:10px">
             <li>Rsi = 0.13 وRse = 0.04 m²K/W: قيم مقاومة السطح القياسية للحوائط وفق ISO 6946.</li>
-            <li>قيم λ الافتراضية استرشادية من معايير المنتجات الأوروبية (EN 13162–13165 للعوازل، EN 1745 للمباني)، وتُستبدل بقيمة المُصنّع المعلنة.</li>
+            <li><p>قيم λ الافتراضية استرشادية من معايير المنتجات الأوروبية (EN 13162–13165 للعوازل، EN 1745 للمباني)، وتُستبدل بقيمة المُصنّع المعلنة.</p></li>
             <li>معامل كربون الكهرباء 0.55891 كجم CO₂e/ك.و.س (Ember، تقدير 2025 لشبكة مصر).</li>
           </ul>
-          <div class="note" style="margin-top:10px">الحساب لا يشمل الجسور الحرارية (الجسور الإنشائية) ولا الرطوبة. الجسور الحرارية تُحسب منفصلة وقد ترفع الفاقد 15–30% في التفاصيل السيئة التنفيذ.</div>
+          <div class="note" style="margin-top:10px"><p>الحساب لا يشمل الجسور الحرارية (الجسور الإنشائية) ولا الرطوبة. الجسور الحرارية تُحسب منفصلة وقد ترفع الفاقد 15–30% في التفاصيل السيئة التنفيذ.</p></div>
         </div>
       </div>
     </div>
@@ -190,10 +192,10 @@
 <figure class="fig">
 <svg viewBox="0 0 880 630" role="img" aria-labelledby="wallTitle wallDesc" xmlns="http://www.w3.org/2000/svg">
   <title id="wallTitle">مقطع حائط ومنحنى هبوط الحرارة عبر طبقاته</title>
-  <desc id="wallDesc">قطاع من ثلاث طبقات: خرسانة 150 مم ومقاومتها 0.07، بوليسترين مبثوق 50 مم ومقاومتها 1.32، جبس 12 مم ومقاومته 0.05. المقاومة الكلية 1.60 ومعامل الانتقال 0.625 واط لكل متر مربع كلفن، والفاقد 7.5 واط لكل متر مربع. الحرارة تهبط من 38 خارجًا إلى 26 داخلًا، و9.87 كلفن منها داخل العزل وحده.</desc>
+  <desc id="wallDesc"><p>قطاع من ثلاث طبقات: خرسانة 150 مم ومقاومتها 0.07، بوليسترين مبثوق 50 مم ومقاومتها 1.32، جبس 12 مم ومقاومته 0.05. المقاومة الكلية 1.60 ومعامل الانتقال 0.625 واط لكل متر مربع كلفن، والفاقد 7.5 واط لكل متر مربع. الحرارة تهبط من 38 خارجًا إلى 26 داخلًا، و9.87 كلفن منها داخل العزل وحده.</p></desc>
   <rect x="0" y="0" width="880" height="630" fill="#fbfaf6"/>
   <text x="850" y="34" text-anchor="start" font-family="Cairo,Tajawal,sans-serif" font-size="19" font-weight="700" fill="#0c3a2c">مقطع الحائط: أين تهبط الحرارة فعلًا</text>
-  <text x="850" y="58" text-anchor="start" font-family="Tajawal,sans-serif" font-size="12.5" fill="#5b6b64">الحالة الافتراضية لحاسبة العزل · ΔT = 12 كلفن · السماكات حقيقية والعرض غير مقياس</text>
+  <text x="850" y="58" text-anchor="start" font-family="Tajawal,sans-serif" font-size="12.5" fill="#5b6b64"><p>الحالة الافتراضية لحاسبة العزل · ΔT = 12 كلفن · السماكات حقيقية والعرض غير مقياس</p></text>
 
   <text x="852" y="118" text-anchor="start" font-family="Tajawal" font-size="12.5" font-weight="700" fill="#b4462f">خارج 38°م ←</text>
   <text x="292" y="118" text-anchor="start" font-family="Tajawal" font-size="12.5" font-weight="700" fill="#0e6b4a">→ داخل 26°م</text>
@@ -268,11 +270,11 @@
           <h3>المعادلة والمصادر</h3>
           <div class="formula">CO₂e_op = kWh×0.55891 + gas_kWh×0.18296 + diesel_t×3203.91<br>CO₂e_emb = Σ (mass_t × factor_mat)<br>Total = CO₂e_op + CO₂e_emb</div>
           <ul class="small" style="padding-inline-start:18px;margin-top:10px">
-            <li>الكهرباء: 0.55891 كجم CO₂e/ك.و.س، كثافة كربون شبكة مصر 2025 (تقدير Ember). و87% من كهرباء مصر من وقود أحفوري و13% نظيفة وفق Ember (تحديث 15 ديسمبر 2026).</li>
-            <li>الغاز الطبيعي 0.18296 كجم CO₂e/ك.و.س (قيمة حرارية إجمالية)، والديزل 3203.91 كجم CO₂e/طن: مجموعة تحويلات الغازات الدفيئة الحكومية البريطانية 2025.</li>
+            <li><p>الكهرباء: 0.55891 كجم CO₂e/ك.و.س، كثافة كربون شبكة مصر 2025 (تقدير Ember). و87% من كهرباء مصر من وقود أحفوري و13% نظيفة وفق Ember (تحديث 15 ديسمبر 2026).</p></li>
+            <li><p>الغاز الطبيعي 0.18296 كجم CO₂e/ك.و.س (قيمة حرارية إجمالية)، والديزل 3203.91 كجم CO₂e/طن: مجموعة تحويلات الغازات الدفيئة الحكومية البريطانية 2025.</p></li>
             <li>عوامل المواد من نفس المجموعة الرسمية، صفحة «استخدام المواد»، إنتاج أولي.</li>
           </ul>
-          <div class="note" style="margin-top:10px">هذه عوامل متوسطة للمقارنة والتقدير الأولي. القيمة الملزمة للمشروع تأتي من EPD المنتج وفق EN 15804، والفرق بين المتوسط وEPD قد يصل إلى أضعاف في بعض المواد.</div>
+          <div class="note" style="margin-top:10px"><p>هذه عوامل متوسطة للمقارنة والتقدير الأولي. القيمة الملزمة للمشروع تأتي من EPD المنتج وفق EN 15804، والفرق بين المتوسط وEPD قد يصل إلى أضعاف في بعض المواد.</p></div>
         </div>
       </div>
     </div>
@@ -280,6 +282,7 @@
 </section>
 
 
+<!-- related:start --><nav class="related" aria-label="اقرأ كذلك"><h2>اقرأ كذلك</h2><ul><li><a href="/green-building/conversion.html">التحويل من التقليدي للمستدام: منهجية ودراسة حالة</a></li><li><a href="/green-building/digital.html">IoT وBIM وGIS: تكامل التخصصات في المبنى الذكي</a></li><li><a href="/green-building/gaps.html">فجوات البحث في المباني الخضراء في مصر: ست فجوات بمراجعها</a></li><li><a href="/green-building/indoor.html">البيئة الداخلية: التهوية والراحة الحرارية وجودة الهواء</a></li><li><a href="/green-building/management.html">إدارة مشروعات المباني المستدامة والاتجاهات العالمية</a></li><li><a href="/green-building/ops.html">التشغيل والنفايات والمرونة: التكليف وISO 14001 و50001</a></li></ul></nav><!-- related:end -->
 <footer>
   <div class="wrap">
     <div>
@@ -302,8 +305,8 @@
       <a href="calc.html#carbon">الكربون والتلوث</a>
     </div>
   </div>
-  <div class="wrap"><div class="cr">EF_ELEC = 0.55891 kg CO₂e/kWh (Ember, تقدير 2025) · EF_GAS = 0.18296 kg CO₂e/kWh · EF_DIESEL = 3203.91 kg CO₂e/t (UK GHG factors 2025)</div></div>
-</footer>
+  <div class="wrap"><div class="cr"><p>EF_ELEC = 0.55891 kg CO₂e/kWh (Ember, تقدير 2025) · EF_GAS = 0.18296 kg CO₂e/kWh · EF_DIESEL = 3203.91 kg CO₂e/t (UK GHG factors 2025)</p></div></div>
+<p class="sub-channels-wrap"><a class="sub-channels" href="/go/sub/">قنوات الاشتراك (34)</a></p><!-- allpages-foot --><div class="allpages-foot" style="margin:0;padding:14px 16px;text-align:center;font-size:13px;line-height:1.6;direction:rtl"><a href="/all-pages.html" style="color:inherit;text-decoration:underline">كل صفحات الموقع</a></div><!-- siblings --><div class="siblings" style="margin:0;padding:10px 16px 14px;font-size:13px;line-height:1.7;direction:rtl"><div style="opacity:.75;margin-bottom:4px">اقرأ كمان</div><ul style="margin:0;padding-inline-start:18px"><li style="margin:2px 0"><a href="/green-building/conversion.html" style="color:inherit">التحويل من التقليدي للمستدام: منهجية ودراسة حالة</a></li><li style="margin:2px 0"><a href="/green-building/digital.html" style="color:inherit">IoT وBIM وGIS: تكامل التخصصات في المبنى الذكي</a></li><li style="margin:2px 0"><a href="/green-building/gaps.html" style="color:inherit">فجوات البحث في المباني الخضراء في مصر: ست فجوات بمراجعها</a></li></ul></div></footer>
 
 <script>
 const EF_ELEC=0.55891, EF_GAS=0.18296, EF_DIESEL=3203.91;
