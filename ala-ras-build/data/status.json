@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-01T09:13:37+00:00",
+ "updated_at": "2027-01-01T09:23:50+00:00",
  "depth": {
   "pages": 240,
   "depth_floor": 1000,
@@ -79,8 +79,8 @@
   "items": 0,
   "latest": []
  },
- "feed_generated_at": "2027-01-01T08:47:44Z",
- "feed_age_measured_at": "2027-01-01T09:13:37+00:00",
+ "feed_generated_at": "2027-01-01T09:10:16Z",
+ "feed_age_measured_at": "2027-01-01T09:23:50+00:00",
  "feed_age_hint": "العمر = دلوقتي − feed_generated_at، مش الرقم المخزّن",
  "expected_interval_minutes": 90,
  "stale_after_minutes": 480,
@@ -91,7 +91,7 @@
   "refused_facts": 1,
   "refused_fetch": 0,
   "refused_total": 1,
-  "generated_at": "2027-01-01T08:55:16Z",
+  "generated_at": "2027-01-01T09:20:16Z",
   "is_build": true,
   "measured_by": null,
   "source": "data/trends/gate.json"
@@ -113,6 +113,7 @@
   "same_source_urls_skipped": "عدد الروابط المبتورة (بلا معرّف مقال) اللي اتفلترت قبل المقارنة — بتتعلن بدل ما تختفي",
   "same_source_error": "نص الاستثناء اللي وقع أثناء عدّ same_source_pairs، أو null — عشان الصفر يبقى مقيس مش مفقود",
   "body_missing_judgment": "صفوف متن من غير حكم مسجّل",
+  "body_single_source_rows": "صفحة بمصدر واحد معلن واتقرأ فعلًا (مصدر واحد، مش متن ناقص) — منفصلة عن body_partial",
   "dead_source_links": "مداخل unread_sources في data/quote-audit.json المخزّن عليها http_404 أو http_410 — ده الملف المخزّن مش فحص HTTP حي؛ الرقم الحي بيتقاس من HTML الصفحات المخدومة",
   "duplicate_pairs_live": "أزواج صفحات حيّة بتشترك مصدر (الطرفين index,follow، مش بديلين بـhreflang، نفس اللغة) — null لما ما اتقاسش، مش صفر",
   "duplicate_pairs_excluded": "أزواج اتأكد إنها مش تكرار (قايمة الاستثناءات في gen.py) — طولها هو الرقم",
@@ -121,24 +122,24 @@
   "duplicate_pairs_unhandled": "duplicate_pairs_live − excluded − handled — التكرار المفتوح اللي البوابة بتتحاسب عليه"
  },
  "stage_seconds": {
-  "quote-audit": 22.87,
-  "feed+editorial": 0.03,
-  "gates": 0.13,
+  "quote-audit": 22.35,
+  "feed+editorial": 0.02,
+  "gates": 0.1,
   "images": 0.0,
   "sections": 0.01,
-  "render": 1.8,
+  "render": 1.57,
   "update-log": 0.0,
   "home+docs": 0.03,
   "feed": 0.0,
   "sitemap": 0.0,
-  "layers": 2.26,
+  "layers": 2.1,
   "hub-links": 0.0,
-  "search": 0.1,
-  "guards": 0.07,
-  "share-cards": 0.07,
+  "search": 0.08,
+  "guards": 0.06,
+  "share-cards": 0.06,
   "rejected-log": 0.0,
-  "search-links": 0.09,
-  "read-also": 0.05
+  "search-links": 0.08,
+  "read-also": 0.04
  },
  "pages_in_editorial": 242,
  "pages_without_page": [
@@ -261,8 +262,8 @@
   ],
   "outdir_arg": "ala-ras-kol-daqiqa"
  },
- "duplicate_pairs_confirmed": 15,
- "duplicate_pairs_handled": 11,
+ "duplicate_pairs_confirmed": 13,
+ "duplicate_pairs_handled": 12,
  "duplicate_pairs_handled_list": [
   {
    "pair": [
@@ -336,13 +337,20 @@
   },
   {
    "pair": [
-    "trends/aswan-water-collectors-jobs-jan-2027",
-    "trends/trend-aswan-water-collectors-jobs-jan-2027"
+    "trends/minya-children-heart-committee-returns-weekly",
+    "trends/عودة-لجنة-فحص-قلب-الأطفال-بالمنيا-لتخفيف-معاناة-المرضى"
    ],
-   "why": "canonical الطرف التاني بيشاور على الأول — متعالج"
+   "why": "الاتنين canonical على نفس الصفحة (minya-children-heart-committee-returns-87-health-units) — متعالج"
+  },
+  {
+   "pair": [
+    "trends/trend-minya-children-heart-committee-returns-weekly",
+    "trends/عودة-لجنة-فحص-قلب-الأطفال-بالمنيا-لتخفيف-معاناة-المرضى"
+   ],
+   "why": "الاتنين canonical على نفس الصفحة (minya-children-heart-committee-returns-87-health-units) — متعالج"
   }
  ],
- "duplicate_pairs_unhandled": 4,
+ "duplicate_pairs_unhandled": 1,
  "duplicate_pairs_excluded": [
   {
    "pair": [
@@ -441,6 +449,20 @@
     "trends/مخيم-دبي-الشتوي-يختتم-فعالياته-بتجارب-تنمي-مهارات-الأطفال"
    ],
    "why": "نمط: trends/<slug> مقابل trend-<slug> — خبر خام مقابل زاوية، مش نسخة"
+  },
+  {
+   "pair": [
+    "trends/aswan-water-collectors-jobs-jan-2027",
+    "trends/trend-aswan-water-collectors-jobs-jan-2027"
+   ],
+   "why": "نمط: trends/<slug> مقابل trend-<slug> — خبر خام مقابل زاوية، مش نسخة"
+  },
+  {
+   "pair": [
+    "trends/minya-children-heart-committee-returns-weekly",
+    "trends/trend-minya-children-heart-committee-returns-weekly"
+   ],
+   "why": "نمط: trends/<slug> مقابل trend-<slug> — خبر خام مقابل زاوية، مش نسخة"
   }
  ],
  "duplicate_pairs_excluded_retracted": 0,
@@ -470,78 +492,30 @@
   "failed": 0
  },
  "records_since_audit": 0,
- "quotecheck_ran_at": "2027-01-01T09:13:32+00:00",
+ "quotecheck_ran_at": "2027-01-01T09:23:45+00:00",
  "quotecheck_timed_out": false,
  "quotecheck_deadline_s": null,
  "quotecheck_judged_this_round": null,
  "audit_age_seconds": 5,
- "audit_last_validation": "2027-01-01T09:13:37+00:00",
- "audit_validation_age_seconds": 0,
+ "audit_last_validation": "2027-01-01T09:23:49+00:00",
+ "audit_validation_age_seconds": 1,
  "audit_validated_this_build": false,
  "audit_full_check_max_age_h": 24,
  "quotecheck_skipped_reason": null,
- "quotecheck_seconds": 22.86,
+ "quotecheck_seconds": 22.35,
  "quotecheck_rows_returned": 480,
- "gate_events_today": 528,
+ "gate_events_today": 545,
  "audit_stale": false,
  "audit_changed_records": 0,
- "audit_mismatched_rows": 14,
+ "audit_mismatched_rows": 2,
  "audit_mismatched_slugs": [
-  {
-   "slug": "altman-federal-ai-agency-five-principles",
-   "why": "quote_verbatim_translated"
-  },
-  {
-   "slug": "james-webb-five-years-five-numbers",
-   "why": "quote_verbatim_translated"
-  },
   {
    "slug": "japan-fy2027-record-budget-defense-debt",
    "why": "found_in_not_declared"
   },
   {
-   "slug": "jarvis-iphone-case-ai-assistant-99",
-   "why": "quote_verbatim_translated"
-  },
-  {
-   "slug": "korea-customs-ai-hack-860000-travelers",
-   "why": "quote_verbatim_translated"
-  },
-  {
-   "slug": "nature-ai-hallucinated-citations-100000",
-   "why": "quote_verbatim_translated"
-  },
-  {
-   "slug": "ramp-3b-round-78b-valuation",
-   "why": "quote_verbatim_manual"
-  },
-  {
-   "slug": "serbia-student-list-saicic-presidency-two-numbers-turnout",
-   "why": "quote_verbatim_translated"
-  },
-  {
-   "slug": "spacex-shares-trump-accounts-children",
-   "why": "quote_verbatim_translated"
-  },
-  {
-   "slug": "tesla-cybercab-first-private-delivery",
-   "why": "quote_verbatim_translated"
-  },
-  {
-   "slug": "tesla-third-annual-decline-2026",
-   "why": "quote_verbatim_translated"
-  },
-  {
    "slug": "trump-ai-chip-export-bill-china-response",
    "why": "found_in_not_declared"
-  },
-  {
-   "slug": "trump-chip-export-bill-unsigned-taiwan-china",
-   "why": "quote_verbatim_translated"
-  },
-  {
-   "slug": "youtube-inauthentic-content-policy-2026",
-   "why": "quote_verbatim_translated"
   }
  ],
  "audit_sources_changed_rows": 22,
@@ -633,6 +607,8 @@
   }
  ],
  "quote_empty_rows": 0,
+ "body_single_source_rows": 0,
+ "body_single_source_slugs": [],
  "quote_empty_slugs": [],
  "quote_intentional_rows": 9,
  "quote_intentional_slugs": [
@@ -745,14 +721,6 @@
  "state": "ok",
  "state_reason": "الفيد جديد وفي صفحات بتتنشر",
  "runs": [
-  {
-   "at": "2027-01-01T01:27:14+00:00",
-   "feed": "2027-01-01T00:59:09Z",
-   "candidates_in": 28,
-   "passed_ar": 12,
-   "published_today": 3,
-   "pages_total": 244
-  },
   {
    "at": "2027-01-01T01:29:37+00:00",
    "feed": "2027-01-01T01:20:44Z",
@@ -1140,6 +1108,14 @@
   {
    "at": "2027-01-01T09:13:37+00:00",
    "feed": "2027-01-01T08:47:44Z",
+   "candidates_in": 28,
+   "passed_ar": 12,
+   "published_today": 5,
+   "pages_total": 246
+  },
+  {
+   "at": "2027-01-01T09:23:50+00:00",
+   "feed": "2027-01-01T09:10:16Z",
    "candidates_in": 28,
    "passed_ar": 12,
    "published_today": 5,
