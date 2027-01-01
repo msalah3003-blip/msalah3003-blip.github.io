@@ -112,6 +112,11 @@ def main():
         print(json.dumps(out, ensure_ascii=False))
     else:
         print(fresh_line or "(مفيش سطر قراءة فعلية — الفحص ما وصلش للكتابة)")
+        # main، ١/١ ٠٣:٢٨: العدّاد لازم يقول الحقيقة في الحالتين — الفرق بين
+        # الإجمالي والمقروء فعلًا بيظهر كسطر، مش بيختفي لو rebuild كتب cached.
+        _cached = sum(1 for r in rows_after if r.get("via") == "cached")
+        if _cached:
+            print("fresh_audit: %d صف cached من %d — التغطية بتعدّ fetched بس" % (_cached, len(rows_after)))
         print("fresh_audit: مقروء فعليًا في آخر ٢٤ ساعة: %d اقتباس من %d · %d سجل من %d"
               % (fresh_rows_24h, len(rows_after), out["fresh_total_24h"], out["total_slugs"]))
         if p.returncode != 0:

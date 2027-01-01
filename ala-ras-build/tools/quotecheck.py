@@ -688,7 +688,9 @@ def _write_audit(rows, source):
 
     وبيكتب معاه ختم التشغيل، وبيمسح دليل الحجب لو كان موجود. بيرجّع True لو كتب.
     """
-    out = os.path.join(ROOT, "data", "quote-audit.json")
+    # main، ١/١ ٠٣:٢٨: أي وكيل تاني عايز يشغّل quotecheck يكتب في ملف تاني،
+    # والملف الأصلي ما بيتلمسش: QUOTE_AUDIT_OUT=data/quote-audit.cache.json
+    out = os.path.join(ROOT, os.environ.get("QUOTE_AUDIT_OUT") or os.path.join("data", "quote-audit.json"))
     # main، ٣١/١٢ ٠٤:٤٤: كل حكم لازم يكون معاه وقت آخر قراءة فعلية، عشان دورة الفحص النضيف
     # تعرف تبدأ بالأقدم. الصف اللي اتقرا دلوقتي بياخد الوقت ده؛ الصف المعاد من الكاش
     # بيحتفظ بوقته القديم (ده وقت آخر قراءة حقيقية).
@@ -718,6 +720,18 @@ def _write_audit(rows, source):
         return False
     have = {_key(r) for r in rows}
     keep = [r for r in prev if _key(r) not in have]
+    # main، ١/١ ٠٣:٢٨: `cached` صف أضعف من `fetched` وما بيعلاش عليه أبدًا.
+    # القياس: أربع كوميتات rebuild كتبت الملف بـ٣٩٥ صف `cached` و٨١ `fetched`،
+    # والتغطية وقعت من ١٠٠٪ لـ٢٦٪ من غير ما حد يلمس خبر. الصف اللي اتقرا فعلًا
+    # بيفضل `fetched` بوقته، ولو الجولة دي جابته من الكاش.
+    _prev_by = {_key(r): r for r in prev}
+    for r in rows:
+        _old = _prev_by.get(_key(r))
+        if not _old:
+            continue
+        if _old.get("via") == "fetched" and r.get("via") != "fetched":
+            r["via"] = "fetched"
+            r["at"] = _old.get("at") or r.get("at")
     merged = keep + rows
     prev_judged = sum(1 for r in prev if r.get("status") != "timeout")
     new_judged = sum(1 for r in merged if r.get("status") != "timeout")
