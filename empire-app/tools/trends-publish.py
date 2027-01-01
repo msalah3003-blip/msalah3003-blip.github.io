@@ -332,6 +332,10 @@ def site_alive(prop):
     return alive
 
 
+MIN_PUBLISH_WORDS = int(os.environ.get("MIN_PUBLISH_WORDS") or 250)
+MIN_QUOTE_WORDS = int(os.environ.get("MIN_QUOTE_WORDS") or 800)
+
+
 def publishable_verdict(it, gates=None):
     """2027-01-01 04:11 (main): شرط واحد للحقيقة.
 
@@ -339,15 +343,72 @@ def publishable_verdict(it, gates=None):
     عدّ المنافذ من `outlets` و`body` و`no_page` بس. فالصف كان بيقول `publishable: true` و
     `site_status: no_site` في نفس الوقت — مقيس على آخر ٤ لقطات ٣١ ديسمبر: ١٩ من ٣٠ صف.
     الاتنين بيقروا من هنا، فأي شرط جديد بيتكتب مرة واحدة.
+
+    2027-01-01 16:16 (main): a row may not say `publishable: true` and carry a failed gate in the
+    same breath. One gate blocks (body), everything else warns, and every decision taken here is
+    written back onto the row - `page_gates` for the gates, `page_gates_warn` for the waived ones,
+    `publishable_warn` for the row-level warnings, `publishable_reason` for a refusal.
     """
-    _g = gates if isinstance(gates, dict) else page_gates(it)
-    return bool(it.get("why_not") == "ready"
-                and bool(str(it.get("route_to") or "").strip())
-                and it.get("site_status") not in ("no_site", "daily_cap")
-                and not str(it.get("route_to") or "").startswith("excluded")
-                and not it.get("needs_new_site")
-                and _g.get("body") and _g.get("no_page")
-                and int(it.get("body_words") or 0) > 0)
+    _g = dict(gates if isinstance(gates, dict) else page_gates(it))
+    _warns = []
+
+    # outlets is a warning, not a gate: the one-source risk is already carried by single_source,
+    # which turns why_not into single-source. Measured on 13:31:07Z: 2 publishable rows carried
+    # page_gates.outlets false, and outlet diversity is not proof that the page is not real.
+    # 2027-01-01 16:18 (main): a key that disappears is not a key that tells the truth - a reader
+    # that looks for page_gates.outlets and finds nothing cannot tell "outlets fine" from "moved".
+    # The value stays, in a field whose name says it is advisory and not a gate.
+    _outlets_ok = _g.pop("outlets", True)
+    it["page_gates_advisory"] = {"outlets": _outlets_ok}
+    if _outlets_ok is False:
+        _warns.append("outlets")
+        it["page_gates_warn"] = "outlets"
+
+    _words = int(it.get("body_words") or 0)
+    _q = str(it.get("quote") or "").strip()
+
+    # A page needs a body, not a headline and a route. Measured on 13:31:07Z: one publishable row
+    # carried 91 body words.
+    if _words < MIN_PUBLISH_WORDS:
+        it["page_gates"] = _g
+        it["publishable_reason"] = "%d body words (need %d)" % (_words, MIN_PUBLISH_WORDS)
+        return False
+
+    # A quote is proof, not a length test. Under 800 words a row with no quote is not enough to stand
+    # on; above it the row is an article that happens to carry no quotation, and it publishes with
+    # the warning on it. Measured on 13:31:07Z: 4 rows of 812-1671 words carried no quote, and
+    # dropping them cost four pages for a missing citation.
+    if not _q:
+        if _words < MIN_QUOTE_WORDS:
+            it["page_gates"] = _g
+            it["publishable_reason"] = "no quote and %d body words (need %d)" % (_words, MIN_QUOTE_WORDS)
+            return False
+        _warns.append("no_quote")
+        if _g.get("body") is False:
+            # the quote requirement also lived inside page_gates.body, so a long article without a
+            # quotation failed one gate later and dropped with no reason written.
+            _g["body"] = True
+            it["page_gates_amended"] = "no_quote_body_ok"
+
+    it["page_gates"] = _g
+    if _warns:
+        it["publishable_warn"] = ",".join(_warns)
+
+    _why = None
+    if it.get("why_not") != "ready":
+        _why = "why_not=%s" % it.get("why_not")
+    elif not str(it.get("route_to") or "").strip():
+        _why = "no route"
+    elif not site_alive(it.get("route_to")):
+        _why = "site not live: %s" % it.get("route_to")
+    elif it.get("site_status") in ("no_site", "daily_cap"):
+        _why = "site_status=%s" % it.get("site_status")
+    elif not (_g.get("body") and _g.get("no_page")):
+        _why = "page_gates body=%s no_page=%s" % (_g.get("body"), _g.get("no_page"))
+    if _why:
+        it["publishable_reason"] = _why
+        return False
+    return True
 
 
 def page_date(url):
@@ -1036,6 +1097,10 @@ OUTLET_EXCLUDE_DOMAINS = (
     "facebook.com", "fb.watch", "instagram.com", "twitter.com", "x.com", "threads.net",
     "news.google.com", "google.com", "msn.com", "bing.com", "yahoo.com", "flipboard.com",
     "t.me", "telegram.me", "telegram.org", "whatsapp.com",
+    # 2027-01-01 16:11 (main): a shortener is a link, not an outlet. t.co appeared on 2 rows and one
+    # of them read 14 outlets. Measured on the 13:31:07Z feed.
+    "t.co", "bit.ly", "goo.gl", "lnkd.in", "ow.ly", "tinyurl.com", "buff.ly", "is.gd", "cutt.ly",
+    "shorturl.at", "rebrand.ly", "dlvr.it", "ift.tt", "wp.me",
     "blogspot.com", "blogger.com", "msalah3003-blip.github.io", "ala-ras-kol-daqiqa.com",
     # 2027-01-01 09:15 (main): قايمة المجمّعات المقيسة. كل مدخل لازم معاه دليله: اتقاس إمتى، ورجّع
     # إيه. **مش شرط «لازم يرد ٢٠٠»** — قِست ٢٠٧ منفذ (كل اللي مش مصدر) على صفحتهم الرئيسية:
@@ -4089,7 +4154,10 @@ def enrich(payload):
         it["outlet_count_engine"] = engine_count
         # 2027-01-01 (main): the count a reader sees is the window's set, and this cycle's number sits
         # beside it so "wrote it today" and "wrote it in the window" are both visible.
-        it["outlet_count"] = len(_union)
+        # 2027-01-01 16:13 (main): the count said 14 while the row carried 11 outlets - it was the
+        # window union, not the row's own list. A counter names what it counts: this is the list.
+        it["outlet_count_union"] = len(_union)
+        it["outlet_count"] = len([o for o in (it.get("outlets") or []) if isinstance(o, dict)])
         it["outlet_count_cycle"] = len(rows)
         it["outlets_excluded"] = dropped
         it["news_outlets"] = [r["name"] for r in rows]
@@ -4120,7 +4188,12 @@ def enrich(payload):
                 it["skipped_duplicate"] = _dup
                 it["publishable"] = False
             else:
-                it["publishable"] = publishable_verdict(it)
+                # 2027-01-01 16:11 (main): calling publishable_verdict(it) with no gates recomputed
+                # page_gates from the row's later state and bypassed the verdict the pass had already
+                # stored. Measured on the 13:31:07Z feed: 2 rows carried publishable true with
+                # page_gates.body false. The stored gates are the answer; this only re-asks the
+                # question that changed - the route.
+                it["publishable"] = publishable_verdict(it, it.get("page_gates"))
         if (it.get("single_source") and it.get("why_not") == "ready"
                 and not it.get("publishable")):
             it["why_not"] = "single-source"
