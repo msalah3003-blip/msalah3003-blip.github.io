@@ -260,6 +260,18 @@ class Page:
             if _p:
                 self.product = _p
                 break
+        # ٢٠٢٧-٠١-٠١ (A-119، main 18:59): صفحة العرض بلا أي تاريخ على `WebPage` — جوجل مش
+        # شايف امتى اتنشرت ولا امتى الأسعار اتقرت. الريندرر بيكتب التاريخين على عقدة WebPage
+        # في الـhead بتاعه، وهنا بننقلهم على عقدة WebPage اللي بنبنيها. والعقدة اللي بنكتبها
+        # بتحمل التاريخين، فأي بناء بعد كده بيلاقيهم منها — التاريخ ما بيضيعش مع إعادة البناء.
+        self.webpage_dates = {}
+        for _o in self.ld:
+            _w = ld_type(_o, "WebPage")
+            if _w:
+                for _k in ("datePublished", "dateModified"):
+                    if _w.get(_k):
+                        self.webpage_dates[_k] = _w[_k]
+                break
         self.article = None
         for obj in self.ld:
             a = ld_type(obj, "NewsArticle")
@@ -583,6 +595,9 @@ def build_head(page, cfg, base):
             "isPartOf": {"@id": site_id},
             "publisher": {"@id": org_id},
         }
+        # التواريخ اللي الريندرر كتبها على WebPage (صفحات العرض) — تتكتب هنا عشان تفضل
+        # في الصفحة المخدومة وتفضل معروفة في البناء اللي بعده.
+        node.update(getattr(page, "webpage_dates", {}) or {})
         if page.rel.startswith("author/"):
             node["mainEntity"] = {
                 "@type": "Person",

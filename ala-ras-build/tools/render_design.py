@@ -1433,14 +1433,17 @@ def _so_ld(rec, ar):
                 except ValueError:
                     pass
                 if rec.get('expires'):
+                    # ٢٠٢٧-٠١-٠١ (A-119، main 18:59): جوجل بيقرا `priceValidUntil` على الـOffer،
+                    # و`validThrough` هي الصح في schema.org — بنكتب الاتنين، مش بدل.
                     o['validThrough'] = str(rec['expires'])
+                    o['priceValidUntil'] = str(rec['expires'])
                 offers.append(o)
     brand = ''
     for src in (ar.get('sources') or []):
         if src.get('official'):
             brand = src.get('outlet') or ''
             break
-    ld = {'@context': 'https://schema.org', '@type': 'Product',
+    ld = {'@type': 'Product',
           'name': ar.get('title') or rec.get('title') or '',
           'description': ar.get('dek') or '',
           'inLanguage': 'ar'}
@@ -1448,7 +1451,19 @@ def _so_ld(rec, ar):
         ld['brand'] = {'@type': 'Organization', 'name': brand}
     if offers:
         ld['offers'] = offers
-    return ld
+    # ٢٠٢٧-٠١-٠١ (A-119، main 18:59): الصفحة عرض مش خبر (تعمّد، مش سهو) — فمفيش NewsArticle.
+    # اللي ناقص فعلًا إن `WebPage` كانت بلا أي تاريخ: جوجل مش شايف امتى الصفحة اتنشرت ولا
+    # امتى الأسعار اتقرت. بنكتب عقدة WebPage بالتاريخين، و`build_seo` بينقلهم على عقدته هو
+    # لما يبني الـhead (الريندرر بيتبني من جديد كل دورة، والـhead بتاعه بيتبني من جديد كذلك).
+    # datePublished = published_at · dateModified = prices_read_at (اللي بيتغيّر مع الأسعار).
+    _pub = str(rec.get('published_at') or '').strip()
+    _mod = str(rec.get('prices_read_at') or _pub).strip()
+    web = {'@type': 'WebPage'}
+    if _pub:
+        web['datePublished'] = _pub
+    if _mod:
+        web['dateModified'] = _mod
+    return {'@context': 'https://schema.org', '@graph': [web, ld]}
 
 
 def service_offer_page(site, rec, stories):
