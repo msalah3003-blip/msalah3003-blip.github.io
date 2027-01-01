@@ -485,6 +485,34 @@ def page_live(slug, fetch=None):
     return False
 
 
+_BUILDER_SLUG = None
+
+
+def builder_slug(it):
+    """slugify() من مولّد الصفحات نفسه، مش نسخة تانية من الجدول.
+
+    2027-01-01 (main): من 2026-12-31 المولّد (empire-app/tools/trends-pages.py) بيسمّي أي صفحة
+    جديدة بحروف لاتينية عبر _ascii_slug، والفحص هنا كان بيسأل بالـslug العربي — فصف حيّ بيتقرا
+    page_exists=False. نسخة تانية من الجدول هتتقادم بعد شهر وتعيد نفس العيب، فالاستيراد هو الربط.
+    لو المولّد مش موجود بترجع None والفحص بيكمّل بمرشحاته القديمة.
+    """
+    global _BUILDER_SLUG
+    if _BUILDER_SLUG is None:
+        _BUILDER_SLUG = False
+        try:
+            import importlib.util
+            _p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "trends-pages.py")
+            if os.path.isfile(_p):
+                _spec = importlib.util.spec_from_file_location("trends_pages_builder", _p)
+                _mod = importlib.util.module_from_spec(_spec)
+                _spec.loader.exec_module(_mod)
+                if callable(getattr(_mod, "slugify", None)):
+                    _BUILDER_SLUG = _mod.slugify
+        except Exception as exc:  # noqa: BLE001
+            print("[page_exists] builder slug unavailable: %s" % type(exc).__name__)
+    return _BUILDER_SLUG or None
+
+
 def norm_source(url):
     """A source URL as host+path, so the same page counts once however it was written."""
     try:
@@ -2284,8 +2312,17 @@ def enrich(payload):
         # harry-potter-hbo-46-8m-premiere-record answered 200 while the row carried the Arabic title as
         # its slug, so the HEAD asked an address nobody wrote and the field said false. Both candidates
         # are asked; a 200 from either is the truth.
-        _cand = page or trend_page or trend_slug(it)
-        _alts = [x for x in (_cand, it.get("page_slug"), trend_slug(it)) if x]
+        # 2027-01-01 (main): المرشح الرابع هو اسم المولّد نفسه. المولّد بيكتب الصفحة الجديدة
+        # بحروف لاتينية، والمرشحين التلاتة اللي فوق كلهم عربي — فالصفحة الحيّة كانت بتتقرا False.
+        _bslug = None
+        _bs = builder_slug(it)
+        if _bs:
+            try:
+                _bslug = _bs(it)
+            except Exception:  # noqa: BLE001
+                _bslug = None
+        _cand = page or trend_page or _bslug or trend_slug(it)
+        _alts = [x for x in (_cand, it.get("page_slug"), trend_slug(it), _bslug) if x]
         _live = None
         for _x in dict.fromkeys(_alts):
             if _page_live(_x):
