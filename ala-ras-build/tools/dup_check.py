@@ -224,7 +224,7 @@ def main():
             print("✗ السجل مفيهوش عنوان عربي")
             return 1
         first = (pub.get(args.slug) or {}).get("first_published") or ""
-        pool = [(s, t) for s, t in titles.items() if s != args.slug and (not first or (pub.get(s) or {}).get("first_published", "9") < first)]
+        pool = [(s, t) for s, t in titles.items() if s != args.slug and (not first or ((pub.get(s) or {}).get("first_published") or "9") < first)]
         pool += blog_pool
         best = compare(title, pool)
         review = rec.get("dup_review") or {}
