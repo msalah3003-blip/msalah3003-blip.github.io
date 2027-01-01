@@ -369,6 +369,15 @@ def main():
         main_el.clear()
         main_el.append(BeautifulSoup(inner, "html.parser"))
         s.title.string = "كروت المشاركة · " + SITE_NAME
+        # 2027-01-01 (main): الصفحة دي بتتنسخ من الرئيسية، فبتورث وسمها index,follow,max-image-preview.
+        # هي صفحة أدوات مش محتوى، والفهرسة بتحسبها صفحة رقيقة. الوسم بيتكتب هنا في المولّد نفسه
+        # بدل ما يعتمد على thin_noindex.py في البناء — سكربت ممكن يتغيّر أو ما يشتغلش.
+        _rb = s.find("meta", attrs={"name": "robots"})
+        if _rb is None:
+            _rb = s.new_tag("meta")
+            _rb["name"] = "robots"
+            (s.head or s).append(_rb)
+        _rb["content"] = "noindex,follow"
         open(os.path.join(site, "share-cards.html"), "w", encoding="utf-8").write(str(s))
         print("[share] wrote share-cards.html")
 
