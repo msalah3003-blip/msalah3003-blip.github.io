@@ -41,6 +41,10 @@ GATES = [
     # إيران ١٠٢٩→٩٥٨ · جنينة الحيوانات ١٣٢٥→٦٨٨ (fc7379638a). القاعدة: النشر مش بيتوقف على
     # قديم، التعديل بيتوقف على العمق. بتقرا خريطة الدفع (PUSH_MAP) زي page_requirements.
     ("depth_edit", ["python3", "tools/gate_depth_edit.py"]),
+    # ١/١ ٠٨:٢٦ (main): قانون محمد ٢٧/١٢ بالنص — الجذر `msalah3003-blip.github.io` ممنوع
+    # يتنشر كرابط للزائر، والمسارات الفرعية مسموحة. اتنفّذ ٢٧/١٢ ورجع تاني في
+    # `checklist/index.html` سطر ٦٨ (النص ظاهر والـhref صح). البوابة بتمنع الرجوع الرابع.
+    ("root_link", ["python3", "tools/gate_root_link.py"]),
     ("quotes", ["python3", "tools/gate_quotes.py"]),
     ("images", ["python3", "tools/gate_images.py"]),
     ("seo", ["python3", "tools/check_seo.py", "--site", "../ala-ras-kol-daqiqa",
