@@ -27,6 +27,43 @@ FEED = ROOT / "data" / "trends" / "latest.json"
 PAGE = ROOT / "trends" / "index.html"
 START = "<!-- prerender:start -->"
 END = "<!-- prerender:end -->"
+EDITORIAL = ROOT / "ala-ras-build" / "editorial"
+
+
+def live_offers(today=None):
+    """عروض خدمية حيّة (kind=service_offer) — بتتحط ككارت واحد في آخر القائمة.
+
+    السجل مش خبر ومش داخل الفيد، فمكانه الطبيعي هنا: كارت في آخر قسم الترند بيوصّل
+    لصفحة العرض. العرض اللي عدّى تاريخ انتهائه مش بيتعرض — كارت لعرض منتهي أسوأ من
+    مفيش كارت. (main، ١/١: صفحة مالهاش لينك = صفحة مش موجودة.)
+    """
+    import datetime as _dt
+    today = today or _dt.date.today()
+    out = []
+    try:
+        files = sorted(EDITORIAL.glob("*.json"))
+    except OSError:
+        return out
+    for f in files:
+        try:
+            rec = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if not isinstance(rec, dict) or rec.get("kind") != "service_offer":
+            continue
+        exp = str(rec.get("expires") or "")
+        try:
+            if _dt.date.fromisoformat(exp) < today:
+                continue
+        except ValueError:
+            pass  # بلا تاريخ انتهاء مفهوم: بنعرضه، والعرض نفسه بيقول تاريخه
+        ar = (rec.get("langs") or {}).get("ar") or {}
+        slug = rec.get("slug") or ""
+        if not slug or not (ar.get("title") or rec.get("title")):
+            continue
+        out.append({"slug": slug, "title": ar.get("title") or rec.get("title"),
+                    "expires": exp})
+    return out
 
 
 def esc(s):
@@ -82,6 +119,13 @@ def render(d):
             tags += '<span class="tag">%s نسخ من الخبر</span>' % esc(i.get("story_sources"))
         rows.append('<li><span class="rk">%s</span><span><span class="ti">%s</span><div class="meta">%s</div></span><span class="score">%s</span></li>'
                     % (esc(i.get("rank")), esc(i.get("title")), tags, esc(i.get("score"))))
+    for _o in live_offers():
+        _exp = _o.get("expires") or ""
+        rows.append('<li><span class="rk">◆</span><span><span class="ti">'
+                    '<a href="../ala-ras-kol-daqiqa/%s/index.html">%s</a></span><div class="meta">'
+                    '<span class="tag">عرض</span>%s</div></span><span class="score"></span></li>'
+                    % (esc(_o["slug"]), esc(_o["title"]),
+                       (' · لحد ' + esc(_exp)) if _exp else ''))
     items_html = "".join(rows) or '<li><span></span><span class="meta">لا موضوعات في هذه القراءة</span><span></span></li>'
 
     np = (d.get("handoff") or {}).get("new_sites_line") or []

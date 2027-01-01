@@ -1355,6 +1355,179 @@ REL_CSS = (
 )
 
 
+
+# ─────────────────────────────────────── service offer (kind = service_offer) ──
+# 2027-01-01 (main): نوع محتوى جديد — عرض خدمي بأسعار، مش خبر ومش مقال. اتقاس على ثلاث
+# صفحات منافسة: ولا واحدة بتعرض الأسعار في جدول، ولا واحدة بتقول العرض بيخلص إمتى.
+# الفرق اللي بنكسبه: جدولين باتجاه واحد + تاريخ انتهاء ظاهر + عملة كل سوق مكتوبة.
+# الصور مش مطلوبة: جدول نضيف أسرع وأخف من ٣٠ كارت بصور.
+_SO_CSS = '<style>\n.so-end{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;border:1px solid rgba(15,92,70,.35);\nbackground:rgba(15,92,70,.07);border-radius:12px;padding:12px 16px;margin:20px 0;font-size:16px;line-height:1.8}\n.so-end b{font-size:18px}\n.so-end .so-read{font-size:14px;color:#555}\n.so-note{font-size:14.5px;line-height:1.9;color:#4a4a4a;margin:0 0 6px}\n.so-wrap{position:relative;margin:26px 0 0}\n.so-table{width:100%;border-collapse:collapse;margin:0 0 4px;font-size:16px}\n.so-table caption{text-align:right;font-weight:700;font-size:18px;padding:0 0 10px}\n.so-table th,.so-table td{padding:10px 12px;border-bottom:1px solid rgba(0,0,0,.10);text-align:right;vertical-align:top}\n.so-table th{background:rgba(0,0,0,.045);font-weight:700;font-size:15px}\n.so-table td.so-price,.so-table th.so-h{font-weight:700;text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}\n.so-toggle{position:absolute;opacity:0;pointer-events:none;width:0;height:0}\n.so-btn{display:none}\n@media(max-width:720px){\n  .so-toggle:not(:checked) ~ .so-table tbody tr:nth-child(n+7){display:none}\n  .so-btn{display:block;width:100%;margin:8px 0 0;padding:12px;border:1px solid rgba(0,0,0,.18);\n  border-radius:10px;background:transparent;font:inherit;font-weight:700;cursor:pointer;text-align:center}\n}\n</style>'
+
+_SO_CUR_AR = {'SAR': 'ريال سعودي', 'USD': 'دولار', 'AED': 'درهم إماراتي', 'EUR': 'يورو',
+              'GBP': 'جنيه إسترليني', 'IDR': 'روبية إندونيسية', 'MYR': 'رينغيت ماليزي',
+              'THB': 'بات تايلاندي', 'INR': 'روبية هندية', 'PKR': 'روبية باكستانية'}
+
+
+def _so_date(s):
+    """تاريخ ISO → «٧ يناير ٢٠٢٧». أي شكل تاني بيرجع زي ما هو، مش بيرمي."""
+    try:
+        return date_ar(datetime.fromisoformat(str(s)).astimezone(CAIRO))
+    except (ValueError, TypeError):
+        return str(s or '')
+
+
+def _so_when(s):
+    """ISO بتاريخ ووقت → (تاريخ، ساعة) بتوقيت القاهرة."""
+    try:
+        d = datetime.fromisoformat(str(s)).astimezone(CAIRO)
+        return date_ar(d), time_ar(d)
+    except (ValueError, TypeError):
+        return str(s or ''), ''
+
+
+def _so_price(p):
+    """سعر واحد: الرقم + العملة بكودها. الأرقام بفواصل بتفضل زي ما المصدر كتبها."""
+    num = str(p.get('price') or '').strip()
+    cur = str(p.get('currency') or '').strip()
+    if not num:
+        return '—'
+    # نص واحد، من غير span خالص. الـspan كان بيدي العملة font-size مختلف فبتقعد على
+    # baseline تاني والصف بيتقري سطرين (اتشاف في ١٢٨٠px و٣٩٠px). الرقم الأول عشان
+    # الأرقام تبدأ من نفس النقطة، والعملة بعده بنفس الحجم.
+    return esc(num) + (' ' + esc(cur) if cur else '')
+
+
+def _so_table(rows, title, cid):
+    """جدول اتجاه واحد. على الموبايل أول ٦ صفوف + زرار «كل الاتجاهات» (بدون JS)."""
+    if not rows:
+        return ''
+    body = ''
+    for r in rows:
+        prices = r.get('prices') or [{}]
+        cell = ' / '.join(_so_price(p) for p in prices)
+        body += '<tr><td>%s</td><td class="so-price">%s</td></tr>' % (esc(r.get('route') or ''), cell)
+    n = len(rows)
+    return ('<div class="so-wrap">'
+            '<input type="checkbox" id="%s" class="so-toggle">'
+            '<table class="so-table"><caption>%s</caption>'
+            '<thead><tr><th scope="col">الاتجاه</th><th scope="col" class="so-h">السعر</th></tr></thead>'
+            '<tbody>%s</tbody></table>'
+            '<label class="so-btn" for="%s">كل الاتجاهات (%d)</label></div>'
+            % (cid, esc(title), body, cid, n))
+
+
+def _so_ld(rec, ar):
+    """Product/Offer مش NewsArticle — عرض، مش خبر. validThrough = تاريخ انتهاء العرض."""
+    fares = ar.get('fares') or {}
+    offers = []
+    for grp in ('from_riyadh', 'to_riyadh'):
+        for r in fares.get(grp) or []:
+            for p in r.get('prices') or []:
+                num = str(p.get('price') or '').replace(',', '').strip()
+                o = {'@type': 'Offer', 'name': r.get('route') or '',
+                     'priceCurrency': p.get('currency') or '',
+                     'availability': 'https://schema.org/InStock'}
+                try:
+                    float(num)
+                    o['price'] = num
+                except ValueError:
+                    pass
+                if rec.get('expires'):
+                    o['validThrough'] = str(rec['expires'])
+                offers.append(o)
+    brand = ''
+    for src in (ar.get('sources') or []):
+        if src.get('official'):
+            brand = src.get('outlet') or ''
+            break
+    ld = {'@context': 'https://schema.org', '@type': 'Product',
+          'name': ar.get('title') or rec.get('title') or '',
+          'description': ar.get('dek') or '',
+          'inLanguage': 'ar'}
+    if brand:
+        ld['brand'] = {'@type': 'Organization', 'name': brand}
+    if offers:
+        ld['offers'] = offers
+    return ld
+
+
+def service_offer_page(site, rec, stories):
+    """صفحة عرض خدمي: أسعار في جدولين باتجاه واحد، وتاريخ انتهاء ظاهر، وعملة كل سوق مكتوبة.
+
+    السجل بيوصل بـ kind=service_offer ولازم يكون فيه langs.ar.fares. من غير fares مفيش
+    صفحة — صفحة بتوعد بأسعار ومفيهاش أسعار أسوأ من ٤٠٤.
+    """
+    ar = (rec.get('langs') or {}).get('ar') or {}
+    fares = ar.get('fares') or {}
+    rows_from = fares.get('from_riyadh') or []
+    rows_to = fares.get('to_riyadh') or []
+    if not (rows_from or rows_to):
+        print('[skip] %s — service_offer بلا fares' % (rec.get('slug') or '?'))
+        return None
+    prefix = '../'
+    present = {x['section'] for x in stories}
+    title = ar.get('title') or rec.get('title') or ''
+    dek = ar.get('dek') or ''
+    section = ar.get('section') or 'عروض'
+    expires = rec.get('expires') or ''
+    _rd, _rt = _so_when(rec.get('prices_read_at'))
+    official = next((x for x in (ar.get('sources') or []) if x.get('official')), None)
+    _read_line = ''
+    if _rd:
+        _read_line = ('الأسعار مقروءة من ' + esc((official or {}).get('outlet') or 'الصفحة الرسمية')
+                      + ' في ' + _rd + ('، ' + _rt + ' بتوقيت القاهرة' if _rt else ''))
+    end_box = ''
+    if expires:
+        end_box = ('<div class="so-end"><span>العرض لحد <b>%s</b></span>'
+                   '<span class="so-read">%s</span></div>' % (esc(_so_date(expires)), _read_line))
+    note = fares.get('currency_note') or ''
+    dir_note = fares.get('direction_note') or ''
+    prose = ''.join('<p>%s</p>' % esc(x) for x in (ar.get('body') or []))
+    q = ar.get('quote') or {}
+    quote_html = ''
+    if q.get('text'):
+        quote_html = ('<blockquote class="pull" style="margin:26px 0;padding:16px 20px;'
+                      'border-inline-start:3px solid #0f5c46;background:rgba(15,92,70,.06);border-radius:10px">'
+                      '<p style="margin:0 0 8px;font-size:17px;line-height:1.9">%s</p>'
+                      '<footer style="font-size:14px;color:#555">— %s%s</footer></blockquote>'
+                      % (esc(q.get('text')), esc(q.get('speaker') or ''),
+                         (' · <a href="%s" rel="nofollow noopener" target="_blank">%s</a>'
+                          % (attr(q.get('url')), esc(q.get('outlet') or ''))) if q.get('url') else ''))
+    srcs = ''
+    for src in (ar.get('sources') or []):
+        if not src.get('url'):
+            continue
+        srcs += ('<li><a href="%s" rel="nofollow noopener" target="_blank">%s</a>%s</li>'
+                 % (attr(src['url']), esc(src.get('outlet') or src.get('title') or src['url']),
+                    ' <span class="so-cur">رسمي</span>' if src.get('official') else ''))
+    sources_html = ('<section style="margin:30px 0 0"><h2 style="font-size:17px">المصادر</h2>'
+                    '<ul>%s</ul></section>' % srcs) if srcs else ''
+    ld_json = ('<script type="application/ld+json">'
+               + json.dumps(_so_ld(rec, ar), ensure_ascii=False) + '</script>')
+    page_title = '%s · %s' % (title, SITE_NAME)
+    return (head(prefix, page_title, dek, None, _SO_CSS + ld_json) + '</head>\n<body>'
+            + '<a class="skip" href="#main">تخطى إلى المحتوى</a>'
+            + top(prefix, datetime.now(CAIRO))
+            + mast(prefix, datetime.now(CAIRO), live_pages(site) or len(stories), small=True)
+            + nav(prefix, section, present)
+            + ('<main id="main"><article class="story"><div class="wrap"><p class="crumbs">'
+               '<a href="%sindex.html">الرئيسية</a><span class="sl">›</span>'
+               '<span>%s</span><span class="sl">›</span><span>%s</span></p>'
+               '<header class="ahead"><span class="kick">عرض</span>'
+               '<h1>%s</h1><div class="stand"><p class="dek">%s</p></div></header></div>'
+               % (prefix, esc(section), esc(title[:48]), wmask(title), esc(dek)))
+            + '<div class="wrap"><div class="abody"><div>'
+            + end_box
+            + (('<p class="so-note">%s</p>' % esc(note)) if note else '')
+            + _so_table(rows_from, 'من الرياض', 'so-from')
+            + _so_table(rows_to, 'إلى الرياض', 'so-to')
+            + (('<p class="so-note" style="margin-top:16px">%s</p>' % esc(dir_note)) if dir_note else '')
+            + ('<div class="prose" style="margin-top:26px">%s</div>' % prose)
+            + quote_html + sources_html
+            + '</div></div></div></article>'
+            + footer(prefix, present))
+
+
 def related_block(related, prefix):
     """٣ مقالات من نفس القسم (الأقرب في الوقت) — عنوان + سطر واحد لكل واحد."""
     if not related:

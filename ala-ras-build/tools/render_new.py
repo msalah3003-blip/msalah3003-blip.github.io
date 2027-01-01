@@ -193,7 +193,12 @@ def _with_unread_note(html, slug, code="ar"):
 
 def write_pages(published, site_dir, write, all_recs=None, roundup_writer=None):
     """بيرسم كل الصفحات من السجلات المقبولة. write(path, text) هي كتابة gen.py نفسها."""
-    recs = [r for r in published if r.get("kind") != "roundup"]
+    # 2027-01-01 (main): service_offer نوع تالت — عرض خدمي بأسعار. مش خبر ومش roundup،
+    # وليه ريندرر خاص بيه (RD.service_offer_page). من غير السطر ده بيدخل article_page
+    # وبيكسر لأنه مفيهوش paragraph ولا صورة.
+    _SO_KINDS = ("service_offer",)
+    recs = [r for r in published if r.get("kind") not in ("roundup",) + _SO_KINDS]
+    _so_recs = [r for r in published if r.get("kind") in _SO_KINDS]
     # 2026-12-31 (main 16:30): سجل بلا تاريخ نشر بيسقّط البناء كله في dt()
     # (TypeError: fromisoformat: argument must be str). بنستبعده مرة واحدة هنا — قبل
     # stories_of وكل صفحة قسم — ونعدّه ونطبعه. مفيش تاريخ بديل، والبناء بيكمّل.
@@ -213,6 +218,11 @@ def write_pages(published, site_dir, write, all_recs=None, roundup_writer=None):
         if _slug and os.path.exists(os.path.join(_audir, "%s.mp3" % _slug)):
             _r["audio"] = {"src": "audio/%s.mp3" % _slug, "download": "%s.mp3" % _slug}
     stories = stories_of(recs)
+    for _sr in _so_recs:
+        _page = RD.service_offer_page(site_dir, _sr, stories)
+        if _page:
+            print("[render] %s bytes=%d kind=service_offer" % (_sr.get("slug"), len(_page.encode("utf-8"))))
+            write(_sr["slug"] + "/index.html", _page)
     for rec in recs:
         ar = (rec.get("langs") or {}).get("ar")
         if not ar:
