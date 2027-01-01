@@ -232,6 +232,7 @@ def write_gate(counter):
         # الشروط ١–٦. مولّد بيقول «صفر» من غير ما يقول «صفر ليه» = مولّد أعمى.
         "noquote": counter.get("noquote", 0),
         "noroute": counter.get("noroute", 0),
+        "other_property": counter.get("other_property", 0),
         "route_404": counter.get("route_404", 0),
         "route_blog": counter.get("route_blog", 0),
         "already": counter.get("already", 0),
@@ -1905,6 +1906,9 @@ def main():
         and _route(_i) not in BLOG_PROPERTIES)
     thin_born = 0
     _noroute = 0
+    # 2027-01-01 10:57 (main): التشغيل لخاصية واحدة بيرمي باقي الصفوف عند فلتر الخاصية بصمت —
+    # ٢٢ من ٢٤ في تشغيل akhbar. عدّاد واحد بيخلّي كل صف في التشغيل له تفسير.
+    _other_property = 0
     already = 0
     fb = 0
     for it in feed.get("items") or []:
@@ -1915,6 +1919,7 @@ def main():
             _noroute += 1
             continue
         if _row_prop != _prop:
+            _other_property += 1
             continue
         fr = it.get("freshness")
         if it.get("why_not") != "ready" or fr not in ("new", "followup"):
@@ -2121,7 +2126,8 @@ def main():
           "من غير اقتباس ومتنشرتش: %d" % (_rich, _thin_n, skipped_thin, noquote))
     # 2027-01-01 10:09 (main): العدّادات اللي كانت في اللوج بس بتتكتب في الملف دلوقتي، قبل الكتابة
     # عشان `made` تبقى قيمة التشغيل مش صفر.
-    _gate.update({"noquote": noquote, "noroute": _noroute, "already": already,
+    _gate.update({"noquote": noquote, "noroute": _noroute, "other_property": _other_property,
+                  "already": already,
                   "thin_born": thin_born, "skipped": skipped, "made": made, "written": written,
                   "queued": queued, "unclean": unclean, "feed_items": len(feed.get("items") or []),
                   "property": _prop})
