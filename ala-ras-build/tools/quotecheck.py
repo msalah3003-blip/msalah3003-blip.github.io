@@ -948,9 +948,25 @@ def check_all():
                 # ١/١ ٠٨:١٠ (main): صفحة `trend-poultry-prices` كان فيها ١١ كلمة منسوخة و`longest_run`
                 # المخزّن صفر — فقاعدة «المعلَّم بس يتقاس» مش هتشوفها. أي صف من غير `compared_chars`
                 # (حكم قديم مش معروف على أي نص اتقاس) بيتقاس مرة واحدة كاملة.
+                # ١/١ ١١:٤٦: `body_partial` معناها «مصدر من المصادر ما اتقراش في الجولة دي»،
+                # مش «المتن فيه نسخ». وكانت بتتعاد للأبد ما دام المتن ما اتغيرش، فقراءة ناقصة
+                # مرة واحدة بتجمّد الصفحة «جزئية» مهما بقى المصدر مقروء بعد كده. القياس ١/١ ١١:٤٤:
+                # spa.gov.sa رجّع ٦٠٦٤ حرف وalbayan ١٠٧٥٤ وargaam ١٤٩٢٧٢ — كلهم كانوا مسجّلين
+                # «نص تحت ٢٥٠٠». الجزئي والمحجوب بيتقاسوا تاني بعد نافذة ساعات، مش كل جولة (كلفة).
+                _old_partial = False
+                if _prev_row.get("status") in ("body_partial", "body_blocked_no_alternative"):
+                    _prev_at = _prev_row.get("at") or ""
+                    try:
+                        _age_h = (dt.datetime.now(dt.timezone.utc)
+                                  - dt.datetime.fromisoformat(_prev_at.replace("Z", "+00:00"))
+                                  ).total_seconds() / 3600.0
+                        _old_partial = _age_h >= float(os.environ.get("QUOTE_PARTIAL_RETRY_HOURS", "6"))
+                    except Exception:
+                        _old_partial = True
                 _must_recheck = (_prev_row.get("status") == "BODY_OVERLAP"
                                  or _prev_run0 >= NGRAM
-                                 or not _prev_row.get("compared_chars"))
+                                 or not _prev_row.get("compared_chars")
+                                 or _old_partial)
                 if (_prev_row and _prev_row.get("status") and not _must_recheck
                         and _prev_row.get("body_sha1") == _bsha0):
                     _row = dict(_prev_row)

@@ -1,5 +1,33 @@
 ## 2026-12-31 (تالت) — canonical صفحات الترند + وصف الصفحات الثابتة + الخريطة + عنوان «— متابعة»
 
+## 2027-01-01 — `body_partial` كانت بتتجمّد للأبد: قراءة مصدر ناقصة مرة واحدة = صفحة «جزئية» مدى الحياة
+
+**العيب:** `body_partial` معناها «متن مقارن بأقل من مصادره المعلنة»، مش «في نسخ». وكانت بتتعاد
+من الفحص السابق للأبد طالما المتن ما اتغيرش (`_must_recheck` كانت بتشمل `BODY_OVERLAP` و`longest_run>=10`
+والصفوف بلا `compared_chars` بس). فأي مصدر رجّع 403 أو نص قصير في جولة واحدة، الصفحة تفضل
+«جزئية» مهما بقى المصدر مقروء بعد كده.
+
+**القياس اللي أثبت إن السبب جلب مش محتوى (١/١ ١١:٤٤):** من ٢٥ صف `body_partial`، كلهم `longest_run = 0`
+(يعني مفيش جملة منسوخة واحدة)، والسبب في كل واحد مصدر ما اتقراش. ولما أعدت الجلب المباشر:
+`spa.gov.sa` = ٦٠٦٤ حرف · `albayan.ae` = ١٠٧٥٤ · `argaam.com` = ١٤٩٢٧٢ · `emis.gov.eg` = ٣٠١٣ ·
+`bbc.com/arabic` = ٢١٧٨ — كلهم كانوا مسجّلين «نص تحت ٢٥٠٠ حرف».
+
+**الإصلاح:** `body_partial` و`body_blocked_no_alternative` بقوا يدخلوا `_must_recheck` بعد نافذة
+`QUOTE_PARTIAL_RETRY_HOURS` (افتراضي ٦ ساعات) بدل التجميد الدائم. مش كل جولة (كلفة)، وبعد
+النافذة بيتقاسوا من جديد.
+
+**قبل:** `body_partial` = **٢٥** · `body_clean` = **٢١١** (من `data/quote-audit.json`).
+**بعد:** `body_partial` = **١٥** · `body_clean` = **٢٢٠** · `body_unchecked` = ١ — ١٠ صفحات اتقرأت
+مصادرها كلها وبقت نضيفة، وصفحة واحدة ما لقيتش نص مصدر أصلاً فاتقالت باسمها.
+الأمر: `QUOTE_CAP=110 QUOTE_DEADLINE=110 QUOTE_PARTIAL_RETRY_HOURS=0 QUOTE_SLUGS=<الـ٢٥> python3 tools/quotecheck.py`
+→ `44 quotes checked, 0 not found in their cited page, 0 could not be fetched`.
+
+**الباقي:** الـ١٥ `body_partial` الباقيين مصادرهم فعلاً مش متاحة من السيرفر (403 من
+`investing.com` · `apnews.com` · `bleepingcomputer.com` · `france24.com` · `rtarabic.com` ·
+`erembusiness.com` · `mobtada.com` · `daralmaref.com` · `arabi21.com` · `marsad.app` · `moe.gov.eg` ·
+`kooora.com` · `titantk.com` 520) — دي محتاجة جالب بيفكّ الـ403، مش إعادة محاولة.
+
+
 أربع تغييرات في نفس الملفات (`seo.json` · `build_seo.py`)، كلها مقاسة على الشجرة المخدومة.
 
 **١) canonical صفحات الترند — 8 مشاكل → 0.** الباتش اللي جاب main كان فيه عيبين: (أ) ٤٤ مفتاح
