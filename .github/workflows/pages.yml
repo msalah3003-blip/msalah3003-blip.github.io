@@ -27,15 +27,6 @@ on:
       # 2026-12-30 14:14 (main): the ownership gate appends a line to gate-exits.jsonl on every push,
       # and that log started a full deploy each time. A log nobody reads as a page does not deploy.
       - 'gate-exits.jsonl'
-      # 2027-01-01 03:31 (main's order, grant on this file): الملفات اللي بتتكتب آليًا كل دفع
-      # ومش بتدخل الموقع. كل واحد منهم كان بيفتح نشر كامل: ledger/pushes.jsonl لوحده
-      # = ٥٤٦ كوميت في عيّنة ٢٤ ساعة. ملف سجل مش صفحة ما ينشرش.
-      - 'ledger/**'
-      - 'board/owner-commits.txt'
-      - 'gate-coverage.json'
-      - 'data/trends/state/**'
-      # مقصود إنه برّه: data/trends/history/** بتتقرا من trends/index.html، فلو اتشالت من
-      # النشر الصفحة هتشاور على ملفات مش موجودة. وdata/trends/ نفسها الفيد المنشور.
   workflow_dispatch:
   # A push made with GITHUB_TOKEN does not start other workflows, so the trends workflow's own commits
   # never reached this one: measured 2026-12-13, commits at 23:45:56Z and 23:46:46Z produced no Pages run
