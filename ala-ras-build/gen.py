@@ -5105,10 +5105,7 @@ def cmd_status(args):
             for _x, _y in ((_a, _b), (_b, _a)):
                 if str(_x).startswith("trends/"):
                     _s = str(_x)[len("trends/"):].strip("/")
-                    # 2027-01-01 (main): التوأم نوعين — `trend-<slug>` في الجذر (القديم)،
-                    # و`trends/trend-<slug>` جوه مجلد trends (اللي الناشر بقى يكتبه من
-                    # ٠٨:٠٤Z). التاني كان بيعدّي الاستثناء فيرفع العدّاد على تصميم سليم.
-                    if str(_y).strip("/") in ("trend-" + _s, "trends/trend-" + _s):
+                    if str(_y).strip("/") == "trend-" + _s:
                         _twin = True
                         break
             if not _twin:
@@ -5159,18 +5156,11 @@ def cmd_status(args):
                 if _k in _excl_keys:
                     continue
                 _ca, _cb = _canon_target(_k[0]), _canon_target(_k[1])
-                # 2027-01-01 (main): «معالج» مش بس إن واحد يشاور على التاني. لو الاتنين
-                # بيشاوروا على نفس الصفحة التالتة، جوجل شايفهم واحد — وده بالظبط حالة
-                # كروت المنيا التلاتة (كلهم على مقال واحد في الجذر). العدّاد كان بيقول
-                # عليهم «مش متعالجين» وهو غلط: ٣ من ٤ إنذارات كاذبة في تقرير ١/١.
-                if (_cb == str(_k[0]).strip("/") or _ca == str(_k[1]).strip("/")
-                        or (_ca and _ca == _cb)):
+                if _cb == str(_k[0]).strip("/") or _ca == str(_k[1]).strip("/"):
                     duplicate_pairs_handled += 1
                     duplicate_pairs_handled_list.append(
                         {"pair": [_k[0], _k[1]],
-                         "why": ("canonical الطرف التاني بيشاور على الأول — متعالج"
-                                 if _cb == str(_k[0]).strip("/") or _ca == str(_k[1]).strip("/")
-                                 else "الاتنين canonical على نفس الصفحة (%s) — متعالج" % _ca)})
+                         "why": "canonical الطرف التاني بيشاور على الأول — متعالج"})
             duplicate_pairs_unhandled = (len(_dp_keys) - len(duplicate_pairs_excluded)
                                          - duplicate_pairs_handled)
         except Exception as _dpe:  # noqa: BLE001
@@ -5925,15 +5915,6 @@ def cmd_status(args):
                   % (("%d دقيقة" % (audit_age_seconds // 60)) if audit_age_seconds is not None
                      else "عمره مجهول"))
 
-    # 2027-01-01 10:50 (main): عدّاد من غير تاريخ أسوأ من مفيش عدّاد — بتقارن رقم برقم مش
-    # عارف مصدره. الملف بيحفظ آخر ٢٤ قراءة، فالسؤال «كان كام الصبح؟» بيتجاوب من الملف نفسه
-    # بدل ما يفضل «مش قادر أثبت».
-    _hist = list(prev.get("history") or [])[-23:]
-    _hist.append({"at": now.isoformat(timespec="seconds"), "state": state,
-                  "pages_today": pages_today, "pages_total": pages_total,
-                  "last_page_at": last_page,
-                  "duplicate_pairs_unhandled": duplicate_pairs_unhandled})
-
     runs = (prev.get("runs") or [])[-49:]
     runs.append({"at": now.isoformat(timespec="seconds"),
                  "feed": feed.get("generated_at"),
@@ -6118,7 +6099,6 @@ def cmd_status(args):
         "rejected_today": rejected_today,
         "state": state,
         "state_reason": reason,
-        "history": _hist,
         "runs": runs,
     }
     os.makedirs(os.path.dirname(sp), exist_ok=True)
