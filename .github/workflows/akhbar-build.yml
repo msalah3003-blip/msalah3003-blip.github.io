@@ -66,3 +66,21 @@ jobs:
           done
           echo "push failed after 5 attempts"
           exit 1
+
+      # 2027-01-01: the commit above is pushed with GITHUB_TOKEN, and a GITHUB_TOKEN push starts no
+      # workflow - so the pages it builds were committed and never deployed (404 on the served site).
+      # The dispatch is the deploy trigger here, not a duplicate of one. It only fires when HEAD is the
+      # commit this job just made, so a run that changed nothing does not start a deploy.
+      - name: Dispatch the deploy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if ! git log -1 --format=%s | grep -q '^akhbar: publish'; then
+            echo "HEAD is not this job's commit - nothing to deploy"
+            exit 0
+          fi
+          sleep 5
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\npages dispatch %{http_code}\n"
