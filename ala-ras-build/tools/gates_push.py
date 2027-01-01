@@ -28,6 +28,10 @@ GATES = [
     # 2026-12-31 10:08 (main): صفحة فيها رابط مصدر بلا نص = مرفوضة. القالب كان بيعرض
     # <a></a> فاضي لما المصدر مالوش title، والمراجع لقى 18 من 60 رابط كده.
     ("source_labels", ["python3", "tools/gate_source_labels.py"]),
+    # 2027-01-01 03:05 (main): المقال المعاد تأريخه. garaanews أعلن ٣١/١٢ وصورته في
+    # /assets/2026-06-10/ — gate_source_dates بتثق في الميتاداتا فمش هتمسكها.
+    # البوابة دي بتشتغل قبلها وبتحكم من الصفحة نفسها.
+    ("redated", ["python3", "tools/gate_redated.py", "--days", "3"]),
     ("ads", ["python3", "tools/gate_ad_networks.py", ".", "../ala-ras-kol-daqiqa", "../go/sub"]),
     # 2026-12-31 14:26 (main): كل صفحة تنشر لازم فيها إعلان واحد وصوت. صفحة ناقصة واحدة
     # منهم = تتنشر ناقصة، فالقاعدة تتحوّل بوابة على الدفعة.
@@ -105,6 +109,9 @@ def main():
         if not os.path.exists(os.path.join(ROOT, cmd[1])):
             report.append((name, "البوابة مش موجودة: %s" % cmd[1]))
             continue
+        if name == "redated" and not slugs:
+            report.append((name, "اتخطّت: الدفعة مالهاش سجلات — مفيش مصدر جديد يتفحص"))
+            continue
         if name == "quotes" and not slugs:
             # دفعة بلا سجلات (سجل دورة، خريطة، صورة): مفيش اقتباس جديد يتقاس، ولفّ الأرشيف هنا
             # هو اللي كان بيعلّق الدفع بلا سبب.
@@ -115,6 +122,8 @@ def main():
         # الخريطة كانت بتقرا `git status` وتعدّ صفحات متعدّلة عند وكلاء تانيين «دفعة».
         if a.map:
             _env["PUSH_MAP"] = a.map
+        if name == "redated":
+            _env["REDATED_SLUGS"] = ",".join(sorted(slugs))
         if name == "quotes":
             # أمر main ٢٩/١٢ ٠٥:٢٤ — بوابة الاقتباس تقيس سجلات الدفعة بس، والأرشيف له تدقيق يومي.
             _env["QUOTE_SLUGS"] = ",".join(sorted(slugs))
