@@ -36,6 +36,11 @@ GATES = [
     # 2026-12-31 14:26 (main): كل صفحة تنشر لازم فيها إعلان واحد وصوت. صفحة ناقصة واحدة
     # منهم = تتنشر ناقصة، فالقاعدة تتحوّل بوابة على الدفعة.
     ("page_requirements", ["python3", "tools/gate_page_requirements.py"]),
+    # ١/١ ٠٨:٠٦ (main): البوابة اللي مكانتش موجودة. `gate_depth` بيحمي السجل الجديد وقت
+    # الكتابة بس، والسجل اللي **اتعدّل** بعد النشر كان بينزل متنًا بصمت وهو لايف ومفهرس:
+    # إيران ١٠٢٩→٩٥٨ · جنينة الحيوانات ١٣٢٥→٦٨٨ (fc7379638a). القاعدة: النشر مش بيتوقف على
+    # قديم، التعديل بيتوقف على العمق. بتقرا خريطة الدفع (PUSH_MAP) زي page_requirements.
+    ("depth_edit", ["python3", "tools/gate_depth_edit.py"]),
     ("quotes", ["python3", "tools/gate_quotes.py"]),
     ("images", ["python3", "tools/gate_images.py"]),
     ("seo", ["python3", "tools/check_seo.py", "--site", "../ala-ras-kol-daqiqa",
