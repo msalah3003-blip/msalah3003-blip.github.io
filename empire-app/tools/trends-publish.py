@@ -2059,8 +2059,12 @@ def dup_note(it):
 # رابط = ٩٧ متصفح في الدورة. فالمسار الوحيد العملي: بحث المنفذ نفسه، على أول منفذين في كل صف بس،
 # وبسقف طلبات صريح. اللي ملقاش رابط بيفضل article_url فاضي بصراحة — مش بنخترع مصدر.
 ARTICLE_SEARCH_BUDGET = 48
-ARTICLE_SEARCH_STATS = {"tried": 0, "found": 0, "blocked": 0, "budget": ARTICLE_SEARCH_BUDGET,
-                        "note": "search on the first two outlets of each row; the rest stay empty on purpose"}
+ARTICLE_SEARCH_STATS = {"tried": 0, "found": 0, "blocked": 0, "blocked_domains": 0,
+                        "budget": ARTICLE_SEARCH_BUDGET,
+                        "note": ("search on the first two outlets of each row; the rest stay empty on purpose. "
+                                 "tried/found count attempts and hits; blocked counts attempts skipped because the "
+                                 "domain is on the blocklist; blocked_domains is the size of that list - the two "
+                                 "were one number until 1 Jan, and a reader took the list size for a block count")}
 _ARTICLE_STOP = set(("في من على الى إلى عن مع ان أن إن هذا هذه التي الذي قد كان كانت ما لا هو هي "
                     "بعد قبل بين خلال ضد حول منذ حتى او أو ثم لكن كل بعض").split())
 _ARTICLE_BLOCKED = set()
@@ -2117,6 +2121,7 @@ def resolve_article_urls(items, budget=None):
     """Fill article_url from the publisher's own search — first two outlets per row, capped."""
     limit = ARTICLE_SEARCH_BUDGET if budget is None else budget
     pairs = []
+    skipped_blocked = 0
     for it in items:
         title = it.get("title_ar") or it.get("title") or ""
         n = 0
@@ -2126,6 +2131,8 @@ def resolve_article_urls(items, budget=None):
             if str(o.get("article_url") or "").strip():
                 continue
             d = str(o.get("domain") or "").strip().lower()
+            if d and d in _ARTICLE_BLOCKED:
+                skipped_blocked += 1
             if not d or d in _ARTICLE_BLOCKED:
                 continue
             pairs.append((o, d, title))
@@ -2141,7 +2148,11 @@ def resolve_article_urls(items, budget=None):
         if url:
             o["article_url"] = url
             ARTICLE_SEARCH_STATS["found"] += 1
-    ARTICLE_SEARCH_STATS["blocked"] = len(_ARTICLE_BLOCKED)
+    # 2027-01-01 (main): `blocked` read as "three searches were blocked" while it was the size of the
+    # blocklist. Two numbers now: attempts skipped because the domain is blocked, and the list size.
+    ARTICLE_SEARCH_STATS["blocked"] = skipped_blocked
+    ARTICLE_SEARCH_STATS["blocked_domains"] = len(_ARTICLE_BLOCKED)
+    ARTICLE_SEARCH_STATS["pairs_over_budget"] = max(0, len(pairs) - limit)
     ARTICLE_SEARCH_STATS["rows_with_two_outlets"] = sum(
         1 for it in items if len([o for o in (it.get("outlets") or [])
                                   if isinstance(o, dict) and str(o.get("article_url") or "").strip()]) >= 2)
