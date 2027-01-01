@@ -16,6 +16,16 @@ Exit codes, because the caller has to tell three outcomes apart:
 """
 import json, os, shutil, sys, datetime, time
 
+# 2027-01-01 (main): the page's own dateline decides when a story was published, because a source that
+# republishes an old article under a new date makes the whole feed lie. The rule lives in redate.py; the
+# publisher keeps working when the module is missing.
+try:
+    import redate as _redate
+except Exception:                       # noqa: BLE001
+    _redate = None
+IMAGE_SEEN = {}                         # image url -> how many articles of this run carried it
+REDATED = []                            # evidence lines for data/trends/redated.json
+
 # 2026-12-30 17:40 (main): على لوكيل ASCII أي print فيه عربي بيرمي
 # «'ascii' codec can't encode characters» وبيوقّف البوابة. العربية مش استثناء في اللوج،
 # هي المحتوى نفسه. الحاجز ده بيخلّي المخرجات UTF-8 دايمًا، واللي مش قابل للترميز بيتكتب بدل ما يوقّف.
@@ -1680,6 +1690,20 @@ def source_probe(url, timeout=None):
             out["quote"] = sent.strip()
             out["quote_source"] = url
             break
+    # 2027-01-01 (main): this is the only place that holds the page's HTML, so the two date signals are
+    # read here and judged in the item loop, where the declared date is known. Only the signals are kept,
+    # not the page: a probe result rides in memory for every row of the pass.
+    if raw and _redate is not None:
+        try:
+            _td, _where, _snip = _redate.text_date(raw)
+            _img, _imgurl = _redate.image_signal(raw, IMAGE_SEEN)
+            out["text_date"] = _td.isoformat() if _td else None
+            out["text_where"] = _where
+            out["text_snippet"] = _snip
+            out["image_date"] = _img.isoformat() if _img else None
+            out["image_url"] = _imgurl
+        except Exception:               # noqa: BLE001 - a page that cannot be read changes nothing
+            pass
     return out
 
 
@@ -1886,6 +1910,37 @@ def enrich(payload):
         if pr:
             it["source_http"] = pr.get("status")
             it["source_verdict"] = verdict
+            # 2027-01-01 (main): the dateline wins over the declared date when it is 72 hours or more
+            # older, and a unique image path older than 14 days blocks the same way. An image this source
+            # repeats across articles is stock and its date is ignored. Written on the item as `redated`
+            # so the feed carries its own evidence, and kept in a list so a source can be read at its real
+            # date next time instead of being judged by its domain.
+            if _redate is not None and verdict in ("loaded", "thin"):
+                try:
+                    _j = _redate.judge_signals(parse_dt(it.get("published_at")),
+                                               pr.get("text_date"), pr.get("text_where"),
+                                               pr.get("text_snippet"),
+                                               pr.get("image_date"), pr.get("image_url"))
+                except Exception:       # noqa: BLE001
+                    _j = None
+                if _j and _j.get("redated") and _j.get("date"):
+                    _declared = it.get("published_at")
+                    it["redated"] = {"declared": _declared,
+                                     "date": _j["date"].isoformat(),
+                                     "reason": _j.get("reason"),
+                                     "evidence": _j.get("evidence")}
+                    it["published_at"] = iso(datetime.datetime.combine(
+                        _j["date"], datetime.time(0, 0, tzinfo=datetime.timezone.utc)))
+                    it["published_at_source"] = "page_" + str(_j.get("reason") or "redate")
+                    REDATED.append({"source": source_host(it.get("source_url") or ""),
+                                    "url": it.get("source_url"),
+                                    "declared": _declared,
+                                    "text_date": _j["date"].isoformat(),
+                                    "where": _j.get("reason"),
+                                    "evidence": _j.get("evidence"),
+                                    "seen_at": iso(NOW)})
+                elif _j and _j.get("evidence"):
+                    it["redate_note"] = _j["evidence"]
             # main, 29 Dec 13:04: a source that answered 200 with a body under 600 words is a fetch that
             # did not get the article, not a page with no facts. It is labelled so the brief counter can
             # say "not measured" instead of "no facts", which are different problems with different fixes.
@@ -3494,6 +3549,33 @@ os.replace(TMP, os.path.join(pub, "latest.json"))
 print("feed: %d bytes served, %d bytes full, %d items, %d with a page"
       % (os.path.getsize(os.path.join(pub, "latest.json")), os.path.getsize(FULL),
          len(thin["items"]), sum(1 for i in thin["items"] if i.get("page_exists"))))
+# 2027-01-01 (main): the redating list is built from evidence, not from names - one line per article a
+# page itself contradicts, with the source, the link, the declared date, the date the page states and
+# where it states it. radar.py reads a source on this list at its real date; nothing is deleted for it.
+if REDATED:
+    _RP = os.path.join(pub, "redated.json")
+    try:
+        _old = json.load(open(_RP, encoding="utf-8")) if os.path.exists(_RP) else {}
+        _rows = (_old.get("records") or []) if isinstance(_old, dict) else []
+    except Exception:                   # noqa: BLE001
+        _rows = []
+    _seen = {(r.get("source"), r.get("url")) for r in _rows if isinstance(r, dict)}
+    for _r in REDATED:
+        if (_r.get("source"), _r.get("url")) not in _seen:
+            _rows.append(_r)
+            _seen.add((_r.get("source"), _r.get("url")))
+    _rows = _rows[-500:]
+    try:
+        with open(_RP + ".tmp", "w", encoding="utf-8") as _f:
+            json.dump({"generated_at": iso(NOW),
+                       "sources": sorted({r.get("source") for r in _rows if r.get("source")}),
+                       "count": len({r.get("source") for r in _rows if r.get("source")}),
+                       "records": _rows}, _f, ensure_ascii=False, indent=1)
+        os.replace(_RP + ".tmp", _RP)
+        print("redated: %d source(s) on the list, %d record(s) this pass"
+              % (len({r.get("source") for r in _rows if r.get("source")}), len(REDATED)))
+    except Exception as _e:             # noqa: BLE001
+        print("redated: list not written (%s)" % type(_e).__name__)
 # --- the Egypt queue: the section's own feed, so local coverage stops waiting for leftovers -------
 # main, 28 Dec 17:52. Floor is main's condition: two outlets, so a water leak or a single-source
 # incident does not become news. Nothing is taken from another property here.
