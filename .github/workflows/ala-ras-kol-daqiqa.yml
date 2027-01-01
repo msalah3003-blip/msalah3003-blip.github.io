@@ -141,6 +141,11 @@ jobs:
           key: piper-ar_JO-kareem-medium-v1
 
       - name: Article audio for this cycle (fail-soft, never blocks the publish)
+        # 2027-01-01 03:22 (main's order, explicit grant on this file): STOPPED.
+        # Every publish cycle wrote ~3 MB of mp3 into the tree. mp3 is 646.8 MB of a 1065 MB
+        # tree, and 210 of the 211 files landed since 24/12, while GitHub Pages serves ~1 GB.
+        # This is a condition, not a deletion: delete the `if: false` line to re-enable.
+        if: false
         run: |
           set -u
           # main, 2026-12-28 16:17: ffmpeg مش موجود على الرانر. من غيره التطبيع (loudnorm) مش بيحصل
@@ -165,6 +170,10 @@ jobs:
       # الكوميت نفسها (بتضيف ala-ras-kol-daqiqa وala-ras-build)، فمفيش صلاحيات زيادة.
       # fail-soft زي الأوديو: `|| true` و`exit 0`، النشرة ما توقفش النشر.
       - name: Daily audio bulletin (fail-soft)
+        # 2027-01-01 03:22 (main's order, explicit grant on this file): STOPPED.
+        # Same reason as the article audio above: it wrote audio into git every cycle.
+        # Delete the `if: false` line to re-enable.
+        if: false
         run: |
           python3 ala-ras-build/tools/bulletin_daily.py --limit 7 || true
           exit 0
