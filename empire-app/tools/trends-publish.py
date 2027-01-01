@@ -1830,6 +1830,45 @@ def earliest_outlet_date(row, timeout=None):
     return min(dates)[1]
 
 
+def _closed_sources_path():
+    return os.path.join(pub, "sources_closed.json")
+
+
+def _load_closed_sources():
+    """Hosts the runner cannot reach, with the date each one is worth retesting. Unreadable is empty."""
+    try:
+        with open(_closed_sources_path(), encoding="utf-8") as f:
+            data = json.load(f) or {}
+        hosts = data.get("hosts") if isinstance(data, dict) else None
+        return hosts if isinstance(hosts, dict) else {}
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def _is_closed(host, closed):
+    """True while the host is listed and its retest date has not come. Missing dates keep it closed."""
+    try:
+        e = (closed or {}).get(host)
+        if not isinstance(e, dict):
+            return False
+        ra = parse_dt(e.get("retest_after"))
+        return ra is None or NOW < ra
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def _save_closed_sources(closed):
+    """Write the closed-source list back. Best effort: a failed write leaves the cycle as it was."""
+    try:
+        os.makedirs(pub, exist_ok=True)
+        with open(_closed_sources_path(), "w", encoding="utf-8") as f:
+            json.dump({"schema": "trends.closed-sources/1", "at": iso(NOW), "hosts": closed},
+                      f, ensure_ascii=False, indent=1, sort_keys=True)
+            f.write("\n")
+    except Exception:  # noqa: BLE001
+        pass
+
+
 def source_host(url):
     """The domain a URL sits on, without www - the unit a two-domain check counts in."""
     m = re.match(r"https?://([^/]+)", (url or "").strip())
@@ -2214,7 +2253,11 @@ def enrich(payload):
                                    "route_to": _it.get("route_to"),
                                    "route_section": _it.get("route_section"),
                                    "property_status": _it.get("property_status"),
-                                   "site_status": _it.get("site_status")})
+                                   "site_status": _it.get("site_status"),
+                                   # 2027-01-01 (main): "stale" was doing two jobs. The age the row had
+                                   # when the engine first met it is what tells a slow source apart from a
+                                   # queue that never picked it, so it travels with the row.
+                                   "age_at_first_seen": _it.get("age_hours_at_first_seen")})
     rmap = radar_first_seen()
     ledger_p = os.path.join(pub, "topics.json")
     try:
@@ -2260,11 +2303,20 @@ def enrich(payload):
     # source would not load, one body carried zero words. None of that needs a writer to discover: one
     # request per row answers all of it, and a row whose source has no body is removed here rather than
     # handed on. Bounded and unraiseable: a failed probe leaves the row exactly as it was.
+    # 2027-01-01 (main): "سجّله كمصدر غير متاح من الرانر ومتلفّش عليه تاني كل دورة". A host that answers
+    # nothing from the runner after the probe's three attempts is not a fetch we can retry our way out
+    # of. Probing it every cycle spends a fetch slot and lands in the report as a transient error, which
+    # buries a closed source inside the error count. The list is a file on the tree with a retest date
+    # per host, so a source that comes back is found again instead of staying buried.
+    closed_hosts = _load_closed_sources()
+    closed_rows = 0
     probe_targets, probes = [], {}
     for it in items:
         u = (it.get("source_url") or "").strip()
         if u and u not in probe_targets:
             probe_targets.append(u)
+    _all_probe_targets = list(probe_targets)
+    probe_targets = [u for u in probe_targets if not _is_closed(source_host(u), closed_hosts)]
     if probe_targets:
         try:
             with ThreadPoolExecutor(max_workers=SOURCE_WORKERS) as ex:
@@ -2272,9 +2324,32 @@ def enrich(payload):
                     probes[pr["url"]] = pr
         except Exception:
             probes = {}
+    # a retest that fails again pushes the date out instead of reopening the source on every cycle
+    try:
+        _retested = {source_host(u) for u in probe_targets}
+        _failed = {source_host(p.get("url") or "") for p in probes.values()
+                   if not isinstance(p.get("status"), int)}
+        _again = sorted((_retested & _failed) & set(closed_hosts))
+        if _again:
+            for h in _again:
+                closed_hosts[h] = dict(closed_hosts[h],
+                                       retest_after=iso(NOW + datetime.timedelta(hours=24)),
+                                       retests=int(closed_hosts[h].get("retests") or 0) + 1)
+            _save_closed_sources(closed_hosts)
+    except Exception:  # noqa: BLE001
+        pass
+
     dropped_no_body, kept = [], []
     for it in items:
-        pr = probes.get((it.get("source_url") or "").strip())
+        _u = (it.get("source_url") or "").strip()
+        if _u and _is_closed(source_host(_u), closed_hosts):
+            # the source is closed from this runner: the row goes with the reason said out loud, and it
+            # costs no fetch, so the error counters keep meaning "a fetch failed this cycle".
+            it["source_verdict"] = "closed_source"
+            closed_rows += 1
+            _dip("source_unreachable", it, "closed_source")
+            continue
+        pr = probes.get(_u)
         verdict = source_verdict(pr)
         if pr:
             it["source_http"] = pr.get("status")
@@ -3009,9 +3084,29 @@ def enrich(payload):
     # stale on the 00:24:23Z feed, and leaving them in made eligible fall whatever the read cadence.
     # only a row we can prove is past the ceiling leaves: "unverified" means no date was readable, and
     # dropping those emptied the feed on the smoke fixture and turned five runs red (01:52-02:07Z).
-    pruned_from_pool = len([it for it in items if it.get("freshness") == "stale"])
+    # 2027-01-01 (main): "خلّي سبب السقوط صادق". Every row past the ceiling left as `stale`, which told the
+    # reader the story was old and told nobody why it was still here. The two states are different
+    # problems: a row already past the ceiling the first time the engine saw it is a slow discovery, and
+    # a row that was young when met and only became old by waiting is the cycle's ceiling filling up.
+    # Measured on the 09:50:04Z feed: 13 of 15 stale rows were routed to a property answering 200, so the
+    # destination was never what killed them.
+    pruned_from_pool = 0
+    capacity_rows = 0
+    stale_rows = 0
     for it in items:
-        if it.get("freshness") == "stale":
+        if it.get("freshness") != "stale":
+            continue
+        pruned_from_pool += 1
+        _fs = parse_dt(it.get("story_first_seen"))
+        _pa = parse_dt(it.get("first_public_at")) or parse_dt(it.get("published_at"))
+        _seen_age = (round((_fs - _pa).total_seconds() / 3600.0, 1)
+                     if (_fs and _pa) else None)
+        it["age_hours_at_first_seen"] = _seen_age
+        if _seen_age is not None and _seen_age <= FOLLOWUP_MAX_AGE_HOURS:
+            capacity_rows += 1
+            _dip("capacity", it, _seen_age)
+        else:
+            stale_rows += 1
             _dip("stale", it, it.get("age_hours_true"))
     items = [it for it in items if it.get("freshness") != "stale"]
     # the served payload is this dict, so the cut has to happen there too: pruning only the local list
@@ -3683,7 +3778,7 @@ def enrich(payload):
                           for r in sorted({d["reason"] for d in dropped_in_publish})},
             "rows": dropped_in_publish[:60],
             "closed_reasons": ["source_refused", "source_unreachable", "source_error",
-                               "no_body", "stale", "title_fragment", "other"],
+                               "no_body", "stale", "capacity", "title_fragment", "other"],
             "note": ("input_items is what the engine handed over, published_items is what the feed "
                      "carries, count is every row removed between them with a reason from "
                      "closed_reasons, and unaccounted must be 0. A non-zero unaccounted is a removal "
@@ -3691,7 +3786,15 @@ def enrich(payload):
         },
         "age_ceiling": {"hours": AGE_CEILING_HOURS, "labelled_new_to_stale": aged_out,
                         "followup_hours": FOLLOWUP_MAX_AGE_HOURS, "labelled_followup": followups,
-                        "pruned_from_pool": pruned_from_pool},
+                        "pruned_from_pool": pruned_from_pool,
+                        # 2027-01-01 (main): the number that decides (أ) or (ب) later - how many rows left
+                        # because the cycle's ceiling filled, and how many were already old when met.
+                        "capacity": capacity_rows, "stale_on_arrival": stale_rows},
+        "source_health": {"closed_rows": closed_rows,
+                          "closed_hosts": sorted(h for h in closed_hosts
+                                                 if _is_closed(h, closed_hosts)),
+                          "probe_targets": len(_all_probe_targets),
+                          "probed": len(probe_targets)},
         "global": global_trends or {"note": "no global trend read on this cycle"},
         "arabic_wires": arabic_wires or {"note": "no Arabic wire read on this cycle"},
         "outlets": {
