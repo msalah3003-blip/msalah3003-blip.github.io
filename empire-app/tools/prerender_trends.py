@@ -61,6 +61,11 @@ def live_offers(today=None):
         slug = rec.get("slug") or ""
         if not slug or not (ar.get("title") or rec.get("title")):
             continue
+        # الكارت يطلع بس لو الصفحة نفسها موجودة. سجل موجود ومرفوض من البوابة = صفحة
+        # مش موجودة، وكارت بيوصّل لـ٤٠٤ أسوأ من مفيش كارت. (اتقاس ١/١: السجل نزل،
+        # البناء ما نشرش، والكارت كان هيطلع على ٤٠٤.)
+        if not (ROOT / "ala-ras-kol-daqiqa" / slug / "index.html").is_file():
+            continue
         out.append({"slug": slug, "title": ar.get("title") or rec.get("title"),
                     "expires": exp})
     return out
