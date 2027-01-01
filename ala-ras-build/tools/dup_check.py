@@ -254,7 +254,9 @@ def main():
     hits = []
     for slug, ts, title in rows:
         pool = [(s, t) for s, t in titles.items()
-                if s != slug and (pub.get(s) or {}).get("first_published", "9") < ts]
+                # STEP 31: `first_published` موجود بقيمة null بيرجّع None مش الـdefault،
+                # والمقارنة بتقع. القياس ١/١ ٠٥:٣٦: TypeError على --last 50.
+                if s != slug and ((pub.get(s) or {}).get("first_published") or "9") < ts]
         pool += blog_pool
         best = compare(title, pool)
         if best:
