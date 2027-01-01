@@ -4214,7 +4214,12 @@ def enrich(payload):
             "site_health": {s_: {"url": e.get("url"), "status": e.get("status"),
                                  "last_post": e.get("last_post"), "posts_today": e.get("posts_today"),
                                  "cap": e.get("cap"), "revival": e.get("revival"),
-                                 "quiet_days": e.get("quiet_days"), "checked_at": e.get("checked_at")}
+                                 "quiet_days": e.get("quiet_days"), "checked_at": e.get("checked_at"),
+                                 # 2027-01-01 (main): the per-property numbers travel with the property,
+                                 # so a cap can be read against what the property actually did today.
+                                 "stats_from": e.get("stats_from"), "pages": e.get("pages"),
+                                 "pages_dated": e.get("pages_dated"),
+                                 "delta_24h": e.get("delta_24h"), "delta_7d": e.get("delta_7d")}
                             for s_, e in site_health.items() if not str(s_).startswith("_")},
             "unreachable": sorted({s_ for s_, st in health.items() if st == "unreachable"}),
             "note": ("dead means the property answered 404/410 or a 5xx; unreachable is a failed check "
