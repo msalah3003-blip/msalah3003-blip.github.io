@@ -2140,6 +2140,13 @@ def enrich(payload):
                 it["quote_missing"] = it.get("quote_dropped")
             else:
                 it["quote"] = pr.get("quote")
+            # 2027-01-01 (main): the branch above only runs when the fetch returned a quote, and the
+            # engine sends quote_dropped with no quote at all - so quote_missing was written in a
+            # branch that never ran, and the fix landed and died before the output. Measured on the
+            # 06:19:01Z feed: 8 rows carried quote_dropped and 0 carried quote_missing, in latest.json
+            # and in latest-full.json both. It is derived here from the row's own state instead.
+            if not (it.get("quote") or "").strip() and it.get("quote_dropped"):
+                it["quote_missing"] = it["quote_dropped"]
             it["quote_source"] = pr.get("quote_source")
             it["source_urls"] = [it.get("source_url")] if verdict == "loaded" else []
             it["source_domains"] = sorted({source_host(u) for u in it["source_urls"] if u})
