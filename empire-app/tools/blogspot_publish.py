@@ -599,10 +599,21 @@ def publish_pending(only=None, token=None, publish=False, limit=None):
     return out
 
 
+# 2027-01-01 04:10 (main): وقف على البلوج لحد ٦ يناير ٢٠٢٧ — قرار محمد. الحارس هنا **في نقطة
+# الكتابة نفسها**، مش في النداء: `.github/workflows/blogspot-publish.yml` بينادي السكربت ده
+# مباشرةً بـ`--only`، فحص في `trends-publish.py` وحده كان هيسيب الباب ده مفتوح. والفحص قبل أي
+# طلب شبكة وقبل بناء الـpayload.
+BLOGSPOT_HOLD = {"mostaqbal-alalam"}
+BLOGSPOT_HOLD_UNTIL = "2027-01-06"
+
+
 def publish_one(rec, host, token, publish=False):
     """Returns {status, url, post_id, reason}. status: published | dry_run | refused | error."""
     host = host or rec.get("property") or ""
     slug = rec.get("slug") or ""
+    if str(host).strip().lower() in BLOGSPOT_HOLD:
+        return {"status": "refused", "url": None, "post_id": None,
+                "reason": "موقوف بقرار main لحد %s — مفيش نشر على %s" % (BLOGSPOT_HOLD_UNTIL, host)}
     body = payload_for(rec, host)
     os.makedirs(OUTDIR, exist_ok=True)
     path = os.path.join(OUTDIR, "%s.%s.json" % (slug, host))
