@@ -275,6 +275,39 @@ REROUTE_FALLBACK = "ala-ras-kol-daqiqa"
 _SITE_ALIVE = {}
 
 
+_CORPUS_ROWS = None
+
+
+def _corpus_rows():
+    global _CORPUS_ROWS
+    if _CORPUS_ROWS is None:
+        try:
+            _CORPUS_ROWS = published_corpus()
+        except Exception:  # noqa: BLE001
+            _CORPUS_ROWS = []
+    return _CORPUS_ROWS
+
+
+def already_published(it):
+    """The slug of a page on the site that already carries this story, or None.
+
+    2027-01-01 15:32 (main): the reroute made a second page for a story that was already live -
+    korea-2026-exports-68-percent-ai-chips-4th-exporter and trends/kwrya-aljnwbya-tsjl-... both
+    answer 200, both self-canonical, and both cite the same euronews source. Two signals, strongest
+    first: the same source URL already on a published page, then a title overlap at the duplicate
+    threshold the rest of the pass already uses. The source match is what works across languages -
+    the two titles above are the same story and share almost no words.
+    """
+    srcs = {norm_source(u) for u in ([it.get("source_url")] + list(it.get("source_urls") or [])) if u}
+    t = it.get("title_ar") or it.get("title") or ""
+    for r in _corpus_rows():
+        if srcs and srcs & set(r.get("sources") or []):
+            return r.get("slug")
+        if t and title_overlap(t, r.get("title") or "") >= DUP_BLOCK_OVERLAP:
+            return r.get("slug")
+    return None
+
+
 def site_alive(prop):
     """False when a property has no live site, so no row can be published there.
 
@@ -4080,7 +4113,14 @@ def enrich(payload):
         if _r and _r != REROUTE_FALLBACK and not site_alive(_r):
             it["rerouted_from"] = _r
             it["route_to"] = REROUTE_FALLBACK
-            it["publishable"] = publishable_verdict(it)
+            # 2027-01-01 15:32 (main): a rerouted row must not become a second page for a story the
+            # site already carries. If it does, it is recorded and skipped - no page, no publishable.
+            _dup = None if it.get("page_exists") else already_published(it)
+            if _dup:
+                it["skipped_duplicate"] = _dup
+                it["publishable"] = False
+            else:
+                it["publishable"] = publishable_verdict(it)
         if (it.get("single_source") and it.get("why_not") == "ready"
                 and not it.get("publishable")):
             it["why_not"] = "single-source"
