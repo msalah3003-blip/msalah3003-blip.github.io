@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-01T01:29:37+00:00",
+ "updated_at": "2027-01-01T01:32:24+00:00",
  "depth": {
   "pages": 238,
   "depth_floor": 1000,
@@ -66,7 +66,7 @@
   "latest": []
  },
  "feed_generated_at": "2027-01-01T01:20:44Z",
- "feed_age_measured_at": "2027-01-01T01:29:37+00:00",
+ "feed_age_measured_at": "2027-01-01T01:32:24+00:00",
  "feed_age_hint": "العمر = دلوقتي − feed_generated_at، مش الرقم المخزّن",
  "expected_interval_minutes": 90,
  "stale_after_minutes": 480,
@@ -77,7 +77,7 @@
   "refused_facts": 0,
   "refused_fetch": 0,
   "refused_total": 0,
-  "generated_at": "2027-01-01T01:08:31Z",
+  "generated_at": "2027-01-01T01:27:54Z",
   "is_build": true,
   "measured_by": null,
   "source": "data/trends/gate.json"
@@ -107,23 +107,23 @@
   "duplicate_pairs_unhandled": "duplicate_pairs_live − excluded − handled — التكرار المفتوح اللي البوابة بتتحاسب عليه"
  },
  "stage_seconds": {
-  "quote-audit": 1.2,
+  "quote-audit": 0.06,
   "feed+editorial": 0.03,
-  "gates": 0.17,
-  "images": 0.02,
+  "gates": 0.2,
+  "images": 0.0,
   "sections": 0.02,
-  "render": 1.85,
+  "render": 1.83,
   "update-log": 0.0,
-  "home+docs": 0.03,
+  "home+docs": 0.04,
   "feed": 0.0,
   "sitemap": 0.0,
-  "layers": 5.09,
+  "layers": 3.04,
   "hub-links": 0.0,
   "search": 0.14,
-  "guards": 0.08,
+  "guards": 0.09,
   "share-cards": 0.08,
   "rejected-log": 0.0,
-  "search-links": 0.09,
+  "search-links": 0.08,
   "read-also": 0.06
  },
  "pages_in_editorial": 240,
@@ -210,8 +210,8 @@
   "sources_below_two": 9,
   "body_source_unreachable": 17,
   "sources_not_same_event": 14,
-  "no_quote_link": 17,
   "no_arabic_source": 18,
+  "no_quote_link": 14,
   "quote_no_context": 1,
   "body_blocked_source_no_alternative": 6,
   "translation_not_declared": 4,
@@ -457,19 +457,19 @@
   "failed": 0
  },
  "records_since_audit": 0,
- "quotecheck_ran_at": "2027-01-01T01:29:29+00:00",
+ "quotecheck_ran_at": "2027-01-01T01:32:19+00:00",
  "quotecheck_timed_out": false,
  "quotecheck_deadline_s": null,
  "quotecheck_judged_this_round": null,
- "audit_age_seconds": 9,
- "audit_last_validation": "2027-01-01T01:29:36+00:00",
- "audit_validation_age_seconds": 2,
+ "audit_age_seconds": 6,
+ "audit_last_validation": "2027-01-01T01:32:24+00:00",
+ "audit_validation_age_seconds": 1,
  "audit_validated_this_build": false,
  "audit_full_check_max_age_h": 24,
  "quotecheck_skipped_reason": null,
- "quotecheck_seconds": 1.18,
+ "quotecheck_seconds": 0.06,
  "quotecheck_rows_returned": 476,
- "gate_events_today": 37,
+ "gate_events_today": 39,
  "audit_stale": false,
  "audit_changed_records": 0,
  "audit_mismatched_rows": 1,
@@ -571,14 +571,11 @@
  "quote_empty_slugs": [
   "trend-education-ministry"
  ],
- "quote_intentional_rows": 27,
+ "quote_intentional_rows": 24,
  "quote_intentional_slugs": [
   "al-hilal-al-nassr-derby-190-matches-history",
-  "alexandria-ai-heritage-forum",
-  "amira-omar-overprotection-children-hearing",
   "apple-ios-27-3-1-mobilebackup-flaw",
   "baby-sitters-club-40-years-250-titles",
-  "banque-misr-orange-free-banking-apps-abroad",
   "central-audit-agency-ai-audit-conference",
   "china-2027-nev-purchase-subsidy-three-tiers",
   "gemini-paid-model-auto-switch-thinking-level",
@@ -592,7 +589,10 @@
   "phone-lie-detection-voice",
   "pjm-washington-2027-controlled-outages-data-centers",
   "starship-flight-16-ship-catch",
-  "sudan-army-renamed-peoples-armed-forces"
+  "sudan-army-renamed-peoples-armed-forces",
+  "taiz-wadi-alqadi-missile-strike-casualties",
+  "trend-egypt-ai-30000-specialists-10000-gpus",
+  "trend-nature-10-2026-mohamed-khallaf"
  ],
  "audit_shrunk_rows": 0,
  "body_overlap": 2,
@@ -693,14 +693,6 @@
  "state": "ok",
  "state_reason": "الفيد جديد وفي صفحات بتتنشر",
  "runs": [
-  {
-   "at": "2026-12-31T14:38:29+00:00",
-   "feed": "2026-12-31T14:06:31Z",
-   "candidates_in": 28,
-   "passed_ar": 12,
-   "published_today": 15,
-   "pages_total": 234
-  },
   {
    "at": "2026-12-31T15:05:55+00:00",
    "feed": "2026-12-31T14:48:34Z",
@@ -1087,6 +1079,14 @@
   },
   {
    "at": "2027-01-01T01:29:37+00:00",
+   "feed": "2027-01-01T01:20:44Z",
+   "candidates_in": 28,
+   "passed_ar": 12,
+   "published_today": 3,
+   "pages_total": 244
+  },
+  {
+   "at": "2027-01-01T01:32:24+00:00",
    "feed": "2027-01-01T01:20:44Z",
    "candidates_in": 28,
    "passed_ar": 12,
