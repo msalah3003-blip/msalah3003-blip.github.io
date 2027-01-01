@@ -5443,6 +5443,22 @@ def cmd_status(args):
                     and int(_r.get("sources_declared") or 0) != len(_decl)):
                 _moved.append({"slug": _slug, "why": "sources_changed"})
         audit_mismatched_rows = len(_mism)
+        # ١/١ ١١:٠٣ (main): عدّاد جديد بيفصل حالتين كانوا متلخبطين في `body_partial`:
+        # صفحة بمصدر واحد معلن **واتقرأ** = مصدر واحد (بند جودة، وهو اللي بيمنع النشر لأن
+        # بوابة المصدرين محتاجة اتنين)، وصفحة بمصدر مش مقروء = `body_partial` (شفافية).
+        body_single_source_rows = 0
+        body_single_source_slugs = []
+        try:
+            for _rec in load_editorial():
+                _s = _rec.get("slug")
+                _b = QUOTE_AUDIT_ROWS.get((_s, "ar", "body")) or {}
+                if int(_b.get("sources_declared") or 0) == 1 and int(_b.get("sources_fetched") or 0) >= 1:
+                    body_single_source_rows += 1
+                    body_single_source_slugs.append(_s)
+        except Exception as _bse:  # noqa: BLE001
+            print("::warning::body_single_source ما اتحسبش: %s" % type(_bse).__name__)
+            body_single_source_rows = None
+            body_single_source_slugs = []
         audit_mismatched_slugs = _mism
         audit_sources_changed_rows = len(_moved)
         audit_sources_changed_slugs = _moved
@@ -5979,6 +5995,7 @@ def cmd_status(args):
             "same_source_urls_skipped": "عدد الروابط المبتورة (بلا معرّف مقال) اللي اتفلترت قبل المقارنة — بتتعلن بدل ما تختفي",
             "same_source_error": "نص الاستثناء اللي وقع أثناء عدّ same_source_pairs، أو null — عشان الصفر يبقى مقيس مش مفقود",
             "body_missing_judgment": "صفوف متن من غير حكم مسجّل",
+            "body_single_source_rows": "صفحة بمصدر واحد معلن واتقرأ فعلًا (مصدر واحد، مش متن ناقص) — منفصلة عن body_partial",
             "dead_source_links": "مداخل unread_sources في data/quote-audit.json المخزّن عليها http_404 أو http_410 — ده الملف المخزّن مش فحص HTTP حي؛ الرقم الحي بيتقاس من HTML الصفحات المخدومة",
             "duplicate_pairs_live": "أزواج صفحات حيّة بتشترك مصدر (الطرفين index,follow، مش بديلين بـhreflang، نفس اللغة) — null لما ما اتقاسش، مش صفر",
             "duplicate_pairs_excluded": "أزواج اتأكد إنها مش تكرار (قايمة الاستثناءات في gen.py) — طولها هو الرقم",
@@ -6061,6 +6078,8 @@ def cmd_status(args):
         "audit_matched_by_article_id_slugs": audit_matched_by_article_id_slugs,
         "audit_sources_changed_slugs": audit_sources_changed_slugs[:20],
         "quote_empty_rows": quote_empty_rows,
+        "body_single_source_rows": body_single_source_rows,
+        "body_single_source_slugs": body_single_source_slugs,
         "quote_empty_slugs": quote_empty_slugs[:20],
         "quote_intentional_rows": quote_intentional_rows,
         "quote_intentional_slugs": quote_intentional_slugs[:20],
