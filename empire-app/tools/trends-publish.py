@@ -2047,6 +2047,103 @@ def dup_note(it):
     return "%s: %s" % (v.lower(), (matched or "no matched title recorded")[:110])
 
 
+# 2027-01-01 09:21 (main): رابط المقال عند المنفذ التاني — المقيس إنه مش موجود في اللي بنستلمه.
+# ٩٧ منفذ في الفيد، ١٠ بس عندهم article_url، و١١ عندهم رابطهم في source_urls وهو نفس المصدر.
+# عيّنة ٢٠ دومين: بحث داخلي نجح في **٢ (١٠٪)** · RSS **٠** · الصفحة الرئيسية **٠** · محجوب **٤ (٢٠٪)**.
+# RSS فشل مش لأن الوصول مقطوع — لأن كل منفذ بيكتب عنوانه بنفسه، فمطابقة عنوان الصف بعنوان المنفذ
+# بتفشل. وروابط Google News مش قابلة للفك من غير JS (صفر data-n-au في 200KB)، وفكها = متصفح لكل
+# رابط = ٩٧ متصفح في الدورة. فالمسار الوحيد العملي: بحث المنفذ نفسه، على أول منفذين في كل صف بس،
+# وبسقف طلبات صريح. اللي ملقاش رابط بيفضل article_url فاضي بصراحة — مش بنخترع مصدر.
+ARTICLE_SEARCH_BUDGET = 48
+ARTICLE_SEARCH_STATS = {"tried": 0, "found": 0, "blocked": 0, "budget": ARTICLE_SEARCH_BUDGET,
+                        "note": "search on the first two outlets of each row; the rest stay empty on purpose"}
+_ARTICLE_STOP = set(("في من على الى إلى عن مع ان أن إن هذا هذه التي الذي قد كان كانت ما لا هو هي "
+                    "بعد قبل بين خلال ضد حول منذ حتى او أو ثم لكن كل بعض").split())
+_ARTICLE_BLOCKED = set()
+
+
+def _article_tokens(s):
+    t = re.sub(r"[\u064B-\u0652\u0640]", "", s or "")
+    t = t.replace("أ", "ا").replace("إ", "ا").replace("آ", "ا").replace("ى", "ي").replace("ة", "ه")
+    t = re.sub(r"[^\w\u0600-\u06FF]+", " ", t).lower()
+    return {w for w in t.split() if len(w) > 2 and w not in _ARTICLE_STOP}
+
+
+def _article_score(title, cand):
+    a, b = _article_tokens(title), _article_tokens(cand)
+    if not a or not b:
+        return 0.0
+    return len(a & b) / float(min(len(a), len(b)))
+
+
+def _search_article_url(domain, title, timeout=8):
+    """The publisher's own search page, and the first link on it that matches this row's headline."""
+    toks = sorted(_article_tokens(title), key=len, reverse=True)[:3]
+    if not toks:
+        return None
+    q = urllib.parse.quote(" ".join(toks))
+    for path in ("/?s=%s", "/search?q=%s", "/ar/search?q=%s", "/search/?q=%s"):
+        url = "https://%s" % (domain + path % q)
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0",
+                                                       "Accept-Language": "ar,en;q=0.8"})
+            with urllib.request.urlopen(req, timeout=timeout) as f:
+                body = f.read(400000).decode("utf-8", "replace")
+        except Exception as exc:
+            code = getattr(exc, "code", None)
+            if code in (401, 403, 429):
+                _ARTICLE_BLOCKED.add(domain)
+                return None
+            continue
+        best, best_url = 0.0, None
+        for m in re.finditer(r'<a[^>]+href=["\']([^"\']+)["\'][^>]*>(.*?)</a>', body, re.S):
+            text = html_mod.unescape(re.sub(r"<[^>]+>", "", m.group(2))).strip()
+            if len(text) < 15:
+                continue
+            sc = _article_score(title, text)
+            if sc > best:
+                best, best_url = sc, m.group(1)
+        if best >= 0.4:
+            return best_url
+        return None
+    return None
+
+
+def resolve_article_urls(items, budget=None):
+    """Fill article_url from the publisher's own search — first two outlets per row, capped."""
+    limit = ARTICLE_SEARCH_BUDGET if budget is None else budget
+    pairs = []
+    for it in items:
+        title = it.get("title_ar") or it.get("title") or ""
+        n = 0
+        for o in it.get("outlets") or []:
+            if not isinstance(o, dict):
+                continue
+            if str(o.get("article_url") or "").strip():
+                continue
+            d = str(o.get("domain") or "").strip().lower()
+            if not d or d in _ARTICLE_BLOCKED:
+                continue
+            pairs.append((o, d, title))
+            n += 1
+            if n >= 2:
+                break
+    if not pairs:
+        return ARTICLE_SEARCH_STATS
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        results = list(ex.map(lambda p: _search_article_url(p[1], p[2]), pairs[:limit]))
+    for (o, d, _t), url in zip(pairs[:limit], results):
+        ARTICLE_SEARCH_STATS["tried"] += 1
+        if url:
+            o["article_url"] = url
+            ARTICLE_SEARCH_STATS["found"] += 1
+    ARTICLE_SEARCH_STATS["blocked"] = len(_ARTICLE_BLOCKED)
+    ARTICLE_SEARCH_STATS["rows_with_two_outlets"] = sum(
+        1 for it in items if len([o for o in (it.get("outlets") or [])
+                                  if isinstance(o, dict) and str(o.get("article_url") or "").strip()]) >= 2)
+    return ARTICLE_SEARCH_STATS
+
+
 def enrich(payload):
     items = payload.get("items") or []
     # 2026-12-31 13:22 (A-132): عدّاد واحد لكل صف بيخرج من الفيد بعد ما المحرك سلّمه.
@@ -3504,8 +3601,10 @@ def enrich(payload):
     if _learned:
         print("trends-publish: outlet name map +%d (now %d)" % (_learned, len(_OUTLET_MAP)))
     _all_outlets = [o for it in items for o in (it.get("outlets") or [])]
+    resolve_article_urls(items)
     summary = {
         "schema": "trends.feed-enrichment/1",
+        "article_search": ARTICLE_SEARCH_STATS,
         "at": iso(NOW),
         "fresh_hours": FRESH_HOURS,
         "items": len(items),
