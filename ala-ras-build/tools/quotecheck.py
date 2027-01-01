@@ -928,7 +928,22 @@ def check_all():
                 # بناخده زي ما هو من غير أي جلب، والجديد أو المتغيّر بس هو اللي بيتفحص.
                 _bsha0 = _row_key(body)
                 _prev_row = PREV_BODY.get((rec["slug"], code)) or {}
-                if _prev_row and _prev_row.get("status") and _prev_row.get("body_sha1") == _bsha0:
+                # ٣١/١٢ ٢٣:١٠ (main): العدّاد بيقلّل الرقم. صفوف `cached` كانت شايلة
+                # longest_run محسوب على نص مصدر أقصر (قال ١٠ و١٣، وإعادة القياس على
+                # نص الصفحة الكامل بتدّي ١٥). السبب: إعادة الاستخدام بتحصل **قبل** أي جلب،
+                # ومفتاحها عنوان+متن+لينكات المصادر — مش نص المصدر نفسه. فأي صفحة مصدر
+                # كبرت أو اتقرأت كامل بعد كده، رقمها القديم بيفضل مجمّد.
+                # الحل: أي صف فيه تداخل مسجّل (BODY_OVERLAP أو longest_run >= NGRAM)
+                # بيتقاس كل جولة، مهما كان المتن ما اتغيرش. الصفوف النضيفة بس هي اللي بتتعاد.
+                _prev_run0 = int(_prev_row.get("longest_run") or 0)
+                # ١/١ ٠٨:١٠ (main): صفحة `trend-poultry-prices` كان فيها ١١ كلمة منسوخة و`longest_run`
+                # المخزّن صفر — فقاعدة «المعلَّم بس يتقاس» مش هتشوفها. أي صف من غير `compared_chars`
+                # (حكم قديم مش معروف على أي نص اتقاس) بيتقاس مرة واحدة كاملة.
+                _must_recheck = (_prev_row.get("status") == "BODY_OVERLAP"
+                                 or _prev_run0 >= NGRAM
+                                 or not _prev_row.get("compared_chars"))
+                if (_prev_row and _prev_row.get("status") and not _must_recheck
+                        and _prev_row.get("body_sha1") == _bsha0):
                     _row = dict(_prev_row)
                     _row["reused_from_previous_run"] = True
                     _row["reused_at"] = _prev_row.get("at", "")
@@ -1036,6 +1051,9 @@ def check_all():
                 # متن = صفين ناقصين، وهما بالظبط السجلات الجديدة.
                 rows.append({"via": "fetched", "slug": rec["slug"], "lang": code, "kind": "body", "status": status,
                              "body_sha1": _bsha, "longest_run": n, "snippet": snippet,
+                             # كام حرف مصدر اتقارن فعلًا — عشان «صفر تداخل» يبقى مقيس
+                             # على نص معروف الطول، مش على استخراج قصير مش باين.
+                             "compared_chars": sum(len(_t) for _u, _t in texts),
                              "found_in": url, "sources_fetched": len(texts),
                              "sources_declared": len(declared),
                              "unverified": bool(declared) and len(texts) < len(declared),
