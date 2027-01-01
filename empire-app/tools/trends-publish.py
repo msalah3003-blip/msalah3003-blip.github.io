@@ -2172,13 +2172,35 @@ def source_host(url):
 _QUOTE_LINK = re.compile(r"(https?://|www\.)")
 _QUOTE_LEAD = re.compile(r"^(و|كما|أما|اما)\s+")
 _QUOTE_VERB = re.compile(
-    r"(^|\s)(ي|ت|ن|أ)[\u0621-\u064A]{3,}"
+    r"(^|\s)(ي|ت|ن|أ|ا(?!ل))[\u0621-\u064A]{3,}"
     r"|(^|\s)(قال|أعلن|أكد|كشف|أشار|أوضح|ذكر|أضاف|بلغ|سجل|ارتفع|انخفض|وصل|قرر|أطلقت|أطلق|توقع|"
     r"حذر|نفى|أعلنت|كشفت|أشارت|ذكرت|سجلت|بلغت|ارتفعت|انخفضت|وصلت|قررت|توقعت|حذرت|نفت|أضافت)(\s|$)")
 _QUOTE_CHROME = re.compile(
     r"(\s\|\s|جاري تحميل|جارٍ تحميل|No Comment|شاهد الفيديو|شاهد ايضا|شاهد أيضا|"
     r"اقرأ أيضا|اقرأ ايضا|اقرأ المزيد|تابعونا|جميع الحقوق|الأكثر قراءة)")
 _QUOTE_NAMED_SAID = re.compile(r"^\s*(قال|قالت)\s+[\u0621-\u064A]{3,}")
+# 2027-01-01 18:25 (main): «وقال مسؤول» بعد شيل الواو بيبقى «قال مسؤول»، و`_QUOTE_NAMED_SAID`
+# القديم كان بيعدّ «مسؤول» اسمًا لأنه مجرد كلمة عربية بعد «قال». اللقب مش اسم: القايمة دي
+# بتفرّق «قال مسؤول» (بلا اسم) من «قال السيسي» (باسم).
+_QUOTE_ROLE_WORDS = {
+    "مسؤول", "مسئول", "مصدر", "مصادر", "متحدث", "المتحدث", "ناطق", "الناطق",
+    "بيان", "تقرير", "دراسة", "وزير", "الوزير", "رئيس", "الرئيس", "خبراء",
+    "الخبراء", "باحث", "باحثون", "مسح", "مراسل", "شاهد", "شهود", "مصادر",
+}
+
+
+def _quote_said_named(s):
+    """«قال/قالت» + اسم. اللقب («مسؤول» · «مصدر» · «وزير») مش اسم، فالجملة تبقى بلا قائل."""
+    m = re.match(r"^\s*(?:قال|قالت)\s+(\S+)", s)
+    if not m:
+        return False
+    w = m.group(1).strip("،,.«»\"'؛:!?")
+    if len(w) < 3 or w in _QUOTE_ROLE_WORDS:
+        return False
+    return bool(re.search(r"[\u0621-\u064A]", w))
+
+
+_QUOTE_DIAC = re.compile(r"[\u064B-\u0652\u0670]")
 
 
 def pick_quote(raw):
@@ -2214,10 +2236,18 @@ def pick_quote(raw):
             continue
         if _QUOTE_LEAD.match(s):
             continue
-        if not _QUOTE_VERB.search(s):
+        # 2027-01-01 18:25 (main): الواو بتلزق في العربي («وقال» · «وافتتحت»)، والنجمة في
+        # `_QUOTE_LEAD` كانت هتكسر كلمات عادية بتبدأ بواو («وسط» · «وزير»). الحل: شيل الواو
+        # مرة واحدة، طبّق قواعد الفعل و«قال بلا اسم» على الباقي، وسيب «وسط» تبقى «سط» فمش
+        # هتعدّي قاعدة الفعل لأنها مش فعل.
+        _s = s
+        if _s.startswith("و") and len(_s) > 1:
+            _s = _s[1:].lstrip()
+        _chk = _QUOTE_DIAC.sub("", _s)
+        if not _QUOTE_VERB.search(_chk):
             continue
         # "قال" with nobody named is a verb with no speaker - not a quotation
-        if re.search(r"(^|\s)قال(\s|$)", s) and not _QUOTE_NAMED_SAID.match(s):
+        if re.search(r"(^|\s)قال(\s|$)", _chk) and not _quote_said_named(_chk):
             continue
         if not re.search(r"[\u0600-\u06FF]", s) and not re.search(r"[A-Za-z]{3}", s):
             continue
