@@ -4718,16 +4718,10 @@ def depth_summary(rows, today, live=None):
         return {"pages": 0}
     mid = vals[len(vals) // 2] if len(vals) % 2 else (vals[len(vals)//2 - 1] + vals[len(vals)//2]) // 2
     today_rows = [r for r in rows if (r.get("published_at") or "")[:10] == today]
-    _bf = _below_floor_records(rows, DEPTH_FLOOR)
     return {
         "pages": len(vals),
         "depth_floor": DEPTH_FLOOR,
-        # ١/١ ٠٨:١٤ (main): الرقم والاسم من نفس الدالة، مش اتنين تعريف. `vals` بتستثني
-        # السجل اللي طوله ٠ (`if r.get("body_chars")`)، فكان العدّاد يقول ٢ والقايمة ٣.
-        "below_floor": len(_bf),
-        "below_floor_definition": ("سجل حيّ (له صفحة) مجموعه langs.ar.body أقل من depth_floor. "
-                                   "السجل بمتن ٠ محسوب ومعلَّم empty_body."),
-        "below_floor_records": _bf,
+        "below_floor": len([v for v in vals if v < DEPTH_FLOOR]),
         "median_body_chars": mid,
         "median_page_chars": sorted(r.get("page_chars") or 0 for r in rows)[len(rows)//2],
         "min_body_chars": vals[0],
@@ -4739,65 +4733,6 @@ def depth_summary(rows, today, live=None):
         "last_5": [{"slug": r["slug"], "at": r.get("published_at"), "body_chars": r["body_chars"]}
                    for r in rows[-5:]],
     }
-
-
-def _shorten_commit(relpath, floor):
-    """الكوميت اللي قصّر متن سجل منشور — من tools/depth_sweep.py، مصدر واحد للحساب."""
-    try:
-        tools_dir = os.path.join(HERE, "tools")
-        if tools_dir not in sys.path:
-            sys.path.insert(0, tools_dir)
-        import depth_sweep                      # noqa: PLC0415
-        return depth_sweep.shorten_commit(relpath, floor, cwd=os.path.dirname(HERE))
-    except Exception as e:                       # noqa: BLE001
-        return {"measured": False, "why": "depth_sweep مش متاح: %s" % str(e)[:80]}
-
-
-def _below_floor_records(rows, floor):
-    """أسماء السجلات الحيّة اللي متنها تحت الأرضية، مش العدّاد بس.
-
-    ١/١ ٠٨:٠٦ (main): `below_floor` كان رقم بلا اسم، والرقم بلا اسم مش بيقول لمحمد
-    أي صفحة يفتح. السجل اللي اتكتب فوق الأرضية واتعدّل بعدها بينزل متنًا وهو منشور
-    ومفهرس ومحدش شايفه (إيران ١٠٢٩→٩٥٨ · جنينة الحيوانات ١٣٢٥→٦٨٨). فبقى مع الرقم:
-    المسار والطول والكوميت اللي قصّ، بيتحسبوا وقت `status` اللي بيشتغل كل دورة —
-    مش من workflow في .github/ مش بنملكه، ومش من cycle.py اللي مفيش حاجة بتناديه.
-    """
-    out = []
-    for r in rows:
-        n = r.get("body_chars") or 0
-        if n >= floor:
-            continue
-        slug = r.get("slug") or ""
-        path = "ala-ras-build/editorial/%s.json" % slug
-        if not os.path.exists(os.path.join(HERE, "editorial", slug + ".json")):
-            path = _find_record_path(slug) or path
-        out.append({"slug": slug, "path": path, "body_chars": n,
-                    "published_at": r.get("published_at"),
-                    # ١/١ ٠٨:١٤ (main): سجل منشور بمتن ٠ أسوأ من سجل قصير — يتعلّم، ما يتخطّاش.
-                    "empty_body": n == 0,
-                    "shortened_by": _shorten_commit(path, floor)})
-    out.sort(key=lambda x: x["body_chars"])
-    return out
-
-
-def _find_record_path(slug):
-    """السجل مش دايمًا editorial/<slug>.json — ممكن يكون جوّه _legacy-*.json."""
-    d = os.path.join(HERE, "editorial")
-    try:
-        names = sorted(os.listdir(d))
-    except OSError:
-        return None
-    for fn in names:
-        if not fn.endswith(".json") or not fn.startswith("_legacy"):
-            continue
-        try:
-            recs = json.load(open(os.path.join(d, fn), encoding="utf-8"))
-        except Exception:                        # noqa: BLE001
-            continue
-        for one in (recs if isinstance(recs, list) else []):
-            if isinstance(one, dict) and one.get("slug") == slug:
-                return "ala-ras-build/editorial/" + fn
-    return None
 
 
 # ── hub links ────────────────────────────────────────────────────────────────────────────────
@@ -5146,9 +5081,6 @@ def cmd_status(args):
     ]
     duplicate_pairs_confirmed = None
     duplicate_pairs_excluded = []
-    # ١/١ ٠٨:١٨ (main): استثناء على زوج مش حيّ = رقم بيقول «مستثنى» وهو مش موجود.
-    # بنقيسه كل دورة ونسمّيه، ومش بنشيله لوحدنا — الشيل قرار، مش قياس.
-    _dp_stale = []
     if duplicate_pairs_live_n is not None:
         _dp_keys = set()
         try:
@@ -5235,18 +5167,6 @@ def cmd_status(args):
             print("::warning::duplicate_pairs handled/unhandled ما اتحسبوش: %s" % type(_dpe).__name__)
             duplicate_pairs_handled = 0
             duplicate_pairs_unhandled = duplicate_pairs_confirmed
-        # ١/١ ٠٨:١٨ (main): كل استثناء يتأكد إنه لسه حيّ. اللي زوجه مش في الأزواج الحيّة
-        # بيتسجل في excluded_stale — الرقم اللي كان بيعدّ استثناءات ميتة بقى يقول كده.
-        _excl_now = {tuple(sorted(str(_x) for _x in (_e.get("pair") or [])))
-                     for _e in duplicate_pairs_excluded}
-        for _e in duplicate_pairs_excluded:
-            _k = tuple(sorted(str(_x) for _x in (_e.get("pair") or [])))
-            if _k not in _dp_keys:
-                _dp_stale.append({"pair": list(_e.get("pair") or []),
-                                  "why": str(_e.get("why") or "")[:160],
-                                  "state": "الزوج مش حيّ — الاستثناء ميت"})
-        if _dp_stale:
-            print("duplicate_pairs: %d استثناء على زوج مش حيّ (excluded_stale)" % len(_dp_stale))
     # ٣٠/١٢ ٠٢:٣٧ (main): سجل موجود في مكانين. لو اتنين، أي تعديل في واحد بيضيع بصمت.
     # العدّ بالـslug: editorial/ (اللي load_editorial بيقراه) مقابل data/drafts/.
     records_in_two_places = []
@@ -6034,25 +5954,6 @@ def cmd_status(args):
         "expected_interval_minutes": EXPECTED_INTERVAL,
         "stale_after_minutes": STALE_AFTER,
         "silent_after_minutes": SILENT_AFTER,
-        # ١/١ ٠٨:١٨ (main): «رقم مشتق بيبان دقيق وهو مش متأكد منه أسوأ من رقم ناقص».
-        # كل عدّاد مشتق بيطلع هنا جنب العدّادين اللي اشتق منهم، مش لوحده.
-        "derived": {
-            "duplicate_pairs": {
-                "unhandled": duplicate_pairs_unhandled,
-                "live": duplicate_pairs_live_n,
-                "excluded": len(duplicate_pairs_excluded),
-                "handled": duplicate_pairs_handled,
-                "formula": "unhandled = live − excluded − handled",
-                "definition": ("live = أزواج حيّة (الطرفين index,follow وبيشتركوا مصدر) · "
-                               "excluded = أزواج في قايمة _DP_NOT_DUPLICATES أو نمط trends/<slug> "
-                               "مقابل trend-<slug> · handled = واحد من طرفيها canonical بيشاور على التاني"),
-                "excluded_stale": _dp_stale,
-                "excluded_stale_count": len(_dp_stale),
-                "excluded_note": ("قايمة الاستثناءات مالهاش تواريخ للسجلات القديمة — تاريخها مش "
-                                  "معروف ومش مخترع. أي استثناء جديد لازم يتسجل بتاريخه وسببه."),
-                "measured_at": now.isoformat(timespec="seconds"),
-            },
-        },
         "gate": _gate_counts(),
         "last_page_at": last_page or None,
         "pages_total": pages_total,
