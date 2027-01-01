@@ -403,7 +403,15 @@ def fetch_text(url, lang=None, allow_reader=True):
                 "Sec-Fetch-Mode": "navigate",
                 "Sec-Fetch-Site": "none",
             })
-            req = urllib.request.Request(url, headers=hdrs)
+            # 2027-01-01 (A-119): رابط فيه عربي خام بيرمي UnicodeEncodeError جوّه
+            # Request، والاستثناء بيتسجل `other` — يعني «ما قسناش» بيتقرا «فشل».
+            # قاس ١/١: kooora وyoum7 (رابطين بعنوان عربي خام) فشلوا في البناء ورجعوا
+            # 200 بعد الترميز. بنرمّز المسار قبل الطلب، وبنحافظ على % الموجود.
+            _sp = urllib.parse.urlsplit(url)
+            _safe = urllib.parse.urlunsplit(
+                (_sp.scheme, _sp.netloc, urllib.parse.quote(_sp.path, safe="/%"),
+                 _sp.query, _sp.fragment))
+            req = urllib.request.Request(_safe, headers=hdrs)
             raw = _open_with_deadline(req, connect_timeout=20, deadline=25)
             if len(raw) > 500:
                 err = ""
@@ -435,7 +443,7 @@ def fetch_text(url, lang=None, allow_reader=True):
                                "+http://www.google.com/bot.html)"),
                 "Accept-Language": ("%s,%s;q=0.9,en;q=0.5" % (lang, lang)) if lang else "ar,en;q=0.8",
             })
-            _raw2 = _open_with_deadline(urllib.request.Request(url, headers=_gb),
+            _raw2 = _open_with_deadline(urllib.request.Request(_safe, headers=_gb),
                                         connect_timeout=12, deadline=18)
             if len(_raw2) > 500:
                 raw = _raw2
