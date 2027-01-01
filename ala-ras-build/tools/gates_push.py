@@ -127,6 +127,10 @@ def main():
         if name == "quotes":
             # أمر main ٢٩/١٢ ٠٥:٢٤ — بوابة الاقتباس تقيس سجلات الدفعة بس، والأرشيف له تدقيق يومي.
             _env["QUOTE_SLUGS"] = ",".join(sorted(slugs))
+        if name == "images":
+            # ١/١ ٠٦:١٠ — بوابة الصور كانت بتحسب دفعة من الشجرة (السجلات اللي لسه ملهاش صفحة)،
+            # فسجلات وكلاء تانيين بلا صفحة كانت بتوقف دفعي. الدفعة = خريطة الدفع.
+            _env["ALA_BATCH_SLUGS"] = ",".join(sorted(slugs))
         try:
             out = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True,
                                  timeout=420, env=_env).stdout

@@ -160,8 +160,11 @@ def main():
     # ٣٧ مشكلة في صفحات ترند قديمة كانت بتوقف دورة بتاعة حاجة تانية خالص.
     # الدفعة = السجلات اللي لسه ملهاش صفحة على الشجرة (اللي الدورة دي هتنشرها)،
     # أو الأسماء اللي في ALA_BATCH_SLUGS لو حد مرّرها.
-    batch_env = (os.environ.get("ALA_BATCH_SLUGS") or "").strip()
-    if batch_env:
+    # ١/١ ٠٦:١٠ — الحاجز على دفعة الدورة دي بس. gates_push بيمرّر سلاجات الخريطة، ولو الخريطة
+    # مالهاش سجلات بيمرّر سلسلة فاضية = «مفيش سجل في الدفعة»، بدل ما يرجع لقياس الشجرة كلها
+    # فتحجز دفعة مالهاش علاقة (٣٥ مشكلة ترند كانت بتوقف كل دورة).
+    batch_env = os.environ.get("ALA_BATCH_SLUGS")
+    if batch_env is not None:
         batch = {x.strip() for x in batch_env.split(",") if x.strip()}
     else:
         site_dir = os.path.join(ROOT, "site")
