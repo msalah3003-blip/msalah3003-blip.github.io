@@ -287,6 +287,9 @@ jobs:
           [ -z "${pairs}" ] && exit 0
           echo "${pairs}" | while read -r sha kv pv; do
             [ -z "$sha" ] && continue
+            # 2027-01-01 (main): علامة لكل SHA — التقرير كان بيقول «NOT reverted» في كل الأحوال
+            # لأنه مكانش فيه أي أثر يقراه. العلامة دي هي الحقيقة الوحيدة اللي التقرير بيبني عليها.
+            rm -f "$RUNNER_TEMP/reverted-$sha" "$RUNNER_TEMP/revert-failed-$sha"
             for i in 1 2 3; do
               git fetch origin main -q || true
               git reset --hard -q origin/main
@@ -306,6 +309,7 @@ jobs:
                   echo "::warning::partial revert of ${sha} produced no change — falling back to full revert"
                   if ! git revert --no-edit "$sha" >/tmp/revert.out 2>&1; then
                     echo "::warning::could not revert ${sha} (conflict) — the file stays"
+                    touch "$RUNNER_TEMP/revert-failed-$sha"
                     break
                   fi
                 else
@@ -315,6 +319,7 @@ jobs:
               else
                 if ! git revert --no-edit "$sha" >/tmp/revert.out 2>&1; then
                   echo "::warning::could not revert ${sha} (conflict) — the file stays; see the run log"
+                  touch "$RUNNER_TEMP/revert-failed-$sha"
                   break
                 fi
               fi
@@ -323,9 +328,16 @@ jobs:
               python3 -c "import datetime,json,sys;n=datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat().replace('+00:00','Z');open('gate-exits.jsonl','a',encoding='utf-8').write(json.dumps({'at':n,'sha':sys.argv[1],'revert_sha':sys.argv[2],'agent':'ownership-gate','path':'(reverted)','mode':'reverted'},ensure_ascii=False)+chr(10))" "$sha" "$rsha"
               git add gate-exits.jsonl
               git -c user.name="ownership-gate" -c user.email="ownership-gate@users.noreply.github.com" commit -q -m "gate-exits: revert ${sha}" -m "Agent: ownership-gate" || true
-              if git push -q origin HEAD:main; then echo "reverted ${sha} -> ${rsha}"; break; fi
+              if git push -q origin HEAD:main; then echo "reverted ${sha} -> ${rsha}"; touch "$RUNNER_TEMP/reverted-$sha"; break; fi
               sleep 5
             done
+          done
+          # 2027-01-01 (main): الريفورت بيفشل على الملفات اللي بتتكتب كل دورة — trends.yml و
+          # status.json — لأن كوميتات تانية بتعدّل نفس الملف بعده. دي طبيعة الملفات دي، مش
+          # مشكلة في البوابة. الرجوع بالمسار بس، ومفيش كتابة فوق شغل حد: التعارض = تقرير صادق
+          # وبني آدم بيحلّه. الحل الحقيقي إن البوابة تمنع الـpush نفسه قبل ما يدخل (بند مستقبلي).
+          for s in $(echo "${pairs}" | awk '{print $1}'); do
+            [ -f "$RUNNER_TEMP/reverted-$s" ] || touch "$RUNNER_TEMP/revert-failed-$s"
           done
           exit 0
 
@@ -505,7 +517,20 @@ jobs:
               *)
                 why="سبب مش معروف (${reason:-none}) — البوابة ما بترجعش كوميت بلا سبب" ;;
             esac
-            echo "::error title=ownership::${why}: ${sha} (NOT reverted - reported only)"
+            if [ -f "$RUNNER_TEMP/reverted-$sha" ]; then
+              echo "::warning title=ownership::اترفض واترجّع: ${why}: ${sha}"
+            elif [ -f "$RUNNER_TEMP/revert-failed-$sha" ]; then
+              echo "::error title=ownership::اترفض ولسه لايف — الرجوع فشل (تعارض على الأغلب): ${why}: ${sha}"
+              echo "$sha" >> /tmp/not-reverted.txt
+            else
+              echo "::error title=ownership::اترفض ومسار الرجوع ما اشتغلش (مفيش علامة): ${why}: ${sha}"
+              echo "$sha" >> /tmp/not-reverted.txt
+            fi
           done
-          exit 1
+          if [ -s /tmp/not-reverted.txt ]; then
+            echo "::error title=ownership::كوميتات مرفوضة ولسه لايف: $(tr '\n' ' ' < /tmp/not-reverted.txt)"
+            exit 1
+          fi
+          echo "كل الكوميتات المرفوضة اترجعت — الرن يكمّل"
+          exit 0
 
