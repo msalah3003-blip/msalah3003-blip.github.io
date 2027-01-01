@@ -5925,6 +5925,15 @@ def cmd_status(args):
                   % (("%d دقيقة" % (audit_age_seconds // 60)) if audit_age_seconds is not None
                      else "عمره مجهول"))
 
+    # 2027-01-01 10:50 (main): عدّاد من غير تاريخ أسوأ من مفيش عدّاد — بتقارن رقم برقم مش
+    # عارف مصدره. الملف بيحفظ آخر ٢٤ قراءة، فالسؤال «كان كام الصبح؟» بيتجاوب من الملف نفسه
+    # بدل ما يفضل «مش قادر أثبت».
+    _hist = list(prev.get("history") or [])[-23:]
+    _hist.append({"at": now.isoformat(timespec="seconds"), "state": state,
+                  "pages_today": pages_today, "pages_total": pages_total,
+                  "last_page_at": last_page,
+                  "duplicate_pairs_unhandled": duplicate_pairs_unhandled})
+
     runs = (prev.get("runs") or [])[-49:]
     runs.append({"at": now.isoformat(timespec="seconds"),
                  "feed": feed.get("generated_at"),
@@ -6109,6 +6118,7 @@ def cmd_status(args):
         "rejected_today": rejected_today,
         "state": state,
         "state_reason": reason,
+        "history": _hist,
         "runs": runs,
     }
     os.makedirs(os.path.dirname(sp), exist_ok=True)
