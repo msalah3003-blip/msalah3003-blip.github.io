@@ -2781,7 +2781,7 @@ def enrich(payload):
                      and (it.get("standing") or {}).get("ok") is True
                      and it.get("source_verdict") == "loaded") else 0
     _cands.sort(key=lambda it: (-_ready(it), -float(it.get("score") or 0)))
-    print("site routing: %d candidates, taking %d (%d ready first)"
+    print("site routing: %d candidates, taking %d (%d standing_ok first)"
           % (len(_cands), min(SITE_TOP_N, len(_cands)), sum(1 for it in _cands if _ready(it))))
     # 2026-12-29 19:25: the count above is the only evidence of whether the order can fire, and it
     # printed 0 on a feed that ends with four ready rows. This line says which input is missing at the
@@ -3041,7 +3041,14 @@ def enrich(payload):
         _NO_SITE = ("tarikh-hadarat", "atlas-water", "mostaqbal-alalam")
         _tb = str(it.get("target_blog") or "").strip()
         _rt = str(it.get("route_to") or "").strip()
-        if _tb and _rt and _tb != _rt:
+        # 2027-01-01 (main 10:46): قرار «الصف ده للموقع» اللي اتاخد فوق (site:top5-by-score)
+        # كان بيتمسح هنا، والصف يرجع بلوج — والعلامة تفضل. dadce173 كتب الحارس ده 08:47:08Z،
+        # و33240b76 كتب الملف تاني 08:47:21Z من نسخة قبله فمسحه — عاش ١٣ ثانية.
+        _site_choice = str(it.get("route_source") or "").startswith("site:")
+        if _site_choice and _tb and _rt and _tb != _rt:
+            it["route_kept"] = {"target_blog": _tb, "route_to": _rt,
+                                "why": "site-choice-not-overridden"}
+        if _tb and _rt and _tb != _rt and not _site_choice:
             it["route_conflict"] = {"target_blog": _tb, "route_to": _rt, "resolved_by": "target_blog"}
             it["route_to"] = _tb
             _rt = _tb
@@ -3077,6 +3084,37 @@ def enrich(payload):
                                           % (_sd.get("overlap") or 0,
                                              (_sd.get("title") or "")[:110],
                                              _sd.get("published_at") or "no date"))
+
+    # 2027-01-01 (main 11:24): التوجيه بيختار قبل ما `why_not` يتولد، فبياخد ٥ بالـscore
+    # وواحد بس بيعدّي بوابة الباني. مقيس على فيد 09:10Z: `taking 5` والموقع استقبل `1 eligible`.
+    # الحكم: اللي اتاخد ومش `ready` بيترجّع لوجهته الأصلية، والمقعد الفاضي بياخده أعلى `ready`
+    # مش متاخد. العدّادان بيطبعوا عشان الرقم يبان بدل ما يتخبى.
+    _released = 0
+    _refilled = 0
+    for it in items:
+        if str(it.get("route_source") or "") == "site:top5-by-score" and it.get("why_not") != "ready":
+            it["route_released_reason"] = it.get("why_not")
+            it["route_to"] = it.get("route_taken_from") or ""
+            it["route_source"] = "site:released-not-ready"
+            _released += 1
+    _taken = len([it for it in items
+                  if str(it.get("route_source") or "") == "site:top5-by-score"])
+    if _released:
+        _pool = [it for it in items
+                 if it.get("why_not") == "ready" and not it.get("exclusion")
+                 and (it.get("route_to") or "").strip() not in ("", ROUTE_SITE)
+                 and not str(it.get("route_to") or "").startswith("excluded")
+                 and (it.get("route_to") or "").strip() not in _NO_SITE]
+        _pool.sort(key=lambda it: -float(it.get("score") or 0))
+        for it in _pool[:max(0, SITE_TOP_N - _taken)]:
+            it["route_taken_from"] = it.get("route_to")
+            it["route_to"] = ROUTE_SITE
+            it["route_section"] = ROUTE_SITE_FIELDS.get((it.get("field") or "").strip().lower())
+            it["route_source"] = "site:top5-by-score-after-ready"
+            _refilled += 1
+    print("site routing after why_not: released %d not-ready, refilled %d ready, site now holds %d"
+          % (_released, _refilled,
+             len([it for it in items if str(it.get("route_source") or "").startswith("site:top5")])))
 
     # --- the page a returning reader comes back to: the same topic's earlier page ---------------------
     # A lookup in the ledger the engine already keeps, one line per story, and nothing that can stop a
