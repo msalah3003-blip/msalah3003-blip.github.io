@@ -828,20 +828,108 @@ def _outlet_excluded(domain, name=""):
     return any(low == x or low.startswith(x) for x in OUTLET_EXCLUDE_NAMES)
 
 
+_TWO_PART_TLD = {"com.eg", "net.eg", "org.eg", "gov.eg", "com.sa", "com.ae", "co.uk", "com.kw",
+                 "com.qa", "com.bh", "com.om", "com.jo", "com.lb", "com.ma", "com.tr", "co.in"}
+
+
+def _reg_domain(d):
+    """The publisher a domain belongs to, not the hostname.
+
+    2027-01-01 (main): www.youm7.com, m.youm7.com and youm7.com are one newsroom, and the outlet count
+    treated them as separate publishers. Measured on the 05:00:15Z feed: «الفلوس هتلعب معاهم» carried
+    www.youm7.com + www.elwatannews.com + m.youm7.com and read outlet_count 3 when two newsrooms wrote it.
+    """
+    d = str(d or "").strip().lower()
+    if not d:
+        return ""
+    d = re.sub(r"^(?:[a-z0-9-]+\.)+(?=(?:www|m|amp|mobile|beta|web)\.)", "", d)
+    for p in ("www.", "m.", "amp.", "mobile.", "beta.", "web."):
+        if d.startswith(p):
+            d = d[len(p):]
+    parts = d.split(".")
+    if len(parts) >= 3 and ".".join(parts[-2:]) in _TWO_PART_TLD:
+        return ".".join(parts[-3:])
+    return ".".join(parts[-2:]) if len(parts) >= 2 else d
+
+
+# 2027-01-01 (main): the outlet set was recomputed from scratch every cycle, so the same story came back
+# with one publisher after carrying three an hour earlier, and its verdict flipped with it. The set is
+# kept per topic and unioned inside a window: a publisher that saw the story 48 hours ago still
+# corroborates it, one that saw it last week does not - a union without a window is a row that passes on
+# evidence nobody can still open.
+OUTLET_UNION_PATH = os.path.join(pub, "state", "outlet-union.json")
+OUTLET_UNION_HOURS = 48
+_OUTLET_UNION = {}
+
+
+def _outlet_union_load():
+    global _OUTLET_UNION
+    try:
+        with open(OUTLET_UNION_PATH, encoding="utf-8") as f:
+            _OUTLET_UNION = json.load(f) or {}
+    except (OSError, ValueError):
+        _OUTLET_UNION = {}
+    return _OUTLET_UNION
+
+
+def _outlet_union(key, fresh, now):
+    """The domains that have corroborated this topic inside the window, this cycle included."""
+    if not key:
+        return sorted(set(fresh))
+    rec = _OUTLET_UNION.get(str(key)) or {}
+    keep, stamp = {}, now - datetime.timedelta(hours=OUTLET_UNION_HOURS)
+    for d, ts in (rec.get("seen") or {}).items():
+        t = parse_dt(ts)
+        if t and t >= stamp:
+            keep[d] = ts
+    for d in fresh:
+        keep[d] = iso(now)
+    if keep:
+        _OUTLET_UNION[str(key)] = {"seen": keep, "last_cycle": iso(now)}
+    return sorted(keep)
+
+
+def _outlet_union_save():
+    if not _OUTLET_UNION:
+        return 0
+    stamp = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=OUTLET_UNION_HOURS)
+    pruned = {}
+    for k, rec in _OUTLET_UNION.items():
+        seen = {d: ts for d, ts in (rec.get("seen") or {}).items()
+                if (parse_dt(ts) or stamp) >= stamp}
+        if seen:
+            pruned[k] = {"seen": seen, "last_cycle": rec.get("last_cycle")}
+    try:
+        os.makedirs(os.path.dirname(OUTLET_UNION_PATH) or ".", exist_ok=True)
+        with open(OUTLET_UNION_PATH, "w", encoding="utf-8") as f:
+            json.dump(pruned, f, ensure_ascii=False, indent=0, sort_keys=True)
+            f.write("\n")
+        _OUTLET_UNION.clear()
+        _OUTLET_UNION.update(pruned)
+    except OSError:
+        return 0
+    return len(pruned)
+
+
 def _outlet_entry(raw):
     """One outlet as {name, url, domain} - from a name, a bare domain, or a full URL."""
     if isinstance(raw, dict):
         name = str(raw.get("name") or "").strip()
         url = str(raw.get("url") or raw.get("link") or "").strip()
-        dom = str(raw.get("domain") or "").strip() or _outlet_domain(url)
+        dom = _reg_domain(str(raw.get("domain") or "").strip() or _outlet_domain(url))
         article = str(raw.get("article_url") or "").strip()
+        # 2027-01-01 (main): an article link the engine already sent is a domain we threw away - but a
+        # Google News link is the aggregator, not the publisher, and reading it would hand every row an
+        # outlet it does not have. Only a link on a real publisher host is used.
+        if not dom and article and not _outlet_domain(article).endswith("news.google.com"):
+            dom = _reg_domain(_outlet_domain(article))
         return {"name": name or dom, "url": url, "domain": dom, "article_url": article}
     text = str(raw or "").strip()
     if not text:
         return None
     if text.lower().startswith(("http://", "https://")) or ("/" not in text and "." in text
                                                            and " " not in text):
-        dom = _outlet_domain(text)
+        dom = _reg_domain(_outlet_domain(text))
         url = text if text.lower().startswith("http") else "https://" + text
         return {"name": dom or text, "url": url, "domain": dom, "article_url": ""}
     return {"name": text, "url": "", "domain": "", "article_url": ""}
@@ -3196,6 +3284,7 @@ def enrich(payload):
     # entry into {name, url, domain, article_url}, drops the video sites, aggregators, messengers and
     # republishes that were being counted as separate outlets, and keeps the engine's own number in
     # outlet_count_engine so the record loses nothing.
+    _outlet_union_load()
     _bing_used = 0
     _linked = {}
     for it in items:
@@ -3206,7 +3295,7 @@ def enrich(payload):
     for it in items:
         title = it.get("title_ar") or it.get("title") or ""
         engine_count = it.get("outlet_count")
-        rows, seen, dropped = [], set(), []
+        rows, seen, dropped, unverified = [], set(), [], []
         _google_hit = bool(it.get("news_outlets"))
         _bing_hit = False
         _map_hit = False
@@ -3223,12 +3312,19 @@ def enrich(payload):
                 # it the link reached 11 of 97 entries; the engine's names never match Google's.
                 e["domain"] = _outlet_domain_for(e["name"])
                 _map_hit = _map_hit or bool(e["domain"])
+            # 2027-01-01 (main): one newsroom is one outlet whatever host served it.
+            e["domain"] = _reg_domain(e["domain"])
             if e["domain"] and not e["url"]:
                 e["url"] = "https://" + e["domain"] + "/"
             if _outlet_excluded(e["domain"], e["name"]):
                 dropped.append(e["name"])
                 continue
-            key = e["domain"] or e["name"]
+            if not e["domain"]:
+                # 2027-01-01 (main): an outlet with no domain is a name, not a publisher. It stays in
+                # outlets_unverified so nothing is lost, and it does not count.
+                unverified.append({"name": e["name"]})
+                continue
+            key = e["domain"]
             if key in seen:
                 continue
             seen.add(key)
@@ -3248,6 +3344,9 @@ def enrich(payload):
         # domains (measured: 3 of 9 rows mislabelled). The label is the fact, computed here once,
         # before either branch writes a reason, and both branches read it.
         _verified = sorted({r["domain"] for r in rows if r["domain"]})
+        # 2027-01-01 (main): this cycle's set and the window's set, both reported.
+        _union = _outlet_union(it.get("topic_id") or it.get("slug") or it.get("title_ar"), _verified, NOW)
+        it["outlets_this_cycle"] = len(_verified)
         if not rows and not dropped:
             # 2026-12-31 (main): a row with no outlet at all was skipped before it could say why.
             # Measured on the 23:20Z cycle: 15 single-source rows, one of them with no reason.
@@ -3263,7 +3362,7 @@ def enrich(payload):
         # row that fails the outlets gate is not publishable. Measured on the 21:38Z feed: five
         # single-source rows, all five carried why_not="ready" and three of them said
         # publishable=true while page_gates.outlets was false - the reason existed nowhere.
-        it["single_source"] = len(_verified) < MIN_OUTLETS
+        it["single_source"] = len(_union) < MIN_OUTLETS
         if it["single_source"]:
             it["single_source_reason"] = "%d verified outlet%s%s; google news %s, bing %s, map %s" % (
                 len(_verified), "" if len(_verified) == 1 else "s",
@@ -3274,6 +3373,8 @@ def enrich(payload):
             if not it.get("why_not") or it.get("why_not") == "ready":
                 it["why_not"] = "single-source"
         it["outlets"] = rows
+        if unverified:
+            it["outlets_unverified"] = unverified
         # 2026-12-31 (main): the outlets gate was computed before this pass, so a row whose count
         # just moved from one domain to two kept page_gates.outlets=false and stayed blocked while
         # it qualified. The gate is recomputed from the count that is actually in the payload, and
@@ -3282,7 +3383,7 @@ def enrich(payload):
         # with outlets=false).
         _gates = it.get("page_gates")
         if isinstance(_gates, dict):
-            _gates["outlets"] = len(_verified) >= MIN_OUTLETS
+            _gates["outlets"] = len(_union) >= MIN_OUTLETS
             it["page_gates"] = _gates
             # 2027-01-01 04:29 (main): قرار ٢٦ ديسمبر — المصدر الواحد **label مش بوابة**.
             # الصف اللي عدّى بوابتي المتن والصفحة بيتنشر ومكتوب عليه «مصدر واحد» في الصفحة
@@ -3292,7 +3393,10 @@ def enrich(payload):
                 it["why_not"] = "ready"
             it["publishable"] = publishable_verdict(it, _gates)
         it["outlet_count_engine"] = engine_count
-        it["outlet_count"] = len(rows)
+        # 2027-01-01 (main): the count a reader sees is the window's set, and this cycle's number sits
+        # beside it so "wrote it today" and "wrote it in the window" are both visible.
+        it["outlet_count"] = len(_union)
+        it["outlet_count_cycle"] = len(rows)
         it["outlets_excluded"] = dropped
         it["news_outlets"] = [r["name"] for r in rows]
         it["news_outlets_n"] = len(rows)
@@ -3312,6 +3416,9 @@ def enrich(payload):
                 and not it.get("publishable")):
             it["why_not"] = "single-source"
 
+    _union_saved = _outlet_union_save()
+    if _union_saved:
+        print("trends-publish: outlet union holds %d topics" % _union_saved)
     _learned = _save_outlet_map()
     if _learned:
         print("trends-publish: outlet name map +%d (now %d)" % (_learned, len(_OUTLET_MAP)))
