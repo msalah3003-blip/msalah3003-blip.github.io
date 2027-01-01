@@ -3246,6 +3246,7 @@ def enrich(payload):
     if _to_check:
         def _probe_site(s_):
             _url = urls[s_]
+            _old = _sh_cache.get(s_) or {}
             st = property_status(_url)
             stats = None
             _src = None
@@ -3261,12 +3262,34 @@ def enrich(payload):
                     if stats:
                         stats = dict(stats, posts_today=stats.get("delta_24h"),
                                      posts_7d=stats.get("delta_7d"))
-            cap = None if s_ in CAP_EXEMPT else _daily_cap(stats)
             e = {"url": _url, "status": st, "checked_at": iso(NOW), "stats_from": _src}
             if stats:
                 e.update(stats)
-            if cap:
-                e.update(cap)
+            # 2027-01-01 (main): "٤٢٩ معناها محدود مش ميت، ومفيش سبب إن الحد يختفي لأن الموقع رد بضغط.
+            # آخر قياس ناجح يفضل صالح ٢٤ ساعة، وبعدها يسقط ويسجّل cap_unknown." A ceiling that vanishes
+            # on a rate-limit reply is not a ceiling, and one that outlives its measurement is a guess -
+            # so the last good reading carries a date and expires.
+            if s_ in CAP_EXEMPT:
+                e["cap"] = None
+                e["cap_source"] = "exempt"
+            elif stats:
+                _cap = _daily_cap(stats)
+                if _cap:
+                    e.update(_cap)
+                e["cap_source"] = "live"
+                e["last_good_at"] = iso(NOW)
+            else:
+                _lg = parse_dt(_old.get("last_good_at"))
+                _age = round((NOW - _lg).total_seconds() / 3600.0, 1) if _lg else None
+                if _lg and _age is not None and _age <= 24 and _old.get("cap") is not None:
+                    for _k in ("cap", "revival", "quiet_days", "posts_today", "posts_7d", "last_post"):
+                        if _old.get(_k) is not None:
+                            e[_k] = _old[_k]
+                    e["cap_source"] = "last_good(%sh)" % _age
+                    e["last_good_at"] = _old.get("last_good_at")
+                else:
+                    e["cap"] = None
+                    e["cap_source"] = "unknown"
             return s_, e
         with ThreadPoolExecutor(max_workers=6) as ex:
             for s_, e in list(ex.map(_probe_site, _to_check)):
@@ -4218,6 +4241,8 @@ def enrich(payload):
                                  # 2027-01-01 (main): the per-property numbers travel with the property,
                                  # so a cap can be read against what the property actually did today.
                                  "stats_from": e.get("stats_from"), "pages": e.get("pages"),
+                                 "cap_source": e.get("cap_source"),
+                                 "last_good_at": e.get("last_good_at"),
                                  "pages_dated": e.get("pages_dated"),
                                  "delta_24h": e.get("delta_24h"), "delta_7d": e.get("delta_7d")}
                             for s_, e in site_health.items() if not str(s_).startswith("_")},
