@@ -4259,6 +4259,28 @@ def enrich(payload):
             # وبيفضل عليها بعد ما الصف يبقى publishable على الموقع البديل.
             it["reroute_reason"] = "site not live: %s" % _r
             it["route_to"] = REROUTE_FALLBACK
+            # 2027-01-01 18:10 (main): السقف اليومي بيتقاس على الوجهة، مش على الخاصية اللي اترحّل
+            # منها الصف. `site_cap` كان بيتسجل قبل الترحيل، فصف وجهته `ala-ras-kol-daqiqa` (معفاة
+            # من السقف) فضل محبوس على سقف `mostaqbal-alalam` ٣/٣ — موقع مش رايحله ومش بينشر من
+            # ٨.٢ يوم. مقيس على فيد 15:47:34Z: ٢ صفوف محبوسة كده (SRMG · هل يساعد الذكاء).
+            # العدّاد بيتحسب على المكان اللي الصفحة هتنزل فيه، والمعفاة بتتحقق على الوجهة كمان.
+            _dst = REROUTE_FALLBACK
+            _h2 = site_health.get(_dst) or {}
+            it.pop("site_cap", None)
+            if _dst in CAP_EXEMPT or _h2.get("cap") is None:
+                it["site_status"] = "ok"
+                it["site_cap_exempt"] = _dst
+            else:
+                _used2 = _cap_used.get(_dst, int(_h2.get("posts_today") or 0))
+                it["site_cap"] = {"slug": _dst, "cap": int(_h2["cap"]), "used": _used2,
+                                  "last_post": _h2.get("last_post"),
+                                  "quiet_days": _h2.get("quiet_days"),
+                                  "revival": bool(_h2.get("revival"))}
+                if _used2 >= int(_h2["cap"]):
+                    it["site_status"] = "daily_cap"
+                else:
+                    it["site_status"] = "ok"
+                    _cap_used[_dst] = _used2 + 1
             # 2027-01-01 15:32 (main): a rerouted row must not become a second page for a story the
             # site already carries. If it does, it is recorded and skipped - no page, no publishable.
             _dup = None if it.get("page_exists") else already_published(it)
