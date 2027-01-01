@@ -23,6 +23,10 @@ try:
     import redate as _redate
 except Exception:                       # noqa: BLE001
     _redate = None
+
+# 2027-01-01 (main): HERE was used at line 2472 and never defined, so the site registry was never read
+# and page_url was never assembled - the error was printed as a note and swallowed. Defined once here.
+HERE = os.path.dirname(os.path.abspath(__file__))
 IMAGE_SEEN = {}                         # image url -> how many articles of this run carried it
 REDATED = []                            # evidence lines for data/trends/redated.json
 
@@ -3600,7 +3604,12 @@ def enrich(payload):
     _learned = _save_outlet_map()
     if _learned:
         print("trends-publish: outlet name map +%d (now %d)" % (_learned, len(_OUTLET_MAP)))
-    _all_outlets = [o for it in items for o in (it.get("outlets") or [])]
+    # 2027-01-01 (main): a row can carry an outlet as a bare name instead of a dict, and this summary
+    # called .get() on every element - one string in one row crashed enrich() and stopped the publish on
+    # nine consecutive runs (AttributeError: 'str' object has no attribute 'get', line 3639). A name with
+    # no link is a real state: it is counted in `entries` and counts for neither url nor domain.
+    _all_outlets = [o if isinstance(o, dict) else {"name": str(o)}
+                    for it in items for o in (it.get("outlets") or [])]
     resolve_article_urls(items)
     summary = {
         "schema": "trends.feed-enrichment/1",
