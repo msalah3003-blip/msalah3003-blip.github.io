@@ -160,6 +160,33 @@ def _blocks(html_text):
     return out
 
 
+_ARTICLE_BOX = re.compile(
+    r"(?is)<(article|main)\b[^>]*>(.*?)</\1>|"
+    r"<(div|section)\b[^>]*(class|id)=\"[^\"]*(article-body|post-content|entry-content|article__body|"
+    r"story-body|articleBody)[^\"]*\"[^>]*>(.*?)</\3>")
+
+
+def _article_blocks(html_text):
+    """The block texts that sit inside the story's own container.
+
+    2027-01-01 15:12 (main): the only rule keeping a sentence was "it shares a word with the title",
+    and on real articles the body rarely repeats the headline's words - measured on 8 rows: 2348 of
+    4257 dropped words (55%) went out on that rule alone, while navigation and footers were already
+    gone (19 blocks of 188). A sentence inside the article container is the story whatever its words;
+    a sentence outside it still has to earn its place by the title. When no container exists the set
+    is empty and the old behaviour stands - measured by agent 119: <article> on 0 of 5 domains.
+    """
+    h = re.sub(r"(?is)<(script|style|noscript|iframe)[^>]*>.*?</\1>", " ", html_text)
+    out = set()
+    for m in _ARTICLE_BOX.finditer(h):
+        inner = m.group(2) or m.group(5) or ""
+        for mm in re.finditer(r"(?is)<(p|h2)[^>]*>(.*?)</\1>", inner):
+            t = html_mod.unescape(re.sub(r"[ \t\u00a0]+", " ", re.sub(r"(?s)<[^>]+>", " ", mm.group(2)))).strip()
+            if t:
+                out.add(t)
+    return out
+
+
 def clean_facts(it):
     """The article's own sentences, or a refusal. Cached per URL: one fetch per row per run."""
     url = it.get("source_url") or ""
@@ -178,6 +205,7 @@ def clean_facts(it):
         return res
     blocks = _blocks(html_text)
     keep = [b for b in blocks if not BOILERPLATE.search(b) and not BYLINE.search(b)]
+    _boxes = _article_blocks(html_text)
     res["dropped"] = len(blocks) - len(keep)
     ref = _toks(it.get("title_ar")) | _toks(it.get("quote"))
     facts, seen = [], set()
@@ -190,7 +218,9 @@ def clean_facts(it):
                 continue
             if w[-1].strip(".,،") in _DANGLE:
                 continue
-            if not (_toks(s) & ref):
+            # 2027-01-01 15:12 (main): inside the article container the sentence is the story even
+            # when it shares no word with the headline; outside it, the title still decides.
+            if not (_toks(s) & ref) and b not in _boxes:
                 continue
             if s[:40] in seen:
                 continue
