@@ -11,16 +11,29 @@ throttled feed looks exactly like a dead one.
 
 Usage: python3 verify-desks.py <path to desks.json> [--dry-run]
 """
-import json, re, sys, time, datetime, urllib.request
+import json, re, sys, time, datetime, gzip, urllib.request
 from email.utils import parsedate_to_datetime
 
-UA = {"User-Agent": "Mozilla/5.0 (compatible; instinct-trend-engine/1.0; +https://msalah3003-blip.github.io/)"}
+# 2027-01-01 (main): this probe decides what the gate believes, so it has to send what the engine
+# sends. Measured 04:24Z with the old UA: almodon read ok here and answered 403 to the engine;
+# arabnews read blocked here and answered 200 with 50 items to the engine. One tool measured, another
+# read, and the difference was the tool. The UA and the headers below are trends.py's own, copied
+# verbatim (UA line 41, headers line 357); gzip is accepted only because _get decompresses it now.
+_ENGINE_UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
+              "Chrome/124.0 Safari/537.36 trend-engine/1.0 "
+              "(+https://github.com/msalah3003-blip/trend-engine)")
+UA = {"User-Agent": _ENGINE_UA, "Accept": "*/*", "Accept-Encoding": "gzip",
+      "Api-User-Agent": _ENGINE_UA}
 STALE_AFTER_HOURS = 72
 
 
 def _get(url, timeout=15):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as f:
-        return f.read().decode("utf-8", "replace")
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=timeout) as f:
+        raw = f.read()
+        if (f.headers.get("Content-Encoding") or "").lower() == "gzip":
+            raw = gzip.decompress(raw)
+        return raw.decode("utf-8", "replace")
 
 
 def _items(xml):
@@ -81,9 +94,43 @@ def probe(entry, now):
     return r
 
 
+def selftest(path, ids=("aljazeera_net", "arabnews_ar")):
+    """2027-01-01 (main): after any change to this probe, two desks with known answers are measured -
+    one that answers and one that refuses - and each result is printed next to the status the list
+    carries. If the two disagree the tool is wrong, not the source: that is exactly how almodon read
+    ok while it answered 403, and arabnews read blocked while it answered 200.
+
+    rc 1 when a desk the list calls ok does not answer - the one disagreement that silently starves
+    the feed. A desk the list calls blocked but that answers is reported and does not fail the run:
+    the list is stale, and the pass will correct it.
+    """
+    d = json.load(open(path))
+    by_id = {x.get("id"): x for x in (d.get("desks") or [])}
+    rc = 0
+    for sid in ids:
+        ent = by_id.get(sid)
+        if not ent:
+            print("selftest: %s is not in %s" % (sid, path))
+            rc = 1
+            continue
+        try:
+            got = len(_items(_get(ent.get("endpoint"))))
+            live = "ok" if got else "empty"
+        except Exception as exc:  # noqa: BLE001
+            got, live = 0, "failed: %s" % str(exc)[:60]
+        said = ent.get("status")
+        flag = "AGREE" if (said == "ok") == (live == "ok") else "DISAGREE"
+        print("selftest: %-16s list=%-8s live=%-6s items=%-4s %s" % (sid, said, live, got, flag))
+        if said == "ok" and live != "ok":
+            rc = 1
+    return rc
+
+
 def main():
     path = sys.argv[1]
     dry = "--dry-run" in sys.argv
+    if "--selftest" in sys.argv:
+        return selftest(path)
     doc = json.load(open(path))
     now = datetime.datetime.now(datetime.timezone.utc)
     changed = {"recovered": [], "went_stale": [], "still_blocked": [], "new_blocks": []}
