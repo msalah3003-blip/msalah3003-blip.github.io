@@ -610,7 +610,13 @@ jobs:
 
       - name: Publish the feed and its history
         run: |
-          python3 empire-app/tools/trends-publish.py; rc=$?
+          # ١/١ ٢٢:٢٣ (main): `cmd; rc=$?` ميّت تحت `bash -e` — الشل بيخرج على الكود ٧٨ قبل ما
+          # `rc=$?` يتنفّذ أصلًا، فالحارس اللي تحت كان كود ميت (الرن 53183247070 خطوة ٢٩).
+          # القاعدة دلوقتي في كل مسار: `set +e` حوالين الاستدعاء، وبعده الحكم.
+          set +e
+          python3 empire-app/tools/trends-publish.py
+          rc=$?
+          set -e
           # 78 is the script's "nothing to publish" code: the hub already carries this payload or
           # newer. It has already printed why, and for a stale payload it exits 1 instead.
           if [ "$rc" = "78" ]; then echo "nothing published this run"; exit 0; fi
@@ -932,6 +938,11 @@ jobs:
             # `git rebase -q origin/main` → `conflict_paths=` (فاضي) → `rebase --abort` في كل محاولة،
             # فالدفع التاني عمره ما اتنفّذ. `--autostash` بيحفظ التعديلات ويرجّعها بعد الـrebase.
             # والخطأ بقى متطبع بدل ما يتخفى، عشان الفشل الجاي يتقرا من اللوج مش يتخمّن.
+            # ١/١ (main): `ala-ras-build/data/lastmod.json` ملف مش بتاعنا وبيتولّد عند صاحبه. لما
+            # بيفضل متعدّل في الشجرة، الـautostash بيرجّعه على الـhead الجديد وبيصطدم، فالـrebase
+            # بيفشل في كل محاولة (18:49Z: «needs merge» أربع مرات). بنشيل تعديلنا قبل الـrebase،
+            # فالملف يفضل بنسخة صاحبه.
+            git checkout -q -- ala-ras-build/data/lastmod.json 2>/dev/null || true
             if rebase_err=$(git rebase -q --autostash origin/main 2>&1); then
               rebased=1
             else
@@ -942,6 +953,12 @@ jobs:
                 case "$cf" in
                   data/trends/*|empire-app/data/*|trends/index.html|ala-ras-kol-daqiqa/trends/*)
                     git checkout --theirs -- "$cf" 2>/dev/null && git add -- "$cf" ;;
+                  ala-ras-build/*)
+                    # ١/١ (main): الطرف التاني يكسب هنا. في rebase، `--ours` هو الـhead الجاي من
+                    # origin/main و`--theirs` هو كوميتي أنا — فـ`--theirs` هنا كان هيكتب نسختي فوق
+                    # نسخته، وده اللي main منعه. بناخد نسخة الـhead ونكمّل الدفع.
+                    git checkout --ours -- "$cf" 2>/dev/null || git checkout origin/main -- "$cf" 2>/dev/null || true
+                    git add -- "$cf" 2>/dev/null || true ;;
                   *) ours_ok=0; echo "::warning::conflict outside the generated set: $cf" ;;
                 esac
               done
@@ -1021,7 +1038,12 @@ jobs:
             # the wires are read again before the payload is built from them.
             python3 empire-app/tools/trends-arabic-feeds.py || true
             python3 empire-app/tools/trends-global.py || true
-            python3 empire-app/tools/trends-publish.py; rc=$?
+            # ١/١ ٢٢:٢٣ (main): نفس العلة — `bash -e` بيقتل السكربت على ٧٨ قبل `rc=$?`، فالرن
+            # 53183247070 بقى أحمر على «مفيش جديد». `set +e` حوالين الاستدعاء بس، وبعده الحكم.
+            set +e
+            python3 empire-app/tools/trends-publish.py
+            rc=$?
+            set -e
             if [ "$rc" = "78" ]; then echo "nothing to publish after rebuild: the hub already carries this payload or newer"; exit 0; fi
             [ "$rc" = "0" ] || exit "$rc"
             # the reset above removed the pages the first pass wrote; build them again before the add
