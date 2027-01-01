@@ -1604,11 +1604,13 @@ def enforce_robots():
     """
     if not os.path.isdir(OUTDIR):
         return 0
-    arts = set()
-    for _w in (_written_articles() or {}).values():
-        _sl = (_w.get("slug") or "").strip()
-        if _sl:
-            arts.add("trend-" + _sl)
+    # 2027-01-01 (main): الحكم على «فيه مقال» كان من `_written_articles()` — مقالات مكتوبة بإيد
+    # في `data/trends/written/` (١١ ملف). `build_seo` بيحكم بقاعدة تانية: الجار على جذر
+    # الخاصية (trend-<slug> أو <slug>) **أو** متن الصفحة ≥ ٢٠٠ كلمة. الاتنين بيكتبوا نفس الوسم،
+    # فكل تشغيل بيقلب ٣٦ كارت (٢٣٣/٤٦ ↔ ٢٦٩/١٠) وكل رقم تكرار بيتحرك معاه.
+    # القاعدة بقت واحدة: نفس شرط build_seo بالحرف — نفس عدّاد الكلمات (article_words) ونفس
+    # الحد (MIN_ARTICLE_WORDS = ٢٠٠ = MIN_TREND_WORDS). مصدر الحقيقة واحد، والنتيجة ثابتة.
+    _prop_dir_rb = os.path.dirname(OUTDIR)
     changed = 0
     for _name in sorted(os.listdir(OUTDIR)):
         _p = os.path.join(OUTDIR, _name, "index.html")
@@ -1618,7 +1620,10 @@ def enforce_robots():
             _h = open(_p, encoding="utf-8").read()
         except OSError:
             continue
-        _want = "index,follow" if _name in arts else "noindex,follow"
+        _sib = (os.path.isfile(os.path.join(_prop_dir_rb, "trend-" + _name, "index.html"))
+                or os.path.isfile(os.path.join(_prop_dir_rb, _name, "index.html")))
+        _want = ("index,follow" if (_sib or article_words(_h) >= MIN_ARTICLE_WORDS)
+                 else "noindex,follow")
         # أول توكن بس هو اللي بيتغيّر، والباقي (max-image-preview… إلخ) بيفضل زي ما هو،
         # والقاعدة idempotent: تشغيل تاني على نفس الصفحة ما بيكتبش حاجة.
         def _fix(_m):
