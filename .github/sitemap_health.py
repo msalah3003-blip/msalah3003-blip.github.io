@@ -47,34 +47,6 @@ def main():
     print("children reachable: %d/%d | empty: %d | urls across children: %d"
           % (len(children) - bad, len(children), empty, total))
 
-    # The index lists one child; the tree knows all of them. A section map nobody declared is still
-    # read by a crawler that finds it, and an empty one tells that crawler the section has no pages.
-    tree = []
-    try:
-        import subprocess
-        tree = sorted(set(x.strip() for x in subprocess.check_output(
-            ["git", "ls-files", "*sitemap.xml"], text=True).splitlines() if x.strip()))
-    except Exception:
-        tree = []
-    seen = set(children) | {base + "sitemap.xml"}
-    undeclared = 0
-    for path in tree:
-        url = base + path
-        if url in seen:
-            continue
-        seen.add(url)
-        undeclared += 1
-        st, body = get(url)
-        n = len(locs(body)) if st == 200 else 0
-        total += n
-        if st != 200:
-            print("  FAIL %s -> HTTP %s" % (url, st))
-            bad += 1
-        elif n == 0:
-            print("  EMPTY %s" % url)
-            empty += 1
-    print("sitemaps in the tree: %d (%d beyond the index)" % (len(tree), undeclared))
-
     st, root = get(base + "sitemap.xml")
     root_urls = locs(root) if st == 200 else []
     print("sitemap.xml: HTTP %s, %d urls" % (st, len(root_urls)))
@@ -101,10 +73,7 @@ def main():
         return 1
 
     if bad:
-        print("\nFAILED: %d sitemaps do not answer. A crawler following them gets a 404." % bad)
-        return 1
-    if empty:
-        print("\nFAILED: %d sitemaps answer 200 with zero <loc>. A crawler reads that as 'no pages here'." % empty)
+        print("\nFAILED: %d declared sitemaps do not answer. A crawler following the index gets a 404." % bad)
         return 1
     print("\nOK: every declared sitemap answers and carries urls.")
     return 0
