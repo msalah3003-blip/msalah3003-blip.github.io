@@ -5432,7 +5432,11 @@ def cmd_status(args):
             # مش الوضع الطبيعي: verbatim_evidence (اقتباس متحقق بالإثبات) و
             # translated_skip (ترجمة متخطية). بالتعريف القديم كانوا بيتحسبوا عدم تطابق
             # (٤٠ من ٤٣)، والهدف «صفر» ما كانش قابل للوصول.
-            if _st and _st not in ("verbatim", "no_quote", "verbatim_evidence", "translated_skip"):
+            # ٣١/١٢ ٢٣:٠٠ (main): `verbatim_manual` حالة تحقق شرعية — الاقتباس اتأكد بالإيد
+            # والمصدر رجّع 410. العدّاد كان بيعدّها «عدم تطابق» وهي مش كده.
+            if _st and _st not in ("verbatim", "no_quote", "verbatim_evidence",
+                                   "verbatim_manual", "verbatim_translated",
+                                   "translated_skip"):
                 _mism.append({"slug": _slug, "why": "quote_" + _st})
                 continue
             if (_r.get("sources_declared") is not None
