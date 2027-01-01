@@ -49,7 +49,7 @@ jobs:
 
       - name: Commit only what the build wrote
         run: |
-          set -euo pipefail
+          set -uo pipefail
           git config user.name "agent-coordination"
           git config user.email "agent-coordination@users.noreply.github.com"
           git add -A akhbar
@@ -58,5 +58,11 @@ jobs:
             exit 0
           fi
           git commit -q -m "akhbar: publish $(date -u +%Y-%m-%dT%H:%MZ) - build+splice+stories"
-          git pull --rebase --autostash -q || true
-          git push -q
+          # other agents push to this branch every few minutes, so a single push loses the race
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash -q || true
+            if git push; then echo "pushed on attempt $i"; exit 0; fi
+            sleep 8
+          done
+          echo "push failed after 5 attempts"
+          exit 1
