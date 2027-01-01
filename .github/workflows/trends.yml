@@ -406,9 +406,12 @@ jobs:
           filter: blob:none
 
       # The desk list is the gate's evidence, so it is refreshed by the run that depends on it rather
-      # than by a separate schedule that four-percent delivery would rarely fire. Older than 24 hours:
+      # than by a separate schedule that four-percent delivery would rarely fire. Older than 6 hours:
       # run the pass, commit it, and carry on with the fresh local copy whether or not the push lands.
-      - name: Refresh the desk list if it is older than 24 hours
+      # 2027-01-01 (main): 24 hours let a source sit at "ok" for a day after it started answering 403 -
+      # measured 04:24Z: almodon 403 while desks.json still said ok, verified 2026-12-31T11:05:09Z. A
+      # wrong status is not a delay, it is data a decision is taken on.
+      - name: Refresh the desk list if it is older than 6 hours
         run: |
           # A durable artifact that fails to land must not be a warning only: the annotation scrolls away
           # and the step summary is what a person reads the morning after.
@@ -429,13 +432,25 @@ jobs:
           ts = d.get("verified_at")
           t = datetime.datetime.fromisoformat(str(ts).replace("Z", "+00:00"))
           age = (datetime.datetime.now(datetime.timezone.utc) - t).total_seconds() / 3600.0
-          print("desk list verified_at=%s age=%.1f h (refresh threshold 24)" % (ts, age))
-          print("stale" if age > 24 else "fresh")
+          print("desk list verified_at=%s age=%.1f h (refresh threshold 6)" % (ts, age))
+          print("stale" if age > 6 else "fresh")
           PY
           )
           echo "$STALE"
           if [ "$(echo "$STALE" | tail -1)" != "stale" ]; then echo "desk list is fresh, no pass"; exit 0; fi
           python3 empire-app/tools/verify-desks.py empire-app/tools/desks.json
+
+      # 2027-01-01 (main): the probe that decides what the gate believes is checked on every pass, not by
+      # hand. It measures two desks with known answers and compares each with the list: the first run read
+      # arabnews_ar as blocked while it answered 200 with 50 items, and almodon as ok while it answered
+      # 403. continue-on-error because a desk disagreement must be visible without costing the feed a
+      # cycle - the annotation and the step summary carry it, and the pass still publishes.
+      - name: Prove the desk probe agrees with the desk list
+        continue-on-error: true
+        run: |
+          if ! python3 empire-app/tools/verify-desks.py empire-app/tools/desks.json --selftest; then
+            echo "::warning::desk probe and desk list disagree - the probe is the thing to check, not the source"
+          fi
           git config user.name "one-world publisher"
           git config user.email "publisher@users.noreply.github.com"
           git add empire-app/tools/desks.json
@@ -799,7 +814,11 @@ jobs:
           # The status file is written on the happy path too. Writing it only in the retry loop meant the
           # first run after the fix published 111 rows and left the file at 404: a green run with nothing
           # to read from main is the same blindness the file exists to remove.
-          export BUILD_STAMP="$(python3 -c 'import json;print(json.load(open("empire-app/data/trends/queue-export.json")).get("generated_at",""))')"
+          # 2027-01-01 (main): the stamp was read from empire-app/data/trends/queue-export.json, a file
+          # whose rows had not changed since 2026-12-29 15:19Z while its generated_at advanced every
+          # pass - so the status file carried the stamp of a dead queue and read alive. The stamp is the
+          # payload this build actually published, and nothing else.
+          export BUILD_STAMP="$(python3 -c 'import json;print(json.load(open("data/trends/latest.json")).get("generated_at",""))')"
           export BUILD_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           export ATTEMPT=0
           unset LAST_ERROR
@@ -832,7 +851,12 @@ jobs:
           else
             echo "feed: the early step did not land this payload; this commit carries it"
           fi
-          git add data/trends empire-app/data trends/index.html $( [ -d ala-ras-kol-daqiqa/trends ] && echo ala-ras-kol-daqiqa/trends ) || { echo "::error::git add failed: $(git status --porcelain | head -5)"; exit 1; }
+          # 2027-01-01 04:35 (main): الكوميت كان بياخد ala-ras-kol-daqiqa/trends بس، وصفحات
+          # akhbar وarchitecture-engineer وthikaa كانت بتتكتب وتضيع. القايمة بتتقرا من
+          # PROPERTY_SITES نفسها (مصدر واحد) وبيتاخد منها الموجود على الديسك بس — مش glob.
+          _props=$(python3 -c 'import re; s=open("empire-app/tools/trends-pages.py",encoding="utf-8").read(); m=re.search(r"PROPERTY_SITES\s*=\s*\{(.*?)\n\}", s, re.S); print(" ".join(sorted(set(re.findall(r"\"([A-Za-z0-9_-]+)\"\s*:", m.group(1))))) if m else "ala-ras-kol-daqiqa")') || _props=ala-ras-kol-daqiqa
+          _prop_dirs=""; for _p in $_props; do if [ -d "$_p/trends" ]; then _prop_dirs="$_prop_dirs $_p/trends"; fi; done
+          git add data/trends empire-app/data trends/index.html $_prop_dirs || { echo "::error::git add failed: $(git status --porcelain | head -5)"; exit 1; }
           if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
           git commit -m "trends: publish $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "::error::git commit failed: $(git status --porcelain | head -5)"; exit 1; }
           # 2026-12-30 (main): مهلة الدفع الواحد ٣٠٠ → ٦٠ ثانية. الدفع المرفوض بيرجع في أقل من ثانيتين،
@@ -993,7 +1017,11 @@ jobs:
             # the reset above removed the pages the first pass wrote; build them again before the add
             python3 empire-app/tools/trends-pages.py || true
             bash empire-app/tools/trends-build.sh
-            export BUILD_STAMP="$(python3 -c 'import json;print(json.load(open("empire-app/data/trends/queue-export.json")).get("generated_at",""))')"
+            # 2027-01-01 (main): the stamp was read from empire-app/data/trends/queue-export.json, a file
+          # whose rows had not changed since 2026-12-29 15:19Z while its generated_at advanced every
+          # pass - so the status file carried the stamp of a dead queue and read alive. The stamp is the
+          # payload this build actually published, and nothing else.
+          export BUILD_STAMP="$(python3 -c 'import json;print(json.load(open("data/trends/latest.json")).get("generated_at",""))')"
             export BUILD_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
             export ATTEMPT="$attempt"
             unset LAST_ERROR
@@ -1007,7 +1035,11 @@ jobs:
               echo "::warning::the payload in the tree has no source verdicts; keeping the committed one"
               git checkout origin/main -- data/trends/latest.json 2>/dev/null || true
             fi
-            git add data/trends empire-app/data trends/index.html $( [ -d ala-ras-kol-daqiqa/trends ] && echo ala-ras-kol-daqiqa/trends ) || { echo "::error::git add failed after rebuild"; exit 1; }
+            # 2027-01-01 04:35 (main): نفس القاعدة في مسار إعادة البناء — القايمة من
+            # PROPERTY_SITES، والموجود على الديسك بس.
+            _props=$(python3 -c 'import re; s=open("empire-app/tools/trends-pages.py",encoding="utf-8").read(); m=re.search(r"PROPERTY_SITES\s*=\s*\{(.*?)\n\}", s, re.S); print(" ".join(sorted(set(re.findall(r"\"([A-Za-z0-9_-]+)\"\s*:", m.group(1))))) if m else "ala-ras-kol-daqiqa")') || _props=ala-ras-kol-daqiqa
+            _prop_dirs=""; for _p in $_props; do if [ -d "$_p/trends" ]; then _prop_dirs="$_prop_dirs $_p/trends"; fi; done
+            git add data/trends empire-app/data trends/index.html $_prop_dirs || { echo "::error::git add failed after rebuild"; exit 1; }
             if git diff --cached --quiet; then echo "nothing to publish after rebuild"; exit 0; fi
             git commit -m "trends: publish $(date -u +%Y-%m-%dT%H:%MZ) (rebuilt against head, attempt $attempt)" || exit 1
             if push_out=$(timeout 60 git push --porcelain 2>&1); then
