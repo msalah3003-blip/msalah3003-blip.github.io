@@ -2150,6 +2150,14 @@ def resolve_article_urls(items, budget=None):
 
 def enrich(payload):
     items = payload.get("items") or []
+    # 2027-01-01 (main): an outlet can arrive as a bare name instead of a dict - a row with no source
+    # URL carries the publisher's name only. Six places below read an outlet with .get(), so one string
+    # in one row crashed the whole pass (twice: line 3639 then line 1293, nine runs blocked). Normalised
+    # once, here, at the top of the pass, so every reader sees the same shape and the name still counts.
+    for _it in items:
+        _o = _it.get("outlets")
+        if isinstance(_o, list) and any(not isinstance(x, dict) for x in _o):
+            _it["outlets"] = [x if isinstance(x, dict) else {"name": str(x)} for x in _o]
     # 2026-12-31 13:22 (A-132): عدّاد واحد لكل صف بيخرج من الفيد بعد ما المحرك سلّمه.
     # المحرك عنده dropped_after_build؛ الناشر مالوش حاجة مقابلة، فالفجوة ٦٠ → ٢٧ كانت
     # بتتوزّع على ٣ مواضع مختلفة وواحد منها مش مكتوب. العدّاد بيعدّ، مش بيغيّر أي فلترة.
