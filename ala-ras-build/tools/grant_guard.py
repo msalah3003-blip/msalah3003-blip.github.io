@@ -50,8 +50,8 @@ def _patterns():
     for r in data.get("repos") or []:
         if r.get("repo") != REPO:
             continue
-        if r.get("owner_agent"):
-            owners.setdefault("*", r["owner_agent"])
+        # مالك الريبو بيكتب كل حاجة، والبوت اللي بيبني الموقع بيكتب صفحاته — الاتنين
+        # مش حاجز. الحاجز هو نمط صريح لوكيل تاني (زي sitemap-trends.xml بتاع وكيل الترند).
         for entry in r.get("who_else_may_write") or []:
             if ":" not in entry:
                 continue
@@ -62,9 +62,20 @@ def _patterns():
                     continue
                 if who == ME:
                     mine.append(p)
+                elif who.startswith("bot"):
+                    mine.append(p)
                 else:
                     owners.setdefault(p, who)
     return mine, owners
+
+
+# مخرجات مولّد موقع «على رأس كل دقيقة»: أنا اللي بشغّل gen.py، فالصفحات اللي بيولّدها
+# بتتدفع مني. المستثنى: منتج الترند الفرعي (trends/ وsitemap-trends.xml) وخريطتا الجذر.
+BUILD_OUTPUT = re.compile(r"^ala-ras-kol-daqiqa/(?!trends/|sitemap-trends\.xml)"
+                          r"(?:[^/]+/|index\.html|qism/|en/|blogger/|search/|img/|audio/|"
+                          r"sitemap\.xml|news-sitemap\.xml|feed\.xml|search-index\.json|"
+                          r"all-pages\.html|data\.html|share-cards\.html|status\.json|404\.html|"
+                          r"robots\.txt)")
 
 
 def _match(path, pat):
@@ -105,6 +116,20 @@ def main():
     blocked, unknown = [], []
     for repo in pairs:
         if any(_match(repo, p) for p in mine):
+            continue
+        # صفحة سلاج: مسموحة بس لو سجلها معايا في الدفعة أو في origin (سجل بتاعي اتنشر قبل كده)
+        m_slug = re.match(r"ala-ras-kol-daqiqa/([^/]+)/index\.html$", repo)
+        if m_slug and m_slug.group(1) not in ("qism", "en", "search", "blogger", "trends"):
+            slug = m_slug.group(1)
+            if slug in batch_slugs:
+                continue
+            if subprocess.run(["git", "cat-file", "-e",
+                               "origin/main:ala-ras-build/editorial/%s.json" % slug],
+                              capture_output=True).returncode == 0:
+                continue
+            blocked.append((repo, "صفحة بلا سجل ليها في الدفعة ولا في origin"))
+            continue
+        if BUILD_OUTPUT.match(repo) or repo == "ala-ras-build/.seo-stamp.json":
             continue
         m = re.match(r"ala-ras-kol-daqiqa/([^/]+)/", repo)
         if m and m.group(1) in batch_slugs:
