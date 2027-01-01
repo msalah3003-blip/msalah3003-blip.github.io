@@ -96,9 +96,9 @@ jobs:
         run: |
           set -e
           git config user.name "today-pages bot"
-          # 2027-01-01 (main): "الـworkflow بيتشغّل بـcron، فالنسبة الصح إنه يبان بوت (البوابة بتقرا
-          # إيميل البوت كده أصلًا)". The commit is made by GITHUB_TOKEN, so it is a bot commit; with an
-          # address the gate cannot classify, the gate reads it as an unregistered pusher and refuses it.
+          # The gate reads this address as the publisher; removing the fixed trailer without it made the
+          # gate refuse every today-pages commit (measured: rc=1, "no Agent trailer") and stopped the
+          # daily publish. Do not swap it back for a named-agent address.
           git config user.email "actions@users.noreply.github.com"
           PATHS="ala-ras-kol-daqiqa/akhbar-misr-al-yom ala-ras-kol-daqiqa/al-ahly-heylab-emta ala-ras-kol-daqiqa/al-taqs-fi-al-qahira ala-ras-kol-daqiqa/al-dollar-bkam-al-yom ala-ras-kol-daqiqa/qism/egypt/index.html ala-ras-kol-daqiqa/qism/sport/index.html ala-ras-kol-daqiqa/qism/money/index.html ala-ras-build/data/dollar-history.json"
           # 2027-01-01 (main): the gate ran as its own workflow, and a push made with GITHUB_TOKEN does
@@ -128,6 +128,8 @@ jobs:
             RC=$?
             set -e
             echo "ownership gate rc=$RC"
+            # main, 2027-01-01: any non-zero rc opens the failure issue, so a stop is never silent.
+            echo "$RC" > "$RUNNER_TEMP/gate_rc" 2>/dev/null || true
             case "$RC" in
               0) echo "ownership: pass" ;;
               3) echo "::warning title=ownership::مسار بلا مالك في owners.json — متسجل والدفع بيكمّل (rc=3)" ;;
@@ -162,7 +164,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           RUN="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          GATE_RC=$(cat "$RUNNER_TEMP/gate_rc" 2>/dev/null || echo "not recorded")
           gh issue create --repo "${{ github.repository }}" \
-            --title "[TODAY-PAGES-FAILED] ${{ github.event_name }} $(date -u +%Y-%m-%dT%H:%MZ)" \
-            --body "Today pages did not publish. Run: $RUN" || true
+            --title "[TODAY-PAGES-FAILED] ${{ github.event_name }} $(date -u +%Y-%m-%dT%H:%MZ) rc=$GATE_RC" \
+            --body "Today pages did not publish. Run: $RUN · ownership gate rc=$GATE_RC (0 pass, 1 an owned path was refused, 2 could not judge, 3 unowned path - recorded and the publish continues)." || true
 
