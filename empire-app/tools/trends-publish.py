@@ -349,6 +349,18 @@ def publishable_verdict(it, gates=None):
     written back onto the row - `page_gates` for the gates, `page_gates_warn` for the waived ones,
     `publishable_warn` for the row-level warnings, `publishable_reason` for a refusal.
     """
+    # 2027-01-01 17:45 (١٢٣): حقل واحد بمعنيين. `publishable_reason` كان بياخد «ليه واقف»
+    # و«ليه اترحّل» مع بعض، فصف مُرحّل قابل للنشر فضل شايل «site not live: X» من تقييم
+    # سابق بعد ما route_to اتغيّر. بقى فيه `blocked_reason` (ليه مش بينشر) و`reroute_reason`
+    # (ليه اترحّل). التقييم بيمسح القديم قبل ما يحكم، عشان حكم قديم ما يفضلش معلّق.
+    it.pop("blocked_reason", None)
+    it.pop("publishable_reason", None)
+
+    def _block(_why):
+        """سبب المنع. `publishable_reason` بيفضل مرآة للتوافق مع اللي بيقراه."""
+        it["blocked_reason"] = _why
+        it["publishable_reason"] = _why
+
     _g = dict(gates if isinstance(gates, dict) else page_gates(it))
     _warns = []
 
@@ -371,7 +383,7 @@ def publishable_verdict(it, gates=None):
     # carried 91 body words.
     if _words < MIN_PUBLISH_WORDS:
         it["page_gates"] = _g
-        it["publishable_reason"] = "%d body words (need %d)" % (_words, MIN_PUBLISH_WORDS)
+        _block("%d body words (need %d)" % (_words, MIN_PUBLISH_WORDS))
         return False
 
     # A quote is proof, not a length test. Under 800 words a row with no quote is not enough to stand
@@ -381,7 +393,7 @@ def publishable_verdict(it, gates=None):
     if not _q:
         if _words < MIN_QUOTE_WORDS:
             it["page_gates"] = _g
-            it["publishable_reason"] = "no quote and %d body words (need %d)" % (_words, MIN_QUOTE_WORDS)
+            _block("no quote and %d body words (need %d)" % (_words, MIN_QUOTE_WORDS))
             return False
         _warns.append("no_quote")
         if _g.get("body") is False:
@@ -406,7 +418,7 @@ def publishable_verdict(it, gates=None):
     elif not (_g.get("body") and _g.get("no_page")):
         _why = "page_gates body=%s no_page=%s" % (_g.get("body"), _g.get("no_page"))
     if _why:
-        it["publishable_reason"] = _why
+        _block(_why)
         return False
     return True
 
@@ -4180,6 +4192,9 @@ def enrich(payload):
         _r = (it.get("route_to") or "").strip()
         if _r and _r != REROUTE_FALLBACK and not site_alive(_r):
             it["rerouted_from"] = _r
+            # 2027-01-01 17:45 (١٢٣): سبب الترحيل في حقله. كان بيتكتب في publishable_reason
+            # وبيفضل عليها بعد ما الصف يبقى publishable على الموقع البديل.
+            it["reroute_reason"] = "site not live: %s" % _r
             it["route_to"] = REROUTE_FALLBACK
             # 2027-01-01 15:32 (main): a rerouted row must not become a second page for a story the
             # site already carries. If it does, it is recorded and skipped - no page, no publishable.
