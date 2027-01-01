@@ -1458,6 +1458,11 @@ def _so_ld(rec, ar):
     # datePublished = published_at · dateModified = prices_read_at (اللي بيتغيّر مع الأسعار).
     _pub = str(rec.get('published_at') or '').strip()
     _mod = str(rec.get('prices_read_at') or _pub).strip()
+    # 2027-01-01 19:40 (main): «آخر تعديل» مايكونش أقدم من «النشر». السجل بيقول الحقيقة
+    # (الأسعار اتقرت ١١:١٧ والنشر ١١:٢٠)، والغلط إننا بنكتب تاريخ تعديل قبل النشر. الحد
+    # الأقصى بيمنعها في كل سجل — دلوقتي وبعدين — ومن غير ما نلمس البيانات.
+    if _pub and _mod and _mod < _pub:
+        _mod = _pub
     web = {'@type': 'WebPage'}
     if _pub:
         web['datePublished'] = _pub
