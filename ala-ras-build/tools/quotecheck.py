@@ -848,11 +848,17 @@ def check_all():
                     rows.append({"via": "fetched", "slug": rec["slug"], "lang": code, "status": "no_quote",
                                  "quote": (q.get("text") or "")[:60]})
                     continue
-                if q.get("translated"):
+                # ١/١ ١٠:٠٧ (أمر main ١/١ ٠٣:٣٠): الاقتباس المترجم ما بقاش «متخطّى». بنتحقق من
+                # الجملة الأصلية حرفيًا على صفحة المصدر، والحالة تبقى `verbatim_translated`؛
+                # والصفحة بتعرض الترجمة + لافتة «مترجم عن المصدر» + الجملة الأصلية + لينك المصدر.
+                # لو مفيش نص أصلي متخزّن، يفضل `translated_skip` — مفيش حاجة نتحقق منها.
+                _tr = bool(q.get("translated"))
+                _tr_orig = (q.get("translation_source_text") or "").strip() if _tr else ""
+                if _tr and not _tr_orig:
                     rows.append({"via": "fetched", "slug": rec["slug"], "lang": code, "status": "translated_skip",
                                  "quote": (q.get("text") or "")[:60]})
                     continue
-                nq = norm(q["text"])
+                nq = norm(_tr_orig if _tr else q["text"])
                 # ٣٠/١٢ ٠٦:٤٤ (main): نفس قاعدة المتن للاقتباس. اقتباس ما اتغيرش وحكمه
                 # متحقّق من قبل ما بيتجلبش تاني — الجلب لكل صف اقتباس هو اللي كان بيخلّي
                 # الفحص ٧٩١ ثانية حتى بعد ما المتن بقى تراكميًا. `NOT_FOUND` و`unverified_fetch`
@@ -860,7 +866,8 @@ def check_all():
                 _qhash = hashlib.sha1(nq.encode()).hexdigest()[:16]
                 _prev_q = PREV_ALL.get((rec["slug"], code, "quote")) or {}
                 if _prev_q.get("quote_hash") == _qhash and _prev_q.get("status") in (
-                        "verbatim", "verbatim_evidence", "verbatim_manual", "translated_skip"):
+                        "verbatim", "verbatim_evidence", "verbatim_manual", "translated_skip",
+                        "verbatim_translated"):
                     _qr = dict(_prev_q)
                     _qr["reused_from_previous_run"] = True
                     _qr["via"] = "cached"
@@ -899,7 +906,9 @@ def check_all():
                     if ev and nq and nq in norm(ev):
                         found_in = (q.get("url") or "") + " (evidence)"
                         manual = manual
-                if found_in and found_in.endswith("(evidence)"):
+                if found_in and _tr:
+                    status = "verbatim_translated"
+                elif found_in and found_in.endswith("(evidence)"):
                     status = "verbatim_evidence"
                 elif found_in:
                     status = "verbatim"
@@ -911,7 +920,7 @@ def check_all():
                     status = "NOT_FOUND"
                 # الحكم مربوط بنص الاقتباس نفسه: لو النص اتغير بعد التحقق، البصمة بتتغير والحكم
                 # القديم ما ينفعش يفضل معلّق عليه.
-                qhash = hashlib.sha1(norm(q.get("text") or "").encode()).hexdigest()[:16]
+                qhash = hashlib.sha1(norm(_tr_orig if _tr else (q.get("text") or "")).encode()).hexdigest()[:16]
                 rows.append({"via": "fetched", "slug": rec["slug"], "lang": code, "status": status,
                              "quote": q.get("text")[:70], "quote_hash": qhash,
                              "speaker": q.get("speaker"),
@@ -1099,11 +1108,13 @@ def check_all():
     try:
         _prev = json.load(open(out, encoding="utf-8"))
         _stored_good = sum(1 for r in _prev if r.get("status") in
-                           ("verbatim", "verbatim_evidence", "body_clean", "translated_skip"))
+                           ("verbatim", "verbatim_evidence", "body_clean", "translated_skip",
+                          "verbatim_translated"))
     except Exception:
         _stored_good = 0
     _new_good = sum(1 for r in rows if r.get("status") in
-                    ("verbatim", "verbatim_evidence", "body_clean", "translated_skip"))
+                    ("verbatim", "verbatim_evidence", "body_clean", "translated_skip",
+                          "verbatim_translated"))
     if _stored_good > _new_good:
         print("ALARM: الفحص ده طلّع %d حكم متحقّق والملف المخزّن فيه %d — الحالة الأضعف بتتكتب، والحارس تنبيه مش منع"
               % (_new_good, _stored_good))

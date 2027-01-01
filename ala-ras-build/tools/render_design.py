@@ -667,7 +667,22 @@ def en_page(site, a, stories, prefix='../'):
         _qt = q.get('text_ar') or q['text']
         _mean = re.sub(r'^\s*(?:يعني\s*إيه|المعنى|يعني)\s*[:：]\s*', '', (q.get('meaning') or ''))
         _tr = ''
-        if q.get('text_ar'):
+        if q.get('translated'):
+            # ١/١ ١٠:٠٨ (main، ١/١ ٠٣:٣٠): الترجمة في البلوك، ومعاها في نفس المكان لافتة
+            # «مترجم عن المصدر» + النص الأصلي + لينك المصدر. قبل كده كانت «ترجمةً عن X»
+            # والنص الأصلي في details مقفول، واللينك في الـcite بس.
+            _o = (q.get('translation_source_text') or q.get('orig') or '').strip()
+            _ou = (q.get('url') or q.get('cite_url')
+                   or ((q.get('translation_of') or {}).get('url')) or '').strip()
+            _ol = (f' — <a href="{attr(_ou)}" rel="noopener nofollow" target="_blank">'
+                   f'النص الأصلي عند المصدر</a>') if _ou.startswith('http') else ''
+            _tr = ('<p class="qtr"><span class="trlab">مترجم عن المصدر</span>' + _ol + '</p>'
+                   # النص الأصلي إنجليزي في صفحة عربية: من غير اتجاه صريح بيطلع مقلوب.
+                   # الستايل هنا مش في CSS لأن `ala-extra.css` مش من ملفاتي.
+                   + (f'<p class="qorig" dir="ltr" lang="en" style="direction:ltr;text-align:left;'
+                      f'font-size:13px;line-height:1.75;color:#57534b;margin:2px 0 8px">{esc(_o)}</p>'
+                      if _o else ''))
+        elif q.get('text_ar'):
             _orig = (q.get('orig') or q.get('text') or '')
             _tr = ('<p class="qtr"><span class="trlab">ترجمةً عن %s</span> · النص الأصلي: «%s»</p>'
                    '<details class="qorig"><summary>الأصل الكامل</summary><p dir="ltr" lang="en">%s</p></details>'
@@ -1142,7 +1157,22 @@ def article_page(site, a, stories):
         # اقتباس أجنبي: الترجمة في البلوك، والأصل الإنجليزي في سطر صغير معلَّم إنه ترجمة.
         _qt = q.get('text_ar') or q['text']
         _tr = ''
-        if q.get('text_ar'):
+        # اقتباس مترجم: القارئ لازم يشوف الترجمة، ولافتة إنها مترجمة، والنص الأصلي في نفس
+        # المكان، ولينك المصدر (main، ١/١ ٠٣:٣٠). الاقتباس المترجم من غير التلاتة دول
+        # بيبقى نص عربي منسوب لجهة أجنبية من غير دليل.
+        if q.get('translated'):
+            # المفاتيح هنا بعد `from_editorial`: `orig` و`cite_url`، مش أسماء السجل الخام.
+            _o = (q.get('translation_source_text') or q.get('orig') or '').strip()
+            _ou = (q.get('url') or q.get('cite_url')
+                   or ((q.get('translation_of') or {}).get('url')) or '').strip()
+            _olink = (f' — <a href="{attr(_ou)}" rel="noopener nofollow" target="_blank">'
+                      f'النص الأصلي عند المصدر</a>') if _ou.startswith('http') else ''
+            _tr = ('<p class="qtr"><span class="trlab">مترجم عن المصدر</span>'
+                   + _olink + '</p>'
+                   + (f'<p class="qorig" dir="ltr" lang="en" style="direction:ltr;text-align:left;'
+                      f'font-size:13px;line-height:1.75;color:#57534b;margin:2px 0 8px">{esc(_o)}</p>'
+                      if _o else ''))
+        if q.get('text_ar') and not q.get('translated'):
             _orig = q.get('orig') or ''
             _tr = ('<p class="qtr"><span class="trlab">ترجمةً عن %s</span>'
                    ' · النص الأصلي: «%s»</p>'

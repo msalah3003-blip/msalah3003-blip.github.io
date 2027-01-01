@@ -85,6 +85,9 @@ def to_story(rec):
         "quote": ({"qlead": q.get("lead", ""), "text": q.get("text", ""),
                    "text_ar": q.get("text_ar", ""),
                    "orig": (q.get("translation_source_text") or q.get("text") or "").strip().strip("«»").strip(),
+                   # ١/١ ١٠:٠٨: العلم ده كان بيضيع هنا، فالقالب ما كانش يعرف إن الاقتباس
+                   # مترجم، وكان بيعرضه كأنه نص عربي أصلي (أو بـ«ترجمةً عن» في المسار القديم).
+                   "translated": bool(q.get("translated")),
                    "cite_text": q.get("speaker", ""), "cite_outlet": q.get("outlet", ""),
                    "cite_url": q.get("url", ""), "qmean": q.get("meaning", "")}
                   if q.get("text") else None),
