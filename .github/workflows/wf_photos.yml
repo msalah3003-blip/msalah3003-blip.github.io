@@ -52,6 +52,12 @@ jobs:
           curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/${{ github.repository }}/actions/workflows/ala-ras-kol-daqiqa.yml/dispatches" \
             -d '{"ref":"main"}' -w "\nbuild dispatch %{http_code}\n"
-      # 2027-01-01: the deploy dispatch was removed here (order agentmsg-01MB8Z4N2ZBH2QBY76GR3YCAC9).
-      # This workflow commits a path outside pages.yml's paths-ignore, so the push is the deploy
-      # trigger on its own; the sleep + /dispatches call only started a second, identical deploy.
+      - name: Wait, then dispatch the deploy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          sleep 260
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\npages dispatch %{http_code}\n"
