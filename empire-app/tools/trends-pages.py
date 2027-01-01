@@ -66,6 +66,11 @@ PROPERTY_SITES = {
     # فمش مكانهم هنا، و`mostaqbal-alalam` موقوف بقرار main لحد 6 يناير.
     "ashum": "https://msalah3003-blip.github.io/ashum/trends/",
 }
+# 2027-01-01: وجهات Blogger الحية — مصدرها `_BLOG_HOSTS` في trends-publish.py. مش مواقع
+# GitHub، فمش مكانها في PROPERTY_SITES، وبتتنشر من مسار تاني. القايمة دي للعدّ بس.
+BLOG_PROPERTIES = {"arabeytak", "alamaq-albihar", "hekayat-alnojoom", "little-hearts-world-tv",
+                   "matbakh-elbait", "simple-science-explained", "mostaqbal-alalam"}
+
 DEFAULT_PROPERTY = "ala-ras-kol-daqiqa"
 
 
@@ -228,6 +233,7 @@ def write_gate(counter):
         "noquote": counter.get("noquote", 0),
         "noroute": counter.get("noroute", 0),
         "route_404": counter.get("route_404", 0),
+        "route_blog": counter.get("route_blog", 0),
         "already": counter.get("already", 0),
         "thin_born": counter.get("thin_born", 0),
         "skipped": counter.get("skipped", 0),
@@ -1858,10 +1864,17 @@ def main():
              "refused_total": 0}
     # 2027-01-01 (main 10:42): كل صف بيوجه لخاصية مش في PROPERTY_SITES بيتعدّ هنا. قبل كده
     # كان بيتخطى بصمت، والنتيجة 12 صف رايحين لمواقع 404 ومحدش شايف الرقم.
+    # 2027-01-01 (main 10:44): وفصلناهم. معظمهم رايح لبلوجات Blogger حية (مش مواقع GitHub)،
+    # و`mostaqbal-alalam` محبوس بقرار main لحد 6 يناير. رقم واحد بيخلط الاتنين بيخوّف من غير
+    # ما يشرح. فـ`route_blog` للبلوجات المعروفة، و`route_404` للوجهات اللي محدش يعرفها.
+    _route = lambda _i: (_i.get("route_to") or "").strip()
+    _gate["route_blog"] = sum(
+        1 for _i in (feed.get("items") or [])
+        if _route(_i) in BLOG_PROPERTIES)
     _gate["route_404"] = sum(
         1 for _i in (feed.get("items") or [])
-        if (_i.get("route_to") or "").strip()
-        and (_i.get("route_to") or "").strip() not in PROPERTY_SITES)
+        if _route(_i) and _route(_i) not in PROPERTY_SITES
+        and _route(_i) not in BLOG_PROPERTIES)
     thin_born = 0
     _noroute = 0
     already = 0
