@@ -60,6 +60,11 @@ PROPERTY_SITES = {
     "architecture-engineer": "https://msalah3003-blip.github.io/architecture-engineer/trends/",
     "thikaa": "https://msalah3003-blip.github.io/thikaa/trends/",
     "akhbar": "https://msalah3003-blip.github.io/akhbar/trends/",
+    # 2027-01-01 (main 10:42): `ashum` موقع حي على GitHub Pages (200 · مجلد فيه صفحات) وكان
+    # رايح له صف جاهز من غير باني. اتضاف. ملاحظة على الباقي: `mostaqbal-alalam` و
+    # `little-hearts-world-tv` مش مواقع GitHub — دول بلوجات Blogger حية (200 على blogspot)،
+    # فمش مكانهم هنا، و`mostaqbal-alalam` موقوف بقرار main لحد 6 يناير.
+    "ashum": "https://msalah3003-blip.github.io/ashum/trends/",
 }
 DEFAULT_PROPERTY = "ala-ras-kol-daqiqa"
 
@@ -222,6 +227,7 @@ def write_gate(counter):
         # الشروط ١–٦. مولّد بيقول «صفر» من غير ما يقول «صفر ليه» = مولّد أعمى.
         "noquote": counter.get("noquote", 0),
         "noroute": counter.get("noroute", 0),
+        "route_404": counter.get("route_404", 0),
         "already": counter.get("already", 0),
         "thin_born": counter.get("thin_born", 0),
         "skipped": counter.get("skipped", 0),
@@ -1850,6 +1856,12 @@ def main():
     written = 0
     _gate = {"eligible": 0, "refused_clean_words": 0, "refused_facts": 0, "refused_fetch": 0,
              "refused_total": 0}
+    # 2027-01-01 (main 10:42): كل صف بيوجه لخاصية مش في PROPERTY_SITES بيتعدّ هنا. قبل كده
+    # كان بيتخطى بصمت، والنتيجة 12 صف رايحين لمواقع 404 ومحدش شايف الرقم.
+    _gate["route_404"] = sum(
+        1 for _i in (feed.get("items") or [])
+        if (_i.get("route_to") or "").strip()
+        and (_i.get("route_to") or "").strip() not in PROPERTY_SITES)
     thin_born = 0
     _noroute = 0
     already = 0

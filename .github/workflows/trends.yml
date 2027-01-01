@@ -737,7 +737,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TREND_WRITER_MODEL: gemini-3.8-flash
         run: |
-          for p in architecture-engineer thikaa akhbar; do
+          for p in architecture-engineer thikaa akhbar ashum; do
             echo "--- pages: $p"
             python3 empire-app/tools/trends-pages.py --property "$p" || echo "::warning::pages for $p failed"
           done
