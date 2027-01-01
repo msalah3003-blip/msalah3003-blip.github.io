@@ -223,7 +223,10 @@ def early_text(html):
     ده اللي كان بيرفض مقالات سليمة («الثلاثاء قال…» جوه المتن).
     """
     parts = []
-    for m in re.finditer(r'<(?:p|div|span|time)[^>]*(?:class|id)=["\'][^"\']*(?:date|dateline|publish|time|meta)[^"\']*["\'][^>]*>(.{0,400}?)</', html, re.I | re.S):
+    # بس أول ٢٠ ألف حرف: قياس ١/١ ٠٣:٣١ على elmaser — «14 أغسطس 2026» طلع من ويدجت
+    # «تقارير وتحقيقات» في آخر الصفحة (حرف ٧١٩٣٩)، والفلاج وقف سجل سليم.
+    head = html[:20000]
+    for m in re.finditer(r'<(?:p|div|span|time)[^>]*(?:class|id)=["\'][^"\']*(?:date|dateline|publish|time|meta)[^"\']*["\'][^>]*>(.{0,400}?)</', head, re.I | re.S):
         parts.append(m.group(1))
     paras = re.findall(r"<p[^>]*>(.*?)</p>", html, re.S | re.I)[:2]
     parts.extend(paras)
