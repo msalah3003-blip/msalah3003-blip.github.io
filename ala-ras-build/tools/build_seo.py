@@ -499,7 +499,13 @@ def build_head(page, cfg, base):
 
     graph = [org, website]
 
-    if page.is_article:
+    # 2027-01-01 (main 16:34): صفحة `noindex` مكانها مش NewsArticle. اتقاس ١/١: ٢٣٣ صفحة
+    # في `trends/` بتقول لجوجل `NewsArticle` في الـJSON-LD و`noindex,follow` في نفس الـhead —
+    # إشارتين متضادتين. الصفحة اللي ممنوع تتأرشف مش خبر كامل، فبتتوصف `WebPage` وبس،
+    # وكل حقول الخبر بتتشال (datePublished · dateModified · articleSection · mainEntityOfPage
+    # · author · image). القاعدة: `robots` هي اللي تحكم على نوع العقدة، مش وجود وسم في الملف.
+    _noindex_page = str(robots).startswith("noindex")
+    if page.is_article and not _noindex_page:
         article = {
             "@type": "NewsArticle",
             "@id": page.url + "#article",
@@ -622,7 +628,7 @@ def build_head(page, cfg, base):
         f'<link rel="icon" href="{rel_prefix}{site["logo"]}" sizes="512x512">',
         f'<link rel="apple-touch-icon" href="{rel_prefix}{site["logo"]}">',
         f'<meta name="author" content="{author["name"]}">',
-        f'<meta property="og:type" content="{"article" if page.is_article else "website"}">',
+        f'<meta property="og:type" content="{"article" if (page.is_article and not _noindex_page) else "website"}">',
         f'<meta property="og:site_name" content="{name}">',
         f'<meta property="og:locale" content="{site["locale"]}">',
         f'<meta property="og:title" content="{title}">',
@@ -641,7 +647,7 @@ def build_head(page, cfg, base):
         f'<meta name="twitter:description" content="{desc}">',
         f'<meta name="twitter:image" content="{og}">',
     ]
-    if page.is_article:
+    if page.is_article and not _noindex_page:
         lines += [
             f'<meta property="article:published_time" content="{page.date_published}">',
             f'<meta property="article:modified_time" content="{page.date_modified}">',
