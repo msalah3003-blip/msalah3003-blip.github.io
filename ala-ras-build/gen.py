@@ -48,9 +48,11 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 if os.path.join(HERE, "tools") not in sys.path:
     sys.path.insert(0, os.path.join(HERE, "tools"))
-SITE = "https://msalah3003-blip.github.io"
-BASE = SITE + "/ala-ras-kol-daqiqa"
-BRAND = "على رأس كل دقيقة"
+import site_config as _sitecfg  # per-site config, main 31/12 20:28
+_CFG = _sitecfg.load()
+SITE = _CFG["site"]
+BASE = _CFG["base"]
+BRAND = _CFG["brand"]
 
 LANGS = [
     ("ar", "العربية", "rtl"),
