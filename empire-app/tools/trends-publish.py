@@ -271,6 +271,34 @@ def page_gates(it):
     }
 
 
+REROUTE_FALLBACK = "ala-ras-kol-daqiqa"
+_SITE_ALIVE = {}
+
+
+def site_alive(prop):
+    """False when a property has no live site, so no row can be published there.
+
+    2027-01-01 14:10 (main): measured at 12:09Z - mostaqbal-alalam, tarikh-hadarat and
+    arabic-animal-world-ar answer 404 at /<property>/ and hold 0 index.html in main, while thughrat
+    answers 200 with 2. A row routed to a dead property cannot be published there whatever its facts
+    say. One HEAD per property per run, cached.
+    """
+    p = str(prop or "").strip()
+    if not p:
+        return False
+    if p in _SITE_ALIVE:
+        return _SITE_ALIVE[p]
+    url = "https://msalah3003-blip.github.io/%s/" % urllib.parse.quote(p)
+    alive = False
+    try:
+        req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "Mozilla/5.0"})
+        alive = urllib.request.urlopen(req, timeout=8).status == 200
+    except Exception as exc:  # noqa: BLE001
+        alive = getattr(exc, "code", None) == 200
+    _SITE_ALIVE[p] = alive
+    return alive
+
+
 def publishable_verdict(it, gates=None):
     """2027-01-01 04:11 (main): شرط واحد للحقيقة.
 
@@ -379,8 +407,15 @@ def quote_matches_row(sent, title):
     """True when a sentence can stand as this row's quote. False when it belongs to another story."""
     if not (sent or "").strip():
         return False
-    if QUOTE_BOILERPLATE.search(sent):
-        return False
+    _bp = QUOTE_BOILERPLATE.search(sent)
+    if _bp:
+        # 2027-01-01 14:10 (main): «أسعار» killed the الفراخ row's own quote - «وسجلت أسعار بورصة
+        # الدواجن 70 جنيها» - in a row about prices. When the matched word is in the row's own title
+        # it marks the subject, not a sidebar. Measured: 4 of the 8 quote-less rows get a quote
+        # (6, 7, 9, 13) and 0 rows move to eligible.
+        _fold = lambda x: re.sub(r"\s+", " ", (x or "").translate(str.maketrans("أإآىة", "ااايه")))
+        if _fold(_bp.group(0)) not in _fold(title):
+            return False
     t = title_tokens(title)
     if not t:
         return True
@@ -2555,6 +2590,11 @@ def enrich(payload):
                 it["quote_missing"] = it.get("quote_dropped")
             else:
                 it["quote"] = pr.get("quote")
+                # 2027-01-01 14:10 (main): the counter said 8 while 10 rows carried no quote - the two
+                # extra had quote empty and no reason at all, so a reader of quote_missing never saw
+                # them. Every row without a quote now says why it has none.
+                if not (it.get("quote") or "").strip() and not it.get("quote_dropped"):
+                    it["quote_missing"] = "no-quote-sentence"
             # 2027-01-01 (main): the branch above only runs when the fetch returned a quote, and the
             # engine sends quote_dropped with no quote at all - so quote_missing was written in a
             # branch that never ran, and the fix landed and died before the output. Measured on the
@@ -2774,7 +2814,29 @@ def enrich(payload):
                 % _route if _route in _BLOG_HOSTS else
                 "route_to مش خاصية معروفة (%s)" % (_route or "فاضي"))
             continue
-        it["page_url"] = _base.rstrip("/") + "/" + urllib.parse.quote(str(_slug)) + "/"
+        # 2027-01-01 14:10 (main): the URL was assembled as base + "/" + slug + "/" and the builder
+        # writes trend pages under base + "/trends/" + slug + "/". Measured on the 11:25:30Z feed: 7
+        # of the 13 publishable rows carried a page_url, all 7 answered 404, and one of them had a
+        # live page at /trends/<slug>/ answering 200. A guessed path in the record is worse than an
+        # empty one: the empty makes the next reader ask, the guess makes it trust.
+        _qs = urllib.parse.quote(str(_slug))
+        _try = ["%s/trends/%s/" % (_base.rstrip("/"), _qs), "%s/%s/" % (_base.rstrip("/"), _qs)]
+        it["page_url"] = None
+        it["page_url_tried"] = _try
+        for _u in _try:
+            try:
+                _rq = urllib.request.Request(_u, method="HEAD", headers={"User-Agent": "Mozilla/5.0"})
+                if urllib.request.urlopen(_rq, timeout=8).status == 200:
+                    it["page_url"] = _u
+                    it["page_url_reason"] = "answered 200"
+                    break
+            except Exception as _ex:  # noqa: BLE001
+                if getattr(_ex, "code", None) == 200:
+                    it["page_url"] = _u
+                    it["page_url_reason"] = "answered 200"
+                    break
+        if not it["page_url"]:
+            it["page_url_reason"] = "المسارين ردوا غير ٢٠٠ — مفيش رابط مسجّل"
     # 2026-12-30 17:30 (main): الخصائص الستة اللي على blogspot مفيش ليهم مسار نشر في الكود.
     # المسار في empire-app/tools/blogspot_publish.py، والسجلات في
     # empire-app/data/blogspot-records/<property>/<slug>.json (مجلد لكل خاصية، مش editorial).
@@ -3988,9 +4050,22 @@ def enrich(payload):
     # بيطبعها على الصفحة). التسمية بـ`why_not` كانت بتقفل الصفحة في `trends-pages.py` بعد ما
     # الحكم عليها يبقى publishable — وده اللي خلّى ٥ صفوف «جاهزة» ومفيش صفحة.
     for it in items:
+        # 2027-01-01 14:10 (main): a row classified onto a property with no site is not a row that can
+        # be published. It falls back to the news property and says where it came from, so the record
+        # keeps the truth instead of silently pointing at a 404.
+        _r = (it.get("route_to") or "").strip()
+        if _r and _r != REROUTE_FALLBACK and not site_alive(_r):
+            it["rerouted_from"] = _r
+            it["route_to"] = REROUTE_FALLBACK
+            it["publishable"] = publishable_verdict(it)
         if (it.get("single_source") and it.get("why_not") == "ready"
                 and not it.get("publishable")):
             it["why_not"] = "single-source"
+        # 2027-01-01 14:10 (main): why_not said "ready" on rows the daily cap was holding, so five
+        # rows read as ready and hard done by. The field that answers "why not" now answers.
+        elif (it.get("why_not") == "ready" and not it.get("publishable")
+                and it.get("site_status") == "daily_cap"):
+            it["why_not"] = "daily_cap"
 
     _union_saved = _outlet_union_save()
     if _union_saved:
