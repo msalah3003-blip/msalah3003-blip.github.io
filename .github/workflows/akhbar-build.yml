@@ -1,0 +1,62 @@
+name: akhbar build
+
+# 2027-01-01: أخبار بخمسة أسطر كان بيتبني بإيد. تعليق akhbar-staleness.yml بيقولها بنفسه:
+# «من ٤٨ وركفلو في الريبو، ولا واحد بيشغّل build.py أو splice.py أو build_stories.py.
+# كل يوم كان تشغيل يدوي، فعمر الموقع كان عمر ذاكرة حد.» النتيجة: آخر يوم محتوى ٢١/١٢،
+# والموقع واقف ١١ يوم وهو مش مكسور — مفيش حاجة بتشتغل أصلًا عشان تفشل.
+#
+# الوركفلو ده مش بيكتب الأخبار. بيكتبها قارئ قرأ المقال كامل (البوابة: مصدرين مستقلين).
+# اللي بيعمله: أول ما يوم جديد يتحط في akhbar/content/، الصفحة تتبني وتتنشر من غير
+# ما حد يفتكر. وبيشتغل كمان كل ٦ ساعات عشان لو المحتوى اتحدّث بطريقة تانية.
+on:
+  push:
+    paths:
+      - 'akhbar/content/**'
+      - 'akhbar/build.py'
+      - 'akhbar/splice.py'
+      - 'akhbar/build_stories.py'
+      - 'akhbar/style.css'
+  schedule:
+    - cron: "47 */6 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: akhbar-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Build, splice, stories
+        run: |
+          set -euo pipefail
+          cd akhbar
+          python3 build.py
+          python3 splice.py
+          python3 build_stories.py
+          cd ..
+          echo "--- what changed"
+          git status --porcelain | head -40
+
+      - name: Commit only what the build wrote
+        run: |
+          set -euo pipefail
+          git config user.name "agent-coordination"
+          git config user.email "agent-coordination@users.noreply.github.com"
+          git add -A akhbar
+          if git diff --cached --quiet; then
+            echo "nothing to publish"
+            exit 0
+          fi
+          git commit -q -m "akhbar: publish $(date -u +%Y-%m-%dT%H:%MZ) - build+splice+stories"
+          git pull --rebase --autostash -q || true
+          git push -q
