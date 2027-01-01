@@ -27,9 +27,17 @@
 import argparse, datetime as dt, glob, json, os, re, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
+# main، ١/١ ٠٣:١٤: الهيدرز الكاملة مش الـUA لوحده. قياس قبل: ١٩ من ٢٥ مقروءة (٧٦٪)
+# وكل الستة المرفوضين (alarabiya · alaraby.com · alaraby.co.uk ×٢ · investing · alquds)
+# اتقروا بالمجموعة الكاملة — ٢٥ من ٢٥. مفيش AMP ولا أرشيف ولا متصفح.
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
                     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-      "Accept-Language": "ar,ar-EG;q=0.9,en;q=0.5"}
+      "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+      "Accept-Language": "ar,ar-EG;q=0.9,en-US;q=0.8,en;q=0.7",
+      "Referer": "https://www.google.com/",
+      "Upgrade-Insecure-Requests": "1",
+      "Sec-Fetch-Dest": "document", "Sec-Fetch-Mode": "navigate",
+      "Sec-Fetch-Site": "cross-site", "Sec-Fetch-User": "?1"}
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EDIT = os.path.join(HERE, "editorial")
 LOG = os.path.join(HERE, "data", "gate-redated.jsonl")
@@ -315,7 +323,10 @@ def judge(url, days, timeout):
     if img_url:
         note_image(img_url, url)
     if decl:
-        old_early = [(d, s) for d, s in early if (decl - d).days >= 3]
+        # سقف ٤٠٠ يوم: تاريخ ٢٠١٩ في ليد خبر ٢٠٢٦ خلفية تاريخية مش إعادة تأريخ.
+        # قياس ١/١ ٠٣:١٥: turkey-s400 (الرابط alaraby.co.uk) اتوقف على «٢٥ نوفمبر ٢٠١٩»
+        # وهو خبر ٢٤/١٢/٢٠٢٦ سليم. إعادة التأريخ اللي بنصطادها أسابيع/شهور، مش سنين.
+        old_early = [(d, s) for d, s in early if 3 <= (decl - d).days <= 400]
         if old_early:
             d, sig = min(old_early, key=lambda x: x[0])
             shown.append({"date": d.isoformat(), "signal": sig, "kind": "strong"})
