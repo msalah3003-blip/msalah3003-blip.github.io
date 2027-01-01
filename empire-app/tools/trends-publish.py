@@ -247,11 +247,36 @@ def page_gates(it):
         "outlets": int(it.get("outlet_count") or 0) >= MIN_OUTLETS,
         "body": bool((it.get("quote") or "").strip()
                      or (brief.get("paragraphs") if isinstance(brief, dict) else brief)
+                     # 2027-01-01 04:29 (main): برييف الوقايع (`facts`/`numbers`) مع نص متجاب
+                     # من المصدر صفحة حقيقية — المولّد عنده مسارها (`fb`) ومحدش وصله لأن
+                     # البوابة دي كانت بتقفل الصف قبلها. مقيس على فيد 02:15:05Z: ٦ صفوف
+                     # body_words من ١٢٧ لـ١٢٧١ وبرييف وقايع، و`quote` فاضي → body=false.
+                     or (isinstance(brief, dict)
+                         and bool(brief.get("facts") or brief.get("numbers"))
+                         and int(it.get("body_words") or 0) > 0)
                      # اقتباس اتشال لأنه مش عربي على عنوان عربي: المتن هييجي من الوقايع،
                      # فغياب الاقتباس مش غياب متن.
                      or it.get("quote_dropped") == "not-arabic"),
         "no_page": not it.get("page_exists"),
     }
+
+
+def publishable_verdict(it, gates=None):
+    """2027-01-01 04:11 (main): شرط واحد للحقيقة.
+
+    `publishable` كان بيتحسب في مكانين: مرة بالشرط الكامل (مع `site_status`)، ومرة في مسار
+    عدّ المنافذ من `outlets` و`body` و`no_page` بس. فالصف كان بيقول `publishable: true` و
+    `site_status: no_site` في نفس الوقت — مقيس على آخر ٤ لقطات ٣١ ديسمبر: ١٩ من ٣٠ صف.
+    الاتنين بيقروا من هنا، فأي شرط جديد بيتكتب مرة واحدة.
+    """
+    _g = gates if isinstance(gates, dict) else page_gates(it)
+    return bool(it.get("why_not") == "ready"
+                and bool(str(it.get("route_to") or "").strip())
+                and it.get("site_status") != "no_site"
+                and not str(it.get("route_to") or "").startswith("excluded")
+                and not it.get("needs_new_site")
+                and _g.get("body") and _g.get("no_page")
+                and int(it.get("body_words") or 0) > 0)
 
 
 def page_date(url):
@@ -1075,6 +1100,48 @@ def read_global_trends(path="data/trends/global.json", top=10):
     return {"schema": g.get("schema"), "fetched_at": g.get("fetched_at"), "count": len(rows),
             "age_minutes": g.get("age_minutes"), "sources": g.get("sources"),
             "top_by_geo": by_geo}
+
+
+def _dominant_source(items, share=0.40):
+    """Name the source that supplies more than `share` of this payload's rows, or None.
+
+    2027-01-01 (main): a feed that spins on itself reads as a thin feed - the same headlines come
+    back cycle after cycle and nothing says why. The share is measured over the rows in this payload
+    by the domain the row came from; above the threshold the source is named, not inferred.
+    """
+    from collections import Counter
+    counts = Counter()
+    for it in items or []:
+        ds = it.get("source_domains") or []
+        if isinstance(ds, str):
+            ds = [ds]
+        for d in dict.fromkeys([str(x) for x in ds if x]):
+            counts[d] += 1
+    n = len(items or [])
+    if not n or not counts:
+        return None
+    dom, k = counts.most_common(1)[0]
+    if k / float(n) <= share:
+        return None
+    return {"domain": dom, "rows": k, "of": n, "share": round(k / float(n), 3),
+            "threshold": share,
+            "top": [{"domain": d, "rows": v} for d, v in counts.most_common(5)]}
+
+
+def _outlets_without_domain(items):
+    """How many corroborating outlets are only a name.
+
+    2027-01-01 (main): a second outlet with no domain is not a verified publisher, it is a string.
+    Counted here so the gap is named in the report instead of hiding inside a healthy-looking count.
+    """
+    total = missing = 0
+    for it in items or []:
+        for o in (it.get("outlets") or []):
+            total += 1
+            if not str((o or {}).get("domain") or "").strip():
+                missing += 1
+    return {"entries": total, "without_domain": missing,
+            "share": round(missing / float(total), 3) if total else None}
 
 
 def _subjects(it_or_entry):
@@ -2128,8 +2195,11 @@ def enrich(payload):
     # بتتخدم على blogspot مش هنا عن قصد: عنوان البوست هناك /YYYY/MM/<slug>.html، مش /<slug>/،
     # فتجميعه من الـslug هيطلع رابط غلط — وده أسوأ من None.
     # خصائص بتتخدم على blogspot — القياس 30/12 17:18: github.io/<slug>/ = 404 وblogspot = 200/204.
+    # 2027-01-01 04:10 (main): mostaqbal-alalam بلوج حيّ (blogspot = 200، مقيس 20:08) وكان
+    # غايب من السيت دي ومن `_NO_SITE` في نفس الوقت، فصفوفه كانت بتموت بلا مسار نشر. اتضاف هنا
+    # تحضيرًا، والنشر مقفول عليه بالثابت اللي تحت.
     _BLOG_HOSTS = {"arabeytak", "alamaq-albihar", "hekayat-alnojoom", "little-hearts-world-tv",
-                   "matbakh-elbait", "simple-science-explained"}
+                   "matbakh-elbait", "simple-science-explained", "mostaqbal-alalam"}
     _EXTRA_BASES = {
         "architecture-engineer": "https://msalah3003-blip.github.io/architecture-engineer/",
         "thikaa": "https://msalah3003-blip.github.io/thikaa/",
@@ -2171,6 +2241,12 @@ def enrich(payload):
     # أسماء خصائص مفصولة بفاصلة — أي خاصية مش فيها ما بتتنشرش حتى لو المفتاح العام مفتوح.
     # من غيرها السلوك زي ما كان بالظبط.
     _bs_only = [s.strip() for s in (os.environ.get("BLOGSPOT_PUBLISH_ONLY") or "").split(",") if s.strip()]
+    # 2027-01-01 04:10 (main): وقف على البلوج لحد ٦ يناير ٢٠٢٧. الحماية هنا مش في الوركفلو،
+    # لأن `BLOGSPOT_PUBLISH_ONLY` فاضي معناه «كل الخصائص» مش «مفيش حاجة» — فلو المفتاح العام
+    # اتفتح والتوكن موجود، الخاصية دي كانت هتتنشر في أول دورة. الثابت ده بيتقرأ قبل أي شرط تاني،
+    # فمهما كانت المتغيرات، mostaqbal-alalam ما بيتنشرش. يتشال بقرار من main بس — مش بتاريخ
+    # بيمشي لوحده، عشان ما يحصلش نشر وأحد مش واخد باله.
+    _BLOGSPOT_HOLD = {"mostaqbal-alalam"}
     try:
         from blogspot_publish import publish_one as _bs_publish, record_path as _bs_record_path
     except Exception as _e:
@@ -2180,6 +2256,10 @@ def enrich(payload):
         for it in items:
             _route = (it.get("route_to") or "").strip()
             if _route not in _BLOG_HOSTS or it.get("page_url") or not it.get("page_slug"):
+                continue
+            if _route in _BLOGSPOT_HOLD:
+                it["blogspot_status"] = "held"
+                it["blogspot_hold"] = "موقوف بقرار main لحد 2027-01-06"
                 continue
             if _bs_only and _route not in _bs_only:
                 it["blogspot_status"] = "not_selected"
@@ -2665,19 +2745,7 @@ def enrich(payload):
         # source text at all. A brief is the angle, not the news; the source's own words are body_words,
         # and a row that has none cannot become a page. (body_words is set from the page fetch:
         # loaded/thin carry a count, anything else carries None.)
-        it["publishable"] = bool(it["why_not"] == "ready"
-                                 and bool(str(it.get("route_to") or "").strip())
-                                 and it.get("site_status") != "no_site"
-                                 and not str(it.get("route_to") or "").startswith("excluded")
-                                 and not it.get("needs_new_site")
-                                 # 2026-12-30 15:14 (main): the wrong field was this one. why_not()
-                                 # flips a one-outlet row from "single-source" to "ready" on purpose, and
-                                 # page_gates still asked for two outlets, so all twelve rows of the
-                                 # 12:30Z feed read why_not ready and publishable false at once. The
-                                 # outlet count is a badge on the page, not a gate - the gates that
-                                 # remain are the ones that stop a page being born: no body, no page.
-                                 and _gates.get("body") and _gates.get("no_page")
-                                 and int(it.get("body_words") or 0) > 0)
+        it["publishable"] = publishable_verdict(it, _gates)
         note = dup_note(it)
         if note:
             it["dupcheck_note"] = note
@@ -3208,8 +3276,13 @@ def enrich(payload):
         if isinstance(_gates, dict):
             _gates["outlets"] = len(_verified) >= MIN_OUTLETS
             it["page_gates"] = _gates
-            it["publishable"] = bool(_gates.get("outlets") and _gates.get("body")
-                                     and _gates.get("no_page"))
+            # 2027-01-01 04:29 (main): قرار ٢٦ ديسمبر — المصدر الواحد **label مش بوابة**.
+            # الصف اللي عدّى بوابتي المتن والصفحة بيتنشر ومكتوب عليه «مصدر واحد» في الصفحة
+            # (القالب بيطبعها)، ومش بيتقفل بـ`why_not`. اللي مالوش متن بيفضل مقفول.
+            if (it.get("single_source") and it.get("why_not") == "single-source"
+                    and _gates.get("body") and _gates.get("no_page")):
+                it["why_not"] = "ready"
+            it["publishable"] = publishable_verdict(it, _gates)
         it["outlet_count_engine"] = engine_count
         it["outlet_count"] = len(rows)
         it["outlets_excluded"] = dropped
@@ -3222,8 +3295,13 @@ def enrich(payload):
     # pass kept "ready" and the reason existed nowhere (measured: سهم-تسلا row, publishable false,
     # page_gates.outlets false, why_not "ready"). Normalised here, after publishable is computed, so
     # nothing downstream changes. thin-source and the other reasons stay as they are.
+    # 2027-01-01 04:29 (main): المصدر الواحد label مش بوابة. اللي عدّى البوابتين واتحسب
+    # `publishable` بيفضل `ready` والتسمية في `single_source` و`single_source_reason` (والقالب
+    # بيطبعها على الصفحة). التسمية بـ`why_not` كانت بتقفل الصفحة في `trends-pages.py` بعد ما
+    # الحكم عليها يبقى publishable — وده اللي خلّى ٥ صفوف «جاهزة» ومفيش صفحة.
     for it in items:
-        if it.get("single_source") and it.get("why_not") == "ready":
+        if (it.get("single_source") and it.get("why_not") == "ready"
+                and not it.get("publishable")):
             it["why_not"] = "single-source"
 
     _learned = _save_outlet_map()
@@ -3381,6 +3459,12 @@ def enrich(payload):
                       "topic_links_adjacent_field": sum(1 for i in items for l in (i.get("topic_links") or [])
                                                         if l.get("source") == "field-adjacent"),
                       "publishable": sum(1 for i in items if i.get("publishable")),
+                      # 2027-01-01 (main): every funnel number carries its reason, and a feed that
+                      # repeats itself names the source doing it. None when no source is above the share.
+                      "dominant_source": _dominant_source(items),
+                      # 2027-01-01 (main): the share of outlet entries that carry no domain. 30% on the
+                      # 02:15Z feed - a name is not a verified publisher, and the count says so.
+                      "outlets_without_domain": _outlets_without_domain(items),
                       "ready_not_publishable": sum(1 for i in items if i.get("why_not") == "ready"
                                                    and not i.get("publishable")),
                       "ready_not_publishable_sample": [
@@ -3483,8 +3567,52 @@ THIN_ITEM_DROP = (
 # properties: 109 KB of site, blog and channel rows that /properties/ is generated from. It was
 # moved out with the rest of the heavy blocks on 25 Dec and put back the same day: the generator reads
 # it from the served feed, and a feed that cannot generate its own index is not thin, it is broken.
+# 2027-01-01 (main): the engine computes a reason at every stage and the feed carried none of them, so
+# the funnel read as a black box - 5374 raw rows became 69 topics and nothing said why. Copied here with
+# each stage's own closed reason list, so a number can be argued with instead of believed. A stage that
+# is absent did not run this pass; it is never written as a zero.
+# Measured on the engine payload of 11 Dec: the eight stages are 191 KB raw. dupcheck alone is 185 KB of
+# per-outlet comparison, so its evidence lists stay in latest-full.json (the app build reads that) and
+# only its rule and counts are served; every other stage is cut to 25 evidence rows with the number cut
+# stated beside it. Served funnel: ~6 KB.
+_FUNNEL_STAGES = ("title_gate", "field_block", "named_block", "seed_guard", "no_fit",
+                  "new_property_filter", "dupcheck", "dropped_after_build")
+_FUNNEL_DROP = {"dupcheck": ("estate", "lead_pass", "comparisons")}
+
+
+def _funnel_stage(name, v, max_rows=25):
+    if not isinstance(v, dict):
+        return v
+    skip = _FUNNEL_DROP.get(name) or ()
+    out = {}
+    for k, val in v.items():
+        if k in skip:
+            continue
+        if isinstance(val, list):
+            out[k] = val[:max_rows]
+            if len(val) > max_rows:
+                out[k + "_more"] = len(val) - max_rows
+        elif isinstance(val, dict):
+            inner = {}
+            for kk, vv in val.items():
+                if isinstance(vv, list):
+                    inner[kk] = vv[:max_rows]
+                    if len(vv) > max_rows:
+                        inner[kk + "_more"] = len(vv) - max_rows
+                else:
+                    inner[kk] = vv
+            out[k] = inner
+        else:
+            out[k] = val
+    return out
+
+
+payload["funnel"] = {k: _funnel_stage(k, payload.get(k)) for k in _FUNNEL_STAGES
+                     if payload.get(k) is not None}
+payload["funnel"]["_note"] = ("every stage below carries the reason its own pass recorded; a stage that "
+                              "is absent did not run, and no count here stands without one")
 THIN_TOP = ("generated_at", "window_hours", "engine", "run", "feed_health", "feed_enrichment",
-            "title_dedupe", "demand_signals", "properties", "shortlist")
+            "funnel", "title_dedupe", "demand_signals", "properties", "shortlist")
 
 
 def thin_item(it):
