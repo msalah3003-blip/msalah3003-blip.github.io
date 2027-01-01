@@ -282,7 +282,7 @@ def publishable_verdict(it, gates=None):
     _g = gates if isinstance(gates, dict) else page_gates(it)
     return bool(it.get("why_not") == "ready"
                 and bool(str(it.get("route_to") or "").strip())
-                and it.get("site_status") != "no_site"
+                and it.get("site_status") not in ("no_site", "daily_cap")
                 and not str(it.get("route_to") or "").startswith("excluded")
                 and not it.get("needs_new_site")
                 and _g.get("body") and _g.get("no_page")
@@ -689,6 +689,82 @@ def property_status(url, timeout=None):
 def property_is_dead(status):
     """Only a named refusal counts as dead: a 404/410, or a 5xx the property itself returned."""
     return isinstance(status, int) and (status in DEAD_STATUS or 500 <= status <= 599)
+
+
+# --- a property is judged at the address the registry gives it, not at a path that happens to 404 ------
+# 2027-01-01 (main): "صلّح الفحص - أيوه، فورًا. `_NO_SITE` تقرا عنوان الريجستري مش مسار GitHub Pages
+# الميت. وافحص حي مرة كل دورة مع كاش." The old list was measured on msalah3003-blip.github.io/<slug>/
+# and that path 404s for every blog property, so mostaqbal-alalam and tarikh-hadarat were called dead
+# while their real addresses answered 200 - 11 of 19 rows on the 10:48:00Z feed left as no_site for it.
+_SITE_BLOCKED = {"atlas-water": "kind=video (a YouTube channel), not a page target"}
+SITE_HEALTH_PATH = os.path.join(pub, "site_health.json")
+SITE_HEALTH_MINUTES = float(os.environ.get("FEED_SITE_HEALTH_MINUTES") or 20)
+REVIVAL_DAYS = float(os.environ.get("FEED_REVIVAL_DAYS") or 7)
+REVIVAL_CAP = int(os.environ.get("FEED_REVIVAL_CAP") or 3)
+
+
+def _blogspot_stats(url, timeout=None):
+    """(last_post, posts_today, posts_7d) read from the property's own Blogger feed, or None."""
+    try:
+        m = re.match(r"https?://([a-z0-9-]+)\.blogspot\.com", (url or "").strip().lower())
+        if not m:
+            return None
+        feed = "https://%s.blogspot.com/feeds/posts/default?alt=json&max-results=50" % m.group(1)
+        req = urllib.request.Request(feed, headers={"User-Agent": BROWSER_UA})
+        with urllib.request.urlopen(req, timeout=timeout or PROPERTY_CHECK_TIMEOUT) as r:
+            # a 50-post Blogger feed runs past 400 KB and a truncated body is not JSON: measured
+            # 2027-01-01, the first attempt died at char 282,791 with "Unterminated string".
+            d = json.loads(r.read(4000000).decode("utf-8", "replace"))
+        entries = (d.get("feed") or {}).get("entry") or []
+        dates = []
+        for e in entries:
+            t = ((e.get("published") or {}).get("$t")) or ((e.get("updated") or {}).get("$t"))
+            dt = parse_dt(t)
+            if dt:
+                dates.append(dt)
+        if not dates:
+            return {"last_post": None, "posts_today": 0, "posts_7d": 0}
+        today = NOW.date()
+        return {"last_post": iso(max(dates)),
+                "posts_today": sum(1 for d_ in dates if d_.date() == today),
+                "posts_7d": sum(1 for d_ in dates if (NOW - d_).total_seconds() <= 7 * 86400)}
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _daily_cap(stats):
+    """main, 2027-01-01: "خاصية مالهاش بوست من أسبوع أو أكتر -> ٣ صفحات في اليوم. خاصية بتنشر
+    بانتظام -> سقفها زي ما هي." A site idle since December does not get indexed by being handed fifty
+    pages in a day; it gets indexed by publishing steadily again."""
+    if not stats:
+        return None
+    last = parse_dt(stats.get("last_post"))
+    quiet = round((NOW - last).total_seconds() / 86400.0, 1) if last else None
+    if quiet is None or quiet >= REVIVAL_DAYS:
+        return {"cap": REVIVAL_CAP, "revival": True, "quiet_days": quiet}
+    return {"cap": max(REVIVAL_CAP, int(round((stats.get("posts_7d") or 0) / 7.0))),
+            "revival": False, "quiet_days": quiet}
+
+
+def _load_site_health():
+    try:
+        with open(SITE_HEALTH_PATH, encoding="utf-8") as f:
+            d = json.load(f) or {}
+        h = d.get("sites") if isinstance(d, dict) else None
+        return h if isinstance(h, dict) else {}
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def _save_site_health(sites):
+    try:
+        os.makedirs(pub, exist_ok=True)
+        with open(SITE_HEALTH_PATH, "w", encoding="utf-8") as f:
+            json.dump({"schema": "trends.site-health/1", "at": iso(NOW), "sites": sites},
+                      f, ensure_ascii=False, indent=1, sort_keys=True)
+            f.write("\n")
+    except Exception:  # noqa: BLE001
+        pass
 
 
 def property_languages(path="empire-app/tools/properties.json"):
@@ -2986,11 +3062,36 @@ def enrich(payload):
     urls = property_urls()
     slugs = sorted({i.get("route_to") for i in items
                     if i.get("route_to") and not i.get("needs_new_site") and i.get("route_to") in urls})
-    health = {}
-    if slugs:
+    # one live check per property per cycle, cached on the tree so a second pass inside the same window
+    # does not repeat it. The address is the registry's, which is the one a reader opens.
+    _sh_cache = _load_site_health()
+    site_health = {}
+    _to_check = []
+    for s_ in slugs[:40]:
+        _e = _sh_cache.get(s_)
+        _at = parse_dt((_e or {}).get("checked_at"))
+        if _e and _at and (NOW - _at).total_seconds() < SITE_HEALTH_MINUTES * 60:
+            site_health[s_] = _e
+        else:
+            _to_check.append(s_)
+    if _to_check:
+        def _probe_site(s_):
+            st = property_status(urls[s_])
+            stats = _blogspot_stats(urls[s_]) if isinstance(st, int) and st < 400 else None
+            cap = _daily_cap(stats)
+            e = {"url": urls.get(s_), "status": st, "checked_at": iso(NOW)}
+            if stats:
+                e.update(stats)
+            if cap:
+                e.update(cap)
+            return s_, e
         with ThreadPoolExecutor(max_workers=6) as ex:
-            got = list(ex.map(lambda s_: property_status(urls[s_]), slugs[:40]))
-        health = dict(zip(slugs, got))
+            for s_, e in list(ex.map(_probe_site, _to_check)):
+                site_health[s_] = e
+        _sh_cache.update({k: v for k, v in site_health.items()})
+        _save_site_health(_sh_cache)
+    health = {s_: (e or {}).get("status") for s_, e in site_health.items()}
+    _cap_used = {}
     for it in items:
         st = health.get(it.get("route_to"))
         if st is not None:
@@ -3134,10 +3235,11 @@ def enrich(payload):
         # (الموضوع → الخاصية)، وroute_to مجرد مسار يتبعه؛ لو اختلفوا، target_blog يكسب والـroute_to
         # يتصحح، والتعارض بيتسجل في route_conflict عشان يبان في الفيد مش يتخبى. والصف اللي مالهوش
         # route_to ولا target_blog مبيعدّيش (main 18:21).
-        # والمقيس 18:22 على الاستضافة: tarikh-hadarat وatlas-water وmostaqbal-alalam بيرجعوا 404 —
-        # صف عليهم بيتعلّم no_site ومبيتنشرش، ومبيتحولش لموقع تاني: رابط ميت أو محتوى في غير مكانه
-        # أسوأ من عدم النشر. القايمة دي محتاجة قياس جديد كل ما خاصية تتفتح.
-        _NO_SITE = ("tarikh-hadarat", "atlas-water", "mostaqbal-alalam")
+        # 2027-01-01 (main): the hardcoded dead list is gone. A property is judged by the live check on
+        # the address the registry gives it - the same check that already ran above - so a property that
+        # answers 200 is never called no_site, and one that answers 404 still is. atlas-water stays
+        # blocked by name because its kind is video, which is a fact about the property, not its status.
+        _NO_SITE = tuple(_SITE_BLOCKED)
         _tb = str(it.get("target_blog") or "").strip()
         _rt = str(it.get("route_to") or "").strip()
         if _tb and _rt and _tb != _rt:
@@ -3150,8 +3252,31 @@ def enrich(payload):
             _rt = _tb
         elif not _rt:
             it["route_gate"] = "route_to فاضي"
-        if _rt in _NO_SITE:
+        if _rt in _SITE_BLOCKED:
             it["site_status"] = "no_site"
+            it["site_blocked"] = {"slug": _rt, "why": _SITE_BLOCKED[_rt]}
+        elif _rt:
+            _h = site_health.get(_rt) or {}
+            if property_is_dead(_h.get("status")):
+                it["site_status"] = "no_site"
+                it["site_dead"] = {"slug": _rt, "status": _h.get("status"), "url": _h.get("url")}
+            elif _h.get("cap") is not None:
+                # main, 2027-01-01: a revived property takes three pages a day until it publishes again.
+                # The rows beyond the ceiling are held with their own name, not called dead: a property
+                # at its ceiling is a scheduling fact and the row is still good tomorrow.
+                _used = _cap_used.get(_rt, int(_h.get("posts_today") or 0))
+                it["site_cap"] = {"slug": _rt, "cap": int(_h["cap"]), "used": _used,
+                                  "last_post": _h.get("last_post"), "quiet_days": _h.get("quiet_days"),
+                                  "revival": bool(_h.get("revival"))}
+                if _used >= int(_h["cap"]):
+                    it["site_status"] = "daily_cap"
+                else:
+                    it["site_status"] = "ok"
+                    _cap_used[_rt] = _used + 1
+            elif _h:
+                # checked and answering: the row is not blocked by its property, and the check is on the
+                # row so a report can tell "we looked and it is up" from "we never looked".
+                it["site_status"] = "ok"
         _gates = page_gates(it)
         it["page_gates"] = _gates
         # 2026-12-30 12:47 (main): page_gates.body passes on a brief alone, so a row whose source
@@ -3855,6 +3980,20 @@ def enrich(payload):
             "non_arabic_note": ("stories whose routed property is registered in another language: the "
                                 "target is dropped and the story waits for an Arabic property"),
             "dead": sorted({i["property_dead"]["slug"] for i in items if i.get("property_dead")}),
+            # main, 2027-01-01: the numbers he wants on every report. no_site must reach zero for a
+            # property that answers 200; a row held at a property's daily ceiling says so instead.
+            "no_site": sum(1 for i in items if i.get("site_status") == "no_site"),
+            "no_site_rows": [{"slug": (i.get("site_blocked") or i.get("site_dead") or {}).get("slug"),
+                              "why": (i.get("site_blocked") or {}).get("why")
+                              or ("dead: %s" % (i.get("site_dead") or {}).get("status")),
+                              "title_ar": (i.get("title_ar") or "")[:50]}
+                             for i in items if i.get("site_status") == "no_site"][:10],
+            "daily_cap_rows": sum(1 for i in items if i.get("site_status") == "daily_cap"),
+            "site_health": {s_: {"url": e.get("url"), "status": e.get("status"),
+                                 "last_post": e.get("last_post"), "posts_today": e.get("posts_today"),
+                                 "cap": e.get("cap"), "revival": e.get("revival"),
+                                 "quiet_days": e.get("quiet_days"), "checked_at": e.get("checked_at")}
+                            for s_, e in site_health.items()},
             "unreachable": sorted({s_ for s_, st in health.items() if st == "unreachable"}),
             "note": ("dead means the property answered 404/410 or a 5xx; unreachable is a failed check "
                      "and does not stop a story"),
