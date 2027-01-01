@@ -527,6 +527,7 @@ jobs:
         run: python3 empire-app/tools/test_trends_publish_smoke.py
 
       - name: Run the engine
+        id: engine
         env:
           # Reuse a fetch made by the previous hourly run (60 minutes old) instead of refetching the
           # whole source list; anything older than 90 minutes is fetched again.
@@ -645,6 +646,7 @@ jobs:
           git show origin/main:data/trends/latest.json > /tmp/committed.json 2>/dev/null || echo '{}' > /tmp/committed.json
           python3 -c "import json,sys; a=json.load(open('/tmp/committed.json',encoding='utf-8')).get('generated_at'); b=json.load(open('data/trends/latest.json',encoding='utf-8')).get('generated_at'); print('feed: committed %s, this run %s' % (a,b)); sys.exit(0 if b and b!=a else 1)" || {
             echo "feed: the payload on main is already this run's payload; nothing to push"
+            touch "$RUNNER_TEMP/feed-unchanged"
             exit 0
           }
           # 2026-12-30 13:14 (main): the first early push carried a payload the publisher had not
@@ -653,11 +655,12 @@ jobs:
           # verdicts is a half-built payload, and pushing it is worse than waiting a cycle. Refuse it.
           if ! python3 -c "import json,sys; j=json.load(open('data/trends/latest.json',encoding='utf-8')); it=j.get('items') or []; have=sum(1 for i in it if i.get('source_verdict')); print('feed: %d of %d rows carry a source verdict' % (have,len(it))); sys.exit(0 if have else 1)"; then
             echo "feed: the payload has no source verdicts yet; not pushing a half-built payload"
+            touch "$RUNNER_TEMP/feed-half-built"
             exit 0
           fi
           git add data/trends empire-app/data/trends-status.json 2>/dev/null || true
           if [ -f ala-ras-kol-daqiqa/feed.xml ]; then git add ala-ras-kol-daqiqa/feed.xml; fi
-          if git diff --cached --quiet; then echo "feed: nothing new to push"; exit 0; fi
+          if git diff --cached --quiet; then echo "feed: nothing new to push"; touch "$RUNNER_TEMP/feed-unchanged"; exit 0; fi
           git commit -q -m "trends: feed $(date -u +%Y-%m-%dT%H:%MZ), pushed before the pages"
           for delay in 3 8 15; do
             git fetch -q origin main 2>/dev/null || true
@@ -1073,35 +1076,54 @@ jobs:
             python3 -c 'import json,os,pathlib;p=pathlib.Path("empire-app/data/trends-status.json");d=json.loads(p.read_text()) if p.exists() else {};d.update({"schema":"empire.trends-status/1","what_ar":"حالة بناء التريندات لتُقرأ من بره الCI: آخر بناء، آخر دفع مؤكد، وآخر خطأ.","built_at":os.environ["BUILD_AT"],"built_stamp":os.environ["BUILD_STAMP"],"build_attempt":int(os.environ["ATTEMPT"])});d.setdefault("last_push_ok_at",None);d.setdefault("last_push_attempts",None);d["last_error_29"]=os.environ.get("LAST_ERROR") or None;p.write_text(json.dumps(d,ensure_ascii=False,indent=1),encoding="utf-8")'
 
 
-      - name: حكم الدفع — الرن أخضر لو الدفع نجح في ٢٨ أو ٢٩
-        # ١/١ ٠٨:٥٦ (main): الخطوة دي هي اللي بتحكم على الرن، مش ٢٨. الدفع ممكن يفشل في ٢٨
-        # وينجح في ٢٩ (سباق دفع)، والرن كان بيبقى أحمر على شغل نزل فعلًا. والمصدر هو الملف
-        # اللي بيتقرأ من بره، مش exit code خطوة: `last_push_ok_at` مقابل `built_at`.
+      - name: حكم الدورة — الرن أحمر لو المحرك ما خلصش سليم أو الفيد طلع half-built
+        # ١/١ ٠٩:٥٠ (main): الحكم على **شغل الرن**، مش على الدفع. الشرط اللي اتفقنا عليه:
+        #   أخضر = المحرك خلص سليم  AND  (الفيد اتدفع أو اتقال صراحة إنه ما اتغيّرش)
+        #   أحمر = المحرك فشل أو ما اشتغلش  OR  الفيد طلع half-built
+        # «محرك اشتغل وما لاقاش جديد» = شغل سليم، مش عطل. والحالة دي هي الحالة الطبيعية للموقع.
+        # العطل اللي الخطوة دي بتصلحه (رن 53108476442): الخطوات ١١–٢٩ كلها skipped، والخطوة دي
+        # قالت «الدفع مؤكد — الرن أخضر» لأنها كانت بتقرا `last_push_ok_at`/`built_at` من الدورة
+        # الناجحة اللي فاتت. دلوقتي بتقرا outcome المحرك نفسه، والأرقام بتتطبع قبل أي خروج.
         if: always()
+        env:
+          ENGINE_OUTCOME: ${{ steps.engine.outcome }}
         run: |
           set -uo pipefail
           python3 - <<'PYV'
-          import json, pathlib, sys
+          import json, os, pathlib, sys
+          rt = os.environ.get("RUNNER_TEMP", "")
+          def mark(name):
+              return os.path.exists(os.path.join(rt, name)) if rt else False
+          engine = (os.environ.get("ENGINE_OUTCOME") or "").strip()
+          published = mark("feed-published")
+          unchanged = mark("feed-unchanged")
+          half = mark("feed-half-built")
+          ok = built = None
           p = pathlib.Path("empire-app/data/trends-status.json")
-          if not p.exists():
-              print("::error title=push-verdict::trends-status.json مش موجود — الحكم مالوش مصدر")
+          if p.exists():
+              try:
+                  d = json.loads(p.read_text(encoding="utf-8"))
+                  ok, built = d.get("last_push_ok_at"), d.get("built_at")
+              except Exception as e:
+                  print("cycle-verdict: trends-status.json مش مقروء: %s" % e)
+          print("cycle-verdict: engine=%s feed_published=%s feed_unchanged=%s feed_half_built=%s "
+                "last_push_ok_at=%s built_at=%s"
+                % (engine or "(none)", published, unchanged, half, ok, built))
+          if engine != "success":
+              print("::error title=cycle-verdict::المحرك ما خلصش سليم (outcome=%s) — الرن أحمر" % (engine or "(none)"))
               sys.exit(1)
-          try:
-              d = json.loads(p.read_text(encoding="utf-8"))
-          except Exception as e:
-              print("::error title=push-verdict::trends-status.json مش مقروء: %s" % e)
+          if half:
+              print("::error title=cycle-verdict::الفيد طلع half-built (من غير source_verdict) — الرن أحمر")
               sys.exit(1)
-          ok = d.get("last_push_ok_at")
-          built = d.get("built_at")
-          print("push-verdict: last_push_ok_at=%s built_at=%s last_error_28=%s last_error_29=%s" % (
-              ok, built, d.get("last_error_28"), d.get("last_error_29")))
-          if not ok:
-              print("::error title=push-verdict::مفيش دفع مؤكد اتسجل — الرن أحمر")
+          if published:
+              print("cycle-verdict: المحرك خلص سليم والفيد اتدفع — الرن أخضر")
+          elif unchanged:
+              print("cycle-verdict: المحرك خلص سليم والفيد ما اتغيّرش — الرن أخضر")
+          else:
+              # ١/١ ٠٩:٥١ (main): كل مسار خروج شرعي بقت بتحط علامة. «نجح ومفيش علامة» معناها إن
+              # فيه مسار خرج من غير ما نعرفه — وده اللي بنقفله، مش بنسيبه يعدّي أخضر.
+              print("::error title=cycle-verdict::محرك نجح ومفيش أي علامة (لا published ولا unchanged ولا half-built) — مسار خروج غير معروف، الرن أحمر")
               sys.exit(1)
-          if built and str(ok) < str(built):
-              print("::error title=push-verdict::آخر دفع مؤكد (%s) أقدم من آخر بناء (%s) — الدفع ما نجحش" % (ok, built))
-              sys.exit(1)
-          print("push-verdict: الدفع مؤكد بعد البناء — الرن أخضر")
           PYV
 
       - name: Deploy the pages that carry this feed
