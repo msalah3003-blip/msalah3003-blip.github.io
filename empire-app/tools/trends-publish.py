@@ -1866,8 +1866,25 @@ def source_probe(url, timeout=None):
         failed = None
         for ua in (BROWSER_UA, MOBILE_UA):
             try:
-                req = urllib.request.Request(url, headers={"User-Agent": ua,
-                                                          "Accept": "text/html,application/xhtml+xml"})
+                # 2027-01-01 (main): the same full header set the radar now uses. Measured on the 15 URLs
+                # this pass could not read: 2 answered 200 with UA + Accept alone, 7 with the whole group.
+                # A path with Arabic in it is encoded first - urllib raises UnicodeEncodeError on it and
+                # the row was recorded as an unreadable source.
+                _u = url
+                if any(ord(c) > 127 for c in _u):
+                    _p = urllib.parse.urlsplit(_u)
+                    _u = urllib.parse.urlunsplit((_p.scheme, _p.netloc,
+                                                  urllib.parse.quote(_p.path, safe="/%:@&=+$,;~()"),
+                                                  urllib.parse.quote(_p.query, safe="=&%+"), _p.fragment))
+                req = urllib.request.Request(_u, headers={
+                    "User-Agent": ua,
+                    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+                    "Accept-Language": "ar,ar-EG;q=0.9,en-US;q=0.8,en;q=0.7",
+                    "Referer": "https://www.google.com/",
+                    "Upgrade-Insecure-Requests": "1",
+                    "Sec-Fetch-Dest": "document", "Sec-Fetch-Mode": "navigate",
+                    "Sec-Fetch-Site": "cross-site", "Sec-Fetch-User": "?1",
+                    "Cache-Control": "no-cache"})
                 with urllib.request.urlopen(req, timeout=timeout) as r:
                     raw = r.read(600000).decode("utf-8", "replace")
                     out["status"] = r.status
