@@ -1,11 +1,11 @@
 {
  "schema": "empire.trends.queue-export/1",
- "generated_at": "2027-01-01T08:38:04Z",
- "source_payload_generated_at": "2027-01-01T08:28:41Z",
- "input_age_hours": 0.16,
+ "generated_at": "2027-01-01T08:55:30Z",
+ "source_payload_generated_at": "2027-01-01T08:47:44Z",
+ "input_age_hours": 0.13,
  "age_note": "generated_at is when this file was BUILT. source_payload_generated_at is the engine payload it was built from, and input_age_hours is how old that input was at build time. Show the input age, not the build age: a fresh stamp on a stale input is how a frozen queue reads as a live one.",
  "note": "every row that passed every gate this build and is waiting for a publishing slot. Fields are the ones the production line asked for. Other surfaces (Medium, Quora, social) can take the same rows: the gate work is already done.",
- "count": 112,
+ "count": 113,
  "rows": [
   {
    "topic_id": "t-1e549db767cd",
@@ -1272,6 +1272,90 @@
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
    "why_it_passed": "kind=evergreen (no dated event, no news verb, no casualty count); site fits: alamaq-albihar; phrase «الحوت الأزرق» measured at 68 views from YouTube Data API v3 (playlistItems.list + videos.list) at 2026-12-12T03:17:34Z",
+   "age_days": null
+  },
+  {
+   "topic_id": "t-35f89d01ec4b",
+   "topic": "ليه سمكة المجداف بتخوّف الناس، وإيه اللي عرفناه عنها فعلًا؟",
+   "question": "ليه سمكة المجداف بتخوّف الناس، وإيه اللي عرفناه عنها فعلًا؟",
+   "entity": "سمكة المجداف",
+   "site_slug": "alamaq-albihar",
+   "channel": "al-amak",
+   "language": "ar",
+   "kind": "evergreen",
+   "kind_basis": "no dated event, no news verb, no casualty count",
+   "why_now": "1312 views on «سمكة المجداف»",
+   "demand_volume": 1312,
+   "demand_phrase": "سمكة المجداف",
+   "demand_metric": "own_channel_video_views_total",
+   "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+   "demand_fetched_at": "2026-12-12T03:17:34Z",
+   "demand_status": "the phrase names the story, so the number ranks this row",
+   "source_urls": [
+    "https://ar.wikipedia.org/wiki/سمك_مجدافي",
+    "https://news.google.com/rss/articles/CBMizwJBVV95cUxPQ0xLR3Q2VlFqMmJIZkdsNGN6aHZZUHV6QVJQeW1fVmhxdGFNcmRJaVExWWRFX3pkQzlPTWloelNYM0R1VUpUeEF5M2lKb0ZhNE9XeFlfWHJpMXJGT3BCbzhIVkYwZnRTX3Vna2dBck8zWHh1ckpKVVVlbF92b1BpUXJ6cXg3a3VwM1gtZHF1UFM4eW1QMjRCTmY5aDRnVU5UcjZwWEJ2SGRFV09yekdkak5uZk9qZU9xY0loU0JmM2V2MmRMVml6N0tJUHc5bGpHUE1GeUdmWE5IR2M0TlBZMHk2Nk9VTHVBZjlZSUZYQ2xKQUxZYzJ6U0IzaDRpdUlIaWZ6bnlNcEFyS25tdXhVamNaajZqOVdkeE5KSkFtdkp0Mm42Z2wwaThKNlVCYzFDaVE4NXpqVi1YZXRpM1ZpbFlyNzhWRFBuWmwyME9KQQ?oc=5"
+   ],
+   "source_outlets": [],
+   "predecessor_url": null,
+   "angle_hint": "a question the channel is equipped to answer, with no market number behind it",
+   "surfaces": [
+    {
+     "surface": "blogger",
+     "target": "alamaq-albihar",
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
+    },
+    {
+     "surface": "social",
+     "target": "x-mohamedsala7o",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "bluesky-estate",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "telegram-oneworldbyai",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "linkedin-personal",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "pinterest-msalah3003",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "tumblr-msalah3003",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "quora",
+     "target": "question-shaped row",
+     "state": "open",
+     "note": "the row is a question, so it is an answer body, not a headline"
+    },
+    {
+     "surface": "medium",
+     "target": "article with sources",
+     "state": "open",
+     "note": "two or more independent sources are already attached"
+    }
+   ],
+   "gate_status": "passed every gate; waiting for a publishing slot",
+   "why_it_passed": "kind=evergreen (no dated event, no news verb, no casualty count); site fits: alamaq-albihar; phrase «سمكة المجداف» measured at 1312 views from YouTube Data API v3 (playlistItems.list + videos.list) at 2026-12-12T03:17:34Z",
    "age_days": null
   },
   {
