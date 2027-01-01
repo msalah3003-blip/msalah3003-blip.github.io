@@ -114,10 +114,10 @@ def draw_card(it, out_path):
     n = it.get("outlet_count")
     n = n if isinstance(n, int) and n > 0 else 1
     f_lbl = _font(REG_NAMES, 28)
-    d.text((W - pad, 74), "آخر كول دقيقة", font=f_lbl, fill=MUTED, anchor="ra",
+    d.text((W - pad, 74), "على رأس كل دقيقة", font=f_lbl, fill=MUTED, anchor="ra",
            direction="rtl", language="ar")
     # a drawn dot, not a character: the Arabic font carries no separator glyph and renders a box
-    dw = d.textlength("آخر كول دقيقة", font=f_lbl)
+    dw = d.textlength("على رأس كل دقيقة", font=f_lbl)
     d.ellipse([W - pad - dw - 26, 86, W - pad - dw - 20, 92], fill=MUTED)
     d.text((W - pad - dw - 34, 74), "ترند", font=f_lbl, fill=ACCENT, anchor="ra",
            direction="rtl", language="ar")

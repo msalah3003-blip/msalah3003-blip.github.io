@@ -1140,7 +1140,7 @@ def page_html(it, brief, index_rows, article=None, para_cap=12, is_article=False
 <script type="application/ld+json">%s</script>
 </head>
 <body>
-<header class="trend-head"><a href="../">آخر كول دقيقة · الترند</a></header>
+<header class="trend-head"><a href="../">على رأس كل دقيقة · الترند</a></header>
 <main class="trend-main">
 <article>
 <h1>%s</h1>
@@ -1232,7 +1232,7 @@ def index_html(rows, art_rows=None):
     return """<!DOCTYPE html>
 <html dir="rtl" lang="ar"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الترند — آخر كول دقيقة</title>
+<title>الترند — على رأس كل دقيقة</title>
 <meta name="description" content="الترندات الجاهزة اليوم، صف واحد لكل قصة مع مصدرها.">
 <link rel="canonical" href="%s">
 <link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../ala-extra.css">
