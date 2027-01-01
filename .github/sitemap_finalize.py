@@ -13,6 +13,7 @@ arabic paths were raw, and dead urls sat in the map. Every rule now lives here a
   * non-ascii is percent-encoded, so the url is fetchable as written
   * index.html collapses to its directory, then dedupe and sort
 """
+import os
 import pathlib
 import re
 import urllib.parse
@@ -92,6 +93,29 @@ def normalize(url):
     return url
 
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def noindex_page(rest):
+    """2027-01-01 (main): صفحة بتطلب إنها ماتتفهرسش مش عنوان في الخريطة.
+
+    /search/ كانت بتتعلن في خريطة القسم وفيها <meta name="robots" content="noindex"> —
+    الخريطة بتطلب فهرسة صفحة بتطلب العكس. القاعدة بتتقرا من الملف المبني نفسه، فبتغطي
+    الصفحات الثابتة والسجلات وأي حاجة تتضاف بعد كده. ملف مش موجود = الحكم القديم،
+    عشان بناء لسه ماكتبش الصفحة مايشيلهاش من الخريطة.
+    """
+    rel = rest.strip('/')
+    if not rel:
+        return False
+    fp = os.path.join(ROOT, rel, 'index.html')
+    try:
+        with open(fp, encoding='utf-8', errors='replace') as f:
+            head = f.read(4000)
+    except Exception:
+        return False
+    return 'content="noindex' in head.replace("'", '"')
+
+
 def keep(url, dead):
     if not url.startswith(HOST):
         return False
@@ -106,6 +130,8 @@ def keep(url, dead):
     if any(rest.startswith('/' + p) for p in UNPUBLISHED):
         return False
     if rest in dead or excluded(rest):
+        return False
+    if noindex_page(rest):
         return False
     return True
 
