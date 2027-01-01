@@ -1,0 +1,42 @@
+name: gate audit
+
+# 26 Dec: two ways a commit lands with no judgement, both invisible from inside the gate - a push made
+# with a workflow's GITHUB_TOKEN does not trigger workflows at all, and a commit pushed while the gate
+# was disabled is not judged either. The gate's own patch landed the second way; a self-deleting
+# workflow stripped 1296 files the first way.
+#
+# This is the after-the-fact look: every 3 hours it asks the Actions API whether each of the last
+# commits had an ownership_gate run on its sha, re-checks the ones that did not, and fails the run on
+# findings. A commit the API cannot answer for is a finding too. It reports only - never reverts,
+# never pushes, never edits.
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 80
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Find the commits no gate run ever judged
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python3 .github/gate_audit.py 40

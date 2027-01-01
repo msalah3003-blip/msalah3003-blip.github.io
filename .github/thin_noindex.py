@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Take thin pages out of the index until they are written.
+
+main, 2026-12-28 14:52: every one of the 3471 sitemap URLs was fetched and its text counted: 36% are under
+1500 characters and 500 are under 500. A page with 200 characters is not a page, and an indexed empty page
+lowers the whole site's assessment, so it also hurts the 44 pages that do rank. This does not delete anything
+and does not unlink anything: the page stays, it just leaves the index with noindex,follow, and comes back on
+its own the day it grows past the limit.
+
+Measured the same way as the audit: strip script/style/nav/footer/header, strip tags, collapse whitespace.
+
+Usage: python3 .github/thin_noindex.py --site _site [--limit 500] [--dry-run]
+"""
+import argparse
+import os
+import re
+import sys
+
+CHROME = re.compile(r'<(script|style|nav|footer|header)[^>]*>.*?</\1>', re.S | re.I)
+TAGS = re.compile(r'<[^>]+>')
+ROBOTS = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]*>', re.I)
+
+# صفحات هيكلية بيقصدها الزائر — القصر مش ضعف، والطول مش مقياس القيمة.
+# 2026-12-29 (main, coordination#1661): about · compare · how-we-pick · assistant were marked
+# noindex,follow by the length rule below (234-471 characters of visible text) and left the index
+# even though a visitor looks them up by name. The rule is right for generated empty pages; it is
+# not a measure of a site's own structural pages. The rest of the rule is unchanged.
+STRUCTURAL = {
+    'news/about.html',
+    'market/en/assistant/index.html',
+    'shop/compare.html',
+    'shop/ar/how-we-pick.html',
+}
+ENT = re.compile(r'&[a-zA-Z#0-9]+;')
+
+
+TITLE = re.compile(r'<(title|h1)[^>]*>(.*?)</\1>', re.S | re.I)
+TAGS2 = re.compile(r'<[^>]+>')
+DASH = re.compile(r'\s[\u2014\u2013-]\s')
+DIGIT = re.compile(r'\d')
+
+
+def is_sentence_title(html):
+    """A short page whose title is a full sentence is a real article, not an empty stub.
+
+    main, 2026-12-28 15:25: sixty khatawat-alsafha lesson pages were blocked as pagination and turned out to be
+    4700-6800 character worksheets titled like "حل صفحة ٤ — الكسور العشرية". A page like that must never be
+    filtered however short it is: the title carries a dash and a number, or it is a question.
+    """
+    for m in TITLE.finditer(html):
+        t = re.sub(r'\s+', ' ', TAGS2.sub(' ', m.group(2))).strip()
+        if not t:
+            continue
+        if '\u061f' in t:                      # ؟ a question title is an article
+            return True
+        if DASH.search(t) and DIGIT.search(t):  # "حل صفحة ٤ — الكسور العشرية"
+            return True
+    return False
+
+
+def text_len(html):
+    s = CHROME.sub(' ', html)
+    s = TAGS.sub(' ', s)
+    s = ENT.sub(' ', s)
+    return len(re.sub(r'\s+', ' ', s).strip())
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--site', default='_site')
+    ap.add_argument('--limit', type=int, default=500)
+    ap.add_argument('--dry-run', action='store_true')
+    a = ap.parse_args()
+    scanned = thin = marked = already = nohead = sent = structural = 0
+    for root, _d, files in os.walk(a.site):
+        for name in files:
+            if not name.endswith(('.html', '.htm')):
+                continue
+            p = os.path.join(root, name)
+            try:
+                s = open(p, encoding='utf-8', errors='surrogateescape').read()
+            except OSError:
+                continue
+            rel = os.path.relpath(p, a.site).replace(os.sep, '/')
+            if rel in STRUCTURAL:
+                structural += 1
+                continue
+            scanned += 1
+            n = text_len(s)
+            if n >= a.limit:
+                continue
+            if is_sentence_title(s):
+                sent += 1
+                continue
+            thin += 1
+            if 'noindex' in s:
+                already += 1
+                continue
+            if '</head>' not in s:
+                nohead += 1
+                continue
+            tag = '<meta name="robots" content="noindex,follow">'
+            new = ROBOTS.sub(tag, s, count=1) if ROBOTS.search(s) else s.replace('</head>', tag + '</head>', 1)
+            if not a.dry_run:
+                open(p, 'w', encoding='utf-8', errors='surrogateescape').write(new)
+            marked += 1
+    print('pages scanned   : %d' % scanned)
+    print('thin (<%d chars): %d' % (a.limit, thin))
+    print('noindex added   : %d' % marked)
+    print('already noindex : %d' % already)
+    print('no </head>      : %d' % nohead)
+    print('sentence titles kept: %d' % sent)
+    print('structural pages skipped: %d' % structural)
+
+
+if __name__ == '__main__':
+    main()

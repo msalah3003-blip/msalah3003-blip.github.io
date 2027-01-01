@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دليل المحتوى — ابحث في كل صفحات مواقعنا في مكان واحد</title>
+<meta name="description" content="فهرس واحد قابل للبحث: دروس وملخصات المنهج، أوراق نحو، حلول صفحات الرياضيات، أوراق العلوم، وأدوات وحاسبات — كل صفحة برابطها المباشر.">
+<link rel="canonical" href="https://msalah3003-blip.github.io/khidmat/dalil.html">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:title" content="دليل المحتوى — كل صفحاتنا في فهرس واحد">
+<meta property="og:description" content="اكتب كلمة ووصل للصفحة اللي محتاجها في مواقعنا: دروس، أوراق عمل، حلول صفحات، وحاسبات.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%D8%AE%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./"><span class="mark">خ</span> خدمات</a>
+    <nav class="site-nav" aria-label="التنقل">
+      <a href="./">الرئيسية</a>
+      <a href="dalil.html" aria-current="page">دليل المحتوى</a>
+      <a href="khitta.html">خطة المذاكرة</a>
+      <a href="nass.html">منسّق النص</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="hero">
+      <span class="eyebrow">فهرس مفتوح · مجاني · بدون تسجيل</span>
+      <h1>كل صفحاتنا في فهرس واحد، وبحث يوصّلك للصفحة على طول.</h1>
+      <p class="lead">
+        عندنا دروس وملخصات من الأول الابتدائي للثالث الثانوي، وأوراق عمل نحو، وحلول صفحات الرياضيات، وأوراق علوم،
+        وحاسبات. المشكلة إن كل ده متوزّع على مواقع مختلفة. الصفحة دي بتجمعهم في فهرس واحد، تكتب فيه اللي بتدور عليه
+        وتوصّله برابطه المباشر.
+      </p>
+    </section>
+
+    <section class="tool" aria-labelledby="search-h">
+      <h2 id="search-h" style="margin:0 0 12px;font-size:1.15rem">ابحث في الفهرس</h2>
+      <div class="field">
+        <label for="q">كلمة من اسم الدرس أو الموضوع</label>
+        <input id="q" type="text" inputmode="search" autocomplete="off" placeholder="مثال: الكسور العشرية، المبتدأ والخبر، الزكاة، الصف الخامس">
+      </div>
+      <div class="field">
+        <span class="label">الموقع</span>
+        <div class="chips" id="siteChips" role="group" aria-label="تصفية بالموقع"></div>
+      </div>
+      <p class="stats" aria-live="polite">
+        <span>المعروض: <b id="shown">0</b></span>
+        <span>إجمالي الصفحات المفهرسة: <b id="total">0</b></span>
+      </p>
+    </section>
+
+    <div class="list" id="results" aria-live="polite"></div>
+    <p class="empty" id="empty" hidden>مفيش صفحة بالكلمة دي. جرّب كلمة أقصر، أو امسح البحث وشوف كل حاجة.</p>
+
+    <section class="band">
+      <h2>الفهرس ده بيغطي إيه</h2>
+      <div class="grid" id="siteCards"></div>
+      <div class="note" style="margin-top:18px">
+        <b>ليه الفهرس ده مش بيلف على الويب:</b> كل الروابط اللي هنا صفحات بتاعتنا إحنا، مكتوبة بكلماتنا، وبنحدّثها
+        لما نضيف صفحات جديدة. مفيش هنا محتوى منقول من مواقع تانية.
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap cols">
+    <div>
+      <h3>خدمات</h3>
+      <p>ثلاث أدوات مجانية من غير إعلانات ولا تسجيل.</p>
+    </div>
+    <div>
+      <h3>الخدمات</h3>
+      <ul>
+        <li><a href="dalil.html">دليل المحتوى</a></li>
+        <li><a href="khitta.html">خطة المذاكرة</a></li>
+        <li><a href="nass.html">منسّق النص العربي</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>مواقعنا</h3>
+      <ul>
+        <li><a href="https://msalah3003-blip.github.io/molakhas/">ملخّص</a></li>
+        <li><a href="https://msalah3003-blip.github.io/waraqat-nahw/">ورقة نحو</a></li>
+        <li><a href="https://msalah3003-blip.github.io/khatawat-alsafha/">خطوات الصفحة</a></li>
+        <li><a href="https://msalah3003-blip.github.io/mokhtar-uloom/">مختبر العلوم</a></li>
+        <li><a href="https://msalah3003-blip.github.io/adawatik/">أدواتك</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+const DATA = [{"t":"الصف الأول الابتدائي — كل المواد والدروس","d":"5 مواد: شرح وملخص وبنك أسئلة واختبار ومذكرة لكل درس","u":"https://msalah3003-blip.github.io/molakhas/g1-prim/","s":"molakhas"},{"t":"الصف الثاني الابتدائي — كل المواد والدروس","d":"5 مواد: شرح وملخص وبنك أسئلة واختبار ومذكرة لكل درس","u":"https://msalah3003-blip.github.io/molakhas/g2-prim/","s":"molakhas"},{"t":"الصف الثالث الابتدائي — كل المواد والدروس","d":"4 مواد: شرح وملخص وبنك أسئلة واختبار ومذكرة لكل درس","u":"https://msalah3003-blip.github.io/molakhas/g3-prim/","s":"molakhas"},{"t":"الصف الرابع الابتدائي — كل المواد والدروس","d":"6 مواد: شرح وملخص وبنك أسئلة واختبار ومذكرة لكل درس","u":"https://msalah3003-blip.github.io/molakhas/g4-prim/","s":"molakhas"},{"t":"الصف الخامس الابتدائي — كل المواد والدروس","d":"6 مواد: شرح وملخص وبنك أسئلة واختبار ومذكرة لكل درس","u":"https://msalah3003-blip.github.io/molakhas/g5-prim/","s":"molakhas"},{"t":"الصف السادس الابتدائي — كل المواد والدروس","d":"6 مواد: شرح وملخص وبنك أسئلة واختبار ومذكرة لكل درس","u":"https://msalah3003-blip.github.io/molakhas/g6-prim/","s":"molakhas"},{"t":"الصف الأول الإعدادي — كل المواد والدروس","d":"7 مواد: شرح وملخص وبنك أسئلة واختبار ومذكرة لكل درس","u":"https://msalah3003-blip.github.io/molakhas/g1-prep/","s":"molakhas"},{"t":"الصف الثاني الإعدادي — كل المواد والدروس","d":"7 مواد: شرح وملخص وبنك أسئلة واختبار ومذكرة لكل درس","u":"https://msalah3003-blip.github.io/molakhas/g2-prep/","s":"molakhas"},{"t":"الصف الثالث الإعدادي — كل المواد والدروس","d":"7 مواد: شرح وملخص وبنك أسئلة واختبار ومذكرة لكل درس","u":"https://msalah3003-blip.github.io/molakhas/g3-prep/","s":"molakhas"},{"t":"الصف الأول الثانوي — كل المواد والدروس","d":"10 مواد: شرح وملخص وبنك أسئلة واختبار ومذكرة لكل درس","u":"https://msalah3003-blip.github.io/molakhas/g1-sec/","s":"molakhas"},{"t":"الصف الثاني الثانوي — كل المواد والدروس","d":"11 مواد: شرح وملخص وبنك أسئلة واختبار ومذكرة لكل درس","u":"https://msalah3003-blip.github.io/molakhas/g2-sec/","s":"molakhas"},{"t":"الصف الثالث الثانوي — كل المواد والدروس","d":"13 مواد: شرح وملخص وبنك أسئلة واختبار ومذكرة لكل درس","u":"https://msalah3003-blip.github.io/molakhas/g3-sec/","s":"molakhas"},{"t":"المفرد والمثنى — الصف الثاني الابتدائي","d":"صفحة ١٧، ١٨ · الوحدة الأولى","u":"https://msalah3003-blip.github.io/waraqat-nahw/lessons/ar2-t1-d1.html","s":"waraqat"},{"t":"أسماء الإشارة — الصف الثاني الابتدائي","d":"صفحة ٣٠، ٣١ · الوحدة الأولى","u":"https://msalah3003-blip.github.io/waraqat-nahw/lessons/ar2-t1-d2.html","s":"waraqat"},{"t":"من أسماء الإشارة: ذلك وتلك — الصف الثاني الابتدائي","d":"صفحة ٥٣، ٥٤ · الوحدة الثانية","u":"https://msalah3003-blip.github.io/waraqat-nahw/lessons/ar2-t1-d3.html","s":"waraqat"},{"t":"ظرف المكان وظرف الزمان — الصف الثاني الابتدائي","d":"صفحة ٦٦، ٦٧ · الوحدة الثانية","u":"https://msalah3003-blip.github.io/waraqat-nahw/lessons/ar2-t1-d4.html","s":"waraqat"},{"t":"أسلوب الأمر وأسلوب النهي — الصف الثاني الابتدائي","d":"صفحة ٨٩، ٩٠ · الوحدة الثالثة","u":"https://msalah3003-blip.github.io/waraqat-nahw/lessons/ar2-t1-d5.html","s":"waraqat"},{"t":"الأسماء الموصولة (الذي – التي) — الصف الثاني الابتدائي","d":"صفحة ١٠٢، ١٠٣ · الوحدة الثالثة","u":"https://msalah3003-blip.github.io/waraqat-nahw/lessons/ar2-t1-d6.html","s":"waraqat"},{"t":"من أدوات الاستفهام (مَنْ – ما – هل – لماذا) — الصف الثالث الابتدائي","d":"صفحة ١٥، ١٦ · الوحدة الأولى","u":"https://msalah3003-blip.github.io/waraqat-nahw/lessons/ar3-t1-d1.html","s":"waraqat"},{"t":"من أسماء الإشارة (هؤلاء – أولئك) — الصف الثالث الابتدائي","d":"صفحة ٢٨، ٢٩ · الوحدة الأولى","u":"https://msalah3003-blip.github.io/waraqat-nahw/lessons/ar3-t1-d2.html","s":"waraqat"},{"t":"المفرد والمثنى والجمع — الصف الثالث الابتدائي","d":"صفحة ٥٣، ٥٤ · الوحدة الثانية","u":"https://msalah3003-blip.github.io/waraqat-nahw/lessons/ar3-t1-d3.html","s":"waraqat"},{"t":"أنواع الكلمة: الاسم والفعل والحرف — الصف الرابع الابتدائي","d":"صفحة ١٥ · الوحدة الأولى","u":"https://msalah3003-blip.github.io/waraqat-nahw/lessons/ar4-t1-d2.html","s":"waraqat"},{"t":"المفرد والمثنى والجمع — الصف الرابع الابتدائي","d":"صفحة ٣٢، ٣٣ · الوحدة الأولى","u":"https://msalah3003-blip.github.io/waraqat-nahw/lessons/ar4-t1-d3.html","s":"waraqat"},{"t":"الضمائر: المتكلم والمخاطب والغائب — الصف الرابع الابتدائي","d":"صفحة ٦٣، ٦٤ · الوحدة الثانية","u":"https://msalah3003-blip.github.io/waraqat-nahw/lessons/ar4-t1-d4.html","s":"waraqat"},{"t":"المبتدأ والخبر — الصف الرابع الابتدائي","d":"صفحة ٧٨، ٧٩ · الوحدة الثانية","u":"https://msalah3003-blip.github.io/waraqat-nahw/lessons/ar4-t1-d5.html","s":"waraqat"},{"t":"المبتدأ والخبر المثنى — الصف الرابع الابتدائي","d":"صفحة ١١٠، ١١١ · الوحدة الثالثة","u":"https://msalah3003-blip.github.io/waraqat-nahw/lessons/ar4-t1-d6.html","s":"waraqat"},{"t":"المبتدأ والخبر جمع المذكر السالم — الصف الرابع الابتدائي","d":"صفحة ١٢٤، ١٢٥ · الوحدة الثالثة","u":"https://msalah3003-blip.github.io/waraqat-nahw/lessons/ar4-t1-d7.html","s":"waraqat"},{"t":"المفعول به — الصف الخامس الابتدائي","d":"صفحة ١٥، ١٦ · الوحدة الأولى","u":"https://msalah3003-blip.github.io/waraqat-nahw/lessons/ar5-t1-d2.html","s":"waraqat"},{"t":"المفعول به: المفرد وجمع التكسير — الصف الخامس الابتدائي","d":"صفحة ٣٠، ٣١ · الوحدة الأولى","u":"https://msalah3003-blip.github.io/waraqat-nahw/lessons/ar5-t1-d7.html","s":"waraqat"},{"t":"إعراب المفعول به: جمع المؤنث السالم — الصف الخامس الابتدائي","d":"صفحة ٦١، ٦٢ · الوحدة الثانية","u":"https://msalah3003-blip.github.io/waraqat-nahw/lessons/ar5-t1-d4.html","s":"waraqat"},{"t":"المفعول به: المثنى وجمع المذكر السالم — الصف الخامس الابتدائي","d":"صفحة ٧٦، ٧٧ · الوحدة الثانية","u":"https://msalah3003-blip.github.io/waraqat-nahw/lessons/ar5-t1-d3.html","s":"waraqat"},{"t":"المفعول لأجله — الصف الخامس الابتدائي","d":"صفحة ١٠٧، ١٠٨ · الوحدة الثالثة","u":"https://msalah3003-blip.github.io/waraqat-nahw/lessons/ar5-t1-d5.html","s":"waraqat"},{"t":"إعراب ظرفي الزمان والمكان — الصف الخامس الابتدائي","d":"صفحة ١٢٢، ١٢٣ · الوحدة الثالثة","u":"https://msalah3003-blip.github.io/waraqat-nahw/lessons/ar5-t1-d6.html","s":"waraqat"},{"t":"الاسم النكرة والاسم المعرفة — الصف السادس الابتدائي","d":"صفحة ١٥، ١٦ · الوحدة الأولى","u":"https://msalah3003-blip.github.io/waraqat-nahw/lessons/ar6-t1-d1.html","s":"waraqat"},{"t":"أنواع المعارف — الصف السادس الابتدائي","d":"صفحة ٣٠ · الوحدة الأولى","u":"https://msalah3003-blip.github.io/waraqat-nahw/lessons/ar6-t1-d2.html","s":"waraqat"},{"t":"الأسماء الخمسة وعلاماتها الإعرابية — الصف السادس الابتدائي","d":"صفحة ٦١، ٦٢ · الوحدة الثانية","u":"https://msalah3003-blip.github.io/waraqat-nahw/lessons/ar6-t1-d3.html","s":"waraqat"},{"t":"أنواع الخبر — الصف السادس الابتدائي","d":"صفحة ٧٦، ٧٧ · الوحدة الثانية","u":"https://msalah3003-blip.github.io/waraqat-nahw/lessons/ar6-t1-d4.html","s":"waraqat"},{"t":"كان وأخواتها — الصف السادس الابتدائي","d":"صفحة ١٠٨ · الوحدة الثالثة","u":"https://msalah3003-blip.github.io/waraqat-nahw/lessons/ar6-t1-d5.html","s":"waraqat"},{"t":"إنّ وأخواتها — الصف السادس الابتدائي","d":"صفحة ١٢٣ · الوحدة الثالثة","u":"https://msalah3003-blip.github.io/waraqat-nahw/lessons/ar6-t1-d6.html","s":"waraqat"},{"t":"صفحة 4 — الكسور العشرية حتى جزء من الألف الوحدة الأولى — الدرس الأول: الكسور العشرية حتى جزء من الألف","d":"حل خطوة بخطوة لكل سؤال في الصفحة، والإجابة في صندوق منفصل","u":"https://msalah3003-blip.github.io/khatawat-alsafha/page-4.html","s":"khatawat"},{"t":"صفحة 5 — تغيير القيم المكانية الوحدة الأولى — الدرس الثاني: تغيير القيم المكانية","d":"حل خطوة بخطوة لكل سؤال في الصفحة، والإجابة في صندوق منفصل","u":"https://msalah3003-blip.github.io/khatawat-alsafha/page-5.html","s":"khatawat"},{"t":"صفحة 6 — تكوين الكسور العشرية وتحليلها الوحدة الأولى — الدرس الثالث: تكوين الكسور العشرية وتحليلها","d":"حل خطوة بخطوة لكل سؤال في الصفحة، والإجابة في صندوق منفصل","u":"https://msalah3003-blip.github.io/khatawat-alsafha/page-6.html","s":"khatawat"},{"t":"صفحة 7 — التقييم الأسبوعي الوحدة الأولى — التقييم الأسبوعي (الدروس من الأول إلى الثالث)","d":"حل خطوة بخطوة لكل سؤال في الصفحة، والإجابة في صندوق منفصل","u":"https://msalah3003-blip.github.io/khatawat-alsafha/page-7.html","s":"khatawat"},{"t":"صفحة 8 — مقارنة الكسور العشرية الوحدة الأولى — الدرس الرابع: مقارنة الكسور العشرية","d":"حل خطوة بخطوة لكل سؤال في الصفحة، والإجابة في صندوق منفصل","u":"https://msalah3003-blip.github.io/khatawat-alsafha/page-8.html","s":"khatawat"},{"t":"صفحة 9 — تقريب الكسور العشرية الوحدة الأولى — الدرس الخامس: تقريب الكسور العشرية","d":"حل خطوة بخطوة لكل سؤال في الصفحة، والإجابة في صندوق منفصل","u":"https://msalah3003-blip.github.io/khatawat-alsafha/page-9.html","s":"khatawat"},{"t":"صفحة 10 — تقدير مجموع الأعداد العشرية الوحدة الأولى — الدرس السادس: تقدير مجموع الأعداد العشرية","d":"حل خطوة بخطوة لكل سؤال في الصفحة، والإجابة في صندوق منفصل","u":"https://msalah3003-blip.github.io/khatawat-alsafha/page-10.html","s":"khatawat"},{"t":"صفحة 11 — التقييم الأسبوعي (النماذج أ، ب، ج) الوحدة الأولى — التقييم الأسبوعي (النماذج أ، ب، ج)","d":"حل خطوة بخطوة لكل سؤال في الصفحة، والإجابة في صندوق منفصل","u":"https://msalah3003-blip.github.io/khatawat-alsafha/page-11.html","s":"khatawat"},{"t":"صفحة 12 — الدرس السابع: نمذجة جمع الكسور العشرية الدرس السابع — نمذجة جمع الكسور العشرية","d":"حل خطوة بخطوة لكل سؤال في الصفحة، والإجابة في صندوق منفصل","u":"https://msalah3003-blip.github.io/khatawat-alsafha/page-12.html","s":"khatawat"},{"t":"صفحة 13 — الأداء المنزلي (الدرس السابع) ونشاط الدرس الثامن الأداء المنزلي للدرس السابع — وبداية الدرس الثامن:…","d":"حل خطوة بخطوة لكل سؤال في الصفحة، والإجابة في صندوق منفصل","u":"https://msalah3003-blip.github.io/khatawat-alsafha/page-13.html","s":"khatawat"},{"t":"صفحة 14 — الدرس الثامن: طرح الكسور العشرية والتقييم الأسبوعي الدرس الثامن — طرح الكسور العشرية: النشاط…","d":"حل خطوة بخطوة لكل سؤال في الصفحة، والإجابة في صندوق منفصل","u":"https://msalah3003-blip.github.io/khatawat-alsafha/page-14.html","s":"khatawat"},{"t":"صفحة 15 — التقييم الأسبوعي نموذج (ج) والدرس التاسع: تقدير الفرق بين عددين عشريين التقييم الأسبوعي نموذج (ج) —…","d":"حل خطوة بخطوة لكل سؤال في الصفحة، والإجابة في صندوق منفصل","u":"https://msalah3003-blip.github.io/khatawat-alsafha/page-15.html","s":"khatawat"},{"t":"صفحة 16 — الدرس العاشر: طرح الكسور العشرية حتى الجزء من ألف تكملة أداء الدرس التاسع — والدرس العاشر: طرح…","d":"حل خطوة بخطوة لكل سؤال في الصفحة، والإجابة في صندوق منفصل","u":"https://msalah3003-blip.github.io/khatawat-alsafha/page-16.html","s":"khatawat"},{"t":"صفحة 17 — الدرس الحادي عشر: مسائل كلامية على الكسور العشرية الدرس الحادي عشر: مسائل كلامية على الكسور العشرية","d":"حل خطوة بخطوة لكل سؤال في الصفحة، والإجابة في صندوق منفصل","u":"https://msalah3003-blip.github.io/khatawat-alsafha/page-17.html","s":"khatawat"},{"t":"صفحة 18 — التقييم الأسبوعي (النماذج أ، ب، ج) التقييم الأسبوعي — النماذج (أ) و(ب) و(ج)","d":"حل خطوة بخطوة لكل سؤال في الصفحة، والإجابة في صندوق منفصل","u":"https://msalah3003-blip.github.io/khatawat-alsafha/page-18.html","s":"khatawat"},{"t":"صفحة 19 — الوحدة الثانية، الدرس الأول: التعبيرات الرياضية والمعادلات والمتغيرات الدرس الأول: التعبيرات…","d":"حل خطوة بخطوة لكل سؤال في الصفحة، والإجابة في صندوق منفصل","u":"https://msalah3003-blip.github.io/khatawat-alsafha/page-19.html","s":"khatawat"},{"t":"صفحة 20 — الدرس الثاني: المتغيرات في المعادلات الدرس الثاني: المتغيرات في المعادلات","d":"حل خطوة بخطوة لكل سؤال في الصفحة، والإجابة في صندوق منفصل","u":"https://msalah3003-blip.github.io/khatawat-alsafha/page-20.html","s":"khatawat"},{"t":"صفحة 21 — الوحدة الثانية، الدرس الثالث: القصص والأعداد الدرس الثالث: القصص والأعداد","d":"حل خطوة بخطوة لكل سؤال في الصفحة، والإجابة في صندوق منفصل","u":"https://msalah3003-blip.github.io/khatawat-alsafha/page-21.html","s":"khatawat"},{"t":"صفحة 22 — التقييم الأسبوعي (النماذج أ، ب، ج) التقييم الأسبوعي — النماذج (أ) و(ب) و(ج)","d":"حل خطوة بخطوة لكل سؤال في الصفحة، والإجابة في صندوق منفصل","u":"https://msalah3003-blip.github.io/khatawat-alsafha/page-22.html","s":"khatawat"},{"t":"صفحة 23 — الدرس الرابع: تحليل العدد إلى عوامله الأولية الدرس الرابع: تحليل العدد إلى عوامله الأولية","d":"حل خطوة بخطوة لكل سؤال في الصفحة، والإجابة في صندوق منفصل","u":"https://msalah3003-blip.github.io/khatawat-alsafha/page-23.html","s":"khatawat"},{"t":"صفحة 24 — الدرس الخامس: العامل المشترك الأكبر (ع.م.أ) الدرس الخامس: العامل المشترك الأكبر (ع.م.أ)","d":"حل خطوة بخطوة لكل سؤال في الصفحة، والإجابة في صندوق منفصل","u":"https://msalah3003-blip.github.io/khatawat-alsafha/page-24.html","s":"khatawat"},{"t":"صفحة 25 — تحديد المضاعفات والمضاعف المشترك الأصغر الدرسان السادس والسابع: تحديد المضاعفات — المضاعف المشترك…","d":"حل خطوة بخطوة لكل سؤال في الصفحة، والإجابة في صندوق منفصل","u":"https://msalah3003-blip.github.io/khatawat-alsafha/page-25.html","s":"khatawat"},{"t":"صفحة 26 — تدريبات الشهر الأول تدريبات الشهر الأول","d":"حل خطوة بخطوة لكل سؤال في الصفحة، والإجابة في صندوق منفصل","u":"https://msalah3003-blip.github.io/khatawat-alsafha/page-26.html","s":"khatawat"},{"t":"صفحة 27 — تدريبات الشهر الأول (تكملة) تدريبات الشهر الأول (تكملة)","d":"حل خطوة بخطوة لكل سؤال في الصفحة، والإجابة في صندوق منفصل","u":"https://msalah3003-blip.github.io/khatawat-alsafha/page-27.html","s":"khatawat"},{"t":"صفحة 28 — تدريبات الشهر الأول (الجمع والطرح) تدريبات الشهر الأول (الجمع والطرح والمضاعف المشترك الأصغر)","d":"حل خطوة بخطوة لكل سؤال في الصفحة، والإجابة في صندوق منفصل","u":"https://msalah3003-blip.github.io/khatawat-alsafha/page-28.html","s":"khatawat"},{"t":"صفحة 29 — الدرس الثامن: عوامل أم مضاعفات الدرس الثامن: عوامل أم مضاعفات","d":"حل خطوة بخطوة لكل سؤال في الصفحة، والإجابة في صندوق منفصل","u":"https://msalah3003-blip.github.io/khatawat-alsafha/page-29.html","s":"khatawat"},{"t":"الدرس ١ من الفصل الأول — لنبحث عن الكائنات الحية","d":"ورقة عمل بأسئلة تتولّد جديدة في كل مرة، بمفتاح إجابة ورقم صفحة الكتاب","u":"https://msalah3003-blip.github.io/mokhtar-uloom/g4-t1-l1.html","s":"mokhtar"},{"t":"الدرس ٢ من الفصل الأول — كيف نلاحظ؟","d":"ورقة عمل بأسئلة تتولّد جديدة في كل مرة، بمفتاح إجابة ورقم صفحة الكتاب","u":"https://msalah3003-blip.github.io/mokhtar-uloom/g4-t1-l2.html","s":"mokhtar"},{"t":"الدرس ٣ من الفصل الأول — ألوان وأشكال الكائنات الحية","d":"ورقة عمل بأسئلة تتولّد جديدة في كل مرة، بمفتاح إجابة ورقم صفحة الكتاب","u":"https://msalah3003-blip.github.io/mokhtar-uloom/g4-t1-l3.html","s":"mokhtar"},{"t":"الدرس ٤ من الفصل الأول — أماكن مختلفة، كائنات حية مختلفة","d":"ورقة عمل بأسئلة تتولّد جديدة في كل مرة، بمفتاح إجابة ورقم صفحة الكتاب","u":"https://msalah3003-blip.github.io/mokhtar-uloom/g4-t1-l4.html","s":"mokhtar"},{"t":"الدرس ٥ من الفصل الأول — الكائنات الحية الصحراوية","d":"ورقة عمل بأسئلة تتولّد جديدة في كل مرة، بمفتاح إجابة ورقم صفحة الكتاب","u":"https://msalah3003-blip.github.io/mokhtar-uloom/g4-t1-l5.html","s":"mokhtar"},{"t":"الدرس ١ من الفصل الثاني — البيض واليرقات","d":"ورقة عمل بأسئلة تتولّد جديدة في كل مرة، بمفتاح إجابة ورقم صفحة الكتاب","u":"https://msalah3003-blip.github.io/mokhtar-uloom/g4-t1-l6.html","s":"mokhtar"},{"t":"الدرس ٢ من الفصل الثاني — الشرنقة والحشرات البالغة","d":"ورقة عمل بأسئلة تتولّد جديدة في كل مرة، بمفتاح إجابة ورقم صفحة الكتاب","u":"https://msalah3003-blip.github.io/mokhtar-uloom/g4-t1-l7.html","s":"mokhtar"},{"t":"الدرس ٣ من الفصل الثاني — تركيب جسم الحشرات البالغة","d":"ورقة عمل بأسئلة تتولّد جديدة في كل مرة، بمفتاح إجابة ورقم صفحة الكتاب","u":"https://msalah3003-blip.github.io/mokhtar-uloom/g4-t1-l8.html","s":"mokhtar"},{"t":"الدرس ١ من الفصل الثالث — زراعة البذور","d":"ورقة عمل بأسئلة تتولّد جديدة في كل مرة، بمفتاح إجابة ورقم صفحة الكتاب","u":"https://msalah3003-blip.github.io/mokhtar-uloom/g4-t1-l9.html","s":"mokhtar"},{"t":"الدرس ٢ من الفصل الثالث — بعد الإنبات","d":"ورقة عمل بأسئلة تتولّد جديدة في كل مرة، بمفتاح إجابة ورقم صفحة الكتاب","u":"https://msalah3003-blip.github.io/mokhtar-uloom/g4-t1-l10.html","s":"mokhtar"},{"t":"الدرس ٣ من الفصل الثالث — الأزهار والثمار","d":"ورقة عمل بأسئلة تتولّد جديدة في كل مرة، بمفتاح إجابة ورقم صفحة الكتاب","u":"https://msalah3003-blip.github.io/mokhtar-uloom/g4-t1-l11.html","s":"mokhtar"},{"t":"سعر الذهب والفضة النهاردة","d":"جرام كل عيار والجنيه الذهب والفضة والأونصة، بسعر خام محسوب من الأونصة العالمية والدولار، مع سجل ٩٠ يوم وحاسبة مصنعية.","u":"https://msalah3003-blip.github.io/adawatik/gold/","s":"adawatik"},{"t":"مولّد السيرة الذاتية","d":"اكتب سيرتك بالعربي، شوفها بتتبني قدامك، واطبعها PDF جاهزة للتقديم. قالبين وتقييم بيقولك الناقص.","u":"https://msalah3003-blip.github.io/adawatik/cv.html","s":"adawatik"},{"t":"كام الساعة عندهم؟ فرق التوقيت بين مدينتين","d":"الساعة عندك وعندهم دلوقتي، والفرق بينهم، وأحسن ٣ مواعيد لاجتماع يناسب الطرفين.","u":"https://msalah3003-blip.github.io/adawatik/time-zones.html","s":"adawatik"},{"t":"مكافأة نهاية الخدمة (السعودية)","d":"حاسبة المكافأة بنظام العمل السعودي، المادتان 84 و85: نصف شهر عن كل سنة في الخمس الأولى وشهر بعدها، مع نسب الاستقالة.","u":"https://msalah3003-blip.github.io/adawatik/eos-sa.html","s":"adawatik"},{"t":"مكافأة نهاية الخدمة (الإمارات)","d":"حاسبة المكافأة بقانون العمل الإماراتي، المادة 51: 21 يوم عن كل سنة في الخمس الأولى و30 يوم بعدها، بسقف أجر سنتين.","u":"https://msalah3003-blip.github.io/adawatik/eos-uae.html","s":"adawatik"},{"t":"حاسبة المساحة الأرضية","d":"قيراط كام متر؟ حوّل الفدان والقيراط والسهم لمتر مربع والعكس، بأرقام قانون الوزن والقياس والكيل.","u":"https://msalah3003-blip.github.io/adawatik/land-area.html","s":"adawatik"},{"t":"ضم ملفات PDF","d":"اجمع أكتر من ملف PDF في ملف واحد، بترتيبك، من غير رفع على أي سيرفر — كله جوّه المتصفح.","u":"https://msalah3003-blip.github.io/adawatik/pdf-merge.html","s":"adawatik"},{"t":"تقسيم ملف PDF","d":"استخرج صفحات معينة من أي PDF في ملف جديد، بنطاق زي 1-3,5,8-10 — من غير رفع ولا تسجيل.","u":"https://msalah3003-blip.github.io/adawatik/pdf-split.html","s":"adawatik"},{"t":"وزن الشحن: الحجمي ولا الفعلي؟","d":"الوزن اللي الشركة هتحاسبك بيه: الحجمي ولا الفعلي، وتكلفته.","u":"https://msalah3003-blip.github.io/adawatik/shipping-weight.html","s":"adawatik"},{"t":"هل باقة الإنترنت هتكفي؟","d":"المتاح لك في اليوم، وهل الباقة هتكفي لآخر الشهر، وامتى هتخلص.","u":"https://msalah3003-blip.github.io/adawatik/data-plan.html","s":"adawatik"},{"t":"خطة ختم القرآن: كام صفحة في اليوم","d":"وردك اليومي بالصفحة والجزء، وتاريخ الختام، وخطة أسبوع بأسبوع.","u":"https://msalah3003-blip.github.io/adawatik/quran-plan.html","s":"adawatik"},{"t":"توصل امتى؟ وقت الوصول للرحلة","d":"تتحرك الساعة كام عشان توصل في معادك، وتأثير السرعة والاستراحات على الوصول.","u":"https://msalah3003-blip.github.io/adawatik/trip-time.html","s":"adawatik"},{"t":"كم لتر ماء في اليوم؟","d":"كام لتر في اليوم حسب وزنك ومجهودك وحرارة الجو، ومواعيد شربها.","u":"https://msalah3003-blip.github.io/adawatik/water.html","s":"adawatik"},{"t":"أرباح يوتيوب: كام من مشاهداتك؟","d":"أرباح الشهر والسنة من مشاهداتك وRPM، والمشاهدات المطلوبة لهدفك.","u":"https://msalah3003-blip.github.io/adawatik/youtube-rpm.html","s":"adawatik"},{"t":"قسّم راتبك ٥٠/٣٠/٢٠","d":"احتياجات ورفاهية وتوفير بالمبلغ، ونسبة توفيرك الحقيقية.","u":"https://msalah3003-blip.github.io/adawatik/budget-503020.html","s":"adawatik"},{"t":"حاسبة التمويل العقاري","d":"سعر الوحدة والدفعة المقدمة والفايدة، والقسط وإجمالي الفايدة.","u":"https://msalah3003-blip.github.io/adawatik/mortgage.html","s":"adawatik"},{"t":"حاسبة تمويل سيارة","d":"السعر بعد المقدم والاستبدال، والقسط وإجمالي الفايدة.","u":"https://msalah3003-blip.github.io/adawatik/car-loan.html","s":"adawatik"},{"t":"حاسبة سعر الذهب بالجرام","d":"سعر الأونصة العالمي والدولار وقت فتح الصفحة، وبكل عيار، مع مصنعية اختيارية.","u":"https://msalah3003-blip.github.io/adawatik/gold.html","s":"adawatik"},{"t":"حاسبة حدود المعاش","d":"الحد الأقصى ٨٠٪ والحد الأدنى ٦٥٪ من أجر التسوية، والنسبة الدقيقة من جدول (٥).","u":"https://msalah3003-blip.github.io/adawatik/retirement.html","s":"adawatik"},{"t":"حاسبة نسبة الغياب","d":"نسبة غيابك من أيام الدراسة، وباقي لك كام يوم قبل الحد المسموح في لائحتك.","u":"https://msalah3003-blip.github.io/adawatik/absence.html","s":"adawatik"},{"t":"المعدل المطلوب في الفصل الجاي","d":"من معدلك التراكمي للرقم اللي عايز توصله: المعدل المطلوب في الفصل الجاي.","u":"https://msalah3003-blip.github.io/adawatik/gpa-target.html","s":"adawatik"},{"t":"تحويل المعدل من ٤ إلى ١٠٠","d":"نفس المعدل بيطلع رقمين مختلفين بطريقتين — شوف الاتنين والفرق بينهم.","u":"https://msalah3003-blip.github.io/adawatik/gpa-to-100.html","s":"adawatik"},{"t":"حاسبة عائد شهادة الادخار","d":"العائد الشهري والتراكمي والفرق بينهم، بالنسبة اللي في عقدك.","u":"https://msalah3003-blip.github.io/adawatik/certificate.html","s":"adawatik"},{"t":"حاسبة سداد بطاقة الائتمان","d":"كام شهر تحتاج تسدد، وإجمالي الفايدة على الدفعة الشهرية.","u":"https://msalah3003-blip.github.io/adawatik/credit-card.html","s":"adawatik"},{"t":"حاسبة البقشيش وتقسيم الفاتورة","d":"البقشيش والإجمالي ونصيب كل واحد، مع تقريب عملي.","u":"https://msalah3003-blip.github.io/adawatik/tip-split.html","s":"adawatik"},{"t":"حاسبة نسبة التغير","d":"الزيادة والنقصان بين رقمين، والفرق بالقيمة، والاتجاه.","u":"https://msalah3003-blip.github.io/adawatik/percentage-change.html","s":"adawatik"},{"t":"حاسبة الفرق بين تاريخين","d":"الفرق بالأيام والأسابيع والشهور وأيام العمل.","u":"https://msalah3003-blip.github.io/adawatik/date-diff.html","s":"adawatik"},{"t":"حاسبة توزيع الماكروز","d":"بروتينك ودهونك بالجرام، والكارب الباقي من سعراتك.","u":"https://msalah3003-blip.github.io/adawatik/macro-split.html","s":"adawatik"},{"t":"تقسيم مبلغ على نسب","d":"نصيب كل واحد بالقرش من مبلغ ونسب أو أسهم، والمجموع يقفل بالظبط.","u":"https://msalah3003-blip.github.io/adawatik/split.html","s":"adawatik"},{"t":"حاسبة سعر الوحدة","d":"أنهي عبوة أرخص فعلاً: سعر الكيلو أو اللتر لكل عرض، والفرق بالنسبة.","u":"https://msalah3003-blip.github.io/adawatik/unit-price.html","s":"adawatik"},{"t":"حاسبة الخصم والضريبة مع بعض","d":"السعر بعد الخصم، وقيمة الضريبة، والإجمالي، والفرق لو الترتيب اتغير.","u":"https://msalah3003-blip.github.io/adawatik/discount-vat.html","s":"adawatik"},{"t":"حاسبة هدف الادخار","d":"المبلغ اللي تحوشه كل شهر عشان توصل لهدفك في تاريخ معين.","u":"https://msalah3003-blip.github.io/adawatik/savings-goal.html","s":"adawatik"},{"t":"حاسبة الراتب بالساعة","d":"من الراتب الشهري لسعر ساعتك، ومن السعر بالساعة للشهري، بساعات أسبوعك.","u":"https://msalah3003-blip.github.io/adawatik/salary-hourly.html","s":"adawatik"},{"t":"حاسبة تكلفة البنزين للمشوار","d":"المسافة واستهلاك عربيتك وسعر اللتر، والتكلفة رايح جاي.","u":"https://msalah3003-blip.github.io/adawatik/fuel-cost.html","s":"adawatik"},{"t":"حاسبة السداد الإضافي للقرض","d":"دفعة زيادة كل شهر: كام شهر بتقصّر، وكام فايدة بتوفر.","u":"https://msalah3003-blip.github.io/adawatik/loan-extra.html","s":"adawatik"},{"t":"الطقس في ٢٧ محافظة","d":"حرارة كل محافظة دلوقتي، والإحساس والرطوبة والريح وفرصة الأمطار، وتوقعات ٧ أيام. صفحة تفاصيل لكل محافظة.","u":"https://msalah3003-blip.github.io/adawatik/weather/","s":"adawatik"},{"t":"حاسبة المعدل التراكمي (GPA)","d":"ساعات كل مقرر وتقديره، ونقاطك، والمعدل على مقياس 4.0.","u":"https://msalah3003-blip.github.io/adawatik/gpa.html","s":"adawatik"},{"t":"النسبة المئوية للدرجات","d":"درجتك من المجموع: نسبتك، والتقدير الشائع، وناقصك كام درجة للنجاح.","u":"https://msalah3003-blip.github.io/adawatik/grade-percent.html","s":"adawatik"},{"t":"الدرجة المطلوبة في الامتحان","d":"أعمال السنة بوزنها، والامتحان بالباقي: كام محتاج عشان تنجح أو توصل لهدفك.","u":"https://msalah3003-blip.github.io/adawatik/required-score.html","s":"adawatik"},{"t":"كام يوم باقي على الامتحان","d":"العد التنازلي بالأيام والأسابيع، وخطة يومية بعدد الدروس الباقية.","u":"https://msalah3003-blip.github.io/adawatik/exam-countdown.html","s":"adawatik"},{"t":"حاسبة العمر","d":"عمرك بالسنين والشهور والأيام، وإجمالي الأيام، وعيد ميلادك الجاي، وتاريخ ميلادك بالهجري.","u":"https://msalah3003-blip.github.io/adawatik/age.html","s":"adawatik"},{"t":"محول التاريخ الهجري","d":"حوّل أي تاريخ بين الميلادي والهجري في الاتجاهين، بتقويم أم القرى.","u":"https://msalah3003-blip.github.io/adawatik/hijri.html","s":"adawatik"},{"t":"الخصم على الخصم","d":"خصم 20% وبعده 10% مش 30%. السعر النهائي والخصم الفعلي بالمعادلة.","u":"https://msalah3003-blip.github.io/adawatik/discount.html","s":"adawatik"},{"t":"الهامش مقابل الزيادة","d":"الفرق بين هامش الربح والزيادة على التكلفة لنفس البيعة، والرقمين مع بعض.","u":"https://msalah3003-blip.github.io/adawatik/margin.html","s":"adawatik"},{"t":"نقطة التعادل","d":"كام وحدة وكام مبيعات تغطي مصاريفك الثابتة، بهامش الوحدة.","u":"https://msalah3003-blip.github.io/adawatik/breakeven.html","s":"adawatik"},{"t":"تكلفة الوحدة الحقيقية","d":"التكلفة الحقيقية للوحدة الواحدة بعد الخامات والشغل والمصاريف الثابتة والهالك. الرقم اللي لازم تبيع فوقه.","u":"https://msalah3003-blip.github.io/adawatik/unit-cost.html","s":"adawatik"},{"t":"الفايدة المركبة","d":"الفايدة المركبة على مبلغ: المبلغ النهائي بعد سنين، والفايدة اللي اتحققت، وعدد مرات التركيب في السنة.","u":"https://msalah3003-blip.github.io/adawatik/compound-interest.html","s":"adawatik"},{"t":"قاعدة 72","d":"قاعدة 72 بتقول كام سنة عشان يتضاعف مبلغك. الحاسبة بتقارنها بالرقم الدقيق وتوضح الفرق.","u":"https://msalah3003-blip.github.io/adawatik/rule-72.html","s":"adawatik"},{"t":"الدفعة الشهرية للهدف","d":"عايز توصل لمبلغ معين بعد سنين؟ احسب الدفعة الشهرية اللي توصلك، مع الفايدة اللي هتساعدك.","u":"https://msalah3003-blip.github.io/adawatik/goal-monthly.html","s":"adawatik"},{"t":"قيمة الدفعات الشهرية بعد سنين","d":"بتحوش مبلغ كل شهر؟ شوف هيبقى كام بعد سنين، وكام دفعته من جيبك وكام جت من الفايدة.","u":"https://msalah3003-blip.github.io/adawatik/savings-future.html","s":"adawatik"},{"t":"العائد على الاستثمار وسنوات الاسترداد","d":"عائد الاستثمار بالنسبة المئوية، والعائد السنوي المكافئ، وسنين استرداد رأس المال.","u":"https://msalah3003-blip.github.io/adawatik/roi.html","s":"adawatik"},{"t":"التضخم والقوة الشرائية","d":"المبلغ النهاردة بيساوي كام بعد سنين بتضخم ثابت، والفلوس اللي معاك هتشتري إيه بعد كام سنة.","u":"https://msalah3003-blip.github.io/adawatik/inflation.html","s":"adawatik"},{"t":"أجر ساعتك الحقيقي","d":"أجر ساعتك بعد ما تحسب المواصلات والوقت الإضافي والخصومات — الرقم اللي بتقارن بيه أي شغل تاني.","u":"https://msalah3003-blip.github.io/adawatik/real-hourly.html","s":"adawatik"},{"t":"أجر الوقت الإضافي","d":"أجر ساعة العمل الإضافي من راتبك الشهري، بالنسبة اللي بتدخلها بنفسك، وإجمالي الساعات الإضافية.","u":"https://msalah3003-blip.github.io/adawatik/overtime-pay.html","s":"adawatik"},{"t":"صافي الراتب بالخطوات","d":"من الراتب الإجمالي للصافي اللي بيوصلك: التأمينات والضريبة والخصومات، خطوة بخطوة.","u":"https://msalah3003-blip.github.io/adawatik/net-salary.html","s":"adawatik"},{"t":"سعر ساعتك لو بتشتغل لحسابك","d":"السعر اللي لازم تاخده في الساعة عشان الدخل المستهدف يتحقق بعد المصاريف والوقت غير المدفوع.","u":"https://msalah3003-blip.github.io/adawatik/freelance-rate.html","s":"adawatik"},{"t":"عمولتك الصافية","d":"العمولة قبل الضرايب وبعدها، وصافي اللي بيوصلك من كل بيعة، وكام بيعة توصلك لهدفك.","u":"https://msalah3003-blip.github.io/adawatik/net-commission.html","s":"adawatik"},{"t":"نسبة الوقت المدفوع","d":"كام في المية من ساعات شغلك بتتحاسب عليها فعلاً، والباقي بيروح فين.","u":"https://msalah3003-blip.github.io/adawatik/paid-time-ratio.html","s":"adawatik"},{"t":"الخصر إلى الطول","d":"نسبة محيط الخصر لمحيط الطول، وحدودها المعروفة، وإيه اللي النسبة مش بتقيسه.","u":"https://msalah3003-blip.github.io/adawatik/whtr.html","s":"adawatik"},{"t":"سعرات الراحة (Mifflin-St Jeor)","d":"السعرات اللي جسمك بيحرقها وهو ساكن تمامًا، بمعادلة Mifflin-St Jeor المنشورة.","u":"https://msalah3003-blip.github.io/adawatik/bmr.html","s":"adawatik"},{"t":"سعرات اليوم حسب نشاطك","d":"سعرات الراحة مضروبة في معامل النشاط، وتقدير السعرات اللي بتحرقها في اليوم.","u":"https://msalah3003-blip.github.io/adawatik/tdee.html","s":"adawatik"},{"t":"الوزن المرجعي للطول (Devine)","d":"الوزن المرجعي لطولك بمعادلة Devine، اللي بتستخدم في حساب الجرعات، مع توضيح إنه مش وزن مثالي.","u":"https://msalah3003-blip.github.io/adawatik/ideal-weight.html","s":"adawatik"},{"t":"نسبة الدهون بالمتر (طريقة البحرية)","d":"نسبة الدهون من محيطات الجسم بطريقة البحرية الأمريكية، بمعادلة منشورة وبشريط قياس.","u":"https://msalah3003-blip.github.io/adawatik/body-fat-navy.html","s":"adawatik"},{"t":"متوسط السكر من الهيموجلوبين","d":"تحويل نسبة الهيموجلوبين السكري A1c لمتوسط سكر تقديري بالمليجرام والملليمول.","u":"https://msalah3003-blip.github.io/adawatik/hba1c-eag.html","s":"adawatik"},{"t":"كمية الدهان للشقة","d":"لترات الدهان اللي محتاجها للحيطة أو الأوضة، بعد خصم الشبابيك والأبواب وعدد الأوجه.","u":"https://msalah3003-blip.github.io/adawatik/paint.html","s":"adawatik"},{"t":"عدد البلاط","d":"عدد البلاط اللي محتاجه لأرضية، مع نسبة القطع والهالك، وعدد الصناديق.","u":"https://msalah3003-blip.github.io/adawatik/tiles.html","s":"adawatik"},{"t":"تكلفة الكيلومتر","d":"تكلفة الكيلومتر الحقيقية للعربية: بنزين وصيانة وتأمين وإهلاك، مش بنزين بس.","u":"https://msalah3003-blip.github.io/adawatik/cost-per-km.html","s":"adawatik"},{"t":"مقاسات المطبخ وتحويل الوصفات","d":"تحويل الكوب والملعقة للجرام والملليلتر، بمعامل كثافة للمكوّن اللي بتقيسه.","u":"https://msalah3003-blip.github.io/adawatik/kitchen-measures.html","s":"adawatik"},{"t":"أدوات الملفات","d":"اضغط صورك وحوّل صيغتها وغيّر مقاسها وحط عليها علامة مائية وحوّلها PDF، ونظّف نصوصك وترجمها — كلها في المتصفح.","u":"https://msalah3003-blip.github.io/adawatik/file-tools/","s":"adawatik"},{"t":"فاتورة الكهرباء بالشرائح","d":"الفاتورة على شرائح أغسطس 2026: كل شريحة لوحدها، ومقابل خدمة العملاء، والقفزة عند 650 كيلوواط.","u":"https://msalah3003-blip.github.io/adawatik/electricity-bill.html","s":"adawatik"},{"t":"فاتورة الغاز الطبيعي","d":"الشرائح الثلاث من مارس 2026: 6 و8 و12 جنيه للمتر، وكل متر بسعر شريحته، والحساب العكسي من الفاتورة للاستهلاك.","u":"https://msalah3003-blip.github.io/adawatik/gas-bill.html","s":"adawatik"},{"t":"أسطوانة البوتاجاز بكام","d":"السعر الرسمي للأسطوانة المنزلية ١٢.٥ كجم و٢٥ كجم، وحساب مشترياتك بعدد الأسطوانات.","u":"https://msalah3003-blip.github.io/adawatik/butane-cylinder-price.html","s":"adawatik"},{"t":"استهلاك الكهرباء لجهاز","d":"كام كيلوواط/ساعة بياخد الجهاز في الشهر، وكام بيتكلف على سعر الكيلوواط اللي بتدفعه.","u":"https://msalah3003-blip.github.io/adawatik/appliance-kwh.html","s":"adawatik"},{"t":"حاسبة الزكاة","d":"نصاب المال بسعر الجرام اللي تكتبه، وزكاة 2.5% لو المال بلغ النصاب وحال عليه الحول.","u":"https://msalah3003-blip.github.io/adawatik/zakat.html","s":"adawatik"},{"t":"كم ساعة نوم أحتاج؟ مواعيد الصحيان","d":"مواعيد تنام فيها وتصحى بين الدورات (٩٠ دقيقة) مش في نصها، من ٣ لـ٦ دورات.","u":"https://msalah3003-blip.github.io/adawatik/sleep.html","s":"adawatik"},{"t":"حاسبة كتلة الجسم","d":"مؤشر كتلة الجسم ومدى الوزن الصحي لطولك، بحدود منظمة الصحة العالمية.","u":"https://msalah3003-blip.github.io/adawatik/bmi.html","s":"adawatik"},{"t":"موعد الدورة الجاية والتبويض","d":"الدورة الجاية، والتبويض المتوقع، ونافذة الخصوبة على تقويم ٣ شهور، من تاريخ آخر دورة وطولها.","u":"https://msalah3003-blip.github.io/adawatik/period.html","s":"adawatik"},{"t":"حاسبة الحمل","d":"تاريخ الولادة المتوقع من أول يوم في آخر دورة، وأسبوع الحمل النهاردة.","u":"https://msalah3003-blip.github.io/adawatik/pregnancy.html","s":"adawatik"},{"t":"محول الوحدات","d":"طول، وزن، حرارة، مساحة، وحجم، بمعاملات تحويل مضبوطة.","u":"https://msalah3003-blip.github.io/adawatik/units.html","s":"adawatik"},{"t":"التقسيط ولا الكاش؟","d":"إجمالي المدفوع، والزيادة على سعر الكاش، والفايدة السنوية الحقيقية للعرض.","u":"https://msalah3003-blip.github.io/adawatik/installment-vs-cash.html","s":"adawatik"},{"t":"حاسبة القسط الشهري","d":"القسط الشهري وإجمالي الفوايد وإجمالي اللي هتدفعه، بفايدة متناقصة على الرصيد.","u":"https://msalah3003-blip.github.io/adawatik/loan.html","s":"adawatik"},{"t":"حاسبة الضريبة والخصم","d":"ضريبة القيمة المضافة 14% تُضاف أو تُستخرج من سعر شامل، وحساب الخصم والسعر النهائي.","u":"https://msalah3003-blip.github.io/adawatik/vat.html","s":"adawatik"},{"t":"كام دقيقة فيديو؟ من عدد الكلمات","d":"الصق السكربت وتعرف الفيديو هياخد كام دقيقة، أو حدّد المدة وتعرف محتاج كام كلمة.","u":"https://msalah3003-blip.github.io/adawatik/script-length.html","s":"adawatik"},{"t":"عداد الكلمات والحروف","d":"عدد كلمات وحروف النص العربي، مع تفصيل الحروف والتشكيل والمسافات.","u":"https://msalah3003-blip.github.io/adawatik/words.html","s":"adawatik"},{"t":"تفقيط المبلغ: الرقم بالحروف","d":"المبلغ مكتوب بالكلام العربي جاهز للشيك أو العقد، بالقروش واسم العملة، وزرار نسخ.","u":"https://msalah3003-blip.github.io/adawatik/tafqeet.html","s":"adawatik"},{"t":"محول العملات","d":"الجنيه المصري مقابل الدولار والريال والدرهم واليورو والجنيه الإسترليني، بسعر يومي وتاريخه ظاهر.","u":"https://msalah3003-blip.github.io/adawatik/currency.html","s":"adawatik"}];
+
+const SITES = {
+  molakhas: {name: "ملخّص", note: "دروس وملخصات المنهج المصري من الأول الابتدائي للثالث الثانوي", url: "https://msalah3003-blip.github.io/molakhas/"},
+  waraqat:  {name: "ورقة نحو", note: "أوراق عمل نحو من كتاب الوزارة، بمفتاح إجابة ورقم صفحة", url: "https://msalah3003-blip.github.io/waraqat-nahw/"},
+  khatawat: {name: "خطوات الصفحة", note: "حل كتاب التقييمات رياضيات الصف الخامس، صفحة بصفحة", url: "https://msalah3003-blip.github.io/khatawat-alsafha/"},
+  mokhtar:  {name: "مختبر العلوم", note: "أوراق عمل علوم للصف الرابع الابتدائي، بمفتاح إجابة", url: "https://msalah3003-blip.github.io/mokhtar-uloom/"},
+  adawatik: {name: "أدواتك", note: "حاسبات ومحوّلات عربية تعمل في المتصفح", url: "https://msalah3003-blip.github.io/adawatik/"}
+};
+
+const norm = s => (s || "")
+  .replace(/[\u064B-\u0652\u0670\u0640]/g, "")
+  .replace(/[أإآٱ]/g, "ا")
+  .replace(/ى/g, "ي")
+  .replace(/ة/g, "ه")
+  .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660))
+  .replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 0x06F0))
+  .replace(/\s+/g, " ")
+  .trim()
+  .toLowerCase();
+
+const state = {q: "", site: "all"};
+
+const elQ = document.getElementById("q");
+const elResults = document.getElementById("results");
+const elShown = document.getElementById("shown");
+const elTotal = document.getElementById("total");
+const elEmpty = document.getElementById("empty");
+const elChips = document.getElementById("siteChips");
+
+function countBySite(key){
+  return DATA.filter(e => e.s === key).length;
+}
+
+function buildChips(){
+  const defs = [{k:"all", n:"كل المواقع"}].concat(
+    Object.keys(SITES).map(k => ({k, n: SITES[k].name + " (" + countBySite(k) + ")"}))
+  );
+  defs.forEach(d => {
+    const label = document.createElement("label");
+    label.className = "chip";
+    const input = document.createElement("input");
+    input.type = "radio";
+    input.name = "site";
+    input.value = d.k;
+    input.checked = d.k === "all";
+    input.addEventListener("change", () => { state.site = d.k; render(); });
+    label.appendChild(input);
+    label.appendChild(document.createTextNode(d.n));
+    elChips.appendChild(label);
+  });
+}
+
+function buildSiteCards(){
+  const box = document.getElementById("siteCards");
+  Object.keys(SITES).forEach(k => {
+    const s = SITES[k];
+    const card = document.createElement("div");
+    card.className = "card";
+    const h = document.createElement("h3");
+    h.textContent = s.name;
+    const p = document.createElement("p");
+    p.textContent = s.note;
+    const meta = document.createElement("p");
+    meta.className = "meta";
+    meta.textContent = countBySite(k) + " صفحة في الفهرس";
+    const a = document.createElement("a");
+    a.className = "go";
+    a.href = s.url;
+    a.textContent = "افتح الموقع ←";
+    card.append(h, p, meta, a);
+    box.appendChild(card);
+  });
+}
+
+function render(){
+  const q = norm(state.q);
+  const rows = DATA.filter(e => {
+    if (state.site !== "all" && e.s !== state.site) return false;
+    if (!q) return true;
+    return norm(e.t + " " + (e.d || "") + " " + (e.k || "")).indexOf(q) !== -1;
+  });
+
+  elResults.textContent = "";
+  const frag = document.createDocumentFragment();
+  rows.slice(0, 300).forEach(e => {
+    const item = document.createElement("div");
+    item.className = "item";
+
+    const left = document.createElement("div");
+    const t = document.createElement("div");
+    t.className = "t";
+    t.textContent = e.t;
+    left.appendChild(t);
+    if (e.d) {
+      const d = document.createElement("div");
+      d.className = "meta";
+      d.textContent = e.d;
+      left.appendChild(d);
+    }
+
+    const right = document.createElement("div");
+    right.style.display = "flex";
+    right.style.alignItems = "center";
+    right.style.gap = "10px";
+    const badge = document.createElement("span");
+    badge.className = "badge";
+    badge.textContent = SITES[e.s].name;
+    const a = document.createElement("a");
+    a.href = e.u;
+    a.className = "btn small";
+    a.textContent = "افتح";
+    right.append(badge, a);
+
+    item.append(left, right);
+    frag.appendChild(item);
+  });
+  elResults.appendChild(frag);
+
+  elShown.textContent = rows.length;
+  elTotal.textContent = DATA.length;
+  elEmpty.hidden = rows.length !== 0;
+  if (rows.length > 300) {
+    const more = document.createElement("p");
+    more.className = "empty";
+    more.textContent = "بنعرض أول 300 نتيجة. ضيّق البحث شوية عشان تشوف الباقي.";
+    elResults.appendChild(more);
+  }
+}
+
+elQ.addEventListener("input", () => { state.q = elQ.value; render(); });
+buildChips();
+buildSiteCards();
+render();
+</script>
+<script src="/assets/search.js" defer></script>
+</body>
+</html>

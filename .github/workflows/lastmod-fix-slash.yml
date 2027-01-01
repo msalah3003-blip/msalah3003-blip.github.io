@@ -1,0 +1,43 @@
+name: lastmod fix slash
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: one backslash, and prove it
+        run: |
+          python3 - <<'PY'
+          import pathlib, sys
+          BS = chr(92)
+          bad = "'^" + BS * 2 + "d{4}-" + BS * 2 + "d{2}-" + BS * 2 + "d{2}$'"
+          good = "'^" + BS + "d{4}-" + BS + "d{2}-" + BS + "d{2}$'"
+          for name in ('.github/sitemap_finalize.py', '.github/gen_sitemap_all.py'):
+              p = pathlib.Path(name)
+              s = p.read_text(encoding='utf-8')
+              n = s.count(bad)
+              if n:
+                  p.write_text(s.replace(bad, good), encoding='utf-8')
+              print('%s: replaced %d' % (name, n))
+          sys.path.insert(0, '.github')
+          import sitemap_finalize as f
+          ok_date = bool(f.DATE_ONLY.match('2026-12-27'))
+          ok_stamp = bool(f.DATE_ONLY.match('2026-12-27T19:26:37Z'))
+          print('matches a date:', ok_date, '| matches a clock reading:', ok_stamp)
+          if not ok_date or ok_stamp:
+              print('regex still wrong'); sys.exit(1)
+          PY
+      - name: commit and push with a checked status
+        run: |
+          git config user.name "msalah3003-blip"
+          git config user.email "msalah3003-blip@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to change"; exit 0; fi
+          git commit -m "sitemap: the date regex had a doubled backslash and matched nothing" -m "In a raw string a doubled backslash is a literal backslash, so the gate would have dropped every lastmod. Now the pattern is built from chr(92) and the step fails unless it matches a plain date and rejects a clock reading." -m "Agent: agent-01MAVAQEGFY027E91946DHW2GY"
+          ok=0
+          for i in 1 2 3 4; do git pull --rebase --autostash -q origin main || true; if git push origin HEAD:main; then ok=1; break; fi; sleep 6; done
+          if [ "$ok" != 1 ]; then echo "PUSH FAILED after 4 attempts"; exit 1; fi
+          echo "pushed $(git rev-parse HEAD)"

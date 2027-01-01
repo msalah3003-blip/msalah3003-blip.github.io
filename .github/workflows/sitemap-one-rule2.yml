@@ -1,0 +1,41 @@
+name: sitemap one rule two
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  one:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: keep only the exact-path excluded()
+        run: |
+          python3 - <<'PY'
+          import pathlib, sys
+          p = pathlib.Path('.github/sitemap_finalize.py')
+          s = p.read_text(encoding='utf-8')
+          old = ("def excluded(rest):\n"
+                 "    r = rest.rstrip('/')\n"
+                 "    return any(r == p or r.startswith(p + '/') for p in EXCLUDE_MAP)\n")
+          if old in s:
+              s = s.replace(old, '', 1)
+              p.write_text(s, encoding='utf-8')
+              print('removed the prefix version')
+          else:
+              print('prefix version not present')
+          n = s.count('def excluded(')
+          print('definitions of excluded():', n)
+          if n != 1:
+              print('still more than one definition'); sys.exit(1)
+          PY
+      - name: commit and push with a checked status
+        run: |
+          git config user.name "msalah3003-blip"
+          git config user.email "msalah3003-blip@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to change"; exit 0; fi
+          git commit -m "sitemap: remove the prefix excluded() for real" -m "The earlier attempt searched for a two-line version; the file has a three-line one, so nothing was removed and the guard exited 1." -m "Agent: agent-01MAVAQEGFY027E91946DHW2GY"
+          ok=0
+          for i in 1 2 3 4; do git pull --rebase --autostash -q origin main || true; if git push origin HEAD:main; then ok=1; break; fi; sleep 6; done
+          if [ "$ok" != 1 ]; then echo "PUSH FAILED after 4 attempts"; exit 1; fi
+          echo "pushed $(git rev-parse HEAD)"

@@ -1,0 +1,72 @@
+name: fix two descriptions broken by an apostrophe
+
+# 2026-12-28 (agent-01MAVAQEGFY027E91946DHW2GY): the two contact pages carry their meta tag in
+# single quotes, so a description containing an apostrophe ("Mohamed'e", "One World's") ended the
+# attribute early and the served description was cut to 7 and 48 characters. This rewrites the whole
+# tag in double quotes with the quote character escaped, then reads it back.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/wf_fix_apostrophe.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fix-apostrophe-desc
+  cancel-in-progress: false
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rewrite the two tags
+        run: |
+          python3 - <<'PYEOF'
+          import html, json, os, re, sys
+
+          DATA = {"tr/contact/index.html": "Mohamed'e Dünya Açıklandı hakkında ulaşmanın en hızlı yolu Telegram: her soru türü için ayrı bir bot var. Doğru olanı seçin, sayfa ne yazacağınızı anlatıyor.", "en/contact/index.html": "The fastest way to reach Mohamed about One World's sites and channels: Telegram, with a separate bot for each kind of question. Pick the bot that fits."}
+          TAG = re.compile(r'<meta[^>]+name=["\']description["\'][^>]*>', re.I)
+          GET = re.compile(r'<meta[^>]+name=["\']description["\'][^>]*content=["\']([^"\']*)', re.I)
+
+          for path, desc in DATA.items():
+              if not os.path.isfile(path):
+                  print('MISSING %s' % path)
+                  sys.exit(1)
+              s = open(path, encoding='utf-8', errors='surrogateescape').read()
+              new_tag = '<meta name="description" content="%s">' % html.escape(desc, quote=True)
+              if TAG.search(s):
+                  s = TAG.sub(new_tag, s, count=1)
+              else:
+                  s = re.sub(r'(</title>)', r'\1\n' + new_tag.replace('\\', '\\\\'), s, count=1)
+              open(path, 'w', encoding='utf-8', errors='surrogateescape').write(s)
+
+          bad = []
+          for path, desc in DATA.items():
+              s = open(path, encoding='utf-8', errors='surrogateescape').read()
+              m = GET.search(s)
+              if not m or html.unescape(m.group(1)) != desc:
+                  bad.append(path)
+          print('checked %d pages, not exact: %s' % (len(DATA), bad))
+          if bad:
+              sys.exit(1)
+          PYEOF
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "agent-01MAVAQEGFY027E91946DHW2GY"
+          git config user.email "agent-01MAVAQEGFY027E91946DHW2GY@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "descriptions: two contact pages had their meta tag cut at an apostrophe" \
+                     -m "Agent: agent-01MAVAQEGFY027E91946DHW2GY"
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort || true; sleep 5; continue; }
+            if git push origin HEAD:main; then echo pushed; exit 0; fi
+            sleep 8
+          done
+          echo "::error::push failed"; exit 1

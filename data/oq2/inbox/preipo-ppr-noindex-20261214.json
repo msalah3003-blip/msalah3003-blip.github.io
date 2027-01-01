@@ -1,0 +1,41 @@
+{
+ "batch": "preipo-ppr-noindex-20261214",
+ "edits": [
+  {
+   "path": "preipo/ar/private-placement-risks.html",
+   "require": [
+    "private-placement-risks"
+   ],
+   "replace": [
+    [
+     "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+     "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"robots\" content=\"noindex,follow\">"
+    ]
+   ]
+  },
+  {
+   "path": "preipo/sitemap.xml",
+   "require": [
+    "<urlset"
+   ],
+   "replace": [
+    [
+     "  <url><loc>https://msalah3003-blip.github.io/preipo/ar/private-placement-risks.html</loc><lastmod>2026-12-14</lastmod></url>\n",
+     ""
+    ]
+   ]
+  },
+  {
+   "path": "sitemap.xml",
+   "require": [
+    "<urlset"
+   ],
+   "replace": [
+    [
+     "  <url><loc>https://msalah3003-blip.github.io/preipo/ar/private-placement-risks.html</loc><lastmod>2026-12-14</lastmod></url>\n",
+     ""
+    ]
+   ]
+  }
+ ]
+}

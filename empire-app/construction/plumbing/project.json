@@ -1,0 +1,117 @@
+{
+ "schema": "empire.plumb.project/1",
+ "id": "demo-apt-150",
+ "title_ar": "مشروع تدريبي — شقة 150 م² (نموذجي)",
+ "source_plan": "../electrical/demo-apartment.json",
+ "fixtures": [
+  {
+   "id": "B1-BASIN",
+   "space": "BTH1",
+   "type": "basin"
+  },
+  {
+   "id": "B1-WC",
+   "space": "BTH1",
+   "type": "wc_cistern"
+  },
+  {
+   "id": "B1-SH",
+   "space": "BTH1",
+   "type": "shower"
+  },
+  {
+   "id": "B2-BASIN",
+   "space": "BTH2",
+   "type": "basin"
+  },
+  {
+   "id": "B2-WC",
+   "space": "BTH2",
+   "type": "wc_cistern"
+  },
+  {
+   "id": "B2-SH",
+   "space": "BTH2",
+   "type": "shower"
+  },
+  {
+   "id": "WC-BASIN",
+   "space": "WC",
+   "type": "basin"
+  },
+  {
+   "id": "WC-WC",
+   "space": "WC",
+   "type": "wc_cistern"
+  },
+  {
+   "id": "K-SINK",
+   "space": "KIT",
+   "type": "sink"
+  },
+  {
+   "id": "K-DW",
+   "space": "KIT",
+   "type": "dishwasher"
+  },
+  {
+   "id": "L-WM",
+   "space": "LAU",
+   "type": "washing_machine"
+  },
+  {
+   "id": "L-SINK",
+   "space": "LAU",
+   "type": "sink"
+  },
+  {
+   "id": "T-TAP",
+   "space": "TER",
+   "type": "garden_tap"
+  }
+ ],
+ "drains": [
+  {
+   "id": "D1",
+   "space": "BTH1",
+   "types": [
+    "basin",
+    "shower",
+    "wc"
+   ]
+  },
+  {
+   "id": "D2",
+   "space": "BTH2",
+   "types": [
+    "basin",
+    "shower",
+    "wc"
+   ]
+  },
+  {
+   "id": "D3",
+   "space": "WC",
+   "types": [
+    "basin",
+    "wc"
+   ]
+  },
+  {
+   "id": "D4",
+   "space": "KIT",
+   "types": [
+    "sink",
+    "dishwasher"
+   ]
+  },
+  {
+   "id": "D5",
+   "space": "LAU",
+   "types": [
+    "washing_machine",
+    "sink"
+   ]
+  }
+ ]
+}

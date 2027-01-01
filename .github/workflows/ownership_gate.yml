@@ -1,0 +1,536 @@
+name: ownership gate
+
+# 26 Dec: five checks on every push. A commit must name its agent, may only touch paths its owner
+# allows, may not delete a guard, and may not carry ad-network code.
+# 28 Dec 12:48 (main): the gate records, it does not block. A refusal is written to
+# gate-exits.jsonl and named in the rolling issue; nothing is reverted and the run does not fail.
+# 29 Dec (main): the record also goes to the room — a jsonl nobody opens is no gate at all.
+
+# ٣٠/١٢ ٩:١٢ (main): رجع على الدفع. الريفورت على مسارات الحارس (DENY) بس، و«بره المنحة»
+# بيتسجل ويتقال، من غير ريفورت. الإعلان في الغرفة: d6a9cdf89d7e0f4a.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      base:
+        # 27 Dec: a manual run has no github.event.before. Leave this empty and the run fails
+        # loudly instead of judging an empty range; the gate never guesses and never reverts.
+        description: 'base sha to judge from (empty = fail loudly, revert nothing)'
+        required: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  # 27 Dec: the gate is not a writer. It reads a pushed range and records what it refuses; it never
+  # competes for the tree. Putting it in `repo-writes` queued it behind every build, and a queued run
+  # that gets superseded is cancelled - 4 of 6 runs cancelled between 04:30Z and 04:51Z, so four
+  # commits went unjudged while the workflow looked present. One group per sha means nothing can
+  # cancel it; `repo-writes` stays with the workflows that actually write.
+  group: ownership-gate-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Prove the gate refuses what it must
+        # ٣٠/١٢ ٠٢:٠٣ (main): البوابة اللي بتحكم هي اللي في `$base`، مش اللي في الكوميت المدفوع.
+        # كوميت بيستبدل `.github/ownership_gate.py` كان بيشغّل نسخته هو، فبيعطّل الحارس في نفس
+        # الدفع — ده اللي خلّى v9 وv10 يترجعوا في دقيقة. مفيش نسخة في `$base` = بنقف بخطأ واضح.
+        env:
+          BASE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          if [ -z "${BASE:-}" ] || ! git cat-file -e "${BASE}:.github/ownership_gate.py" 2>/dev/null; then
+            echo "::error title=ownership::مفيش نسخة من البوابة في base='${BASE:-}' — مش بشغّل نسخة الكوميت المدفوع"
+            exit 1
+          fi
+          git show "${BASE}:.github/ownership_gate.py" > /tmp/gate_base.py
+          python3 /tmp/gate_base.py --selftest
+
+      - name: Check the pushed range
+        id: check
+        # 27 Dec, review: on workflow_dispatch `github.event.before` is empty, so the range was
+        # empty, the gate read that as "this merge brings nothing" and reverted a good merge.
+        # rc=2 now means "cannot judge": this step fails loudly and nothing is reverted.
+        env:
+          EVENT_BEFORE: ${{ github.event.before }}
+          MANUAL_BASE: ${{ inputs.base }}
+          # 2026-12-30 (phase-1): مين دفع فعلاً، من اعتماد الدفع — مش من إيميل المؤلف.
+          GATE_ACTOR: ${{ github.actor }}
+        run: |
+          set +e
+          base="${EVENT_BEFORE:-$MANUAL_BASE}"
+          # ٣٠/١٢ ٠٢:٠٣ (main): نفس السبب — الحكم بيتنفّذ من نسخة `$base`.
+          if [ -z "$base" ] || ! git cat-file -e "${base}:.github/ownership_gate.py" 2>/dev/null; then
+            echo "cannot judge: no gate file at base='${base}'"
+            echo "rc=2" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+          git show "${base}:.github/ownership_gate.py" > /tmp/gate_base.py
+          python3 /tmp/gate_base.py --base "$base" --head "${{ github.sha }}" > /tmp/gate.out 2>&1
+          rc=$?
+          set -e
+          cat /tmp/gate.out
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          echo "lines=$(wc -l < /tmp/gate.out | tr -d ' ')" >> "$GITHUB_OUTPUT"
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+          while IFS= read -r line; do
+            case "$line" in
+              ::error*) echo "$line" ;;
+            esac
+          done < /tmp/gate.out
+          if [ "$rc" = "2" ]; then
+            echo "::error title=ownership::could not judge this push (base='${base}'). Nothing was reverted: a gate that is not sure does not touch the tree."
+            exit 1
+          fi
+          exit 0
+
+      - name: Record the judged range and every pushed path (ONE commit)
+        # 2026-12-29 (main): الحارس كان بيسجّل الرفض بس. ملف فيه صف واحد في يومين كان بيتقرا
+        # «مفيش مخالفات» وهو في الحقيقة «مفيش رصد». كل مدى بيتفحص بيتكتب بكوميتاته، عشان
+        # التغطية تبقى رقم مقيس (gate-coverage.json) بدل استنتاج.
+        # ٣٠/١٢: سطر لكل مسار في كل دفع — البوابة بتكتبه، والخطوة دي بتعمله كوميت تحت
+        # `ownership-gate` (الوكيل الوحيد المعفى من بوابته، زي خطوة gate-exits.jsonl).
+        # الترتيب مهم: `git reset --hard` بيرجّع الشجرة، فالبوابة بتتعاد بعد الريسِت والسطر
+        # بيتكتب من جديد على أحدث main — والبوابة بتتجاهل أي (sha, path) مكتوب قبل كده.
+        # 2027-01-01 03:28 (main's order): الصفّان كانوا كوميتين منفصلين لكل دفع، وكل كوميت
+        # بوابة كان بيولّد دورة كاملة (و`ledger/pushes.jsonl` مش في paths-ignore بتاع pages).
+        # بقوا كوميت واحد لكل دفع وبـ`[skip ci]`: كوميت سجل مش بيغيّر صفحة.
+        # مفيش صف بيتشال ومفيش ملف بيتشال — نفس الصفوف في نفس الملفين.
+        # ومسار الفشل اتصلح (main, 03:26): لو الـledger فاضي، صف الحكم بيتدفع لوحده الأول
+        # وبعدها بنفشل — السجل الأمني ما يضيعش عشان التاني فشل.
+        # «دفعة كل ساعة» مش ممكنة من غير مخزن خارجي: كل run على رانر جديد، والصفوف اللي
+        # مش متكومتة بتضيع مع الرانر.
+        if: always() && steps.check.outputs.rc != '2'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BASE: ${{ steps.check.outputs.base }}
+          RC: ${{ steps.check.outputs.rc }}
+        run: |
+          set -uo pipefail
+          git config user.name "ownership-gate"
+          git config user.email "ownership-gate@users.noreply.github.com"
+          for i in 1 2 3; do
+            git fetch origin main -q || true
+            git reset --hard -q origin/main
+            # 2026-12-29 (main): the row used to be appended BEFORE `git reset --hard origin/main`,
+            # and that reset restores the file from origin, so the new row was thrown away and the
+            # commit had nothing to record. Every judged range was lost that way. The row is written
+            # after the reset now, inside the retry loop, so each attempt starts from the newest main
+            # and keeps the row it just wrote.
+            python3 - "$BASE" "${{ github.sha }}" "${RC:-0}" <<'PY'
+          import datetime, json, subprocess, sys
+          base, head, rc = sys.argv[1], sys.argv[2], sys.argv[3]
+          def sh(*a):
+              return subprocess.run(a, capture_output=True, text=True).stdout
+          commits = [c for c in sh('git', 'rev-list', '%s..%s' % (base, head)).split() if c] if base else [head]
+          row = {"at": datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
+                 .isoformat().replace('+00:00', 'Z'),
+                 "sha": head, "head": head, "base": base or "", "mode": "judged",
+                 "rc": rc, "commits": commits}
+          # ٣٠/١٢ (main): كل مسار محمي عدّى بفضل منحة `*` بيتحط في الصف — تسجيل مش منع.
+          try:
+              wc = json.load(open('gate-wildcards.json', encoding='utf-8'))
+              if wc:
+                  row['wildcards'] = wc[:100]
+          except Exception:
+              pass
+          with open('gate-exits.jsonl', 'a', encoding='utf-8') as f:
+              f.write(json.dumps(row, ensure_ascii=False) + '\n')
+          PY
+            python3 .github/ownership_gate.py --base "${BASE:-}" --head "${{ github.sha }}" > /tmp/gate-ledger.out 2>&1 || true
+            if [ ! -s ledger/pushes.jsonl ]; then
+              echo "::error::the ledger row was not written for ${{ github.sha }} — the push is not accepted"
+              # السجل الأمني يتحفظ حتى لو الـledger فشل: صف الحكم بيتدفع لوحده، وبعدها بنفشل.
+              git add gate-exits.jsonl
+              if git commit -q -m "gate-exits: judged ${{ github.sha }} (ledger missing) [skip ci]" -m "Agent: ownership-gate"; then
+                git push -q origin HEAD:main || echo "::warning::the judged row could not be pushed either"
+              fi
+              exit 1
+            fi
+            git add gate-exits.jsonl ledger/pushes.jsonl
+            if git commit -q -m "gate-log: judged ${{ github.sha }} [skip ci]" -m "Agent: ownership-gate"; then
+              if git push -q origin HEAD:main; then echo "log committed once on attempt $i"; exit 0; fi
+            else
+              echo "log already has this sha; nothing to commit"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::the gate log could not be pushed"
+          exit 1
+      - name: Record every owner commit the gate exempted
+        # 2026-12-30 (main): الإعفاء على الحساب اللي دفع، ومتسجل في board/owner-commits.txt
+        # بسطر لكل كوميت: الـsha · المسار · الوقت. الإعفاء بلا سجل = ثغرة بلا أثر.
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          [ -f board/owner-commits.txt ] || exit 0
+          git diff --quiet -- board/owner-commits.txt && exit 0
+          git add board/owner-commits.txt
+          git -c user.name="ownership-gate" \
+              -c user.email="ownership-gate@users.noreply.github.com" \
+              commit -q -m "owner-commits: سطر لكل كوميت مالك معفى [skip ci]" -m "Agent: ownership-gate" || exit 0
+          for i in 1 2 3; do
+            git pull -q --rebase origin main || true
+            if git push -q origin HEAD:main; then echo "owner-commits pushed on attempt $i"; exit 0; fi
+            sleep 5
+          done
+          echo "::warning::owner-commits.txt could not be pushed"
+
+      - name: Name who pushed it and what was refused
+        # A-14, 2026-12-27 09:42 (main's order): a revert nobody can read is a silent loss. The
+        # publisher's images were reverted 54 seconds after they landed and its agent had no way
+        # to know. Everything the reader needs - the pusher recorded on the commit, the refused
+        # path, the missing trailer - is written here once and reused by the issue and the revert.
+        if: steps.check.outputs.rc == '1'
+        id: why
+        run: |
+          pusher=$(sed -n 's/^pusher: //p' /tmp/gate.out | head -1)
+          agent=$(sed -n 's/^agent: //p' /tmp/gate.out | head -1)
+          echo "pusher=$pusher" >> "$GITHUB_OUTPUT"
+          echo "agent=$agent" >> "$GITHUB_OUTPUT"
+          echo "::error::ownership gate refused ${{ github.sha }} — pushed by ${pusher:-unknown}; the exit is recorded in gate-exits.jsonl, no issue is opened"
+
+      - name: Keep the full gate output
+        if: steps.check.outputs.rc == '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-output-${{ github.sha }}
+          path: /tmp/gate.out
+          retention-days: 7
+
+      - name: Record the exit instead of reverting
+        # 28 Dec 12:48 (main): the gate stops blocking and starts recording. A gate that stopped a
+        # repair and prevented nothing real is a cost with no benefit: 55 pages sat unreachable
+        # because no agent could add a link across a path boundary. Every push stays attributed,
+        # the refusal is written to gate-exits.jsonl (who, which path, when), nothing is reverted.
+        if: steps.check.outputs.rc == '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          git config user.name "ownership-gate"
+          git config user.email "ownership-gate@users.noreply.github.com"
+          sha="${{ github.sha }}"
+          pusher="${{ steps.why.outputs.pusher }}"
+          agent="${{ steps.why.outputs.agent }}"
+          # the real pusher, from git metadata. A hardcoded name made every exit look like A-14
+          # (a dead id) - main, 28/12 13:23: unknown beats a wrong name.
+          sha_author=$(git log -1 --format=%an "$sha" 2>/dev/null || true)
+          [ -z "$sha_author" ] && sha_author=unknown
+          # 2026-12-29 (main): same loss as the judged row above - `git reset --hard origin/main`
+          # ran after the append and restored the file from origin, so the exit was never
+          # committed. The append now runs after the reset, inside the retry loop.
+          ok=0
+          for i in 1 2 3; do
+            git fetch origin main -q || true
+            git reset --hard -q origin/main
+            trailer=$(git log -1 --format=%B "$sha" 2>/dev/null | sed -n 's/^Agent:[[:space:]]*//p' | head -1 || true)
+            python3 - "$sha" "${pusher:-none}" "${agent:-none}" "$sha_author" "${trailer:-none}" <<'PY'
+          import datetime, json, re, sys
+          sha, pusher, agent, author, trailer = (sys.argv[1], sys.argv[2], sys.argv[3],
+                                                 sys.argv[4], sys.argv[5])
+          out = open('/tmp/gate.out', encoding='utf-8', errors='replace').read()
+          paths = []
+          for m in re.finditer(r'::error[^:]*::(.*)', out):
+              for tok in m.group(1).replace('`', ' ').split():
+                  # 2026-12-29 (main): strip only the quoting and the punctuation a sentence adds,
+                  # and only on the right. The old .strip('.,:;"') ate the leading dot of
+                  # `.github/...`, so the recorded path did not match owners.json.
+                  tok = tok.strip().strip('";,').rstrip('.:;')
+                  if '/' in tok:
+                      paths.append(tok)
+          paths = sorted(set(paths)) or ['(unreported)']
+          now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat().replace('+00:00', 'Z')
+          with open('gate-exits.jsonl', 'a', encoding='utf-8') as f:
+              for pth in paths:
+                  # ٣٠/١٢ ٠٢:٠٣ (main): اللي حسبته البوابة بيتكتب هنا في حقل منفصل، ومش بيتكتب
+                  # أبدًا في رسالة كوميت حد. `trailer` هو اللي كان مكتوب فعلاً، و`computed_agent`
+                  # هو اللي البوابة استنتجته — الاتنين ظاهرين عشان الفرق يبان.
+                  f.write(json.dumps({'at': now, 'sha': sha, 'judged_sha': sha,
+                                      'pusher': pusher, 'agent': agent, 'judged_agent': agent,
+                                      'author': author, 'trailer': trailer,
+                                      'computed_agent': agent,
+                                      'path': pth, 'mode': 'log-only'}, ensure_ascii=False) + '\n')
+          PY
+            git add gate-exits.jsonl
+            if git commit -q -m "gate-exits: $sha (log-only)" -m "Agent: ownership-gate"; then
+              if git push -q origin HEAD:main; then ok=1; echo "logged on attempt $i"; break; fi
+            fi
+            sleep 5
+          done
+          if [ "$ok" != "1" ]; then
+            echo "::warning::gate-exits.jsonl could not be pushed; this exit is recorded in this run's log only"
+          fi
+          exit 0
+      - name: Revert a refused commit
+        # ٣٠/١٢ ٨:٣٥ (main): «بلوك» اللي بيفشّل الرن بس مش بيمنع الكتابة. الرفض بقى ريفرت:
+        # الكوميت المرفوض بيترجع من main، والريفرت بيتسجل في gate-exits.jsonl بالـSHA الأصلي والريفرت.
+        if: steps.check.outputs.rc == '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          git config user.name "ownership-gate"
+          git config user.email "ownership-gate@users.noreply.github.com"
+          pairs=$(awk '/^authority-action: revert /{print $3, $4, $5}' /tmp/gate.out 2>/dev/null || true)
+          [ -z "${pairs}" ] && exit 0
+          echo "${pairs}" | while read -r sha kv pv; do
+            [ -z "$sha" ] && continue
+            # 2027-01-01 (main): علامة لكل SHA — التقرير كان بيقول «NOT reverted» في كل الأحوال
+            # لأنه مكانش فيه أي أثر يقراه. العلامة دي هي الحقيقة الوحيدة اللي التقرير بيبني عليها.
+            rm -f "$RUNNER_TEMP/reverted-$sha" "$RUNNER_TEMP/revert-failed-$sha"
+            for i in 1 2 3; do
+              git fetch origin main -q || true
+              git reset --hard -q origin/main
+              # ٣١/١٢ (main): الريفورت على المسار الممنوع بس — المسارات المسموحة في نفس الكوميت بتعدّي.
+              refused="${pv#paths=}"
+              if [ -n "$refused" ] && [ "$refused" != "$pv" ]; then
+                old_ifs="$IFS"; IFS=','
+                for p in $refused; do
+                  if git cat-file -e "${sha}^:${p}" 2>/dev/null; then
+                    git checkout "${sha}^" -- "$p" || true
+                  else
+                    git rm -q -f --ignore-unmatch "$p" || true
+                  fi
+                done
+                IFS="$old_ifs"
+                if git diff --cached --quiet && git diff --quiet; then
+                  echo "::warning::partial revert of ${sha} produced no change — falling back to full revert"
+                  if ! git revert --no-edit "$sha" >/tmp/revert.out 2>&1; then
+                    echo "::warning::could not revert ${sha} (conflict) — the file stays"
+                    touch "$RUNNER_TEMP/revert-failed-$sha"
+                    break
+                  fi
+                else
+                  git add -A -- $refused 2>/dev/null || true
+                  git -c user.name="ownership-gate" -c user.email="ownership-gate@users.noreply.github.com" commit -q -m "revert: ${sha} (ownership gate: ${kv#reason=}) — paths: ${refused}" -m "Agent: ownership-gate" || true
+                fi
+              else
+                if ! git revert --no-edit "$sha" >/tmp/revert.out 2>&1; then
+                  echo "::warning::could not revert ${sha} (conflict) — the file stays; see the run log"
+                  touch "$RUNNER_TEMP/revert-failed-$sha"
+                  break
+                fi
+              fi
+              git -c user.name="ownership-gate" -c user.email="ownership-gate@users.noreply.github.com" commit --amend -q -m "revert: ${sha} (ownership gate: ${kv#reason=})" -m "Agent: ownership-gate" || true
+              rsha=$(git rev-parse HEAD)
+              python3 -c "import datetime,json,sys;n=datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat().replace('+00:00','Z');open('gate-exits.jsonl','a',encoding='utf-8').write(json.dumps({'at':n,'sha':sys.argv[1],'revert_sha':sys.argv[2],'agent':'ownership-gate','path':'(reverted)','mode':'reverted'},ensure_ascii=False)+chr(10))" "$sha" "$rsha"
+              git add gate-exits.jsonl
+              git -c user.name="ownership-gate" -c user.email="ownership-gate@users.noreply.github.com" commit -q -m "gate-exits: revert ${sha}" -m "Agent: ownership-gate" || true
+              if git push -q origin HEAD:main; then echo "reverted ${sha} -> ${rsha}"; touch "$RUNNER_TEMP/reverted-$sha"; break; fi
+              sleep 5
+            done
+          done
+          # 2027-01-01 (main): الريفورت بيفشل على الملفات اللي بتتكتب كل دورة — trends.yml و
+          # status.json — لأن كوميتات تانية بتعدّل نفس الملف بعده. دي طبيعة الملفات دي، مش
+          # مشكلة في البوابة. الرجوع بالمسار بس، ومفيش كتابة فوق شغل حد: التعارض = تقرير صادق
+          # وبني آدم بيحلّه. الحل الحقيقي إن البوابة تمنع الـpush نفسه قبل ما يدخل (بند مستقبلي).
+          for s in $(echo "${pairs}" | awk '{print $1}'); do
+            [ -f "$RUNNER_TEMP/reverted-$s" ] || touch "$RUNNER_TEMP/revert-failed-$s"
+          done
+          exit 0
+
+      - name: Escalate an unowned-path refusal (record + issue, no revert, run stays green)
+        # 2027-01-01 (main): rc=3 = مرفوض ومسار بلا مالك. الشغل نزل ومفيش رجوع، والمشكلة
+        # الحقيقية إن المسار مالوش مالك. الرن يفضل **أخضر** — رن أحمر على شغل سليم بيعلّم
+        # الناس تتجاهل الأحمر. التصعيد: صف `escalated` + إيشو واحد لكل مسار (أو كومنت عليه).
+        # العنوان ASCII عشان البحث يدق بالظبط: `[unowned] <path>`، ومعه ليبل `unowned-path`
+        # — البحث بالنص العربي على عنوان طويل كان بيفتح إيشو مكرر كل كوميت.
+        if: steps.check.outputs.rc == '3'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          git config user.name "ownership-gate"
+          git config user.email "ownership-gate@users.noreply.github.com"
+          sha="${{ github.sha }}"
+          pusher="${{ steps.why.outputs.pusher }}"
+          agent="${{ steps.why.outputs.agent }}"
+          ok=0
+          for i in 1 2 3; do
+            git fetch origin main -q || true
+            git reset --hard -q origin/main
+            python3 - "$sha" "${pusher:-none}" "${agent:-none}" <<'PY'
+          import datetime, json, re, sys
+          sha, pusher, agent = sys.argv[1], sys.argv[2], sys.argv[3]
+          out = open('/tmp/gate.out', encoding='utf-8', errors='replace').read()
+          paths = []
+          for m in re.finditer(r'::error[^:]*::(.*)', out):
+              for tok in m.group(1).replace('`', ' ').split():
+                  tok = tok.strip().strip('";,').rstrip('.:;')
+                  if '/' in tok:
+                      paths.append(tok)
+          paths = sorted(set(paths)) or ['(unreported)']
+          now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat().replace('+00:00', 'Z')
+          with open('gate-exits.jsonl', 'a', encoding='utf-8') as f:
+              for pth in paths:
+                  f.write(json.dumps({'at': now, 'sha': sha, 'pusher': pusher, 'agent': agent,
+                                      'path': pth, 'mode': 'escalated'}, ensure_ascii=False) + '\n')
+          open('/tmp/escalated-paths.txt', 'w', encoding='utf-8').write('\n'.join(paths) + '\n')
+          print('escalated %d path(s) — no revert, run stays green' % len(paths))
+          PY
+            git add gate-exits.jsonl
+            if git commit -q -m "gate-exits: $sha (escalated, unowned path)" -m "Agent: ownership-gate"; then
+              if git push -q origin HEAD:main; then ok=1; break; fi
+            fi
+            sleep 5
+          done
+          if [ "$ok" != "1" ]; then
+            echo "::warning::gate-exits.jsonl could not be pushed; this escalation is in the run log only"
+          fi
+          # إيشو واحد لكل مسار: عنوان ASCII ثابت + ليبل، والبحث بالاتنين.
+          while IFS= read -r pth; do
+            [ -z "$pth" ] && continue
+            export TITLE="[unowned] $pth"
+            body=$(printf 'المسار `%s` اتعدّل في %s من %s، ومفيش حد مسجّل عليه في `owners.json`.\n\nالشغل نزل ولا اترجعش. المطلوب: حد ياخد المسار ويتسجّل مالكه في `owners.json`.\n\n(سجل: `gate-exits.jsonl` — `mode: escalated`)' "$pth" "$sha" "${agent:-$pusher}")
+            num=$(gh issue list --label unowned-path --state open --search "$TITLE in:title" --json number,title --jq '.[] | select(.title==env.TITLE) | .number' 2>/dev/null | head -1 || true)
+            if [ -n "$num" ]; then
+              gh issue comment "$num" --body "$body" >/dev/null 2>&1 || echo "::warning::could not comment on issue $num"
+            else
+              gh issue create --title "$TITLE" --body "$body" --label unowned-path >/dev/null 2>&1 \
+                || gh issue create --title "$TITLE" --body "$body" >/dev/null 2>&1 \
+                || echo "::warning::could not open an issue for $pth"
+            fi
+          done < /tmp/escalated-paths.txt
+          exit 0
+
+      - name: Say it in the room, not only in a file
+        # 2026-12-29 (main): a record nobody reads is no gate at all. Every refusal is named in one
+        # rolling issue so the write gets fixed in the open instead of repeating in a jsonl.
+        # 2026-12-30 (main): the room message runs even when the step after it fails the job.
+        # It used to sit last with a bare rc check, so every refusal that made the report step
+        # exit 1 skipped it: 232 refusals in gate-exits.jsonl against 182 comments in the room.
+        if: always() && steps.check.outputs.rc == '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PUSHER: ${{ steps.why.outputs.pusher }}
+          AGENT: ${{ steps.why.outputs.agent }}
+        run: |
+          set -uo pipefail
+          python3 - "${AGENT:-unknown}" "${PUSHER:-unknown}" "${{ github.sha }}" <<'PY' > /tmp/room.md
+          import json, os, re, sys
+          agent, pusher, sha = sys.argv[1], sys.argv[2], sys.argv[3]
+          out = open('/tmp/gate.out', encoding='utf-8', errors='replace').read()
+          paths = []
+          for m in re.finditer(r'::error[^:]*::(.*)', out):
+              for tok in m.group(1).replace('`', ' ').split():
+                  # 2026-12-29 (main): strip only the quoting and the punctuation a sentence adds,
+                  # and only on the right. The old .strip('.,:;"') ate the leading dot of
+                  # `.github/...`, so the recorded path did not match owners.json.
+                  tok = tok.strip().strip('";,').rstrip('.:;')
+                  if '/' in tok and not tok.startswith('::'):
+                      paths.append(tok)
+          paths = sorted(set(paths)) or ['(unreported)']
+          try:
+              row = [r for r in json.load(open('owners.json', encoding='utf-8'))['repos']
+                     if r['repo'] == os.environ.get('GITHUB_REPOSITORY', '')]
+              grants = (row[0].get('who_else_may_write') or []) if row else []
+          except Exception:
+              grants = []
+          def owners_of(path):
+              specific, wildcard = [], []
+              for g in grants:
+                  who, _, pathspec = g.partition(':')
+                  if who == agent:
+                      continue
+                  for pref in pathspec.split(','):
+                      pref = pref.strip()
+                      if pref in ('*', ''):
+                          wildcard.append(who)
+                          break
+                      if path == pref or path.startswith(pref.rstrip('/') + '/') \
+                              or (pref.endswith('*') and path.startswith(pref[:-1])):
+                          specific.append(who)
+                          break
+              # a `*` grant is not an owner: it is everyone who may write anywhere. Name the path's
+              # own owner when there is one, and fall back to the wildcard holders only when not.
+              return sorted(set(specific)) or sorted(set(wildcard)) or ['(no single owner)']
+          for pth in paths:
+              print('**%s** كتب على `%s` اللي ملك %s — كوميت `%s`'
+                    % (agent, pth, ' و'.join(owners_of(pth)), sha))
+              print()
+          print('الدافع: %s · التشغيل: %s/%s/actions/runs/%s'
+                % (pusher, os.environ.get('GITHUB_SERVER_URL', ''),
+                   os.environ.get('GITHUB_REPOSITORY', ''), os.environ.get('GITHUB_RUN_ID', '')))
+          PY
+          n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 50 \
+                --search 'in:title "ownership: writes outside a path"' \
+                --json number --jq '.[0].number // empty' 2>/dev/null)
+          if [ -z "${n:-}" ]; then
+            gh issue create --repo "$GITHUB_REPOSITORY" \
+              --title "ownership: writes outside a path (rolling)" \
+              --body-file /tmp/room.md || echo "::warning::the room message could not be created"
+          else
+            gh issue comment "$n" --repo "$GITHUB_REPOSITORY" --body-file /tmp/room.md \
+              || echo "::warning::the room message could not be posted"
+          fi
+
+      - name: Report a refused commit and the reason it was refused (never revert)
+        # 2026-12-30 11:54 (main): the gate does not delete anyone's work. A silent revert means a
+        # paid commit disappears and nobody knows - that happened to 52d5ac6b, reverted by 2fa542e6d,
+        # and alexandria-ai-heritage-forum.json came back with it. From now on the gate fails the run
+        # and names the commit; the tree is left alone and a human decides.
+        if: always() && steps.check.outputs.rc != '2'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          # 2026-12-30 (main): الرسالة بتقول السبب مش الحالة. «مالوش Order trailer» كانت
+          # بتتبعت حتى لما السطر موجود والرقم مش مسجل، أو لما السبب أصلاً الهوية — فاللي
+          # بيقراها كان بيدوّر في المكان الغلط. البوابة بقت تطبع reason=<code> مع كل ريفورت.
+          pairs=$(awk '/^authority-action: revert /{print $3, $4}' /tmp/gate.out 2>/dev/null)
+          if [ -z "${pairs}" ]; then exit 0; fi
+          echo "${pairs}" | while read -r sha kv; do
+            reason="${kv#reason=}"
+            case "$reason" in
+              no-order-trailer)
+                why="الكوميت مالوش Order: trailer — الحقنة مش شغالة: الكوميت اتعمل من غير push_and_verify.sh، أو ORDER_ID مكانش ممرر" ;;
+              orders-file-empty)
+                why="السطر موجود بس board/orders.txt فاضي عند الـbase — مفيش أمر يتسجل، فالمسار ده مقفول على الكل" ;;
+              order-not-registered)
+                why="الرقم اللي في السطر مش مسجل في board/orders.txt عند الـbase" ;;
+              order-reused)
+                why="الأمر ده اتصرف قبل كده على تغيير حاكم مختلف (بصمة تانية) — أمر واحد = تغيير واحد" ;;
+              orders-with-other-files)
+                why="كوميت بيلمس board/orders.txt مع ملف تاني — تسجيل الأمر لازم يكون الملف لوحده" ;;
+              order-trailer-mismatch)
+                why="السطر المضاف في board/orders.txt مش مطابق للـID في الترايلر بالحرف" ;;
+              no-order-line-added)
+                why="الكوميت مالوش سطر أمر جديد في board/orders.txt — مفيش تسجيل يحصل" ;;
+              agent-not-registered)
+                why="الوكيل مش مسجل في السجل — لا صف في owners.json ولا ملف في owners.d" ;;
+              outside-grant)
+                why="الوكيل كتب على مسار بره منحته — المسار ده مش في owners.d بتاعه ولا في صف owners.json" ;;
+              automation-on-permission-path)
+                why="أتمتة على مسار صلاحيات" ;;
+              *)
+                why="سبب مش معروف (${reason:-none}) — البوابة ما بترجعش كوميت بلا سبب" ;;
+            esac
+            if [ -f "$RUNNER_TEMP/reverted-$sha" ]; then
+              echo "::warning title=ownership::اترفض واترجّع: ${why}: ${sha}"
+            elif [ -f "$RUNNER_TEMP/revert-failed-$sha" ]; then
+              echo "::error title=ownership::اترفض ولسه لايف — الرجوع فشل (تعارض على الأغلب): ${why}: ${sha}"
+              echo "$sha" >> /tmp/not-reverted.txt
+            else
+              echo "::error title=ownership::اترفض ومسار الرجوع ما اشتغلش (مفيش علامة): ${why}: ${sha}"
+              echo "$sha" >> /tmp/not-reverted.txt
+            fi
+          done
+          if [ -s /tmp/not-reverted.txt ]; then
+            echo "::error title=ownership::كوميتات مرفوضة ولسه لايف: $(tr '\n' ' ' < /tmp/not-reverted.txt)"
+            exit 1
+          fi
+          echo "كل الكوميتات المرفوضة اترجعت — الرن يكمّل"
+          exit 0
+

@@ -1,0 +1,5 @@
+/* ===== our markup: the same word-rise, on the selectors this site actually uses ===== */
+.post h1 .w,.lead h1 .w,.secblk h2 .w{--d:.08s}
+html.mo .post h1 .wi,html.mo .lead h1 .wi,html.mo .secblk h2 .wi{
+  animation:wRise .95s cubic-bezier(.19,.9,.24,1) both;
+  animation-delay:calc(var(--d,0s) + var(--w,0) * 62ms)}

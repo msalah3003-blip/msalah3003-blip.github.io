@@ -1,0 +1,42 @@
+name: gen-drift
+# 2026-12-30 (main): أي بلوك بيتحط بالإيد في صفحة مولّدة بيتشال في أول rebuild، وبنكتشف بعد
+# ما يتمسح. الوركفلو ده تقرير بس: بيشغّل المولّدات ويطبع أي صفحة HTML متكومّتة ≠ المولّد.
+# مفيش كوميت ومفيش push — permissions: contents: read.
+# أسبوع أول: بيطبع ويعدّي (STRICT=0). بعد ما الأرقام تثبت، STRICT=1 يخلّيه يفشل على
+# al-aqeedah بس، لأن مولّده deterministic (مفيش بيانات حيّة) فأي فرق هناك = تعديل بإيد.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  STRICT: "0"
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: al-aqeedah — مولّد deterministic (فرق = تعديل بإيد)
+        run: |
+          if ! (cd al-aqeedah && python3 build.py) > /tmp/aq.log 2>&1; then
+            echo "::warning::al-aqeedah: المولّد فشل"
+            tail -30 /tmp/aq.log
+            exit 1
+          fi
+          n=$(git diff --name-only -- al-aqeedah | wc -l)
+          echo "al-aqeedah: صفحات متكومّتة ≠ المولّد: $n"
+          git diff --stat -- al-aqeedah || true
+          echo "--- السطور اللي فيها بلوكات (section/aside/class) ---"
+          git diff -U0 -- al-aqeedah | grep -E '^[+-]' | grep -E '<section|<aside|class="' | head -40 || true
+          if [ "$n" != "0" ] && [ "$STRICT" = "1" ]; then
+            echo "::error::al-aqeedah: صفحة مولّدة فيها تعديل بإيد — لازم يتحوّل باتش على المولّد"
+            exit 1
+          fi
+      - name: صفحات اليوم — بيانات حيّة، تقرير بس
+        continue-on-error: true
+        run: |
+          python3 .github/gen_today_pages.py > /tmp/tp.log 2>&1 || tail -30 /tmp/tp.log
+          n=$(git diff --name-only -- ala-ras-kol-daqiqa | wc -l)
+          echo "صفحات اليوم: ملفات مختلفة عن المولّد: $n (متوقع أكبر من صفر — البيانات بتتغيّر)"
+          git diff --stat -- ala-ras-kol-daqiqa | tail -20 || true

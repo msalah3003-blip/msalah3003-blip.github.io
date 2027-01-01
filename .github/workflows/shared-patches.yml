@@ -1,0 +1,26 @@
+name: shared patches still here
+
+# 2026-12-28 19:32: three shared files lost a live patch tonight because they were rewritten from an
+# older local copy. The build then published the old behaviour and the only symptom was a number
+# going backwards on the live site. This check names the patch and fails the run instead.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ala-ras-build/gen.py'
+      - 'ala-ras-build/tools/render_design.py'
+      - '.github/check_shared_patches.py'
+      - '.github/workflows/shared-patches.yml'
+  workflow_dispatch:
+concurrency:
+  group: shared-patches-${{ github.sha }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: every shared patch is still in its file
+        run: python3 .github/check_shared_patches.py

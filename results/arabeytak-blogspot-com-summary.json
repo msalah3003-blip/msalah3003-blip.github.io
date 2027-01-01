@@ -1,0 +1,152 @@
+{
+ "url": "https://arabeytak.blogspot.com",
+ "checked_at": "2027-01-01T11:14:07+0000",
+ "measured_at": "2027-01-01T11:14:07+0000",
+ "checker_version": "1.10.13",
+ "confirmed_unchanged_at": null,
+ "unchanged_runs": null,
+ "pages_checked": 24,
+ "pages_discovered": 24,
+ "crawl": {
+  "found": 0,
+  "cut": false,
+  "seconds": 22.7,
+  "budget_s": 90,
+  "depth": 3
+ },
+ "gate": {
+  "articles": {
+   "pages": 22,
+   "eligible": 1,
+   "pct": 4.5
+  },
+  "index_pages": {
+   "pages": 0,
+   "eligible": 0,
+   "pct": null
+  },
+  "by_type": {
+   "article": {
+    "pages": 22,
+    "pass": 1,
+    "fail": 21,
+    "not_measured": 0,
+    "unclassified": 0,
+    "type_conflicts": 0,
+    "note": "pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."
+   },
+   "blocked": {
+    "pages": 2,
+    "pass": 0,
+    "fail": 2,
+    "not_measured": 0,
+    "unclassified": 0,
+    "type_conflicts": 0,
+    "note": "pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."
+   }
+  },
+  "service_pages": 0,
+  "blocked_pages": 2
+ },
+ "overqualified": {
+  "pages": 22,
+  "scope": "مقالات بس (type=article)",
+  "pages_all12": 1,
+  "pct": 4.5,
+  "pages_all12_confirmed": 1,
+  "pages_all12_any_operator": 1,
+  "pct_any_operator": 4.5,
+  "note": "all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."
+ },
+ "site_items": [
+  {
+   "id": "1.1",
+   "title": "الموقع يعمل دون أخطاء",
+   "status": "not measured",
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 429, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 429, 200] · 2 صفحة محجوبة 429 من جوجل: مش متقاسة مش فاشلة"
+  },
+  {
+   "id": "1.2",
+   "title": "HTTPS وشهادة SSL سليمة",
+   "status": "pass",
+   "evidence": "https status=200 error=none"
+  },
+  {
+   "id": "1.4",
+   "title": "روابط HTTP تحول إلى HTTPS",
+   "status": "not measured",
+   "evidence": "http -> 429 http://www.google.com/sorry/index?continue=http://arabeytak.blogspot.com/&q=EgQw2TVfGO2R3tkGIi1F347p492phnUvnpqGF33oGvTLrGPOA7cMYYZQ-7TD7pTJMAlzU9W3Jkpfd3UyAnJSWgFDYLiOg-byitSl5gE"
+  },
+  {
+   "id": "1.7",
+   "title": "الصفحات المهمة تعيد 200",
+   "status": "not measured",
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 429, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 429, 200] · sitemap ok"
+  },
+  {
+   "id": "1.8",
+   "title": "لا صفحات أساسية تتطلب تسجيل دخول",
+   "status": "pass",
+   "evidence": "401/403=[]"
+  },
+  {
+   "id": "2.2",
+   "title": "Robots.txt لا يمنع الصفحات المهمة",
+   "status": "pass",
+   "evidence": "Disallow=['Disallow: /search']"
+  },
+  {
+   "id": "2.4",
+   "title": "لا يوجد X-Robots-Tag مانع",
+   "status": "pass",
+   "evidence": "X-Robots-Tag noindex=0"
+  },
+  {
+   "id": "2.5",
+   "title": "Googlebot يصل إلى المحتوى الأساسي",
+   "status": "pass",
+   "evidence": "Googlebot status=200 bytes=166366 من 166366"
+  },
+  {
+   "id": "2.6",
+   "title": "المحتوى الأساسي يظهر لمحرك البحث",
+   "status": "pass",
+   "evidence": "كلمات HTML الخام=18898 (لو الصفحة SPA يبقى محتاج تنفيذ JS)"
+  }
+ ],
+ "top_failing": [
+  {
+   "id": "oq.1",
+   "articles": 20
+  },
+  {
+   "id": "oq.2",
+   "articles": 20
+  },
+  {
+   "id": "oq.3",
+   "articles": 20
+  },
+  {
+   "id": "oq.4",
+   "articles": 12
+  },
+  {
+   "id": "oq.7",
+   "articles": 3
+  },
+  {
+   "id": "page.noindex",
+   "articles": 1
+  },
+  {
+   "id": "oq.11",
+   "articles": 1
+  }
+ ],
+ "no_failing_item_pages": [
+  "https://arabeytak.blogspot.com/2026/12/blog-post.html"
+ ],
+ "no_failing_item_total": 1,
+ "no_failing_item_scope": "مقالات بس"
+}

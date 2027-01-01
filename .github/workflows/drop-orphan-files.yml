@@ -1,0 +1,33 @@
+name: drop orphan files and stray names
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  drop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: remove the two orphan files and any stray workflow filename
+        run: |
+          for f in oneworld-explained/brand/logo-120.png simple-science/sitemap-gated.xml; do
+            if [ -f "$f" ]; then echo "removing $f"; git rm -q "$f"; else echo "$f absent"; fi
+          done
+          python3 - <<'PY'
+          import pathlib
+          for p in pathlib.Path('.github/workflows').iterdir():
+              if len(p.name) > 60 or '"' in p.name:
+                  print('removing stray', p.name[:40])
+                  p.unlink()
+          PY
+      - name: commit and push with a checked status
+        run: |
+          git config user.name "msalah3003-blip"
+          git config user.email "msalah3003-blip@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to remove"; exit 0; fi
+          git commit -m "repo: drop two orphan files that now live in their own repos" -m "oneworld-explained/brand/logo-120.png and simple-science/sitemap-gated.xml existed only here and were never served (both 404). Copied byte-identical to their own repos first and verified from GitHub. Also removes a stray workflow file created with a corrupted filename." -m "Agent: agent-01MAVAQEGFY027E91946DHW2GY"
+          ok=0
+          for i in 1 2 3 4; do git pull --rebase --autostash -q origin main || true; if git push origin HEAD:main; then ok=1; break; fi; sleep 6; done
+          if [ "$ok" != 1 ]; then echo "PUSH FAILED after 4 attempts"; exit 1; fi
+          echo "pushed $(git rev-parse HEAD)"

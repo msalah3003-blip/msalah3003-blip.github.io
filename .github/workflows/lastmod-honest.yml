@@ -1,0 +1,72 @@
+name: lastmod honest
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: a date is not a clock reading
+        run: |
+          python3 - <<'PY'
+          import pathlib, sys
+          # 1) the gate both writers pass: only a plain date may be published
+          f = pathlib.Path('.github/sitemap_finalize.py')
+          s = f.read_text(encoding='utf-8')
+          if 'DATE_ONLY' not in s:
+              s = s.replace("HOST = 'https://msalah3003-blip.github.io'",
+                            "HOST = 'https://msalah3003-blip.github.io'\n"
+                            "# 2026-12-27: a lastmod with a time component is a clock reading, not a page date.\n"
+                            "# 238 urls in one map shared 2026-12-27T19:26:37Z while their own files last changed\n"
+                            "# at other times. Only YYYY-MM-DD is published; anything else is dropped.\n"
+                            "DATE_ONLY = re.compile(r'^\\\\d{4}-\\\\d{2}-\\\\d{2}$')", 1)
+              s = s.replace("import pathlib\nimport urllib.parse",
+                            "import pathlib\nimport re\nimport urllib.parse", 1)
+              old = "'<lastmod>%s</lastmod>' % lm if lm else ''"
+              if old not in s:
+                  print('write_xml anchor missing'); sys.exit(1)
+              s = s.replace(old, "'<lastmod>%s</lastmod>' % lm if (lm and DATE_ONLY.match(lm)) else ''", 1)
+              f.write_text(s, encoding='utf-8')
+              print('finalize: clock readings no longer published')
+          else:
+              print('finalize already patched')
+
+          # 2) the daily builder: drop a shared clock reading so the git date can answer
+          g = pathlib.Path('.github/gen_sitemap_all.py')
+          t = g.read_text(encoding='utf-8')
+          if 'a shared clock reading' not in t:
+              a = "    dates = git_dates()\n"
+              if a not in t:
+                  print('git_dates anchor missing'); sys.exit(1)
+              t = t.replace(a,
+                  "    # 2026-12-27: a shared clock reading is the build, not the page. 238 urls carried\n"
+                  "    # 2026-12-27T19:26:37Z while their own last commits were hours earlier, so those\n"
+                  "    # values are dropped here and the git date below fills them instead.\n"
+                  "    lastmods = {u: v for u, v in lastmods.items()\n"
+                  "                if re.match(r'^\\\\d{4}-\\\\d{2}-\\\\d{2}$', v or '')}\n" + a, 1)
+              b = "    lastmods = {u: v for u, v in lastmods.items() if good_date(v)}\n"
+              if b not in t:
+                  print('good_date anchor missing'); sys.exit(1)
+              t = t.replace(b,
+                  "    # one granularity for every entry: the day the file last changed.\n"
+                  "    lastmods = {u: (v[:10] if good_date(v) else '') for u, v in lastmods.items()}\n"
+                  "    lastmods = {u: v for u, v in lastmods.items() if v}\n", 1)
+              g.write_text(t, encoding='utf-8')
+              print('builder: dates come from the file, not the clock')
+          else:
+              print('builder already patched')
+          PY
+          python3 -c "import sys; sys.path.insert(0,'.github'); import sitemap_finalize as f; print('gate ok, DATE_ONLY:', bool(f.DATE_ONLY.match('2026-12-27')), bool(f.DATE_ONLY.match('2026-12-27T19:26:37Z')))"
+      - name: commit and push with a checked status
+        run: |
+          git config user.name "msalah3003-blip"
+          git config user.email "msalah3003-blip@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to change"; exit 0; fi
+          git commit -m "sitemap: lastmod is the day the file changed, not the moment of the build" -m "238 urls shared 2026-12-27T19:26:37Z while their own last commits were hours earlier. A date that is the same second for 238 pages is the build clock, not the page. The gate now publishes only YYYY-MM-DD, and the daily builder drops a shared clock reading so the per-file git date answers instead." -m "Agent: agent-01MAVAQEGFY027E91946DHW2GY"
+          ok=0
+          for i in 1 2 3 4; do git pull --rebase --autostash -q origin main || true; if git push origin HEAD:main; then ok=1; break; fi; sleep 6; done
+          if [ "$ok" != 1 ]; then echo "PUSH FAILED after 4 attempts"; exit 1; fi
+          echo "pushed $(git rev-parse HEAD)"

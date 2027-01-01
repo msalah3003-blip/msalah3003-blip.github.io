@@ -1,0 +1,47 @@
+# Hand-run tool: prove the R-58 guard actually fails when the board is missing, unlisted-wrong,
+# listed in a sitemap, or linked from a page. It never touches the live site: every case builds a
+# throwaway artifact under /tmp and runs .github/guard_site.py against it.
+name: guard test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prove:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Break each condition and watch the guard fail
+        run: |
+          set -uo pipefail
+          mkdir -p /tmp/good/coordination
+          cp coordination/index.html /tmp/good/coordination/index.html
+          cp -r coordination/index.html /tmp/good/index.html 2>/dev/null || true
+          printf '<html><body>home</body></html>' > /tmp/good/index.html
+          echo "== case 0: the real artifact should PASS"
+          python3 .github/guard_site.py --site /tmp/good || { echo "::error::guard failed on a good artifact"; exit 1; }
+
+          echo "== case 1: board file missing"
+          rm -rf /tmp/c1 && mkdir -p /tmp/c1 && cp /tmp/good/index.html /tmp/c1/index.html
+          if python3 .github/guard_site.py --site /tmp/c1; then echo "::error::guard passed with the board missing"; exit 1; else echo "ok: guard failed as expected"; fi
+
+          echo "== case 2: noindex removed"
+          rm -rf /tmp/c2 && cp -r /tmp/good /tmp/c2
+          sed -i 's/noindex//g' /tmp/c2/coordination/index.html
+          if python3 .github/guard_site.py --site /tmp/c2; then echo "::error::guard passed without noindex"; exit 1; else echo "ok: guard failed as expected"; fi
+
+          echo "== case 3: a sitemap lists the board"
+          rm -rf /tmp/c3 && cp -r /tmp/good /tmp/c3
+          printf '<?xml version="1.0"?><urlset><url><loc>https://msalah3003-blip.github.io/coordination/</loc></url></urlset>' > /tmp/c3/sitemap.xml
+          if python3 .github/guard_site.py --site /tmp/c3; then echo "::error::guard passed with the board in a sitemap"; exit 1; else echo "ok: guard failed as expected"; fi
+
+          echo "== case 4: a page links to the board"
+          rm -rf /tmp/c4 && cp -r /tmp/good /tmp/c4
+          printf '<html><body><a href="/coordination/">board</a></body></html>' > /tmp/c4/index.html
+          if python3 .github/guard_site.py --site /tmp/c4; then echo "::error::guard passed with a link to the board"; exit 1; else echo "ok: guard failed as expected"; fi
+
+          echo "== case 5: pages.yml excludes the board"
+          cp .github/workflows/pages.yml /tmp/pages.bak
+          printf "\n            --exclude='coordination' \\\\\n" >> .github/workflows/pages.yml
+          if python3 .github/guard_site.py --site /tmp/good; then echo "::error::guard passed with an exclude in pages.yml"; cp /tmp/pages.bak .github/workflows/pages.yml; exit 1; else echo "ok: guard failed as expected"; cp /tmp/pages.bak .github/workflows/pages.yml; fi
+          echo "all five failure cases fired, and the good artifact still passes"

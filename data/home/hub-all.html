@@ -1,0 +1,61 @@
+<!-- ===================================================================
+     بلوك «كل حاجة» للرئيسية — ٣٠ لينك ثابت في الماركب، مش في JS.
+     main، ٢٩ ديسمبر ٢٠٢٦: الصفحة الرئيسية كانت بترسم كل كروتها بالجافاسكريبت،
+     فالنص الظاهر فيها قليل واللينكات مش في الماركب. البلوك ده بيحط ٣٠ لينك
+     حقيقية في HTML الصفحة نفسها: الأقسام العشرة، وتلات فهارس، و١٧ أداة وصفحة.
+     بيتحقن من link_hubs.py بماركر، ومستقل بستايله.
+     =================================================================== -->
+<section class="huball" id="huball" aria-labelledby="huball-h">
+<h2 id="huball-h">كل حاجة على الموقع</h2>
+<p class="huball-sub">الأقسام، والفهارس، والأدوات — من غير بحث ومن غير جافاسكريبت.</p>
+<div class="huball-cols">
+<ul>
+<li><a href="/sections/">كل الأقسام (٦٩)</a></li>
+<li><a href="/molakhas-all.html">كل الملخصات في صفحة واحدة</a></li>
+<li><a href="/packs/">حزم المراجعة — عيّنات مجانية للتحميل</a></li>
+<li><a href="/follow/">تابع القنوات</a></li>
+<li><a href="/ala-ras-kol-daqiqa/">على رأس كل دقيقة — الأخبار</a></li>
+<li><a href="/akhbar/">أخبار بخمسة أسطر</a></li>
+<li><a href="/awraq/">دليل الأوراق الرسمية</a></li>
+<li><a href="/namazij/">نماذج ووثائق</a></li>
+<li><a href="/petro/">بتروليديا</a></li>
+<li><a href="/shop/">أوبن شيلف</a></li>
+<li><a href="/simple-science/">علوم بسيطة</a></li>
+</ul>
+<ul>
+<li><a href="/blood-pressure.html">الضغط المظبوط كام؟</a></li>
+<li><a href="/sleep-hours.html">النوم الصحي كام ساعة؟</a></li>
+<li><a href="/ideal-weight.html">الوزن المثالي حسب الطول</a></li>
+<li><a href="/sugar-a1c.html">السكر التراكمي: الأرقام</a></li>
+<li><a href="/vitamin-d-kids.html">فيتامين د للأطفال</a></li>
+<li><a href="/adawatik/">أدواتك — كل الحاسبات</a></li>
+<li><a href="/adawatik/electricity-bill.html">حاسبة فاتورة الكهرباء</a></li>
+<li><a href="/adawatik/bmi.html">حاسبة كتلة الجسم</a></li>
+<li><a href="/adawatik/pregnancy.html">حاسبة الحمل والولادة</a></li>
+<li><a href="/adawatik/net-salary.html">حاسبة صافي الراتب</a></li>
+</ul>
+<ul>
+<li><a href="/adawatik/loan.html">حاسبة القسط الشهري</a></li>
+<li><a href="/adawatik/gold.html">حاسبة سعر الذهب</a></li>
+<li><a href="/al-aqeedah/">العقيدة بالدليل</a></li>
+<li><a href="/mystery-puzzles/">غموض وألغاز</a></li>
+<li><a href="/star-stories/">حكايات النجوم</a></li>
+<li><a href="/future-world/">مستقبل العالم</a></li>
+<li><a href="/history-civilizations/">تاريخ وحضارات</a></li>
+<li><a href="/es/">El Mundo Explicado</a></li>
+<li><a href="/fr/">Le Monde Expliqué</a></li>
+<li><a href="/de/">Die Welt Erklärt</a></li>
+</ul>
+</div>
+</section>
+<style>
+.huball{max-width:1080px;margin:8px auto 0;padding:18px 18px 6px;border-top:1px solid var(--line,rgba(8,40,31,.14))}
+.huball h2{font-size:19px;margin:0 0 4px;color:var(--ink,#04201c)}
+.huball-sub{font-size:14px;color:var(--muted,#7a7566);margin:0 0 12px}
+.huball-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 22px}
+.huball ul{margin:0;padding-inline-start:1.1rem}
+.huball li{margin:.3rem 0;font-size:15px;line-height:1.7}
+.huball a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(200,137,42,.45)}
+.huball a:hover,.huball a:focus-visible{border-bottom-color:var(--gold,#c8892a)}
+@media(max-width:760px){.huball-cols{grid-template-columns:1fr}}
+</style>

@@ -1,0 +1,98 @@
+name: sitemap daily
+
+# 2026-12-26 (main): sitemap-all.xml كان بيتبني مع كل نشر — ١٥٨١ نشر في ٢٤ ساعة،
+# يعني المورد بيتغيّر كل ٥٥ ثانية وجوجل بيسيبه («تعذّر الجلب» على كل السايت‌مابات).
+# بقى بيتبني مرة واحدة في اليوم، وبيكوميت بس لو البايتات اتغيّرت.
+#
+# 2026-12-26 23:10 (main): خريطة واحدة بس هي اللي robots بيسميها — sitemap-all.xml. الملف
+# sitemap.xml بقى نسخة منها بالحرف (مفيش رقم تاني)، وsitemap_index.xml بقى مدخل واحد بيشاور
+# عليها. والمراجعة بتلف على كل loc وتشيل الـ404/410 بس.
+
+on:
+  schedule:
+    # 2026-12-27 (main 16:19): hourly instead of daily. The sitemap is the only file Google is
+    # told about, and it was changing several times an hour anyway because other workflows rebuild
+    # it; one owner on a fixed clock makes its contents a function of the tree once an hour and
+    # nothing else. The commit step already writes only when the bytes differ, so an hour with no
+    # change produces no commit.
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  # the map this job writes is only live once pages.yml deploys it, and a push made with
+  # GITHUB_TOKEN does not start other workflows - so this job asks for the deploy itself
+  actions: write
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: rebuild sitemap-all.xml from the tree
+        env:
+          # the sibling repo list is an API call; unauthenticated it rate-limits on runners and
+          # returns nothing, which silently removed 2,410 urls on 2026-12-26 23:46
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 .github/gen_sitemap_all.py --out sitemap-all.xml
+
+      # Only 404 and 410 count as dead: a 429, a 403 or a connection error is "could not tell",
+      # and a loc is never dropped on a could-not-tell.
+      - name: audit every loc, then rebuild without the dead ones
+        run: |
+          set -e
+          python3 .github/sitemap_audit.py sitemap-all.xml
+          GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" python3 .github/gen_sitemap_all.py --out sitemap-all.xml
+          cp sitemap-all.xml sitemap.xml
+          printf '%s\n' '<?xml version="1.0" encoding="UTF-8"?>' \
+            '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' \
+            '  <sitemap><loc>https://msalah3003-blip.github.io/sitemap-all.xml</loc></sitemap>' \
+            '</sitemapindex>' > sitemap_index.xml
+          echo "locs: $(grep -c '<loc>' sitemap-all.xml)"
+          echo "dead recorded: $(grep -cv '^#' .github/dead_sitemap_paths.txt || true)"
+
+      - name: commit only if the bytes changed
+        # 26 Dec 23:15: the first run rebuilt and audited fine and then lost the push to a race
+        # (the repo takes 10-20 commits a minute), so the work never landed. Rebase and retry.
+        run: |
+          set -e
+          git config user.name "sitemap daily"
+          git config user.email "actions@users.noreply.github.com"
+          # 2026-12-29 06:20 (main, coordination#1298): the map's own status rides with it, so the
+          # counters are readable from the tree instead of only from a run log.
+          git add sitemap-all.xml sitemap.xml sitemap_index.xml .github/dead_sitemap_paths.txt .github/status.json
+          if git diff --cached --quiet; then
+            echo "sitemap unchanged"
+            exit 0
+          fi
+          git commit -m "sitemap: rebuilt, audited, dead locs dropped (daily)"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            if git push origin HEAD:main; then
+              echo "pushed on attempt $attempt"
+              exit 0
+            fi
+            sleep 8
+          done
+          echo "::error title=sitemap daily::push rejected five times"
+          exit 1
+
+      - name: publish the map this job just wrote
+        # 2026-12-27 00:00: the daily job restored 3,674 locs and the site kept serving 1,260 for
+        # the rest of the hour, because a GITHUB_TOKEN push starts no workflow and pages.yml is the
+        # only thing that publishes. Ask for the deploy explicitly, every run, changed or not.
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -s -o /dev/null -w 'deploy dispatch: %{http_code}\n' -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H 'Accept: application/vnd.github+json' \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" \
+            -d '{"ref":"main"}'

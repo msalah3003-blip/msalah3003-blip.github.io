@@ -1,0 +1,468 @@
+{
+ "meta": {
+  "what": "نتيجة الفحص الكاملة على plan-v3.json المنشور على الموقع",
+  "input": "empire-app/construction/artefacts/plan-v3.json (13994 بايت)",
+  "checked_at": "2026-12-12",
+  "engine": "space_system.py + space_system.js (متطابقين)",
+  "note": "الملف المنشور مفيهوش حقول التظليل ولا التركيب ولا ارتفاع صافي ولا فتحة سقف للمنور — كل فحص محتاجها بيتسجل «مش محسوب» مع اسم الحقل."
+ },
+ "counts": {
+  "blockers": 1,
+  "warnings": 15,
+  "spaces": 16,
+  "cards_missing_fields": 64,
+  "adjacency_violations": 0,
+  "privacy_steps": 4,
+  "daylight": 0,
+  "doors": 0,
+  "passive_blockers": 1,
+  "passive_warnings": 8,
+  "passive_not_computed": 6,
+  "site": "الموقع مش محدد"
+ },
+ "blockers": [
+  {
+   "code": "PASSIVE-WEST-PROTECT",
+   "space": "—",
+   "msg": "زجاج غربي 5.16 م² بدون أي تظليل مسجّل في المسقط",
+   "rule": "حماية غربية",
+   "metric": "west_glazing_m2",
+   "value": 5.16,
+   "limit": 0,
+   "alternative": "تقليل الزجاج الغربي لأقل من 10%، أو حاجز عمودي/أفقي، أو فتحة عالية صغيرة للضوء بس."
+  }
+ ],
+ "warnings": [
+  {
+   "code": "PRIV_STEP",
+   "a": "كوريدور شرق-غرب",
+   "b": "غرفة نوم أرضية",
+   "degrees": [
+    4,
+    6
+   ],
+   "gap_m": 0.12,
+   "msg": "كوريدور شرق-غرب (درجة 4) وغرفة نوم أرضية (درجة 6) متجاورين بفرق 2 درجات.",
+   "rule": "تدرّج الخصوصية — فرق أكثر من درجة"
+  },
+  {
+   "code": "PRIV_STEP",
+   "a": "حمام الغرفة",
+   "b": "سلم",
+   "degrees": [
+    5,
+    3
+   ],
+   "gap_m": 0.12,
+   "msg": "حمام الغرفة (درجة 5) وسلم (درجة 3) متجاورين بفرق 2 درجات.",
+   "rule": "تدرّج الخصوصية — فرق أكثر من درجة"
+  },
+  {
+   "code": "PRIV_STEP",
+   "a": "غرفة نوم أرضية",
+   "b": "سلم",
+   "degrees": [
+    6,
+    3
+   ],
+   "gap_m": 0.12,
+   "msg": "غرفة نوم أرضية (درجة 6) وسلم (درجة 3) متجاورين بفرق 3 درجات.",
+   "rule": "تدرّج الخصوصية — فرق أكثر من درجة"
+  },
+  {
+   "code": "PRIV_STEP",
+   "a": "فستيبول",
+   "b": "حمام ضيوف",
+   "degrees": [
+    2,
+    4
+   ],
+   "gap_m": 0.12,
+   "msg": "فستيبول (درجة 2) وحمام ضيوف (درجة 4) متجاورين بفرق 2 درجات.",
+   "rule": "تدرّج الخصوصية — فرق أكثر من درجة"
+  },
+  {
+   "code": "ADJ_REQUIRED_MISSING",
+   "a": "كوريدور شمال-جنوب",
+   "b": "حمام الغرفة",
+   "gap_m": 3.02,
+   "msg": "كوريدور شمال-جنوب وحمام الغرفة مطلوب يتجاوروا — المسافة 3.02 م",
+   "rule": "مصفوفة التجاور"
+  },
+  {
+   "code": "ADJ_REQUIRED_MISSING",
+   "a": "كوريدور شمال-جنوب",
+   "b": "غرفة نوم أرضية",
+   "gap_m": 1.33,
+   "msg": "كوريدور شمال-جنوب وغرفة نوم أرضية مطلوب يتجاوروا — المسافة 1.33 م",
+   "rule": "مصفوفة التجاور"
+  },
+  {
+   "code": "ADJ_REQUIRED_MISSING",
+   "a": "كوريدور شرق-غرب",
+   "b": "حمام الغرفة",
+   "gap_m": 2.72,
+   "msg": "كوريدور شرق-غرب وحمام الغرفة مطلوب يتجاوروا — المسافة 2.72 م",
+   "rule": "مصفوفة التجاور"
+  },
+  {
+   "code": "PASSIVE-CROSSVENT",
+   "space": "طعام",
+   "msg": "طعام: فتحات على 1 واجهة بس — مفيش تهوية متقاطعة ممكنة",
+   "rule": "تهوية متقاطعة",
+   "metric": "distinct_facades",
+   "value": 1,
+   "limit": 2,
+   "alternative": "فتحة تانية على واجهة مجاورة أو مقابلة، أو منور/فناء يشتغل كمخرج، أو فتحة علوية مع مدخل سفلي."
+  },
+  {
+   "code": "PASSIVE-CROSSVENT",
+   "space": "مطبخ",
+   "msg": "مطبخ: فتحات على 1 واجهة بس — مفيش تهوية متقاطعة ممكنة",
+   "rule": "تهوية متقاطعة",
+   "metric": "distinct_facades",
+   "value": 1,
+   "limit": 2,
+   "alternative": "فتحة تانية على واجهة مجاورة أو مقابلة، أو منور/فناء يشتغل كمخرج، أو فتحة علوية مع مدخل سفلي."
+  },
+  {
+   "code": "PASSIVE-CROSSVENT",
+   "space": "غرفة نوم أرضية",
+   "msg": "غرفة نوم أرضية: فتحات على 1 واجهة بس — مفيش تهوية متقاطعة ممكنة",
+   "rule": "تهوية متقاطعة",
+   "metric": "distinct_facades",
+   "value": 1,
+   "limit": 2,
+   "alternative": "فتحة تانية على واجهة مجاورة أو مقابلة، أو منور/فناء يشتغل كمخرج، أو فتحة علوية مع مدخل سفلي."
+  },
+  {
+   "code": "PASSIVE-STACK",
+   "space": "طعام",
+   "msg": "طعام: مفيش مخرج علوي — الهروب الحراري مش ممكن بالفتحات الحالية",
+   "rule": "فتحات علوية للهروب الحراري",
+   "metric": "high_level_opening",
+   "value": 0,
+   "limit": 1,
+   "alternative": "فتحة علوية (clerestory) أو منور بفتحة قابلة للفتح، مع مدخل هواء سفلي."
+  },
+  {
+   "code": "PASSIVE-STACK",
+   "space": "غرفة نوم أرضية",
+   "msg": "غرفة نوم أرضية: مفيش مخرج علوي — الهروب الحراري مش ممكن بالفتحات الحالية",
+   "rule": "فتحات علوية للهروب الحراري",
+   "metric": "high_level_opening",
+   "value": 0,
+   "limit": 1,
+   "alternative": "فتحة علوية (clerestory) أو منور بفتحة قابلة للفتح، مع مدخل هواء سفلي."
+  },
+  {
+   "code": "PASSIVE-STACK",
+   "space": "معيشة",
+   "msg": "معيشة: مفيش مخرج علوي — الهروب الحراري مش ممكن بالفتحات الحالية",
+   "rule": "فتحات علوية للهروب الحراري",
+   "metric": "high_level_opening",
+   "value": 0,
+   "limit": 1,
+   "alternative": "فتحة علوية (clerestory) أو منور بفتحة قابلة للفتح، مع مدخل هواء سفلي."
+  },
+  {
+   "code": "PASSIVE-STACK",
+   "space": "استقبال",
+   "msg": "استقبال: مفيش مخرج علوي — الهروب الحراري مش ممكن بالفتحات الحالية",
+   "rule": "فتحات علوية للهروب الحراري",
+   "metric": "high_level_opening",
+   "value": 0,
+   "limit": 1,
+   "alternative": "فتحة علوية (clerestory) أو منور بفتحة قابلة للفتح، مع مدخل هواء سفلي."
+  },
+  {
+   "code": "PASSIVE-STACK",
+   "space": "سلم",
+   "msg": "سلم: مفيش فتحة سفلية — الهروب الحراري مش ممكن بالفتحات الحالية",
+   "rule": "فتحات علوية للهروب الحراري",
+   "metric": "high_level_opening",
+   "value": 1,
+   "limit": 1,
+   "alternative": "فتحة علوية (clerestory) أو منور بفتحة قابلة للفتح، مع مدخل هواء سفلي."
+  }
+ ],
+ "passive": {
+  "site": {
+   "status": "الموقع مش محدد",
+   "location_defined": false,
+   "city": null,
+   "lat": null,
+   "true_north_deg": null,
+   "values_filled": 0
+  },
+  "findings": [
+   {
+    "code": "PASSIVE-WEST-PROTECT",
+    "severity": "blocker",
+    "space": "—",
+    "msg": "زجاج غربي 5.16 م² بدون أي تظليل مسجّل في المسقط",
+    "metric": "west_glazing_m2",
+    "value": 5.16,
+    "limit": 0,
+    "rule": "حماية غربية",
+    "alternative": "تقليل الزجاج الغربي لأقل من 10%، أو حاجز عمودي/أفقي، أو فتحة عالية صغيرة للضوء بس."
+   },
+   {
+    "code": "PASSIVE-CROSSVENT",
+    "severity": "warning",
+    "space": "طعام",
+    "msg": "طعام: فتحات على 1 واجهة بس — مفيش تهوية متقاطعة ممكنة",
+    "metric": "distinct_facades",
+    "value": 1,
+    "limit": 2,
+    "rule": "تهوية متقاطعة",
+    "alternative": "فتحة تانية على واجهة مجاورة أو مقابلة، أو منور/فناء يشتغل كمخرج، أو فتحة علوية مع مدخل سفلي."
+   },
+   {
+    "code": "PASSIVE-CROSSVENT",
+    "severity": "warning",
+    "space": "مطبخ",
+    "msg": "مطبخ: فتحات على 1 واجهة بس — مفيش تهوية متقاطعة ممكنة",
+    "metric": "distinct_facades",
+    "value": 1,
+    "limit": 2,
+    "rule": "تهوية متقاطعة",
+    "alternative": "فتحة تانية على واجهة مجاورة أو مقابلة، أو منور/فناء يشتغل كمخرج، أو فتحة علوية مع مدخل سفلي."
+   },
+   {
+    "code": "PASSIVE-CROSSVENT",
+    "severity": "warning",
+    "space": "غرفة نوم أرضية",
+    "msg": "غرفة نوم أرضية: فتحات على 1 واجهة بس — مفيش تهوية متقاطعة ممكنة",
+    "metric": "distinct_facades",
+    "value": 1,
+    "limit": 2,
+    "rule": "تهوية متقاطعة",
+    "alternative": "فتحة تانية على واجهة مجاورة أو مقابلة، أو منور/فناء يشتغل كمخرج، أو فتحة علوية مع مدخل سفلي."
+   },
+   {
+    "code": "PASSIVE-STACK",
+    "severity": "warning",
+    "space": "طعام",
+    "msg": "طعام: مفيش مخرج علوي — الهروب الحراري مش ممكن بالفتحات الحالية",
+    "metric": "high_level_opening",
+    "value": 0,
+    "limit": 1,
+    "rule": "فتحات علوية للهروب الحراري",
+    "alternative": "فتحة علوية (clerestory) أو منور بفتحة قابلة للفتح، مع مدخل هواء سفلي."
+   },
+   {
+    "code": "PASSIVE-STACK",
+    "severity": "warning",
+    "space": "غرفة نوم أرضية",
+    "msg": "غرفة نوم أرضية: مفيش مخرج علوي — الهروب الحراري مش ممكن بالفتحات الحالية",
+    "metric": "high_level_opening",
+    "value": 0,
+    "limit": 1,
+    "rule": "فتحات علوية للهروب الحراري",
+    "alternative": "فتحة علوية (clerestory) أو منور بفتحة قابلة للفتح، مع مدخل هواء سفلي."
+   },
+   {
+    "code": "PASSIVE-STACK",
+    "severity": "warning",
+    "space": "معيشة",
+    "msg": "معيشة: مفيش مخرج علوي — الهروب الحراري مش ممكن بالفتحات الحالية",
+    "metric": "high_level_opening",
+    "value": 0,
+    "limit": 1,
+    "rule": "فتحات علوية للهروب الحراري",
+    "alternative": "فتحة علوية (clerestory) أو منور بفتحة قابلة للفتح، مع مدخل هواء سفلي."
+   },
+   {
+    "code": "PASSIVE-STACK",
+    "severity": "warning",
+    "space": "استقبال",
+    "msg": "استقبال: مفيش مخرج علوي — الهروب الحراري مش ممكن بالفتحات الحالية",
+    "metric": "high_level_opening",
+    "value": 0,
+    "limit": 1,
+    "rule": "فتحات علوية للهروب الحراري",
+    "alternative": "فتحة علوية (clerestory) أو منور بفتحة قابلة للفتح، مع مدخل هواء سفلي."
+   },
+   {
+    "code": "PASSIVE-STACK",
+    "severity": "warning",
+    "space": "سلم",
+    "msg": "سلم: مفيش فتحة سفلية — الهروب الحراري مش ممكن بالفتحات الحالية",
+    "metric": "high_level_opening",
+    "value": 1,
+    "limit": 1,
+    "rule": "فتحات علوية للهروب الحراري",
+    "alternative": "فتحة علوية (clerestory) أو منور بفتحة قابلة للفتح، مع مدخل هواء سفلي."
+   }
+  ],
+  "not_computed": [
+   {
+    "rule": "SITE",
+    "code": "PASSIVE-SITE-UNDEFINED",
+    "msg": "الموقع مش محدد — كل فحص مناخي متوقف لحد ما المدينة وخط العرض يوصلوا",
+    "missing": "site.location.city · site.location.lat"
+   },
+   {
+    "rule": "PASSIVE-CROSSVENT",
+    "code": "PASSIVE-CROSSVENT-WIND",
+    "msg": "اتجاه الرياح السائدة مش محسوب — الفحص اتم على عدد الواجهات بس",
+    "missing": "site.climate.dominant_wind_summer_deg"
+   },
+   {
+    "rule": "PASSIVE-LIGHTWELL",
+    "code": "PASSIVE-LIGHTWELL-INPUT",
+    "msg": "المنور والفناء كأداة تبريد — مش محسوب",
+    "missing": "geometry.roof_opening — في 2 منور في المسقط (منور، منور السلم) بس مفيش مساحة فتحة سقف مسجّلة"
+   },
+   {
+    "rule": "PASSIVE-SHADE",
+    "code": "PASSIVE-SHADE-INPUT",
+    "msg": "تظليل حسب زاوية الشمس — مش محسوب",
+    "missing": "site.location.lat"
+   },
+   {
+    "rule": "PASSIVE-THERMAL-MASS",
+    "code": "PASSIVE-THERMAL-MASS-INPUT",
+    "msg": "كتلة حرارية — مش محسوب",
+    "missing": "geometry.construction"
+   },
+   {
+    "rule": "PASSIVE-INSULATION",
+    "code": "PASSIVE-INSULATION-INPUT",
+    "msg": "عزل الحوائط والأسطح — مش محسوب",
+    "missing": "geometry.construction"
+   }
+  ],
+  "metrics": {
+   "wwr": {
+    "N": {
+     "area_m2": 4.07,
+     "pct": 2.47,
+     "limit_pct": 25
+    },
+    "E": {
+     "area_m2": 4.56,
+     "pct": 2.77,
+     "limit_pct": 15
+    },
+    "S": {
+     "area_m2": 7.8,
+     "pct": 4.74,
+     "limit_pct": 20
+    },
+    "W": {
+     "area_m2": 5.16,
+     "pct": 3.14,
+     "limit_pct": 10
+    }
+   },
+   "west_glazing_m2": 5.16,
+   "west_protection": {
+    "windows": 3,
+    "field_present": 0,
+    "readable": 0,
+    "depths_m": [],
+    "sufficiency": "مفيش حقل عمق تظليل على الفتحات الغربية"
+   },
+   "cross_ventilation": [
+    {
+     "space": "معيشة",
+     "facades": [
+      "S",
+      "W"
+     ],
+     "count": 2
+    },
+    {
+     "space": "طعام",
+     "facades": [
+      "W"
+     ],
+     "count": 1
+    },
+    {
+     "space": "استقبال",
+     "facades": [
+      "E",
+      "S"
+     ],
+     "count": 2
+    },
+    {
+     "space": "مطبخ",
+     "facades": [
+      "W"
+     ],
+     "count": 1
+    },
+    {
+     "space": "غرفة نوم أرضية",
+     "facades": [
+      "E"
+     ],
+     "count": 1
+    }
+   ],
+   "declared_roof_openings": [],
+   "roof_openings": [],
+   "stack": [
+    {
+     "space": "طعام",
+     "low": 1,
+     "high": 0,
+     "tall": 0,
+     "transfer": 0,
+     "well": false,
+     "mode": "none"
+    },
+    {
+     "space": "غرفة نوم أرضية",
+     "low": 1,
+     "high": 0,
+     "tall": 0,
+     "transfer": 0,
+     "well": false,
+     "mode": "none"
+    },
+    {
+     "space": "معيشة",
+     "low": 2,
+     "high": 0,
+     "tall": 0,
+     "transfer": 0,
+     "well": false,
+     "mode": "none"
+    },
+    {
+     "space": "استقبال",
+     "low": 3,
+     "high": 0,
+     "tall": 0,
+     "transfer": 0,
+     "well": false,
+     "mode": "none"
+    },
+    {
+     "space": "سلم",
+     "low": 0,
+     "high": 1,
+     "tall": 0,
+     "transfer": 0,
+     "well": false,
+     "mode": "none"
+    }
+   ],
+   "stack_criterion": {
+    "high_opening": "أعلى الفتحة >= 2.60 م (آخر 0.60 م من السقف)",
+    "low_opening": "عتبة الفتحة <= 1.20 م",
+    "tall_opening": "فتحة واحدة: عتبة <= 1.20 وأعلاها >= 2.60 وارتفاعها >= 1.40 م",
+    "transfer": "فتحة نقل علوية (sill >= 1.40 · head >= 2.60) لفراغ عنده مخرج علوي أو منور",
+    "clear_height_m": 3.2,
+    "clear_height_source": "مفترض 3.20 — الارتفاع الصافي مش مسجّل في المسقط"
+   }
+  }
+ },
+ "daylight": [],
+ "missing_program": []
+}

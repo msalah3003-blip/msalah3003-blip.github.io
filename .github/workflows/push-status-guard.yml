@@ -1,0 +1,50 @@
+name: push status guard
+# 2026-12-30 (main, 14:36): الحارس فحص بس، مفيش كتابة ومفيش دفع.
+# جيتهاب بيرفض أي دفع من توكن الإكشنز بيعدّل ملفات .github/workflows/**
+# (refusing to allow a GitHub App to create or update workflow ... without workflows permission).
+# القيمة في الفحص: يفشل ويقول الملف والسطر، والإصلاح لبشري.
+# بيستثني نفسه من الفحص لأنه بيحتوي العبارة اللي بيدوّر عليها.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/**'
+      - '.github/workflows/push-status-guard.yml'
+permissions:
+  contents: read
+
+# 2026-12-30 16:05 (وكيل ١١٩، أمر main): الحارس ده قراءة بس — مفيش كتابة ومفيش دفع.
+# أي trigger جديد بيلغي اللي قبله، فالنسخة القديمة من الفحص مالهاش قيمة بعد ما الشجرة اتغيرت.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: every git push must check its status
+        run: |
+          python3 - <<'PY'
+          import re, pathlib, sys
+          pat = re.compile(r'git\s+push')
+          bad = []
+          files = [f for f in sorted(pathlib.Path('.github/workflows').glob('*.y*ml')) if f.name != 'push-status-guard.yml']
+          for f in files:
+              lines = f.read_text(encoding='utf-8').splitlines()
+              for i, l in enumerate(lines):
+                  if not pat.search(l) or l.strip().startswith('#'):
+                      continue
+                  window = '\n'.join(lines[i:i + 4])
+                  if re.search(r'\bif\b.*git\s+push|push_ok|PUSH FAILED|\|\||&&', l + '\n' + window):
+                      continue
+                  bad.append('%s:%d: %s' % (f, i + 1, l.strip()[:90]))
+          print('checked %d workflow files' % len(files))
+          if bad:
+              print('UNCHECKED PUSH (%d):' % len(bad))
+              for b in bad:
+                  print('  ' + b)
+              print('every line above runs git push without checking the result: a rejected push passes as success.')
+              sys.exit(1)
+          print('every git push call checks its status')
+          PY

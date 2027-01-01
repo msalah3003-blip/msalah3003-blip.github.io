@@ -1,0 +1,32 @@
+name: blogger-token-check
+
+# coordination#1501 · main 2026-12-28 22:27
+# Read-only: does BLOGGER_ACCESS_TOKEN see more than the one blog it publishes to?
+# It reads each blog's numeric id from the public page, then calls GET /blogger/v3/blogs/<id>.
+# Nothing is written and nothing is published.
+# It fails when the secret is absent, and that failure IS the answer: there is no token.
+# A red run here is a finding, not a fault.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: read four blogs with the token
+        env:
+          TOKEN: ${{ secrets.BLOGGER_ACCESS_TOKEN }}
+        run: |
+          set -u
+          if [ -z "${TOKEN:-}" ]; then echo "::error::BLOGGER_ACCESS_TOKEN is not set"; exit 1; fi
+          for b in tarikh-hadarat ulum-basita-science bazaker-sah flosk-bebasata; do
+            id=$(curl -sS -m 20 -L "https://$b.blogspot.com/" | grep -o "'blogId': '[0-9]*'" | head -1 | grep -o '[0-9]*')
+            echo "== $b  blogId=$id"
+            if [ -z "$id" ]; then echo "   could not read blogId"; continue; fi
+            code=$(curl -sS -m 25 -o /tmp/r.json -w '%{http_code}' -H "Authorization: Bearer $TOKEN" "https://www.googleapis.com/blogger/v3/blogs/$id")
+            echo "   http=$code"
+            head -c 300 /tmp/r.json; echo
+          done

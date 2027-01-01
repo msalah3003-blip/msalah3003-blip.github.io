@@ -1,0 +1,156 @@
+{
+ "schema": "empire.property-field-map/1",
+ "generated_at": "2026-12-12T18:22:00Z",
+ "read_at_local": "2026-12-12 20:22 EET",
+ "sources": {
+  "property_subjects": "https://<slug>.blogspot.com/feeds/posts/summary?alt=json&max-results=10 read 20:21 EET",
+  "field_demand": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/{project}/all-access/user/{article}/monthly/{start}/{end} read 20:05-20:22 EET",
+  "field_demand_doc": "empire-app/data/field-demand.json"
+ },
+ "field_to_property": {
+  "english_learning": "english-bel-arabiyy",
+  "technology": "mostaqbal-alalam + sharh-bebasata",
+  "football_evergreen": null,
+  "religion": null,
+  "current_events": null,
+  "environment": "ulum-basita-science + lemondeexplique + ummundoexplicado",
+  "islamic": null,
+  "women": null,
+  "medicine": "ai-sehha + ulum-basita-science",
+  "petroleum": null,
+  "sports": null,
+  "commerce_profit": "sharh-bebasata + mostaqbal-alalam",
+  "selling": null,
+  "sustainability": "architecture-engineer + language blogs",
+  "buying": "9amazon",
+  "green_smart_architecture": "architecture-engineer + mostaqbal-alalam",
+  "engineering": "architecture-engineer",
+  "manufacturing": null,
+  "pharmacy": null,
+  "travel": null,
+  "petrochemicals": null,
+  "production": null,
+  "beauty": null
+ },
+ "property_to_field": {
+  "english-bel-arabiyy": {
+   "field": "english_learning",
+   "index": 630.1,
+   "verdict": "own"
+  },
+  "mostaqbal-alalam": {
+   "field": "technology",
+   "index": 548.1,
+   "verdict": "own"
+  },
+  "ulum-basita-science": {
+   "field": "medicine",
+   "index": 62.9,
+   "verdict": "own"
+  },
+  "sharh-bebasata": {
+   "field": "commerce_profit",
+   "index": 38.4,
+   "verdict": "refocus"
+  },
+  "architecture-engineer": {
+   "field": "engineering",
+   "index": 19.8,
+   "verdict": "own"
+  },
+  "arabic-animal-world-ar": {
+   "field": "animals",
+   "index": 84.5,
+   "verdict": "own"
+  },
+  "tarikh-hadarat": {
+   "field": "history",
+   "index": 44.3,
+   "verdict": "own"
+  },
+  "hekayat-alnojoom": {
+   "field": "astronomy",
+   "index": 49.9,
+   "verdict": "own"
+  },
+  "9amazon": {
+   "field": "buying",
+   "index": 27.4,
+   "verdict": "own"
+  },
+  "lemondeexplique": {
+   "field": "environment_fr",
+   "index": 186.8,
+   "verdict": "own"
+  },
+  "ummundoexplicado": {
+   "field": "environment_pt",
+   "index": 175.5,
+   "verdict": "own"
+  },
+  "unmundoexplicado": {
+   "field": "football_es",
+   "index": 2525.7,
+   "verdict": "repoint"
+  },
+  "ilmondospiegato": {
+   "field": "environment_it",
+   "index": 3.3,
+   "verdict": "fold_or_repoint"
+  },
+  "dunyaaciklandi": {
+   "field": "environment_tr",
+   "index": 5.1,
+   "verdict": "fold_or_repoint"
+  },
+  "simple-science-explained": {
+   "field": null,
+   "index": null,
+   "verdict": "fold"
+  },
+  "cairoontheline": {
+   "field": "cairo_transport",
+   "index": 69.4,
+   "verdict": "hold_do_not_feed"
+  },
+  "little-hearts-world-tv": {
+   "field": "parenting",
+   "index": 2.9,
+   "verdict": "hold_measure_first"
+  },
+  "ghumood-wa-alghaz": {
+   "field": "mystery",
+   "index": 4.6,
+   "verdict": "hold_measure_first"
+  },
+  "alamaq-albihar": {
+   "field": "deep_sea",
+   "index": 1.7,
+   "verdict": "hold_measure_first"
+  },
+  "sekainosetsumei": {
+   "field": "environment_ja",
+   "index": null,
+   "verdict": "hold_measure_first"
+  },
+  "github-io": {
+   "field": null,
+   "index": null,
+   "verdict": "not_a_field_property"
+  }
+ },
+ "fold_candidates": [
+  "simple-science-explained",
+  "ilmondospiegato",
+  "dunyaaciklandi",
+  "cairoontheline"
+ ],
+ "headline_reassignment": "the six language properties chase environment at index 3-187 while football in the same languages sits at 439-2526 and is flat over 12 months; test on unmundoexplicado (es) before repointing any of them",
+ "caveat": "the index measures interest, not winnability; Spanish football is Marca and AS, Italian is Gazzetta, and a 13-post property does not outrank them",
+ "unmeasured": [
+  "Japanese demand",
+  "parenting, mystery and deep-sea proxies",
+  "video demand",
+  "competition beyond naming incumbents"
+ ]
+}

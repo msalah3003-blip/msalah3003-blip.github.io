@@ -1,0 +1,50 @@
+{
+  "schema": "empire.elec/1",
+  "discipline": "E",
+  "title_ar": "التخصص الكهربائي — أساس التصميم والمحرك",
+  "generated_at": "2026-12-15T16:53:00+02:00",
+  "status": "design-stage — مش للتنفيذ",
+  "note_ar": "كل رقم هنا معلَّم بمصدره وحالة قراءته. مفيش رقم مكتوب من غير حالة.",
+  "sources": [
+    {"id":"EGY-DF","title_ar":"جدول معاملات الطلب — الكود المصري (نسخة إنجليزية من محاضرة جامعية)","url":"https://aast.edu/pheed/staffadminview/pdf_retreive.php?stafftype=staffcourses&url=45_16255_EE543_2015_1__1_1_Load_Calculation_egyptian_code_english.pdf","read_at":"2026-12-15T16:53:00+02:00","status":"read_secondary","what_read":"صفحة واحدة، جدول كامل: إنارة · برايز · أجهزة ثابتة · طبخ · موتورات · سخانات، لعمود عمارات سكنية خاصة."},
+    {"id":"EN12464","title_ar":"قيم الإضاءة الموصى بها لكل نوع فراغ (EN 12464-1 + قيم سكني متعارف عليها)","url":"https://techniclight.com/en/tools/lux-guide","read_at":"2026-12-15T16:53:00+02:00","status":"read_secondary","what_read":"جدول lux لكل نوع فراغ. الصفحة نفسها بتقول إن قيم السكني متعارف عليها في الممارسة مش من نص المعيار."},
+    {"id":"IEC-B52","title_ar":"IEC 60364-5-52 جدول B.52.2 — حمل التيار للنحاس بعزل PVC","url":"https://ecalpro.com/standards/iec-60364/table-b52-current-ratings","read_at":"2026-12-15T16:53:00+02:00","status":"read_secondary","what_read":"صفوف المقاطع 1.5-240 مم2 لطرق التركيب A1/A2/B1/B2/C/D1/D2. راجعت نفس الصفوف على ti-soft.com — متطابقة في A1/A2/B1/B2/C."},
+    {"id":"BOQ-RATE","title_ar":"سعر بند الكهرباء في ال-BOQ المسعّر المنشور (معدل من جدول شقة 150 م2)","url":"https://raw.githubusercontent.com/msalah3003-blip/msalah3003-blip.github.io/main/empire-app/construction/artefacts/BOQ_priced_revF_6007319f_2026-12-13_r8.csv","read_at":"2026-12-15T16:52:00+02:00","status":"read_secondary","what_read":"بند كهرباء — تأسيس: 360 م2 · 67-133 ج.م/م2 · المصدر kaydc-eg.com أغسطس 2026 · ملاحظته بتقول إن الرقم مشتق من جدول شقة 150 م2 مش من نقاط."}
+  ],
+  "illuminance": {
+    "living":{"lux":300,"status":"practice","note":"النطاق المقروء 150-300؛ أخدت الأعلى"},
+    "dining":{"lux":200,"status":"practice","note":"مش في الجدول المقروء"},
+    "kitchen":{"lux":300,"status":"read_secondary","note":"الجدول: سطح عمل المطبخ 300-500"},
+    "bedroom":{"lux":150,"status":"practice","note":"مش في الجدول المقروء"},
+    "bathroom":{"lux":200,"status":"practice","note":"مش في الجدول المقروء"},
+    "wc":{"lux":150,"status":"practice","note":"مش في الجدول المقروء"},
+    "corridor":{"lux":100,"status":"read_secondary","note":"الجدول: ممرات 100 lx"},
+    "entrance":{"lux":100,"status":"read_secondary","note":"زي الممرات"},
+    "laundry":{"lux":200,"status":"practice","note":"مش في الجدول المقروء"},
+    "balcony":{"lux":100,"status":"practice","note":"خارجي"},
+    "terrace":{"lux":100,"status":"practice","note":"خارجي"}
+  },
+  "demand_factors": {
+    "occupancy":"عمارات سكنية خاصة (العمود الثاني في الجدول المقروء)",
+    "illumination":{"rule":"pct_total","value":0.66,"status":"read_secondary"},
+    "sockets":{"rule":"highest_circuit_100_rest_40","status":"read_secondary"},
+    "fixed_appliances":{"rule":"100pct_upto_10A_50pct_above_10A","status":"read_secondary"},
+    "cooking":{"rule":"100pct_upto_10A_30pct_above_10A_plus_5A_if_extra_outlet","status":"read_secondary"},
+    "motors":{"rule":"largest_100_rest_50","status":"read_secondary"},
+    "heater_continuous":{"rule":"100pct_total","status":"read_secondary"}
+  },
+  "ampacity_b52_2_pvc_b2": {"1.5":16.5,"2.5":23,"4":30,"6":38,"10":52,"16":69,"25":90,"35":111,"50":133,"70":168,"95":201,"120":232,"150":258,"185":294,"240":344},
+  "ampacity_method":"B2 — كابل متعدد الأوجه في مواسير على حيطة (B.52.2، نحاس، PVC 70، موصلين محملين)",
+  "breakers_a":[6,10,16,20,25,32,40,50,63,80,100],
+  "vd_limit_pct":{"lighting":3.0,"other":5.0,"status":"engineering_model","note":"قيمة ممارسة على أصل IEC 60364-5-52 بند 525؛ النص نفسه مش مقروء عندي"},
+  "assumptions": {
+    "luminaire":{"lm":1200,"w":12,"uf":0.6,"mf":0.8,"status":"engineering_model"},
+    "sockets_per_space":{"living":6,"dining":4,"kitchen":6,"bedroom":4,"bathroom":2,"wc":1,"corridor":2,"entrance":1,"laundry":3,"balcony":1,"terrace":1,"status":"engineering_model"},
+    "socket_va_per_point":200,
+    "socket_max_points_per_circuit":8,
+    "lighting_max_points_per_circuit":12,
+    "cu_resistivity_ohm_mm2_per_m_70c":0.0225,
+    "run_length_m":{"lighting":18,"socket":22,"dedicated":14,"status":"assumption","note":"طول مسار متوسط — مش مقاس من مسقط"},
+    "power_factor_lighting":0.9
+  }
+}

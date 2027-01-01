@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منسّق النص العربي — تشكيل وأرقام ومسافات، وفقرات HTML جاهزة</title>
+<meta name="description" content="أداة تنظيف وتنسيق النص العربي: إزالة التشكيل، توحيد الهمزات، تحويل الأرقام بين العربي والإنجليزي، تنظيف المسافات، عدّ الكلمات والحروف، وتجهيز النص كفقرات HTML. كل حاجة في متصفحك.">
+<link rel="canonical" href="https://msalah3003-blip.github.io/khidmat/nass.html">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:title" content="منسّق النص العربي">
+<meta property="og:description" content="نظّف نصك العربي وجهّزه للنشر: تشكيل، همزات، أرقام، مسافات، عدّ الكلمات، وفقرات HTML.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%D8%AE%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./"><span class="mark">خ</span> خدمات</a>
+    <nav class="site-nav" aria-label="التنقل">
+      <a href="./">الرئيسية</a>
+      <a href="dalil.html">دليل المحتوى</a>
+      <a href="khitta.html">خطة المذاكرة</a>
+      <a href="nass.html" aria-current="page">منسّق النص</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="hero">
+      <span class="eyebrow">مجانية · بدون تسجيل · النص ما بيطلعش من جهازك</span>
+      <h1>نظّف نصك العربي وجهّزه للنشر، في ثانية.</h1>
+      <p class="lead">
+        الصق النص، اختار اللي عايز تعمله، واقرا النتيجة. كل الحساب بيحصل في متصفحك — مفيش أي رفع للنص على سيرفر،
+        ومفيش تسجيل ولا إعلانات.
+      </p>
+    </section>
+
+    <section class="tool" aria-labelledby="t-h">
+      <h2 id="t-h" style="margin:0 0 14px;font-size:1.15rem">النص</h2>
+
+      <div class="field">
+        <label for="input">الصق النص هنا</label>
+        <textarea id="input" placeholder="اكتب أو الصق النص العربي هنا…"></textarea>
+      </div>
+
+      <div class="field">
+        <span class="label">العمليات</span>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" id="o-tashkeel" checked> إزالة التشكيل</label>
+          <label class="chip"><input type="checkbox" id="o-hamza"> توحيد الهمزات (أ إ آ ← ا)</label>
+          <label class="chip"><input type="checkbox" id="o-tatweel" checked> إزالة التطويل (ـ)</label>
+          <label class="chip"><input type="checkbox" id="o-spaces" checked> تنظيف المسافات والترقيم</label>
+          <label class="chip"><input type="checkbox" id="o-blank" checked> حذف الأسطر الفارغة الزايدة</label>
+          <label class="chip"><input type="checkbox" id="o-ar-num"> الأرقام عربية (١٢٣)</label>
+          <label class="chip"><input type="checkbox" id="o-en-num"> الأرقام إنجليزية (123)</label>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="run" type="button">نظّف النص</button>
+        <button class="btn ghost" id="tohtml" type="button">حوّل لفقرات HTML</button>
+        <button class="btn ghost" id="clear" type="button">امسح</button>
+      </div>
+      <p class="stats" id="inStats" aria-live="polite"></p>
+    </section>
+
+    <section class="result" aria-live="polite">
+      <div class="tool">
+        <h2 style="margin:0 0 10px;font-size:1.15rem">النتيجة</h2>
+        <div class="field">
+          <label for="output" class="label">النص بعد التنظيف</label>
+          <textarea id="output" placeholder="النتيجة هتظهر هنا…"></textarea>
+        </div>
+        <p class="stats" id="outStats"></p>
+        <div class="actions">
+          <button class="btn" id="copy" type="button">انسخ النتيجة</button>
+          <button class="btn ghost" id="download" type="button">نزّل ملف نصي</button>
+        </div>
+        <p class="stats" id="msg" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="band">
+      <h2>كل عملية بتعمل إيه بالظبط</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>إزالة التشكيل</h3>
+          <p>بتشيل الحركات (فتحة، ضمة، كسرة، سكون، شدّة، تنوين) والعلامات المضافة. مفيدة لما يكون النص متشكّل من مصدر تاني وبتحتاجه للطباعة العادية.</p>
+        </div>
+        <div class="card">
+          <h3>توحيد الهمزات</h3>
+          <p>بتحوّل أ، إ، آ، ٱ إلى ألف عادية. استخدمها لو بتدوّر على كلمة في نص أو بتجهّز فهرس بحث؛ وخلّيها مقفولة لو النص هيتنشر زي ما هو، لأنها بتغيّر الرسم الصحيح للكلمة.</p>
+        </div>
+        <div class="card">
+          <h3>الأرقام</h3>
+          <p>بتحوّل الأرقام بين ٠١٢٣ و0123 في الاتجاهين، عشان يبقى النص متسق مع باقي صفحتك.</p>
+        </div>
+        <div class="card">
+          <h3>المسافات والترقيم</h3>
+          <p>بتحذف المسافات المتكررة، والمسافة اللي قبل الفاصلة أو النقطة أو علامة الاستفهام، والمسافات في آخر السطر.</p>
+        </div>
+        <div class="card">
+          <h3>فقرات HTML</h3>
+          <p>كل سطر بيبقى فقرة، والسطر القصير اللي مش منتهي بعلامة ترقيم بيبقى عنوان. النتيجة جاهزة تتحط في صفحة أو مقال.</p>
+        </div>
+        <div class="card">
+          <h3>العدّ</h3>
+          <p>عدد الكلمات والحروف والأسطر، ووقت قراءة تقديري على أساس 200 كلمة في الدقيقة — الرقم التقديري الشائع للقراءة.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="note">
+        <b>خصوصيتك:</b> الصفحة دي مفيها أي كود بيبعت نصك لأي مكان. التنظيف والعدّ والتحويل كله جافاسكريبت في متصفحك،
+        وتقدر تقفل الإنترنت بعد ما تفتح الصفحة وتفضل شغالة.
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap cols">
+    <div><h3>خدمات</h3><p>ثلاث أدوات مجانية من غير إعلانات ولا تسجيل.</p></div>
+    <div>
+      <h3>الخدمات</h3>
+      <ul>
+        <li><a href="dalil.html">دليل المحتوى</a></li>
+        <li><a href="khitta.html">خطة المذاكرة</a></li>
+        <li><a href="nass.html">منسّق النص العربي</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>مواقعنا</h3>
+      <ul>
+        <li><a href="https://msalah3003-blip.github.io/molakhas/">ملخّص</a></li>
+        <li><a href="https://msalah3003-blip.github.io/waraqat-nahw/">ورقة نحو</a></li>
+        <li><a href="https://msalah3003-blip.github.io/khatawat-alsafha/">خطوات الصفحة</a></li>
+        <li><a href="https://msalah3003-blip.github.io/mokhtar-uloom/">مختبر العلوم</a></li>
+        <li><a href="https://msalah3003-blip.github.io/adawatik/">أدواتك</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+const elIn = document.getElementById("input");
+const elOut = document.getElementById("output");
+const elInStats = document.getElementById("inStats");
+const elOutStats = document.getElementById("outStats");
+const elMsg = document.getElementById("msg");
+
+const opt = id => document.getElementById(id).checked;
+
+const AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+const EN_DIGITS = "0123456789";
+
+function toArabicDigits(s){
+  return s.replace(/[0-9]/g, d => AR_DIGITS[Number(d)]);
+}
+function toEnglishDigits(s){
+  return s.replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660))
+          .replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 0x06F0));
+}
+
+function cleanText(text){
+  let s = text;
+
+  if (opt("o-tatweel")) s = s.replace(/\u0640/g, "");
+
+  if (opt("o-tashkeel")) {
+    s = s.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g, "");
+    s = s.replace(/\u0640\u0640+/g, "");
+  }
+
+  if (opt("o-hamza")) {
+    s = s.replace(/[أإآٱ]/g, "ا");
+  }
+
+  if (opt("o-spaces")) {
+    s = s.replace(/[ \t\u00A0]+/g, " ");
+    s = s.replace(/ +([،؛؟!:.,])/g, "$1");
+    s = s.replace(/([،؛؟!:.,])(?=\S)/g, "$1 ");
+    s = s.replace(/[ \t]+$/gm, "");
+    s = s.replace(/^[ \t]+/gm, "");
+  }
+
+  if (opt("o-blank")) {
+    s = s.replace(/\n{3,}/g, "\n\n");
+  }
+
+  if (opt("o-ar-num")) s = toArabicDigits(s);
+  if (opt("o-en-num")) s = toEnglishDigits(s);
+
+  return s.trim();
+}
+
+function stats(text){
+  const words = (text.match(/[^\s]+/g) || []).length;
+  const letters = (text.match(/[^\s]/g) || []).length;
+  const lines = text ? text.split("\n").filter(l => l.trim()).length : 0;
+  const minutes = Math.max(1, Math.round(words / 200));
+  return {words, letters, lines, minutes};
+}
+
+function showStats(el, text, prefix){
+  const s = stats(text);
+  el.textContent = prefix + " " + s.words + " كلمة · " + s.letters + " حرف · " + s.lines + " سطر · وقت قراءة تقديري " + s.minutes + " دقيقة";
+}
+
+function toHtmlParagraphs(text){
+  const lines = text.split("\n").map(l => l.trim()).filter(Boolean);
+  return lines.map(line => {
+    const isHeading = line.length <= 60 && !/[.!؟:،]$/.test(line);
+    const safe = line.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return isHeading ? "<h2>" + safe + "</h2>" : "<p>" + safe + "</p>";
+  }).join("\n");
+}
+
+document.getElementById("run").addEventListener("click", () => {
+  const src = elIn.value;
+  if (!src.trim()){
+    elMsg.textContent = "الصق نص الأول.";
+    return;
+  }
+  const out = cleanText(src);
+  elOut.value = out;
+  showStats(elInStats, src, "الأصل:");
+  showStats(elOutStats, out, "بعد التنظيف:");
+  elMsg.textContent = "";
+});
+
+document.getElementById("tohtml").addEventListener("click", () => {
+  const src = (elOut.value || elIn.value).trim();
+  if (!src){
+    elMsg.textContent = "مفيش نص أحوّله.";
+    return;
+  }
+  elOut.value = toHtmlParagraphs(src);
+  showStats(elOutStats, elOut.value, "HTML:");
+  elMsg.textContent = "النص اتحوّل لفقرات HTML — السطور القصيرة بقت عناوين <h2>، والباقي فقرات <p>.";
+});
+
+document.getElementById("clear").addEventListener("click", () => {
+  elIn.value = "";
+  elOut.value = "";
+  elInStats.textContent = "";
+  elOutStats.textContent = "";
+  elMsg.textContent = "";
+  elIn.focus();
+});
+
+document.getElementById("copy").addEventListener("click", async () => {
+  if (!elOut.value){
+    elMsg.textContent = "مفيش نتيجة تنسخها.";
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(elOut.value);
+    elMsg.textContent = "النتيجة اتنسخت.";
+  } catch (e) {
+    elOut.select();
+    elMsg.textContent = "اختار النص وانسخه من القائمة (Ctrl+C) — المتصفح منع النسخ التلقائي.";
+  }
+});
+
+document.getElementById("download").addEventListener("click", () => {
+  if (!elOut.value){
+    elMsg.textContent = "مفيش نتيجة تنزّلها.";
+    return;
+  }
+  const blob = new Blob([elOut.value], {type: "text/plain;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "نص-منسّق.txt";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+});
+
+elIn.addEventListener("input", () => {
+  if (elIn.value.trim()) showStats(elInStats, elIn.value, "الأصل:");
+  else elInStats.textContent = "";
+});
+</script>
+<script src="/assets/search.js" defer></script>
+</body>
+</html>

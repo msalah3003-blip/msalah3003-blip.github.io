@@ -1,0 +1,40 @@
+{
+  "schema": "empire.plumb/1",
+  "discipline": "M",
+  "title_ar": "التخصص الصحي/الميكانيكي — أساس التصميم",
+  "generated_at": "2026-12-15T16:59:00+02:00",
+  "status": "design-stage — مش للتنفيذ",
+  "sources": [
+    {"id":"EN806-3","title_ar":"EN 806-3 — جدول وحدات التحميل LU وحدود السرعة والضغط","url":"https://instsani.pl/technik-inzynierii-sanitarnej/materialy-do-zajec/projektowanie-instalacji-i-sieci/projektowanie-instalacji-wody-zimnej-cieplej-i-ppoz/obliczanie-przewodow-wodociagowych/obliczenia-wedlug-normy-pn-en-806-32006/","read_at":"2026-12-15T16:59:00+02:00","status":"read_secondary","what_read":"1 LU = 0.1 لتر/ث · جدول التحميل لكل نقطة سحب · أقصى سرعة 2 م/ث في المواسير الرئيسية والموزعة و4 م/ث في الوصلات · أقصى ضغط 5 بار وأقل ضغط عند نقطة السحب 1 بار · جدول المقاسات لكل مادة (قريت جدول PP كامل)."},
+    {"id":"EN12056-2","title_ar":"EN 12056-2 — وحدات التصريف DU ومعامل K وقواعد المقاسات","url":"https://roomplanning.app/en/calculators/drain-size","read_at":"2026-12-15T16:59:00+02:00","status":"read_secondary","what_read":"DU لكل تركيبة: حوض 0.5 · دش 0.6 · بانيو/حوض مطبخ/غسالة أطباق/غسالة ملابس 0.8 · WC 2.0 · بلاعة أرضية 0.8 · K=0.5 للسكني · أي مواسير مع وجود WC لا تقل عن DN 100 · ماسورة الأرضية بنصف ملى بميل 1% ولا تقل عن DN 100."}
+  ],
+  "lu_table": {
+    "basin":{"qa":0.1,"lu":1,"status":"read_secondary"},
+    "wc_cistern":{"qa":0.1,"lu":1,"status":"read_secondary"},
+    "shower":{"qa":0.2,"lu":2,"status":"read_secondary"},
+    "sink":{"qa":0.2,"lu":2,"status":"read_secondary"},
+    "dishwasher":{"qa":0.2,"lu":2,"status":"read_secondary"},
+    "washing_machine":{"qa":0.2,"lu":2,"status":"read_secondary"},
+    "bath_mixer":{"qa":0.4,"lu":4,"status":"read_secondary"},
+    "garden_tap":{"qa":0.5,"lu":5,"status":"read_secondary"}
+  },
+  "pp_table":{"max_lu":[3,6,13,30,70,200],"da_x_s":["16x2.7","20x3.4","25x4.2","32x5.4","40x6.7","50x8.4"],"di_mm":[10.6,13.2,16.6,21.2,26.6,33.2],
+    "note":"قراءة جدول PP في EN 806-3 بخلايا مدموجة: كل مقاس يخدم لحد قيمة LU اللي على حد بلوكه. لو القراءة غلط، المقاس يزيد مش يقل."},
+  "limits":{"v_main_m_s":2.0,"v_connection_m_s":4.0,"p_max_bar":5.0,"p_min_at_outlet_bar":1.0,"status":"read_secondary"},
+  "du_table": {
+    "basin":{"du":0.5,"status":"read_secondary"},"shower":{"du":0.6,"status":"read_secondary"},
+    "bath":{"du":0.8,"status":"read_secondary"},"sink":{"du":0.8,"status":"read_secondary"},
+    "dishwasher":{"du":0.8,"status":"read_secondary"},"washing_machine":{"du":0.8,"status":"read_secondary"},
+    "wc":{"du":2.0,"status":"read_secondary"},"floor_drain":{"du":0.8,"status":"read_secondary"}
+  },
+  "drainage": {"k_residential":0.5,"min_dn_with_wc":100,"ground_pipe_slope_pct":1.0,"ground_pipe_min_dn":100,"status":"read_secondary",
+    "branch_min_dn":{"wc":100,"sink":50,"basin":40,"shower":50,"washing_machine":50,"dishwasher":50,"status":"practice","note":"مقاسات الفرعات مش من جدول مقروء — قيمة ممارسة، واللوحة بتقول كده"}},
+  "practice": {
+    "demand_l_per_person_day":150,
+    "persons":4,
+    "storage_days":1,
+    "heater_l_per_person":50,
+    "status":"practice",
+    "note":"استهلاك الفرد وسعة التخزين والسخان قيم ممارسة مصرية متعارف عليها — مش من جدول مقروء. أي رقم عليها مكتوب إنه تقدير."
+  }
+}

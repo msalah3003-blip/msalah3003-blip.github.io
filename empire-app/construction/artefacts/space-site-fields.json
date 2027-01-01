@@ -1,0 +1,104 @@
+{
+  "meta": {
+    "title": "site.json — مخطط حقول ظروف المكان والجو",
+    "version": "1.0",
+    "date": "2026-12-12",
+    "status": "مخطط فقط — القيم فاضية لحد ما موقع المشروع يتحدد",
+    "why": "الفحص السلبي بيقيس المسقط على مناخه مش على قواعد ثابتة: فتحة غربية في أسوان مش زي نفس الفتحة في الإسكندرية.",
+    "values_location": "values — بتتملا في site-data.json لما محمد يحدد المدينة والحي والشمال"
+  },
+  "provenance_policy": {
+    "rule": "كل قيمة لازم معاها source (رابط أو اسم مرجع) وread_at (تاريخ القراءة). قيمة من غير مصدر = مفيش قيمة.",
+    "no_guess": "ممنوع تخمين مناخ مدينة. لو الموقع مش محدد، القيم تفضل null والنظام يقول «الموقع مش محدد» — مش يحط أرقام من الذاكرة.",
+    "acceptable_sources": [
+      "ملفات الطقس الرسمية (NOAA / Meteoblue / Weather Atlas / WMO)",
+      "كود المناخ المصري وملاحقه",
+      "رفع مساحي أو شهادة من الجهة المختصة للاتجاه والشوارع",
+      "أي مرجع بمعرّف قابل للفتح والتحقق"
+    ],
+    "rejected": "تقدير شخصي، متوسط من الذاكرة، رقم من غير رابط"
+  },
+  "groups": [
+    {
+      "id": "location",
+      "ar": "الموقع",
+      "fields": [
+        {"key": "country", "label_ar": "البلد", "type": "text", "required": true},
+        {"key": "city", "label_ar": "المدينة", "type": "text", "required": true,
+         "why": "المدينة بتحدد ملف المناخ المرجعي"},
+        {"key": "district", "label_ar": "الحي", "type": "text", "required": false,
+         "why": "الحي بيفرق في الكثافة والظل المحيط"},
+        {"key": "lat", "label_ar": "خط العرض", "type": "number", "unit": "درجة", "required": true,
+         "why": "زاوية الشمس وطول الظل وعمق التظليل المطلوب"},
+        {"key": "lon", "label_ar": "خط الطول", "type": "number", "unit": "درجة", "required": false},
+        {"key": "elevation_m", "label_ar": "الارتفاع عن سطح البحر", "type": "number", "unit": "م", "required": false,
+         "why": "بيأثر على المدى الحراري اليومي"},
+        {"key": "timezone", "label_ar": "المنطقة الزمنية", "type": "text", "required": false}
+      ]
+    },
+    {
+      "id": "orientation",
+      "ar": "الاتجاه والشوارع",
+      "fields": [
+        {"key": "true_north_deg", "label_ar": "زاوية الشمال الحقيقي", "type": "number", "unit": "درجة",
+         "required": true, "why": "كل حساب شمسي بيتعلق بالاتجاه ده. لو غلط، كل التظليل غلط"},
+        {"key": "frontage_side", "label_ar": "الضلع اللي عليه المدخل", "type": "enum",
+         "enum": ["N", "E", "S", "W"], "required": true},
+        {"key": "side_N", "label_ar": "الشمال", "type": "object", "required": true,
+         "fields": {"kind": "enum[street|court|neighbour|open|building]", "street_width_m": "number",
+                    "neighbour_height_m": "number", "note": "text"},
+         "why": "شارع بعرضه بيحدد حق الارتفاع والظل؛ جار بارتفاعه بيحجب الشمس"},
+        {"key": "side_E", "label_ar": "الشرق", "type": "object", "required": true, "fields": {"kind": "enum", "street_width_m": "number", "neighbour_height_m": "number", "note": "text"}},
+        {"key": "side_S", "label_ar": "الجنوب", "type": "object", "required": true, "fields": {"kind": "enum", "street_width_m": "number", "neighbour_height_m": "number", "note": "text"}},
+        {"key": "side_W", "label_ar": "الغرب", "type": "object", "required": true, "fields": {"kind": "enum", "street_width_m": "number", "neighbour_height_m": "number", "note": "text"},
+         "why": "الواجهة الغربية هي أخطر واجهة في مصر بعد الظهر — وجود جار أو شارع فيها بيغير الحل كله"}
+      ]
+    },
+    {
+      "id": "climate",
+      "ar": "المناخ — 12 شهر",
+      "monthly": true,
+      "months": ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"],
+      "fields": [
+        {"key": "t_max_c", "label_ar": "الحرارة العظمى", "unit": "°م", "required": true},
+        {"key": "t_min_c", "label_ar": "الحرارة الدنيا", "unit": "°م", "required": true},
+        {"key": "t_mean_c", "label_ar": "المتوسط", "unit": "°م", "required": false},
+        {"key": "rh_pct", "label_ar": "الرطوبة النسبية", "unit": "%", "required": true,
+         "why": "الرطوبة بتحدد لو التبريد بالتبخير ينفع ولا لأ"},
+        {"key": "rain_mm", "label_ar": "الأمطار", "unit": "مم", "required": false},
+        {"key": "wind_speed_ms", "label_ar": "سرعة الرياح", "unit": "م/ث", "required": true},
+        {"key": "wind_dir_deg", "label_ar": "اتجاه الرياح السائدة", "unit": "درجة", "required": true,
+         "why": "بدونه مفيش تهوية متقاطعة ولا هروب حراري بالحساب"},
+        {"key": "sun_hours", "label_ar": "ساعات الشمس", "unit": "ساعة", "required": false},
+        {"key": "ghi_kwh_m2", "label_ar": "الإشعاع الشمسي الكلي", "unit": "ك.وات ساعة/م²", "required": false}
+      ]
+    },
+    {
+      "id": "seasonal",
+      "ar": "الرياح الموسمية والإشعاع على الواجهات",
+      "fields": [
+        {"key": "dominant_wind_summer_deg", "label_ar": "اتجاه الرياح السائدة صيفًا", "type": "number", "unit": "درجة", "required": true},
+        {"key": "dominant_wind_winter_deg", "label_ar": "اتجاه الرياح السائدة شتاءً", "type": "number", "unit": "درجة", "required": false},
+        {"key": "radiation_N", "label_ar": "الإشعاع على الواجهة الشمالية", "type": "number", "unit": "ك.وات ساعة/م²/سنة", "required": false},
+        {"key": "radiation_E", "label_ar": "الإشعاع على الواجهة الشرقية", "type": "number", "unit": "ك.وات ساعة/م²/سنة", "required": false},
+        {"key": "radiation_S", "label_ar": "الإشعاع على الواجهة الجنوبية", "type": "number", "unit": "ك.وات ساعة/م²/سنة", "required": false},
+        {"key": "radiation_W", "label_ar": "الإشعاع على الواجهة الغربية", "type": "number", "unit": "ك.وات ساعة/م²/سنة", "required": true,
+         "why": "الغرب هو اللي بيحمّل التبريد — الرقم ده هو اللي بيبرر عمق التظليل"}
+      ]
+    },
+    {
+      "id": "hazards",
+      "ar": "المخاطر",
+      "fields": [
+        {"key": "dust", "label_ar": "غبار", "type": "enum", "enum": ["none", "seasonal", "year_round"], "required": true,
+         "why": "الغبار بيقفل الفتحات ويقلل التهوية الفعلية"},
+        {"key": "salt_humidity", "label_ar": "رطوبة وملح (ساحل)", "type": "enum", "enum": ["none", "moderate", "severe"], "required": true,
+         "why": "بيحدد المواد وفتحات التهوية"},
+        {"key": "sandstorms", "label_ar": "عواصف رملية", "type": "enum", "enum": ["none", "occasional", "frequent"], "required": false},
+        {"key": "seismic_zone", "label_ar": "منطقة زلزالية", "type": "text", "required": false}
+      ]
+    }
+  ],
+  "values": {},
+  "completeness_rule": "status = «الموقع مش محدد» لو location.city أو location.lat فاضيين. ساعتها كل فحص سلبي محتاج مناخ بيرجع «مش محسوب — الموقع مش محدد»."
+}

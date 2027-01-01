@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="googlebot" content="index,follow,max-image-preview:large"><meta name="referrer" content="no-referrer">
+<title>لوحة عالم واحد</title>
+<style>
+:root{--g:#08281f;--g2:#0f4b41;--g3:#04201c;--gold:#c8892a;--gold2:#f0c979;--cream:#f7f1e3;--paper:#fffdf8;--ink:#04201c;--muted:#7a7566;--line:rgba(8,40,31,.14);
+--f:"Noto Sans Arabic","Noto Naskh Arabic","Segoe UI",Tahoma,Arial,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{font-family:var(--f);background:var(--cream);color:var(--ink);-webkit-text-size-adjust:100%;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.mono{display:grid;place-items:center;background:linear-gradient(150deg,#0f4b41,#08281f);color:var(--gold2);font-weight:700}
+/* ==========================================================================
+   ow-grid.css — the one shared grid for every page in the estate.
+   Two things live here, and nothing else:
+
+   1. .ow-grid / .ow-cell  — the icon grid component. Any page that renders a
+      list of channels, blogs or sites uses this markup:
+        <div class="ow-grid">
+          <a class="ow-cell" href="...">
+            <img class="ic" src="..." alt="">        (or <span class="ic mono">ع</span>)
+            <span class="tx"><span class="nm">name</span><span class="ds">desc</span></span>
+          </a>
+        </div>
+
+   2. .ow-layout — grid behaviour only, for pages that already have their own
+      card markup and only need the same columns / breakpoints / gaps /
+      equal heights. Add the class next to the page's own container class:
+        <div class="grid ow-layout">   <div class="hubgrid ow-layout">
+      The page keeps its own card design; only the grid changes.
+
+   Behaviour in both cases:
+     2 columns from 0 up · 3 columns from 1000px · even gaps · equal heights.
+   Below 480px the .ow-cell description is hidden visually but stays in the
+   DOM, so the text is still there for search engines and screen readers.
+   ========================================================================== */
+
+/* ---------- 1. the icon grid component ---------- */
+.ow-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px;align-items:stretch}
+.ow-cell{display:flex;gap:10px;align-items:flex-start;padding:10px 11px;min-height:74px;border:1px solid var(--line,rgba(8,40,31,.14));border-radius:14px;background:var(--card,#fffdf8);box-shadow:0 3px 10px rgba(8,40,31,.05);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;color:inherit;text-decoration:none}
+.ow-cell:hover,.ow-cell:focus-visible{transform:translateY(-2px);box-shadow:0 12px 24px rgba(8,40,31,.13);border-color:rgba(200,137,42,.5)}
+.ow-cell .ic{width:42px;height:42px;border-radius:11px;object-fit:cover;flex:0 0 42px;background:var(--g,#08281f)}
+.ow-cell .ic.mono{display:grid;place-items:center;color:var(--gold2,#f0c979);font-weight:700;font-size:17px}
+.ow-cell .tx{min-width:0;display:flex;flex-direction:column;gap:2px}
+.ow-cell .nm{font-size:13.5px;font-weight:700;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ow-cell .ds{font-size:11.5px;color:var(--muted,#7a7566);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+@media(min-width:1000px){.ow-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* compact phones: icon on top, name under it, short cell */
+@media(max-width:559px){
+  .ow-grid{gap:8px}
+  .ow-cell{flex-direction:column;align-items:flex-start;gap:5px;padding:8px;min-height:0;border-radius:12px}
+  .ow-cell .ic{width:30px;height:30px;flex:0 0 30px;border-radius:8px}
+  .ow-cell .nm{font-size:11.5px;line-height:1.25}
+  .ow-cell .ds{font-size:10.5px;line-height:1.4}
+}
+/* narrow phones: name only — the description stays in the DOM */
+@media(max-width:479px){
+  .ow-cell .ds{display:none}
+  .ow-cell .nm{font-size:11.5px}
+}
+
+/* ---------- 2. the grids that already exist on other pages ----------
+   These pages keep their own card markup and are sometimes rebuilt by their
+   own scripts, so the rule lives here and targets the container they already
+   have. Nothing in those pages changes except one <link> to this file.
+   Same behaviour as .ow-grid: 2 columns, 3 from 1000px, even gaps, equal
+   heights. Cards keep their own look. */
+[class~="hubgrid"].hubgrid,
+[class~="pgrid"].pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch;margin:0 0 12px}
+@media(min-width:1000px){
+  [class~="hubgrid"].hubgrid,
+  [class~="pgrid"].pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* opt-in for any other container: add class "ow-layout" */
+[class~="ow-layout"].ow-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch;margin:0 0 12px}
+@media(min-width:1000px){[class~="ow-layout"].ow-layout{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.hdr{position:sticky;top:0;z-index:60;background:rgba(8,40,31,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(240,201,121,.3)}
+.hin{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.brand{display:flex;align-items:center;gap:9px;color:var(--cream);font-weight:700;font-size:15px}
+.mk{width:30px;height:30px;border-radius:50%;border:1px solid rgba(240,201,121,.6);color:var(--gold2);display:grid;place-items:center}
+.sr{position:relative;flex:1;min-width:150px}
+.sr input{width:100%;padding:9px 34px 9px 13px;border-radius:999px;border:1px solid rgba(240,201,121,.32);background:rgba(255,253,248,.08);color:var(--cream);font-family:inherit;font-size:13px;outline:none}
+.sr input::placeholder{color:rgba(247,241,227,.55)}
+.sr svg{position:absolute;inset-inline-start:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:rgba(240,201,121,.85)}
+#siteSearch{flex:1 1 0%;min-width:150px;max-width:702px;margin:0 0 0 12px}
+#siteSearch .owsearch-panel{top:calc(100% + 8px)}
+.hero{position:relative;height:230px;overflow:hidden;background:var(--g3)}
+.wall{position:absolute;inset:-16% 0 -16% 0;columns:4;column-gap:4px;will-change:transform}
+.wall img{width:100%;margin-bottom:4px;border-radius:4px;display:block;filter:saturate(.85) brightness(.8);background:#0a2a23}
+.veil{position:absolute;inset:0;background:radial-gradient(130% 100% at 50% 42%,rgba(4,32,28,.2),rgba(4,32,28,.72) 68%,rgba(4,32,28,.96) 100%),linear-gradient(180deg,rgba(4,32,28,.55) 0%,rgba(4,32,28,.5) 26%,rgba(4,32,28,.88) 68%,var(--g3) 100%)}
+.hcopy{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;padding:0 18px 26px;color:var(--cream);text-align:center}
+.motif{width:34px;height:34px;color:var(--gold2);opacity:.92;margin-bottom:2px}
+.hcopy h1{margin:0;font-size:33px;letter-spacing:.5px;text-shadow:0 3px 20px rgba(0,0,0,.55)}
+.hcopy .rule{width:58px;height:2px;background:linear-gradient(90deg,transparent,var(--gold2),transparent)}
+.hcopy p{margin:0;font-size:12.5px;color:rgba(247,241,227,.86);text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.cats{max-width:880px;margin:0 auto;padding:14px 16px 2px;display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:rgba(255,253,248,.7);border-radius:999px;padding:6px 12px;font-family:inherit;font-size:12.5px;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:6px;transition:border-color .18s,box-shadow .18s,background .18s}
+.chip b{font-weight:700;color:var(--gold);font-size:11px}
+.chip.prev{border-color:rgba(200,137,42,.75);box-shadow:0 0 0 3px rgba(200,137,42,.14);background:#fffdf8}
+.chip[aria-pressed="true"]{background:var(--g);border-color:var(--g);color:var(--gold2)}
+.pv{max-width:880px;margin:0 auto;padding:0 16px;max-height:0;overflow:hidden;opacity:0;transition:max-height .3s ease,opacity .2s ease,padding .3s ease}
+.pv.show{max-height:260px;opacity:1;padding-top:8px}
+.pvin{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:9px 11px 11px;box-shadow:0 20px 38px -20px rgba(4,32,28,.45)}
+.pvh{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:7px}
+.pvh b{color:var(--gold);font-size:12.5px}
+.pvh em{font-style:normal;font-size:11px}
+.pvbtn{margin-inline-start:auto;border:1px solid rgba(200,137,42,.45);background:rgba(200,137,42,.09);color:#8a5a12;font-family:inherit;font-size:11.5px;font-weight:700;border-radius:999px;padding:4px 10px;cursor:pointer}
+.pvbtn:hover{background:rgba(200,137,42,.18)}
+.pvrow{display:flex;gap:7px}
+.pvc{flex:1 1 0;min-width:0;border-radius:10px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.pvc img,.pvc .mono{width:100%;height:62px;object-fit:cover;font-size:16px}
+.pvc span{display:block;font-size:10.5px;padding:4px 6px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.doors{max-width:880px;margin:0 auto;padding:12px 16px 0;display:grid;gap:14px}
+.door{position:relative;display:block;border:0;padding:0;text-align:right;cursor:pointer;border-radius:22px;overflow:hidden;background:var(--g);color:var(--cream);box-shadow:0 26px 46px -22px rgba(4,32,28,.6),0 1px 0 rgba(255,255,255,.06) inset;transition:transform .2s ease,box-shadow .2s ease}
+.door:hover,.door:focus-visible{transform:translateY(-4px);box-shadow:0 36px 60px -22px rgba(4,32,28,.72)}
+.mosaic{position:relative;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);gap:2px;height:196px;overflow:hidden}
+.mosaic img,.mosaic .mono{width:100%;height:100%;object-fit:cover;transition:transform .5s ease,filter .3s ease;background:linear-gradient(150deg,#0f4b41,#08281f)}
+.mosaic .mono{font-size:24px}
+.door:hover .mosaic img{transform:scale(1.05);filter:saturate(1.08)}
+.msc{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,32,28,0) 40%,rgba(4,32,28,.35) 72%,rgba(4,32,28,.7) 100%);pointer-events:none}
+.dbody{position:relative;margin:-34px 12px 12px;padding:11px 14px 12px;display:flex;align-items:center;gap:13px;border-radius:16px;background:linear-gradient(180deg,rgba(7,38,31,.94),rgba(4,32,28,.98));border:1px solid rgba(240,201,121,.18);box-shadow:0 18px 34px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.06) inset;backdrop-filter:blur(8px)}
+.dnum{font-size:40px;font-weight:800;line-height:.9;color:var(--gold2);text-shadow:0 6px 20px rgba(0,0,0,.6)}
+.dlb{display:flex;flex-direction:column;gap:3px;padding-bottom:3px}
+.dlb b{font-size:18px;text-shadow:0 2px 14px rgba(0,0,0,.65)}
+.dlb span{font-size:11.5px;color:rgba(247,241,227,.78)}
+.darrow{margin-inline-start:auto;width:36px;height:36px;border-radius:50%;border:1px solid rgba(240,201,121,.55);display:grid;place-items:center;color:var(--gold2);background:rgba(4,32,28,.38);backdrop-filter:blur(4px);transition:background .2s,transform .2s}
+.door:hover .darrow{background:rgba(240,201,121,.2);transform:translateX(-3px)}
+.door[aria-expanded="true"]{outline:2px solid var(--gold2);outline-offset:2px}
+.panel{max-width:880px;margin:0 auto;padding:6px 16px 30px}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:14px 0 4px}
+.grp{margin:16px 0 6px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--gold)}
+.grp::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(200,137,42,.5),rgba(200,137,42,0))}
+.row{display:flex;gap:11px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line);opacity:0;transform:translateY(6px);animation:up .32s ease forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.thumb{width:46px;height:46px;border-radius:11px;object-fit:cover;flex:0 0 46px;background:var(--g)}
+.thumb.mono{border-radius:11px;font-size:18px}
+.rtxt{display:flex;flex-direction:column;min-width:0}
+.rtxt b{font-size:14.5px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.tag{font-size:10px;font-weight:700;color:var(--g2);border:1px solid rgba(8,40,31,.16);background:rgba(8,40,31,.04);border-radius:999px;padding:1px 7px}
+.rtxt span{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+footer{max-width:880px;margin:0 auto;padding:16px;border-top:1px solid rgba(240,201,121,.5);color:var(--muted);font-size:11px;line-height:1.8}
+@media(min-width:760px){.hero{height:260px}.wall{columns:7}.hcopy h1{font-size:46px}.motif{width:40px;height:40px}
+.pvrow{flex-wrap:wrap;justify-content:center}.pvc{flex:0 0 auto;width:204px}.pvc img,.pvc .mono{height:104px}
+.doors{grid-template-columns:repeat(3,1fr);gap:16px}.mosaic{height:252px}.dnum{font-size:34px}.dbody{margin:-32px 10px 10px;padding:10px 12px;gap:10px}.dlb b{font-size:15.5px}.darrow{width:32px;height:32px}}
+</style><link rel="alternate" type="application/rss+xml" title="آخر مقالات الموقع" href="/feed.xml">
+<meta property="og:image" content="https://msalah3003-blip.github.io/assets/brand/og-site-1200x630.png">
+<link rel="canonical" href="https://msalah3003-blip.github.io/"><script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3196295792867801"></script></head><body>
+<!-- 26 Dec (main/PR-17): اللوحة بتتبني بالجافاسكريبت، وجوجل مش بيشغّل JS في الزحف الأول،
+     فكانت الصفحة الرئيسية بـ٧ لينكات بس و٣١ قسم ملهاش مدخل. الشريط ده HTML ثابت. -->
+<div id="static-sections" style="background:#14161A;border-bottom:1px solid #2A323B;padding:10px 16px;text-align:center;font:15px/1.9 system-ui,Tahoma,Arial,sans-serif;color:#E9EEF3">
+  <a href="/sections/" style="color:#F5C451;font-weight:800;text-decoration:none">كل الأقسام ←</a>
+  <span style="color:#9FB0BE"> · </span>
+  <a href="/ala-ras-kol-daqiqa/" style="color:#E9EEF3;text-decoration:none">على رأس كل دقيقة</a>
+  <span style="color:#9FB0BE"> · </span>
+  <a href="/shop/" style="color:#E9EEF3;text-decoration:none">أوبن شيلف</a>
+  <span style="color:#9FB0BE"> · </span>
+  <a href="/akhbar/" style="color:#E9EEF3;text-decoration:none">أخبار بخمسة أسطر</a>
+  <span style="color:#9FB0BE"> · </span>
+  <a href="/awraq/" style="color:#E9EEF3;text-decoration:none">دليل الأوراق الرسمية</a>
+  <span style="color:#9FB0BE"> · </span>
+  <a href="/namazij/" style="color:#E9EEF3;text-decoration:none">نماذج ووثائق</a>
+  <span style="color:#9FB0BE"> · </span>
+  <a href="/petro/" style="color:#E9EEF3;text-decoration:none">بتروليديا</a>
+  <span style="color:#9FB0BE"> · </span>
+  <a href="/properties/" style="color:#E9EEF3;text-decoration:none">فهرس المواقع</a>
+  <span style="color:#9FB0BE"> · </span>
+  <a href="/about/" style="color:#E9EEF3;text-decoration:none">من نحن</a>
+</div>
+<header class="hdr"><div class="hin wrap">
+<a class="brand" href="#"><span class="mk">م</span><span>لوحة عالم واحد</span></a>
+</div></header>
+<section class="hero"><div class="wall" id="wall"></div><div class="veil"></div>
+<div class="hcopy">
+<svg class="motif" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="20" r="12.5" pathLength="1"></circle><path d="M20 1.5v4.5M20 34v4.5M1.5 20h4.5M34 20h4.5M7 7l3.2 3.2M29.8 29.8L33 33M33 7l-3.2 3.2M10.2 29.8L7 33" pathLength="1"></path></svg>
+<div class="rule"></div><h1>عالم واحد</h1><p id="hstat"></p></div></section>
+<nav class="cats" id="cats" aria-label="التصنيفات"></nav>
+<div class="pv" id="pv"></div>
+<section class="doors" id="doors"></section>
+<section class="panel"><div class="meta" id="meta"></div><div id="list"></div></section>
+<section class="panel" id="own-sites"><div class="wrap"><div class="sechead" data-reveal="rule"><h2>أقسام بموقعها المستقل</h2></div>
+<p style="margin:0 0 12px;line-height:1.9">خمسة أقسام بتتحدّث على مواقعها، وكل واحد فيهم له صفحته الكاملة — من هنا تدخل عليهم من الرئيسية.</p>
+<ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:0;padding:0"><li style="list-style:none"><a href="/green-encyclopedia/" style="display:block;padding:12px 14px;border:1px solid rgba(11,93,67,.45);border-radius:10px;text-decoration:none"><b style="display:block;font-size:1.05rem">موسوعة المباني الخضراء</b><span style="display:block;font-size:.85rem;opacity:.75;margin-top:4px">مرجع هندسي بمصدره: ٤١٧ مدخلًا (تعريف · معادلة · مثال · مصدر · حالة)، ٣ حاسبات تعمل، وصفحة تحويل بمنهجية من ٦ خطوات ودراسة حالة.</span></a></li><li style="list-style:none"><a href="/green-building/" style="display:block;padding:12px 14px;border:1px solid rgba(128,128,128,.35);border-radius:10px;text-decoration:none"><b style="display:block;font-size:1.05rem">المباني الخضراء — النسخة الأولى</b><span style="display:block;font-size:.85rem;opacity:.75;margin-top:4px">٣٣ مدخلًا و٣ حاسبات: الطاقة · العزل · الكربون، وصفحة تحويل بدراسة حالة</span></a></li>
+<li style="list-style:none"><a href="/molakhas/" style="display:block;padding:12px 14px;border:1px solid rgba(128,128,128,.35);border-radius:10px;text-decoration:none"><b style="display:block;font-size:1.05rem">ملخّص</b><span style="display:block;font-size:.85rem;opacity:.75;margin-top:4px">ملخصات ودروس وبنك أسئلة لكل مادة وسنة دراسية، من الابتدائي للثانوي</span></a></li>
+<li style="list-style:none"><a href="/shop/" style="display:block;padding:12px 14px;border:1px solid rgba(128,128,128,.35);border-radius:10px;text-decoration:none"><b style="display:block;font-size:1.05rem">أوبن شيلف</b><span style="display:block;font-size:.85rem;opacity:.75;margin-top:4px">منتجات بمواصفات المصنّع نفسه، مقارنة بالموديل والرقم</span></a></li>
+<li style="list-style:none"><a href="/eyadtek/" style="display:block;padding:12px 14px;border:1px solid rgba(128,128,128,.35);border-radius:10px;text-decoration:none"><b style="display:block;font-size:1.05rem">عيادتك</b><span style="display:block;font-size:.85rem;opacity:.75;margin-top:4px">دليل العيادات والمراكز الطبية في مصر بالتخصص والمحافظة</span></a></li>
+</ul></div></section>
+<nav class="all-sections" id="home-nav" aria-label="أقسام الموقع" style="scroll-margin-top:126px"><h2>أقسام الموقع</h2><ul>
+<li><a href="/al-aqeedah/">العقيدة بالدليل</a> — مسائل الاعتقاد بدليلها من القرآن والسنة: التوحيد وأركان الإيمان.</li>
+<li><a href="/simple-science/">علوم بسيطة</a> — ٧٥ صفحة و٣٩ فيديو، كل واحد بيجاوب سؤال علمي واحد.</li>
+<li><a href="/mystery-puzzles/">غموض وألغاز</a> — قضايا وأسرار تاريخية وظواهر لسه من غير تفسير كامل.</li>
+<li><a href="/star-stories/">حكايات النجوم</a> — قصص هادئة بصوت دافئ ورسوم، عن الفلك والكون.</li>
+<li><a href="/future-world/">مستقبل العالم</a> — التقنية والذكاء الاصطناعي والابتكارات، وإيه اللي جاي.</li>
+<li><a href="/history-civilizations/">تاريخ وحضارات</a> — حكايات الأمم من القديم للحديث، بمصادرها.</li>
+<li><a href="/adawatik/">أدواتك</a> — حاسبات ومحولات بالعربي، بتشتغل في المتصفح من غير تسجيل.</li>
+<li><a href="/es/">El Mundo Explicado</a> — Ciencia, historia y tecnología explicadas con fuentes.</li>
+<li><a href="/fr/">Le Monde Expliqué</a> — Science, histoire et technologie, avec les sources.</li>
+<li><a href="/de/">Die Welt Erklärt</a> — Wissenschaft, Geschichte und Technik, mit Quellen.</li>
+</ul></nav>
+<nav class="all-sections" id="home-tools" aria-label="أدوات" style="scroll-margin-top:126px"><h2>أدوات</h2><ul>
+<li><a href="/adawatik/electricity-bill.html">حاسبة فاتورة الكهرباء</a> — الشرائح بتتراكم، ونقطة ٦٥٠ كيلوواط بتغيّر الحساب.</li>
+<li><a href="/adawatik/bmi.html">حاسبة كتلة الجسم BMI</a> — الطول والوزن، والمؤشر وتصنيفه بحدود منظمة الصحة العالمية.</li>
+<li><a href="/adawatik/pregnancy.html">حاسبة الحمل وتاريخ الولادة</a> — من أول يوم في آخر دورة، وأسبوع الحمل النهاردة.</li>
+<li><a href="/adawatik/net-salary.html">حاسبة صافي الراتب</a> — من الإجمالي للصافي: التأمينات والضريبة والخصومات.</li>
+<li><a href="/adawatik/loan.html">حاسبة القسط الشهري للقرض</a> — القسط وإجمالي الفوايد وإجمالي المبلغ.</li>
+<li><a href="/adawatik/gold.html">حاسبة سعر الذهب بالجرام</a> — سعر الأونصة والدولار وقت فتح الصفحة، وبكل عيار.</li>
+</ul></nav>
+<nav class="all-sections" id="home-read" aria-label="اقرأ كمان" style="scroll-margin-top:126px"><h2>اقرأ كمان</h2><ul><li><a href="/architecture-engineer/">هندسة وعمارة: إزاي المباني بتقف</a> — قبة فلورنسا من غير سقالات، وخازوق تحت برج تايبيه، وفاصل بيحرّك كوبري. الشرح بأرقام المنشأ نفسه.</li>
+<li><a href="/simple-science/2HY4HUdJHJA.html">ليه البرد بينزل بحجم كبير؟</a> — حبة البرد بتكبر كل ما تلفّ في التيار الصاعد، والطبقة اللي بتدوب وبتتجمد من جديد هي اللي بتحدد حجمها. الأرقام من NOAA وNWS.</li>
+<li><a href="/future-world/6UOk9pwEHrQ.html">٢٠٢٧: العام الأكثر حرا في التاريخ؟</a> — توقع مكتب الأرصاد البريطاني: ٢٠٢٧ عند ١٫٧٠ درجة، وإل نينيو الأقوى في السجلات.</li>
+<li><a href="/star-stories/fBPI8OjVnxw.html">أول صورة لثقب أسود</a> — إيه اللي طلّعته أول صورة لثقب أسود، وإيه اللي بتقوله عن الثقوب السوداء.</li>
+<li><a href="/mystery-puzzles/bloop-icequake.html">البلوب: صوت في المحيط اتسجل سنة ١٩٩٧</a> — باحثين سجّلوا صوت غريب تحت المية، وحله ظهر بعد سنين: جبل تلج بيتكسر.</li>
+<li><a href="/history-civilizations/Fvpr9qgNxLE.html">المكتبة اللي الحريق خلّاها تعيش</a> — ليه الحريق هو اللي حفظ ٣٢ ألف لوح طيني في مكتبة آشور بانيبال بنينوى.</li>
+<li><a href="/al-aqeedah/shurut-la-ilaha-illa-allah.html">شروط «لا إله إلا الله»</a> — الشروط الخمسة: العلم والإخلاص والصدق والقبول والمحبة، مع معنى كل شرط ودليله.</li>
+</ul></nav>
+
+<section class="lesson-links" style="margin:34px auto 10px;max-width:1080px;padding:20px 22px;border:1px solid #d8d0bf;border-radius:14px;background:#fbf9f4;color:#1d1b16">
+<h2 style="margin:0 0 6px;font-size:1.25rem;color:#1d1b16">درس من منهجك</h2>
+<p style="margin:0 0 12px;color:#4a453a;font-size:.95rem">دروس مراجعة كاملة من منصة ملخّص — شرح متصل، وأسئلة بإجاباتها، واختبار قصير بعد كل درس.</p>
+<ul style="margin:0;padding-inline-start:1.1em;line-height:2;color:#0f5c4a">
+<li><a href="/molakhas/g1-sec/general/physics/velocity/velocity.html" style="color:#0f5c4a;text-decoration:underline">السرعة المتجهة: الفرق بين المسافة والإزاحة</a></li>
+<li><a href="/molakhas/g2-sec/science-math/chemistry/periodic/periodic-table.html" style="color:#0f5c4a;text-decoration:underline">الجدول الدوري: الدورات والمجموعات وتدرج الخواص</a></li>
+<li><a href="/molakhas/g2-sec/science-math/math/logarithms/logarithms.html" style="color:#0f5c4a;text-decoration:underline">اللوغاريتمات وقوانينها مع أمثلة محلولة</a></li>
+<li><a href="/molakhas/g1-sec/general/history/egypt/egypt-civilization.html" style="color:#0f5c4a;text-decoration:underline">حضارة مصر القديمة: الوحدة السياسية وأسباب الاستمرار</a></li>
+<li><a href="/molakhas/g2-sec/science-sci/biology/excretion/excretion.html" style="color:#0f5c4a;text-decoration:underline">الإخراج في الكائنات الحية: النفرون والاتزان الداخلي</a></li>
+<li><a href="/molakhas/g1-sec/general/arabic/skills/reading-skills.html" style="color:#0f5c4a;text-decoration:underline">مهارات القراءة والتحليل: أنواع النصوص والصور البلاغية</a></li>
+</ul>
+</section>
+<footer>صفحة شخصية. مش مفهرسة في محركات البحث، ومش متلينكة من أي موقع أو مدونة تانية. الصفحة على GitHub Pages، فمفيش قفل حقيقي: أي حد معاه اللينك المباشر يقدر يفتحها.</footer>
+<script>
+var DATA=[{"t":"ch","n":"اكتشف العالم","u":"/go/sub/theworldexplainedar/","c":"علمي","d":"العالم ببساطة: أماكن محدش بيروحها، قصص من التاريخ، واكتشافات العلم والفضاء.","i":"/img/channels/f3478b8e4b57.webp"},{"t":"ch","n":"قصص الأنبياء بالدليل","u":"/go/sub/qasasalanbiyabildalil/","c":"ديني","d":"قصص الأنبياء، ومع كل قصة الدليل اللي بترجع له.","i":"/img/channels/606545fef113.webp"},{"t":"ch","n":"العقيدة بالدليل","u":"/go/sub/alaqeedahbildalil/","c":"ديني","d":"أصول العقيدة، والدليل مع كل مسألة.","i":"/img/channels/0da5a4a53564.webp"},{"t":"ch","n":"الفقه بالدليل","u":"/go/sub/alfiqhbildalil/","c":"ديني","d":"أحكام الفقه اليومية، والدليل مع كل حكم.","i":"/img/channels/185e1778dbbf.webp"},{"t":"ch","n":"عالم القلوب الصغيرة","u":"/go/sub/alamalquloob/","c":"أطفال","d":"حكاية واحدة كل يوم قبل النوم، بالعربي، في أقل من دقيقة.","i":"/img/channels/0ff45a7ffab6.webp"},{"t":"ch","n":"تاريخ وحضارات","u":"/go/sub/tarikhhikaya/","c":"تاريخي","d":"حكايات الأمم والحضارات من فجر التاريخ للعصر الحديث.","i":"/img/channels/b1b46667180f.webp"},{"t":"ch","n":"علوم بسيطة","u":"/go/sub/ulumbasitascience/","c":"علمي","d":"العلم والاكتشافات بأسلوب سهل: حقائق وتجارب وتفسيرات في دقائق.","i":"/img/channels/42f39d5d7ff5.webp"},{"t":"ch","n":"الأعماق","u":"/go/sub/alaamaqar/","c":"علمي","d":"البحر من تحته: الخندق، والكائنات اللي بتعيش في ضغط يكسر الحديد.","i":"/img/channels/5cfb032e810e.webp"},{"t":"ch","n":"عالم الحيوان بالعربي","u":"/go/sub/alamalhayawanbilarabi/","c":"علمي","d":"فيديو كل أسبوع عن عالم الحيوان ورحلة بين أنواعه.","i":"/img/channels/b693642d1993.webp"},{"t":"ch","n":"إنجليزي بالعربي","u":"/go/sub/englishbelarabiyy/","c":"لغوي","d":"الإنجليزية خطوة بخطوة: كلمات وقواعد ونطق بالعربي.","i":"/img/channels/8418f611ca49.webp"},{"t":"ch","n":"حكايات النجوم","u":"/go/sub/hekayatalnojoom/","c":"علمي","d":"حكايات الفلك والنجوم بلغة سهلة.","i":"/img/channels/db8cfb94c1c7.webp"},{"t":"ch","n":"هندسة وعمارة","u":"/go/sub/architectureengineer/","c":"هندسي","d":"العمارة والتصميم من الفكرة للتنفيذ.","i":"/img/channels/4e7bd2611dd0.webp"},{"t":"ch","n":"لماذا ننسى","u":"/go/sub/lemazanansa/","c":"علمي","d":"الذاكرة والدماغ: ليه بننسى، وإزاي بنفتكر.","i":"/img/channels/d3b633d0a501.webp"},{"t":"ch","n":"غموض وألغاز","u":"/go/sub/ghumoodwaloghz/","c":"ثقافي","d":"قضايا غامضة وألغاز وأسرار لم تُفسَّر بالكامل.","i":"/img/channels/687862155bdd.webp"},{"t":"ch","n":"القاهرة على الخط","u":"/go/sub/cairo-online/","c":"ثقافي","d":"القاهرة من الشارع: حكايات المدينة والناس.","i":"/img/channels/280260df82e9.webp"},{"t":"ch","n":"شروحات ببساطة","u":"/go/sub/sharhbebasata/","c":"علمي","d":"شروح قصيرة لحاجات يومية: من الطبخ للصحة للتقنية.","i":"/img/channels/5015c467f14a.webp"},{"t":"ch","n":"ورقة نحو","u":"/go/sub/waraqatnahw/","c":"لغوي","d":"النحو العربي ورقة ورقة.","i":"/img/channels/f2d637df4581.webp"},{"t":"ch","n":"مستقبل العالم","u":"/go/sub/mostaqbal3alam/","c":"تقني","d":"التقنية والمستقبل: اللي جاي وإيه اللي بيتغيّر.","i":"/img/channels/ef491dc42004.webp"},{"t":"ch","n":"افهم الكورة","u":"/go/sub/efhamelkora/","c":"رياضي","d":"الكورة بتُفهم: تكتيك وأرقام وتحليل.","i":"/img/channels/8187917f565b.webp"},{"t":"ch","n":"مختبر السلوك","u":"/go/sub/behaviorlabar/","c":"علمي","d":"سلوك الإنسان: ليه بنعمل اللي بنعمله.","i":"/img/channels/3bc4ab9a21bd.webp"},{"t":"ch","n":"Load Logic","u":"/go/sub/loadlogicstudio/","c":"هندسي","d":"الأحمال والإنشاء: منطق التصميم الإنشائي.","i":"/img/channels/f3b28ce21b8f.webp"},{"t":"ch","n":"أطلس الماء العربي","u":"/go/sub/atlaswaterar/","c":"علمي","d":"الماء في العالم العربي: أرقام ومصادر.","i":"/img/channels/7bc09c02a705.webp"},{"t":"ch","n":"Map Evidence Files","u":"/go/sub/mapevidencefiles/","c":"تاريخي","d":"خرائط وأدلة على أحداث وحدود.","i":"/img/channels/77d5ea8f2144.webp"},{"t":"ch","n":"الرياض تمشي","u":"/go/sub/riyadhmovesar/","c":"ثقافي","d":"الرياض على القدمين: شوارع وأماكن.","i":"/img/channels/e44827f6637c.webp"},{"t":"ch","n":"Geleceğin Dünyası","u":"/go/sub/gelecegin-dunyasi/","c":"تقني","d":"تركي: مستقبل العالم.","i":"/img/channels/90dfebd7948b.webp"},{"t":"ch","n":"Le Monde du Futur","u":"/go/sub/le-monde-du-futur/","c":"تقني","d":"فرنسي: مستقبل العالم.","i":"/img/channels/ff749d50ae83.webp"},{"t":"ch","n":"Die Welt der Zukunft","u":"/go/sub/die-welt-der-zukunft/","c":"تقني","d":"ألماني: مستقبل العالم.","i":"/img/channels/91cc429692de.webp"},{"t":"ch","n":"El Mundo del Futuro","u":"/go/sub/el-mundo-del-futuro/","c":"تقني","d":"إسباني: مستقبل العالم.","i":"/img/channels/e2a4c382f8f5.webp"},{"t":"bl","n":"عيادات مصر","u":"https://3yadatmasr.blogspot.com/","c":"صحي","d":"حجز وإلغاء مواعيد العيادات.","i":"/img/related/abd1303c6b02.webp"},{"t":"bl","n":"أمازون بالعربي","u":"https://9amazon.blogspot.com/","c":"مالي","d":"منتجات ومراجعات للشراء.","i":"/img/related/1a98200f996c.webp"},{"t":"bl","n":"الأعماق","u":"https://alamaq-albihar.blogspot.com/","c":"علمي","d":"البحر وأعماقه.","i":"/img/related/89e386b50a03.webp"},{"t":"bl","n":"عربيتك","u":"https://arabeytak.blogspot.com/","c":"منزلي","d":"صيانة العربية.","i":"/img/related/14e5ea96e85f.webp"},{"t":"bl","n":"عالم الحيوان بالعربي","u":"https://arabic-animal-world-ar.blogspot.com/","c":"علمي","d":"عالم الحيوان.","i":"/img/related/037f130b17b1.webp"},{"t":"bl","n":"هندسة وعمارة","u":"https://architecture-engineer.blogspot.com/","c":"هندسي","d":"هندسة وعمارة.","i":"/img/related/eef60ded0ad1.webp"},{"t":"bl","n":"أساسيات البرمجة","u":"https://asasyat-albarmaga.blogspot.com/","c":"تقني","d":"البرمجة من الصفر.","i":""},{"t":"bl","n":"بلكونة خضرا","u":"https://balkona-khadra.blogspot.com/","c":"منزلي","d":"زراعة البلكونة.","i":"/img/related/ca14f08a6983.webp"},{"t":"bl","n":"بذاكر صح","u":"https://bazaker-sah.blogspot.com/","c":"تعليمي","d":"طرق المذاكرة.","i":"/img/related/830ff09309d6.webp"},{"t":"bl","n":"القاهرة على الخط","u":"https://cairoontheline.blogspot.com/","c":"ثقافي","d":"القاهرة على الخط.","i":"/img/related/a580c03884d9.webp"},{"t":"bl","n":"دليل الأسهم","u":"https://dalil-alashum.blogspot.com/","c":"مالي","d":"دليل الأسهم.","i":""},{"t":"bl","n":"Die Welt Erklärt","u":"https://diewelterklaert.blogspot.com/","c":"علمي","d":"ألماني.","i":"/img/related/62e0a932c139.webp"},{"t":"bl","n":"Dünya Açıklandı","u":"https://dunyaaciklandi.blogspot.com/","c":"علمي","d":"تركي.","i":"/img/related/d0ffb1d9e98a.webp"},{"t":"bl","n":"إنجليزي بالعربي","u":"https://english-bel-arabiyy.blogspot.com/","c":"لغوي","d":"الإنجليزية بالعربي.","i":"/img/channels/8418f611ca49.webp"},{"t":"bl","n":"إنجليزي كل يوم","u":"https://englizy-kol-yom.blogspot.com/","c":"لغوي","d":"خطة يومية للإنجليزية.","i":""},{"t":"bl","n":"فلوسك ببساطة","u":"https://flosk-bebasata.blogspot.com/","c":"مالي","d":"ادخار وفلوس.","i":"/img/related/7252c67e7b57.webp"},{"t":"bl","n":"غموض وألغاز","u":"https://ghumood-wa-alghaz.blogspot.com/","c":"ثقافي","d":"ألغاز وقضايا غامضة.","i":"/img/related/8191143e1fc9.webp"},{"t":"bl","n":"حكايات النجوم","u":"https://hekayat-alnojoom.blogspot.com/","c":"علمي","d":"فلك ونجوم.","i":"/img/related/e10db842d5c5.webp"},{"t":"bl","n":"دليل الآيلتس والتوفل","u":"https://ielts-toefl-guide.blogspot.com/","c":"لغوي","d":"تحضير الآيلتس والتوفل.","i":""},{"t":"bl","n":"Il Mondo Spiegato","u":"https://ilmondospiegato.blogspot.com/","c":"علمي","d":"إيطالي.","i":"/img/related/b603c2b4a08f.webp"},{"t":"bl","n":"Le Monde Expliqué","u":"https://lemondeexplique.blogspot.com/","c":"علمي","d":"فرنسي.","i":"/img/related/34619d0205a3.webp"},{"t":"bl","n":"لسان — مرجع امتحانات اللغات","u":"https://lisan-exams.blogspot.com/","c":"لغوي","d":"امتحانات اللغات.","i":""},{"t":"bl","n":"عالم القلوب الصغيرة","u":"https://little-hearts-world-tv.blogspot.com/","c":"أطفال","d":"حكايات للأطفال.","i":"/img/related/52e483f4d92c.webp"},{"t":"bl","n":"مطبخ البيت","u":"https://matbakh-elbait.blogspot.com/","c":"منزلي","d":"وصفات البيت.","i":"/img/related/6b21cc8a3334.webp"},{"t":"bl","n":"مستقبل العالم","u":"https://mostaqbal-alalam.blogspot.com/","c":"تقني","d":"التقنية والمستقبل.","i":"/img/related/497720d816d6.webp"},{"t":"bl","n":"أكواد نسك","u":"https://nusuk-codes.blogspot.com/","c":"ديني","d":"تبادل أكواد نسك.","i":""},{"t":"bl","n":"ثِقة | عالم واحد","u":"https://thiqa-oneworld.blogspot.com/","c":"علمي","d":"One World بالعربي والإنجليزي.","i":""},{"t":"bl","n":"صلّحها بنفسك","u":"https://sallaha-bnafsak.blogspot.com/","c":"منزلي","d":"صيانة وإصلاحات.","i":"/img/related/61fbcb1d8bc7.webp"},{"t":"bl","n":"世界の説明","u":"https://sekainosetsumei.blogspot.com/","c":"علمي","d":"ياباني.","i":""},{"t":"bl","n":"شروحات ببساطة","u":"https://sharh-bebasata.blogspot.com/","c":"علمي","d":"شروح بسيطة.","i":"/img/channels/5015c467f14a.webp"},{"t":"bl","n":"شغل مصر","u":"https://shoghl-masr.blogspot.com/","c":"وظائف","d":"إعلانات وظائف بمصدرها.","i":""},{"t":"bl","n":"لماذا؟","u":"https://simple-science-explained.blogspot.com/","c":"علمي","d":"أسئلة العلم البسيطة.","i":""},{"t":"bl","n":"تاريخ وحضارات","u":"https://tarikh-hadarat.blogspot.com/","c":"تاريخي","d":"تاريخ وحضارات.","i":"/img/related/6447526a03d1.webp"},{"t":"bl","n":"عالم واحد","u":"https://ulum-basita-science.blogspot.com/","c":"علمي","d":"مدونة عالم واحد: العلوم ببساطة.","i":"/img/related/a55916c94419.webp"},{"t":"bl","n":"El Mundo Explicado","u":"https://unmundoexplicado.blogspot.com/","c":"علمي","d":"إسباني.","i":"/img/related/1387ccc328df.webp"},{"t":"bl","n":"O Mundo Explicado","u":"https://ummundoexplicado.blogspot.com/","c":"علمي","d":"برتغالي.","i":"/img/related/8a8afcc11a4a.webp"},{"t":"bl","n":"على رأس كل دقيقة","u":"https://ala-ras-kol-daqiqa.blogspot.com/","c":"ثقافي","d":"خبر بمصادره وزاوية تحليلية.","i":""},{"t":"si","n":"أكواد نسك","u":"https://msalah3003-blip.github.io/nusuk-codes/","c":"ديني","d":"تبادل أكواد تحدي نسك.","i":"/assets/cards/nusuk-codes.jpg"},{"t":"si","n":"مواقيت الصلاة","u":"https://msalah3003-blip.github.io/prayer-times/","c":"ديني","d":"مواقيت الصلاة اليوم وطول النهار في 27 محافظة.","i":"/assets/cards/prayer-times.jpg"},{"t":"si","n":"السوق","u":"https://msalah3003-blip.github.io/market/","c":"مالي","d":"منتجات رقمية مختارة.","i":"/assets/cards/market.jpg"},{"t":"si","n":"أدواتك","u":"https://msalah3003-blip.github.io/adawatik/","c":"تعليمي","d":"حاسبات ومحولات عربية.","i":"/assets/cards/adawatik.jpg"},{"t":"si","n":"مذاكرة","u":"https://msalah3003-blip.github.io/mozakra/","c":"تعليمي","d":"دروس قصيرة واختبارات.","i":"/assets/cards/mozakra.jpg"},{"t":"si","n":"ذكاء","u":"https://msalah3003-blip.github.io/thikaa/","c":"تقني","d":"دليل أدوات الذكاء الاصطناعي بالعربي.","i":"/assets/cards/thikaa.jpg"},{"t":"si","n":"دليل الأوراق الرسمية","u":"https://msalah3003-blip.github.io/awraq/","c":"تعليمي","d":"إيه المطلوب وفين وبكام.","i":"/assets/cards/awraq.jpg"},{"t":"si","n":"الذكاء والصحة","u":"https://msalah3003-blip.github.io/ai-sehha/","c":"صحي","d":"أدوات الذكاء الاصطناعي في الطب.","i":""},{"t":"si","n":"نماذج ووثائق","u":"https://msalah3003-blip.github.io/namazij/","c":"تعليمي","d":"نماذج مكتوبة بالعربي.","i":"/assets/cards/namazij.jpg"},{"t":"si","n":"أوبن شيلف","u":"https://msalah3003-blip.github.io/shop/ar/","c":"مالي","d":"منتجات بمواصفات المصنّع.","i":""},{"t":"si","n":"لعب","u":"https://msalah3003-blip.github.io/laab/","c":"ثقافي","d":"ألعاب.","i":"/assets/cards/laab.jpg"},{"t":"si","n":"أخبار بخمسة أسطر","u":"https://msalah3003-blip.github.io/akhbar/","c":"ثقافي","d":"الخبر في خمسة سطور ومصدره.","i":"/assets/cards/akhbar.jpg"},{"t":"si","n":"شروحات ببساطة","u":"https://msalah3003-blip.github.io/simple-explainers/","c":"علمي","d":"شروح قصيرة.","i":"/assets/cards/simple-explainers.jpg"},{"t":"si","n":"One World","u":"https://msalah3003-blip.github.io/oneworld-explained/","c":"علمي","d":"النسخة الإنجليزية.","i":"/assets/cards/oneworld-explained.jpg"},{"t":"si","n":"دليل الأسهم","u":"https://msalah3003-blip.github.io/ashum/","c":"مالي","d":"شراء الأسهم خطوة بخطوة.","i":"/assets/cards/ashum.jpg"},{"t":"si","n":"Pre-IPO Desk","u":"https://msalah3003-blip.github.io/preipo/","c":"مالي","d":"الأسواق الخاصة قبل الطرح.","i":"/assets/cards/preipo.jpg"},{"t":"si","n":"نبض الترند","u":"https://msalah3003-blip.github.io/trends/","c":"تقني","d":"ما يرتفع الآن بمصدره.","i":"/assets/cards/trends.jpg"},{"t":"si","n":"مختبر العلوم","u":"https://msalah3003-blip.github.io/mokhtar-uloom/","c":"علمي","d":"تجارب وعلوم.","i":"/assets/cards/mokhtar-uloom.jpg"},{"t":"si","n":"ورقة نحو","u":"https://msalah3003-blip.github.io/waraqat-nahw/","c":"لغوي","d":"النحو ورقة ورقة.","i":"/assets/cards/waraqat-nahw.jpg"},{"t":"si","n":"خطوات الصفحة","u":"https://msalah3003-blip.github.io/khatawat-alsafha/","c":"غير مصنف","d":"خطوات إعداد الصفحة.","i":""},{"t":"si","n":"ملخّص","u":"https://msalah3003-blip.github.io/molakhas/","c":"تعليمي","d":"ملخصات دروس المدارس.","i":"/assets/cards/molakhas.jpg"},{"t":"si","n":"لسان","u":"https://msalah3003-blip.github.io/lisan/","c":"لغوي","d":"اللغة العربية.","i":"/assets/cards/lisan.jpg"},{"t":"si","n":"محرّك الترند","u":"https://msalah3003-blip.github.io/trend-engine/","c":"تقني","d":"محرك رصد الترند.","i":""},{"t":"si","n":"صفحة المجموعة","u":"https://msalah3003-blip.github.io/brands/","c":"غير مصنف","d":"صفحة المجموعة.","i":"/assets/cards/brands.jpg"},{"t":"si","n":"الأعماق","u":"https://msalah3003-blip.github.io/deep-depths/","c":"علمي","d":"صفحة قناة الأعماق.","i":""},{"t":"si","n":"القاهرة على الخط","u":"https://msalah3003-blip.github.io/cairo-on-line/","c":"ثقافي","d":"صفحة القناة.","i":""},{"t":"si","n":"لماذا ننسى","u":"https://msalah3003-blip.github.io/why-we-forget/","c":"علمي","d":"صفحة القناة.","i":""},{"t":"si","n":"أطلس الماء العربي","u":"https://msalah3003-blip.github.io/water-atlas/","c":"علمي","d":"صفحة القناة.","i":""},{"t":"si","n":"ثغرات","u":"https://msalah3003-blip.github.io/thughrat/","c":"تقني","d":"أمن الذكاء الاصطناعي.","i":""},{"t":"si","n":"ملف الأعمال","u":"https://msalah3003-blip.github.io/portfolio/","c":"غير مصنف","d":"السيرة وملف الأعمال.","i":""},{"t":"si","n":"قائمة فحص قبل النشر","u":"https://msalah3003-blip.github.io/checklist/","c":"تعليمي","d":"قائمة فحص النشر.","i":""},{"t":"si","n":"إدارة مشاريع التشييد","u":"https://msalah3003-blip.github.io/construction-management/","c":"هندسي","d":"العقود والتأخير والجودة.","i":""},{"t":"si","n":"الكهرباء والتيار الخفيف","u":"https://msalah3003-blip.github.io/electrical-systems/","c":"هندسي","d":"الكهرباء في المباني.","i":""},{"t":"si","n":"هندسة الجيوتكنيك","u":"https://msalah3003-blip.github.io/geotech-ar/","c":"هندسي","d":"التربة قبل الخرسانة.","i":""},{"t":"si","n":"المساحة ونظم المعلومات الجغرافية","u":"https://msalah3003-blip.github.io/surveying-gis/","c":"هندسي","d":"المساحة وGIS.","i":""},{"t":"si","n":"المكتب الفني","u":"https://msalah3003-blip.github.io/technical-office/","c":"هندسي","d":"الكميات وجداول التسليح.","i":""},{"t":"si","n":"المياه والصرف","u":"https://msalah3003-blip.github.io/water-drainage/","c":"هندسي","d":"المناسيب والانحدارات.","i":""},{"t":"vd","n":"40 فهرنهايت أو أقل: درجة التلاجة اللي محدش بيقيسها","u":"https://www.youtube.com/watch?v=qY9QqUXMobE","c":"علمي","d":"شروحات ببساطة · 2026-12-07","i":"https://i.ytimg.com/vi/qY9QqUXMobE/mqdefault.jpg"},{"t":"vd","n":"الرفع مش من فوق الجناح بس: اللي ناسا بتقوله عن طيران الطيارة","u":"https://www.youtube.com/watch?v=bOJDKyNrSyc","c":"علمي","d":"علوم بسيطة · 2026-12-07","i":"https://i.ytimg.com/vi/bOJDKyNrSyc/mqdefault.jpg"},{"t":"vd","n":"تخزين الكهرباء كيمياء","u":"https://www.youtube.com/watch?v=Z01idtQjWkw","c":"تقني","d":"مستقبل العالم · 2026-12-07","i":"https://i.ytimg.com/vi/Z01idtQjWkw/mqdefault.jpg"},{"t":"vd","n":"الملح اللي في البحر جاي منين؟ الصخور والأنهار مش المصدر الوحيد","u":"https://www.youtube.com/watch?v=Yrj7p1fONvA","c":"علمي","d":"علوم بسيطة · 2026-12-07","i":"https://i.ytimg.com/vi/Yrj7p1fONvA/mqdefault.jpg"},{"t":"vd","n":"الواي فاي مش هو الإنترنت: الفرق اللي بيوفر عليك وقت","u":"https://www.youtube.com/watch?v=FspKg_KIzE8","c":"علمي","d":"شروحات ببساطة · 2026-12-07","i":"https://i.ytimg.com/vi/FspKg_KIzE8/mqdefault.jpg"},{"t":"vd","n":"الشمس أسرع مصدر للكهرباء نموًا","u":"https://www.youtube.com/watch?v=4ffpmBD9ttE","c":"تقني","d":"مستقبل العالم · 2026-12-07","i":"https://i.ytimg.com/vi/4ffpmBD9ttE/mqdefault.jpg"},{"t":"vd","n":"صوت البلوب","u":"https://www.youtube.com/watch?v=vO7sbn5nJ-U","c":"ثقافي","d":"غموض وألغاز · 2026-12-06","i":"https://i.ytimg.com/vi/vO7sbn5nJ-U/mqdefault.jpg"},{"t":"vd","n":"لماذا يطفو الجليد على الماء؟","u":"https://www.youtube.com/watch?v=qBCbMMaxaAI","c":"علمي","d":"علوم بسيطة · 2026-12-06","i":"https://i.ytimg.com/vi/qBCbMMaxaAI/mqdefault.jpg"},{"t":"vd","n":"تايبيه 101 و380 خازوق","u":"https://www.youtube.com/watch?v=enFzO9Q4mOk","c":"هندسي","d":"هندسة وعمارة · 2026-12-06","i":"https://i.ytimg.com/vi/enFzO9Q4mOk/mqdefault.jpg"},{"t":"vd","n":"حوت الرأس القوسي و200 سنة","u":"https://www.youtube.com/watch?v=coG0wDPyYmw","c":"علمي","d":"عالم الحيوان بالعربي · 2026-12-06","i":"https://i.ytimg.com/vi/coG0wDPyYmw/mqdefault.jpg"},{"t":"vd","n":"الثعلب والصدق (قصة)","u":"https://www.youtube.com/watch?v=W4h0q8u6gAQ","c":"علمي","d":"حكايات النجوم · 2026-12-06","i":"https://i.ytimg.com/vi/W4h0q8u6gAQ/mqdefault.jpg"},{"t":"vd","n":"مكتبة الإسكندرية","u":"https://www.youtube.com/watch?v=NMqscpNPwFk","c":"تاريخي","d":"تاريخ وحضارات · 2026-12-06","i":"https://i.ytimg.com/vi/NMqscpNPwFk/mqdefault.jpg"},{"t":"vd","n":"حجر رشيد","u":"https://www.youtube.com/watch?v=KVD_atxox1Y","c":"تاريخي","d":"تاريخ وحضارات · 2026-12-06","i":"https://i.ytimg.com/vi/KVD_atxox1Y/mqdefault.jpg"},{"t":"vd","n":"كتلة النجم بتحدد عمره","u":"https://www.youtube.com/watch?v=H_EP-hcMtqY","c":"علمي","d":"حكايات النجوم · 2026-12-06","i":"https://i.ytimg.com/vi/H_EP-hcMtqY/mqdefault.jpg"},{"t":"vd","n":"الأخطبوط: ثلاثة قلوب ودم أزرق","u":"https://www.youtube.com/watch?v=2Vau6FV0swo","c":"علمي","d":"عالم الحيوان بالعربي · 2026-12-06","i":"https://i.ytimg.com/vi/2Vau6FV0swo/mqdefault.jpg"},{"t":"vd","n":"كام ثانية لازم تفرك إيديك عشان الغسل يفرق؟","u":"https://www.youtube.com/watch?v=zuQgX8Jqp6c","c":"علمي","d":"شروحات ببساطة · 2026-12-05","i":"https://i.ytimg.com/vi/zuQgX8Jqp6c/mqdefault.jpg"},{"t":"vd","n":"الكافيين: 400 ملغ في اليوم يعني كام كوباية؟","u":"https://www.youtube.com/watch?v=zk6J4j7H2G0","c":"علمي","d":"شروحات ببساطة · 2026-12-05","i":"https://i.ytimg.com/vi/zk6J4j7H2G0/mqdefault.jpg"},{"t":"vd","n":"حجم الحصة على ملصق الأكل مش توصية بعدد معين","u":"https://www.youtube.com/watch?v=yyIpYXeNrKQ","c":"علمي","d":"شروحات ببساطة · 2026-12-05","i":"https://i.ytimg.com/vi/yyIpYXeNrKQ/mqdefault.jpg"},{"t":"vd","n":"كيف تعمل بطارية الهاتف","u":"https://www.youtube.com/watch?v=lbVP-YFz3a0","c":"علمي","d":"شروحات ببساطة · 2026-12-05","i":"https://i.ytimg.com/vi/lbVP-YFz3a0/mqdefault.jpg"},{"t":"vd","n":"150 دقيقة في الأسبوع: الرقم اللي منظمة الصحة العالمية بتحسبه","u":"https://www.youtube.com/watch?v=ec13dRfhYcY","c":"علمي","d":"شروحات ببساطة · 2026-12-05","i":"https://i.ytimg.com/vi/ec13dRfhYcY/mqdefault.jpg"},{"t":"vd","n":"تاريخ العلبة مش تاريخ انتهاء: إزاي تقرا التواريخ على الأكل صح","u":"https://www.youtube.com/watch?v=cct3IBKXpu8","c":"علمي","d":"شروحات ببساطة · 2026-12-05","i":"https://i.ytimg.com/vi/cct3IBKXpu8/mqdefault.jpg"},{"t":"vd","n":"مؤشر الحرارة: لماذا تحس بحرارة أعلى من الترمومتر؟","u":"https://www.youtube.com/watch?v=I2vo6TGbc9Y","c":"علمي","d":"شروحات ببساطة · 2026-12-05","i":"https://i.ytimg.com/vi/I2vo6TGbc9Y/mqdefault.jpg"},{"t":"vd","n":"كام محيط في العالم؟ الإجابة بتختلف حسب مين بيسأل","u":"https://www.youtube.com/watch?v=COtL-koYGO8","c":"علمي","d":"علوم بسيطة · 2026-12-05","i":"https://i.ytimg.com/vi/COtL-koYGO8/mqdefault.jpg"},{"t":"vd","n":"البرق: لما تسمع الرعد، الـ30 دقيقة بتبدأ إمتى؟","u":"https://www.youtube.com/watch?v=9lEzNiDo4aA","c":"علمي","d":"شروحات ببساطة · 2026-12-05","i":"https://i.ytimg.com/vi/9lEzNiDo4aA/mqdefault.jpg"},{"t":"vd","n":"متى تغيّر فرشاة الأسنان","u":"https://www.youtube.com/watch?v=7qgjfUcCZiA","c":"علمي","d":"شروحات ببساطة · 2026-12-05","i":"https://i.ytimg.com/vi/7qgjfUcCZiA/mqdefault.jpg"},{"t":"vd","n":"إيه اللي بيوقف خط إعادة التدوير؟ حاجة واحدة غلط في السلة","u":"https://www.youtube.com/watch?v=5UHWhpNNhgo","c":"علمي","d":"علوم بسيطة · 2026-12-05","i":"https://i.ytimg.com/vi/5UHWhpNNhgo/mqdefault.jpg"},{"t":"vd","n":"القطط والكلاب تحت سقف واحد: كيف يتكيفان؟","u":"https://www.youtube.com/watch?v=bc-9aL2GWbU","c":"أطفال","d":"عالم القلوب الصغيرة · 2026-11-26","i":"https://i.ytimg.com/vi/bc-9aL2GWbU/mqdefault.jpg"},{"t":"vd","n":"لولو وماكس وسرّ شجرة التين","u":"https://www.youtube.com/watch?v=jS-p82j2yew","c":"أطفال","d":"عالم القلوب الصغيرة · 2026-11-25","i":"https://i.ytimg.com/vi/jS-p82j2yew/mqdefault.jpg"},{"t":"vd","n":"رحلة التصميم المعماري: من الفكرة إلى الواقع | From Concept to Reality 🏛️✨","u":"https://www.youtube.com/watch?v=qA7I0tcoSwk","c":"هندسي","d":"هندسة وعمارة · 2026-10-27","i":"https://i.ytimg.com/vi/qA7I0tcoSwk/mqdefault.jpg"},{"t":"vd","n":"فرسان القطط الضخمة، ركبوا القطط العملاقة وأنقذوا المدينة! 🐱⚡","u":"https://www.youtube.com/watch?v=hsDS9stVGd4","c":"أطفال","d":"عالم القلوب الصغيرة · 2026-10-27","i":"https://i.ytimg.com/vi/hsDS9stVGd4/mqdefault.jpg"},{"t":"vd","n":"Architect at Work: Inside & Outside Architectural Design From Concept to Reality 🏛️✨","u":"https://www.youtube.com/watch?v=IVdVn6PbXAQ","c":"هندسي","d":"هندسة وعمارة · 2026-10-26","i":"https://i.ytimg.com/vi/IVdVn6PbXAQ/mqdefault.jpg"},{"t":"vd","n":"الكلب الذي لم يرغب به أحد.. لكنه غيّر كل شيء ","u":"https://www.youtube.com/watch?v=hmF-DFB7VdM","c":"أطفال","d":"عالم القلوب الصغيرة · 2026-10-25","i":"https://i.ytimg.com/vi/hmF-DFB7VdM/mqdefault.jpg"},{"t":"vd","n":"عندما تصبح الحيوانات الأليفة بحجم العملاق! 🐾","u":"https://www.youtube.com/watch?v=XFPFQ6I8C-M","c":"أطفال","d":"عالم القلوب الصغيرة · 2026-10-25","i":"https://i.ytimg.com/vi/XFPFQ6I8C-M/mqdefault.jpg"},{"t":"vd","n":"قصة وفاء لا تنتهي: الكلب الذي ينتظر قطاراً لن يأتي أبداً 🥺🐕","u":"https://www.youtube.com/watch?v=TKzCHMPPguU","c":"أطفال","d":"عالم القلوب الصغيرة · 2026-10-25","i":"https://i.ytimg.com/vi/TKzCHMPPguU/mqdefault.jpg"},{"t":"vd","n":"لولو: القطة الشجاعة التي أنقذت حياة صاحبها في اللحظة الأخيرة🐱❤️","u":"https://www.youtube.com/watch?v=SPJWFAitfIU","c":"أطفال","d":"عالم القلوب الصغيرة · 2026-10-25","i":"https://i.ytimg.com/vi/SPJWFAitfIU/mqdefault.jpg"},{"t":"vd","n":"الكلب المشاغب الذي غيّر حياة رجل عجوز وحيد ❤️🐾","u":"https://www.youtube.com/watch?v=BStTL4FR_yE","c":"أطفال","d":"عالم القلوب الصغيرة · 2026-10-25","i":"https://i.ytimg.com/vi/BStTL4FR_yE/mqdefault.jpg"},{"t":"vd","n":"لن تصدق ما فعله هذا القط العملاق في الشارع! 😱🐱","u":"https://www.youtube.com/watch?v=tHjc1mgNfB8","c":"أطفال","d":"عالم القلوب الصغيرة · 2026-10-24","i":"https://i.ytimg.com/vi/tHjc1mgNfB8/mqdefault.jpg"},{"t":"vd","n":"عندما تركب قطة عملاقة في شوارع المدينة! 🐱🏙️","u":"https://www.youtube.com/watch?v=B5sSrHvlbqY","c":"أطفال","d":"عالم القلوب الصغيرة · 2026-10-24","i":"https://i.ytimg.com/vi/B5sSrHvlbqY/mqdefault.jpg"},{"t":"vd","n":"ليه الصيف أيامه أطول","u":"https://www.youtube.com/watch?v=xbkXcwJWfMQ","c":"علمي","d":"علوم بسيطة · ","i":"https://i.ytimg.com/vi/xbkXcwJWfMQ/mqdefault.jpg"},{"t":"vd","n":"خرطوم الفيل","u":"https://www.youtube.com/watch?v=Nrva6A6kebU","c":"أطفال","d":"عالم القلوب الصغيرة · ","i":"https://i.ytimg.com/vi/Nrva6A6kebU/mqdefault.jpg"},{"t":"vd","n":"مؤشر الأشعة فوق البنفسجية: من 3 لـ7 محتاج حماية","u":"https://www.youtube.com/watch?v=BL0UZL2wJzc","c":"علمي","d":"شروحات ببساطة · ","i":"https://i.ytimg.com/vi/BL0UZL2wJzc/mqdefault.jpg"}], CATS=["ديني", "علمي", "تاريخي", "ثقافي", "لغوي", "رياضي", "تقني", "هندسي", "صحي", "مالي", "وظائف", "أطفال", "منزلي", "تعليمي", "غير مصنف"];
+var TYPES=[{k:"ch",l:"فيديوهات",u:"قناة",g:[["ch","قنوات"],["vd","أحدث الفيديوهات"]]},
+           {k:"bl",l:"مدونات",u:"مدونة",g:[["bl","مدونات"]]},
+           {k:"si",l:"مواقع",u:"موقع",g:[["si","مواقع"]]}];
+var state={type:null,cat:"الكل",q:""};
+function norm(s){return (s||"").toLowerCase().replace(/[\u064B-\u0652\u0670\u0640]/g,"").replace(/[\u0623\u0625\u0622\u0671]/g,"\u0627").replace(/\u0649/g,"\u064A").replace(/\u0629/g,"\u0647").replace(/[^\w\u0600-\u06FF\s]/g," ").replace(/\s+/g," ").trim();}
+DATA.forEach(function(it){it.nx=norm(it.n+" "+it.d+" "+it.c);});
+function T(k){return TYPES.filter(function(t){return t.k===k;})[0];}
+function keysOf(k){return T(k).g.map(function(x){return x[0];});}
+function sub(k){var o="";TYPES.forEach(function(t){t.g.forEach(function(g){if(g[0]===k)o=g[1];});});return o;}
+function esc(s){return (s||"").replace(/[&<>"]/g,function(c){return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c];});}
+function imgTag(it,cls){ if(it.i) return '<img class="'+(cls||"")+'" src="'+esc(it.i)+'" alt="" loading="lazy" referrerpolicy="no-referrer">'; return '<span class="'+(cls||"")+' mono" aria-hidden="true">'+esc(it.n.trim().charAt(0))+'</span>'; }
+function pool(){var p=DATA.slice();
+ if(state.type) p=p.filter(function(i){return keysOf(state.type).indexOf(i.t)>=0;});
+ if(state.cat!=="الكل") p=p.filter(function(i){return i.t!=="vd"&&i.c===state.cat;});
+ if(state.q){var q=norm(state.q);p=p.filter(function(i){return q.split(" ").every(function(w){return i.nx.indexOf(w)>=0;});});}
+ return p;}
+function counts(){var o={ch:0,bl:0,si:0,vd:0};DATA.forEach(function(i){o[i.t]++;});return o;}
+
+var wall=document.getElementById("wall"),strip=null,cats=document.getElementById("cats"),doors=document.getElementById("doors"),
+meta=document.getElementById("meta"),list=document.getElementById("list"),qEl=document.getElementById("q"),pvEl=document.getElementById("pv");
+var hoverable=window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+var ARROW='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>';
+(function(){
+  var e=document.getElementById("hstat");
+  fetch("data/site-stats.json",{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){
+    var s=j.stats;
+    e.textContent=s.channels.value+" قناة · "+s.blogs.value+" مدونة · "+s.articles.value+" مقالاً منشوراً · "+s.videos.value+" فيديو";
+  }).catch(function(){e.textContent="";});
+})();
+(function(){
+  var by={ch:[],bl:[],si:[],vd:[]};
+  DATA.forEach(function(i){if(i.i)by[i.t].push(i.i);});
+  var lists=[by.ch.slice(0,4),by.bl.slice(0,8),by.si.slice(0,8),by.vd.slice(0,6)],out=[],n=0;
+  while(out.length<26&&n<10){var added=false;for(var j=0;j<lists.length;j++){if(lists[j][n]){out.push(lists[j][n]);added=true;}}if(!added)break;n++;}
+  wall.innerHTML=out.map(function(u){return '<img src="'+esc(u)+'" alt="" loading="lazy" referrerpolicy="no-referrer">';}).join("");
+})();
+function renderCats(){
+  var html='<button class="chip" aria-pressed="'+(state.cat==="الكل")+'" data-cat="الكل">الكل</button>';
+  CATS.forEach(function(k){var n=DATA.filter(function(i){return i.c===k&&i.t!=="vd"}).length;if(!n)return;
+    html+='<button class="chip'+(state.preview===k?" prev":"")+'" aria-pressed="'+(state.cat===k)+'" data-cat="'+esc(k)+'">'+esc(k)+' <b>'+n+'</b></button>';});
+  cats.innerHTML=html;
+}
+function catItems(cat){var p=DATA.filter(function(i){return i.t!=="vd"&&i.c===cat;});return p.filter(function(i){return i.i;}).concat(p.filter(function(i){return !i.i;}));}
+function renderPreview(){
+  var cat=state.preview;
+  if(!cat||cat==="الكل"){pvEl.className="pv";pvEl.innerHTML="";return;}
+  var it=catItems(cat).slice(0,3),n=DATA.filter(function(i){return i.t!=="vd"&&i.c===cat;}).length;
+  pvEl.innerHTML='<div class="pvin"><div class="pvh"><b>'+esc(cat)+'</b><em>'+n+' عنصر</em>'
+   +'<button class="pvbtn" data-commit="'+esc(cat)+'">افتح التصنيف</button></div><div class="pvrow">'
+   +it.map(function(i){return '<span class="pvc">'+imgTag(i,"")+'<span>'+esc(i.n)+'</span></span>';}).join("")+'</div></div>';
+  pvEl.className="pv show";
+}
+function renderDoors(){
+  doors.innerHTML=TYPES.map(function(t){
+    var set=DATA.filter(function(i){return keysOf(t.k).indexOf(i.t)>=0&&i.i;}).slice(0,4);
+    var tiles=set.map(function(i){return '<img src="'+esc(i.i)+'" alt="" loading="lazy" referrerpolicy="no-referrer">';}).join("");
+    return '<button class="door" data-type="'+t.k+'" aria-expanded="'+(state.type===t.k)+'">'
+      +'<div class="mosaic">'+tiles+'<span class="msc"></span></div>'
+      +'<div class="dbody"><span class="dlb"><b>'+t.l+'</b><span>'+t.u+' · دوس تفتح</span></span>'
+      +'<span class="darrow">'+ARROW+'</span></div></button>';}).join("");
+}
+function renderList(){
+  var p=pool(),open=state.type,catOn=state.cat!=="الكل",showing=!!open||catOn||!!state.q;
+  if(!showing){meta.innerHTML='<span>اختار نوع أو صنف، أو اكتب في البحث</span><span>'+DATA.length+' عنصر</span>';list.innerHTML="";return;}
+  meta.innerHTML="<span><b>"+p.length+"</b> عنصر"+(open?" في "+T(open).l:"")+(catOn?" · "+esc(state.cat):"")+"</span><span>"+(state.q?"«"+esc(state.q)+"»":"")+"</span>";
+  if(!p.length){list.innerHTML='<div class="meta">مفيش نتائج هنا.</div>';return;}
+  var order=open?keysOf(open):["ch","vd","bl","si"],out="";
+  order.forEach(function(k){var g=p.filter(function(i){return i.t===k;});if(!g.length)return;
+    out+='<div class="grp">'+sub(k)+" · "+g.length+"</div><div class=\"ow-grid\">";
+    out+=g.map(function(i){return '<a class="ow-cell" href="'+esc(i.u)+'" target="_blank" rel="noopener noreferrer">'+imgTag(i,"ic")
+      +'<span class="tx"><span class="nm">'+esc(i.n)+'</span><span class="ds">'+esc(i.d)+(i.c?' · '+esc(i.c):'')+'</span></span></a>';}).join("");
+    out+="</div>";});
+  list.innerHTML=out;
+}
+function render(){renderCats();renderDoors();renderList();renderPreview();}
+function commit(cat){state.cat=cat;state.preview=null;state.type=null;render();
+  var t=document.querySelector(".panel").offsetTop-70;window.scrollTo({top:t,behavior:"smooth"});}
+cats.addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;var cat=b.dataset.cat;
+  if(!hoverable&&cat!=="الكل"&&state.preview!==cat){state.preview=cat;render();return;}
+  commit(cat);});
+cats.addEventListener("mouseover",function(e){if(!hoverable)return;var b=e.target.closest(".chip");if(!b)return;
+  var cat=b.dataset.cat;if(cat==="الكل"||state.preview===cat)return;state.preview=cat;render();});
+cats.addEventListener("mouseleave",function(){if(!hoverable||!state.preview)return;state.preview=null;render();});
+pvEl.addEventListener("click",function(e){var b=e.target.closest("[data-commit]");if(!b)return;commit(b.dataset.commit);});
+doors.addEventListener("click",function(e){var b=e.target.closest(".door");if(!b)return;state.type=state.type===b.dataset.type?null:b.dataset.type;render();
+  if(state.type) window.scrollTo({top:document.querySelector(".panel").offsetTop-70,behavior:"smooth"});});
+if(qEl)qEl.addEventListener("input",function(){state.q=qEl.value;render();});
+window.addEventListener("scroll",function(){var y=window.scrollY;if(wall)wall.style.transform="translateY("+(y*0.22)+"px)";},{passive:true});
+render();
+</script><script src="/assets/search.js" defer></script>
+<script src="/i18n.js" defer></script>
+<script data-goatcounter="https://alasrkol-daqiqa.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<p style="margin:18px 0"><a href="/all-articles.html"><strong>كل المقالات</strong></a> — كل قسم وصفحاته في مكان واحد</p>
+<!-- sec-links --><li style="margin:.2rem 0"><a href="/all-pages.html" style="color:inherit;font-weight:700">فهرس كل الصفحات — 3292 صفحة بالاسم</a></li><li style="margin:.2rem 0"><a href="/molakhas-all.html" style="color:inherit;font-weight:700">فهرس الملخصات الكامل — كل الملخصات في صفحة واحدة</a></li><li style="margin:.2rem 0"><a href="/tr/" style="color:inherit">Dünya Açıklandı · One World</a></li><li style="margin:.2rem 0"><a href="/discover-the-world/" style="color:inherit">اكتشف العالم · عالم واحد</a></li><li style="margin:.2rem 0"><a href="/le-monde-du-futur/" style="color:inherit">Le Monde du Futur — une question, une vidéo, une minute</a></li><li style="margin:.2rem 0"><a href="/die-welt-der-zukunft/" style="color:inherit">Die Welt der Zukunft — eine Frage, ein Video, eine Minute</a></li><li style="margin:.2rem 0"><a href="/el-mundo-del-futuro/" style="color:inherit">El Mundo del Futuro — una pregunta, un vídeo, un minuto</a></li><li style="margin:.2rem 0"><a href="/it/" style="color:inherit">Il Mondo Spiegato · One World</a></li><li style="margin:.2rem 0"><a href="/pt/" style="color:inherit">O Mundo Explicado · One World</a></li><li style="margin:.2rem 0"><a href="/de/" style="color:inherit">Die Welt Erklärt · One World</a></li><li style="margin:.2rem 0"><a href="/ar/" style="color:inherit">الأقسام العربية · عالم واحد</a></li><li style="margin:.2rem 0"><a href="/fr/" style="color:inherit">Le Monde Expliqué · One World</a></li><li style="margin:.2rem 0"><a href="/es/" style="color:inherit">El Mundo Explicado · One World</a></li><li style="margin:.2rem 0"><a href="/al-fiqh/" style="color:inherit">الفقه بالدليل · عالم واحد</a></li><li style="margin:.2rem 0"><a href="/empire-app/" style="color:inherit">تطبيق الإمبراطورية: أدوات الهندسة والتشييد · عالم واحد</a></li><li style="margin:.2rem 0"><a href="/portfolio/" style="color:inherit">محمد صلاح — هندسة وعمارة | Mohamed Salah, Architect</a></li><li style="margin:.2rem 0"><a href="/mukhtabar-alsuluk/" style="color:inherit">مختبر السلوك — سؤال واحد عن سلوك الإنسان، والتجربة والنتيجة في دقيقة</a></li><li style="margin:.2rem 0"><a href="/properties/" style="color:inherit">فهرس المواقع: كل موقع وموضوعه وقاعدة النسبة · عالم واحد</a></li><li style="margin:.2rem 0"><a href="/sections/" style="color:inherit">كل الأقسام — عالم واحد</a></li><li style="margin:.2rem 0"><a href="/al-riyadh-tamshi/" style="color:inherit">الرياض تمشي — مشوار واحد بخطواته في كل فيديو</a></li><li style="margin:.2rem 0"><a href="/disclosure/" style="color:inherit">إفصاح العمولة — عالم واحد</a></li><li style="margin:.2rem 0"><a href="/sallaha-codes/" style="color:inherit">أكواد أعطال الأجهزة المنزلية: فهرس الماركات</a></li><li style="margin:.2rem 0"><a href="/gelecegin-dunyasi/" style="color:inherit">Geleceğin Dünyası — her videoda tek bir bilim sorusu</a></li><li style="margin:.2rem 0"><a href="/efham-elkora/" style="color:inherit">افهم الكورة — مادة واحدة في القانون، بشرح يخليك تفهم قرار الحكم</a></li><li style="margin:.2rem 0"><a href="/thiqa/" style="color:inherit">ثِقة — مواقعنا وقنواتنا</a></li><li style="margin:.2rem 0"><a href="/qisas-al-anbiya/" style="color:inherit">قصص الأنبياء بالدليل · عالم واحد</a></li><li style="margin:.2rem 0"><a href="/cairo-on-line/" style="color:inherit">القاهرة على الخط · عالم واحد</a></li><li style="margin:.2rem 0"><a href="/load-logic/" style="color:inherit">Load Logic — one engineering question, answered with the numbers</a></li><li style="margin:.2rem 0"><a href="/prayer-times/" style="color:inherit">مواقيت الصلاة في مصر — كل المحافظات ومدن القاهرة · عالم واحد</a></li><li style="margin:.2rem 0"><a href="/aya-qissa/" style="color:inherit">آية وقصة · عالم واحد</a></li><li style="margin:.2rem 0"><a href="/molakhas/islamiyyat/" style="color:inherit">إسلاميات — ملخّص · عالم واحد</a></li><section style="margin:26px 0;padding:16px 18px;border-top:1px solid #e2e2e2"><h2 style="font-size:1.05rem;margin:0 0 10px">أقسام الموقع</h2><ul style="margin:0;padding-inline-start:18px;font-size:14px;line-height:1.9;columns:2;column-gap:26px"><li style="margin:.2rem 0"><a href="/tiktok-privacy.html" style="color:inherit">سياسة الخصوصية — تطبيق تيك توك | عالم واحد</a></li></ul></section><section id="khidmat"><div class="wrap"><div class="sechead" data-reveal="rule"><h2>خدمات مجانية</h2></div><p style="margin:0 0 10px;font-size:.95rem;opacity:.8">ثلاث أدوات مجانية بدون إعلانات وبدون تسجيل، تشتغل في المتصفح. <a href="/khidmat/" style="color:inherit;font-weight:700">كل الخدمات ←</a></p><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:0;padding:0"><li style="list-style:none"><a href="/khidmat/dalil.html" style="display:block;padding:12px 14px;border:1px solid rgba(128,128,128,.35);border-radius:10px;text-decoration:none"><b style="display:block;font-size:1.05rem">دليل المحتوى</b><span style="display:block;font-size:.85rem;opacity:.75;margin-top:4px">ابحث في 162 صفحة من مواقعنا ووصل للصفحة على طول</span></a></li><li style="list-style:none"><a href="/khidmat/khitta.html" style="display:block;padding:12px 14px;border:1px solid rgba(128,128,128,.35);border-radius:10px;text-decoration:none"><b style="display:block;font-size:1.05rem">خطة المذاكرة</b><span style="display:block;font-size:.85rem;opacity:.75;margin-top:4px">جدول يومي بالمادة والوقت لحد الامتحان، جاهز للطباعة</span></a></li><li style="list-style:none"><a href="/khidmat/nass.html" style="display:block;padding:12px 14px;border:1px solid rgba(128,128,128,.35);border-radius:10px;text-decoration:none"><b style="display:block;font-size:1.05rem">منسّق النص العربي</b><span style="display:block;font-size:.85rem;opacity:.75;margin-top:4px">تشكيل وأرقام ومسافات، وفقرات HTML جاهزة للنشر</span></a></li></ul></div></section><section><div class="wrap"><div class="sechead" data-reveal="rule"><h2>خدمات يومية</h2></div><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:0;padding:0"><li style="list-style:none"><a href="/ala-ras-kol-daqiqa/al-dollar-bkam-al-yom/" style="display:block;padding:12px 14px;border:1px solid rgba(128,128,128,.35);border-radius:10px;text-decoration:none"><b style="display:block;font-size:1.05rem">الدولار بكام النهاردة</b><span style="display:block;font-size:.85rem;opacity:.75;margin-top:4px">سعر الدولار في البنوك المصرية</span></a></li><li style="list-style:none"><a href="/ala-ras-kol-daqiqa/al-taqs-fi-al-qahira/" style="display:block;padding:12px 14px;border:1px solid rgba(128,128,128,.35);border-radius:10px;text-decoration:none"><b style="display:block;font-size:1.05rem">الطقس في القاهرة</b><span style="display:block;font-size:.85rem;opacity:.75;margin-top:4px">حالة الجو وحرارة النهاردة</span></a></li><li style="list-style:none"><a href="/ala-ras-kol-daqiqa/al-ahly-heylab-emta/" style="display:block;padding:12px 14px;border:1px solid rgba(128,128,128,.35);border-radius:10px;text-decoration:none"><b style="display:block;font-size:1.05rem">الأهلي هيلعب امتى</b><span style="display:block;font-size:.85rem;opacity:.75;margin-top:4px">مواعيد مباريات الأهلي</span></a></li><li style="list-style:none"><a href="/ala-ras-kol-daqiqa/akhbar-misr-al-yom/" style="display:block;padding:12px 14px;border:1px solid rgba(128,128,128,.35);border-radius:10px;text-decoration:none"><b style="display:block;font-size:1.05rem">أخبار مصر اليوم</b><span style="display:block;font-size:.85rem;opacity:.75;margin-top:4px">آخر أخبار مصر أولًا بأول</span></a></li></ul></div></section></body></html>
+

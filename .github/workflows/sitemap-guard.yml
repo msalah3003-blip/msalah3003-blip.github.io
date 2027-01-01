@@ -1,0 +1,77 @@
+name: sitemap guard
+# 2026-12-28 (main): the hourly cron on sitemap-daily stopped firing - last run 00:02Z, nothing for
+# 6.5 hours, and the big map sat 13 hours stale while the section maps were correct. A scheduled
+# workflow is not a guarantee on GitHub; it is dropped under load.
+# This runs after every successful deploy (which happens dozens of times an hour anyway) and asks a
+# single question: how old is the map? If it is an hour old it dispatches sitemap-daily. If it is
+# three hours old it fails, so the staleness is visible in the Actions list instead of being found
+# by accident.
+on:
+  # 2026-12-28 (main): workflow_run has not fired once since this file landed on main while two
+  # successful deploys completed after it, so it is not relied on alone. The cron is the second
+  # net: hourly at :17, offset from sitemap-daily's :23 so the two never race.
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      force_age_minutes:
+        # MANUAL TESTING ONLY. Ignored on workflow_run and schedule - the env line below
+        # gates it on github.event_name == 'workflow_dispatch'.
+        description: 'MANUAL TEST ONLY: pretend the map is this many minutes old'
+        required: false
+permissions:
+  actions: write
+  contents: read
+jobs:
+  guard:
+    # 2026-12-29 (main): runs on schedule and manual dispatch only. The workflow_run
+    # trigger was removed because it fed the deploy rebuild loop; this condition keeps
+    # workflow_dispatch working for manual tests.
+    if: github.event_name != 'workflow_run'
+    runs-on: ubuntu-latest
+    steps:
+      - name: how old is the map
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # workflow_dispatch only: on workflow_run and schedule this is always empty,
+          # so a production trigger can never make the guard think the map is old.
+          FORCE_AGE: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.force_age_minutes || '' }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, sys, datetime
+          token = os.environ['GH_TOKEN']
+          api = os.environ['GITHUB_API_URL']
+          repo = os.environ['GITHUB_REPOSITORY']
+          out = subprocess.run(['curl', '-sS', '-H', 'Authorization: Bearer ' + token,
+                                '-H', 'Accept: application/vnd.github+json',
+                                api + '/repos/' + repo + '/commits?path=sitemap-all.xml&per_page=1'],
+                               capture_output=True, text=True).stdout
+          data = json.loads(out)
+          stamp = data[0]['commit']['committer']['date']
+          when = datetime.datetime.fromisoformat(stamp.replace('Z', '+00:00'))
+          age_real = (datetime.datetime.now(datetime.timezone.utc) - when).total_seconds() / 60
+          age = age_real
+          forced = (os.environ.get('FORCE_AGE') or '').strip()
+          if forced:
+              try:
+                  age = float(forced)
+                  print('TEST RUN: forced age %.0f minutes (real age was %.0f)' % (age, age_real))
+              except ValueError:
+                  print('ignoring a non-numeric force_age_minutes: %r' % forced)
+          print('map last changed %s (%.0f minutes ago)' % (stamp, age))
+          if age < 60:
+              print('fresh, nothing to do')
+              sys.exit(0)
+          code = subprocess.run(['curl', '-sS', '-o', '/tmp/d.txt', '-w', '%{http_code}',
+                                 '-X', 'POST',
+                                 '-H', 'Authorization: Bearer ' + token,
+                                 '-H', 'Accept: application/vnd.github+json',
+                                 api + '/repos/' + repo + '/actions/workflows/sitemap-daily.yml/dispatches',
+                                 '-d', '{"ref":"main"}'],
+                                capture_output=True, text=True).stdout
+          print('dispatched sitemap-daily, answer', code)
+          if code != '204':
+              sys.exit('dispatch failed')
+          if age >= 180:
+              sys.exit('map was %.0f minutes old - too stale to stay quiet' % age)
+          PY

@@ -1,0 +1,34 @@
+/* /lang/lang.css — the site's own palette and type, applied to the language-exam pages.
+   These pages are standalone (plain h1/h2/p/ul, no site classes), so this file carries only the
+   base layer: the tokens from the site root's stylesheet, a readable measure, and RTL spacing.
+   main, 2026-12-27 00:43: a page that runs the full width of a desktop window reads as unfinished. */
+:root{
+  --g:#08281f;--g2:#0f4b41;--gold:#c8892a;--gold2:#f0c979;
+  --cream:#f7f1e3;--paper:#fffdf8;--ink:#04201c;--muted:#6f6a5c;--line:rgba(8,40,31,.14);
+  --f:"Noto Sans Arabic","Noto Naskh Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{margin:0;padding:0;background:var(--cream)}
+body{
+  font-family:var(--f);background:var(--cream);color:var(--ink);
+  -webkit-text-size-adjust:100%;line-height:1.95;font-size:17px;
+  /* the pages carry no <main> wrapper, so the measure lives on the body itself */
+  max-width:760px;margin:0 auto;padding:28px 20px 56px;
+}
+main,.wrap{max-width:760px;margin:0 auto}
+h1{font-size:1.55rem;line-height:1.45;margin:0 0 18px;color:var(--g)}
+h2{font-size:1.15rem;line-height:1.5;margin:30px 0 10px;color:var(--g2);
+   border-top:1px solid var(--line);padding-top:18px}
+p{margin:0 0 14px}
+ul{margin:0 0 16px;padding-inline-start:22px}
+li{margin:6px 0}
+a{color:var(--g2);text-decoration:none;border-bottom:1px solid rgba(15,75,65,.28)}
+a:hover{color:var(--gold);border-bottom-color:var(--gold)}
+strong{color:var(--g);font-weight:700}
+hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+@media (max-width:600px){
+  body{font-size:16px;line-height:1.9}
+  body{padding:20px 16px 44px}
+  h1{font-size:1.3rem}
+  h2{font-size:1.05rem;margin-top:24px}
+}

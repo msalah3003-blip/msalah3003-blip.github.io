@@ -1,0 +1,88 @@
+{
+  "schema": "site-stats/1",
+  "generated_at": "2026-12-29T09:01:00+02:00",
+  "rule_ar": "كل رقم على صفحة بيقرا من هنا. والرقم مالوش وجود من غير مصدره وتاريخ قراءته. ورقم مالوش قياس كامل مابيظهرش.",
+  "rule_en": "Every number on a page reads from here. A number does not exist without its source and its read date. A number with no complete measurement does not appear.",
+  "stats": {
+    "channels": {
+      "value": 21,
+      "public": true,
+      "label_ar": "قناة يوتيوب",
+      "label_en": "YouTube channels",
+      "definition_ar": "قناة عليها فيديو واحد على الأقل من الـ٢١، من نفس القراءة الحيّة لصفحات القنوات.",
+      "definition_en": "A channel with at least one video out of the 21, from the same live read of the channel pages.",
+      "source": "https://www.youtube.com/<handle>/about -> videoCountText, read by .github/counts/refresh_counts.py (channel_counts_live)",
+      "source_field": "channel_counts_live()",
+      "read_at": "2026-12-29T09:00:54+02:00"
+    },
+    "videos": {
+      "value": 482,
+      "public": true,
+      "label_ar": "فيديو منشور",
+      "label_en": "published videos",
+      "definition_ar": "إجمالي الفيديوهات العامة على القنوات الـ٢١، من عدد يوتيوب اللي بيعرضه في صفحة كل قناة (videoCountText). القراءة كاملة: ٢١/٢١ قناة. كان ٣٤٣ في قراءة ١٦ ديسمبر بالـAPI.",
+      "definition_en": "Total public videos across the 21 channels, from the count YouTube prints on each channel page (videoCountText). The read is complete: 21/21 channels. It was 343 in the 16 December API read.",
+      "source": "https://www.youtube.com/<handle>/about -> videoCountText, read by .github/counts/refresh_counts.py (channel_counts_live)",
+      "source_field": "channel_counts_live()",
+      "read_at": "2026-12-29T09:00:54+02:00",
+      "previous": {
+        "value": 343,
+        "read_at": "2026-12-16T10:57:29+02:00",
+        "source": "empire-app/data/channel-stats.json (YouTube Data API v3)"
+      }
+    },
+    "blogs": {
+      "value": 20,
+      "public": true,
+      "label_ar": "مدونة على بلوجر",
+      "label_en": "blogs",
+      "definition_ar": "مدونات بلوجر اللي بتتقرا من فيد بلوجر نفسه، واحدة واحدة (blogs_read). القايمة في .github/counts/refresh_counts.py.",
+      "definition_en": "Blogger blogs read one by one from Blogger's own feed (blogs_read). The list lives in .github/counts/refresh_counts.py.",
+      "source": "empire-app/status/stages.json (stage 2)",
+      "source_field": "fields.blogs_read",
+      "read_at": "2026-12-13T13:28:32Z"
+    },
+    "articles": {
+      "value": 515,
+      "public": true,
+      "label_ar": "مقال منشور على المدونات",
+      "label_en": "published articles across the blogs",
+      "definition_ar": "منشورات المدونات الـ٢٠، من نفس القراءة اللي عدّت المدونات.",
+      "definition_en": "Posts across the 20 blogs, from the same read that counted the blogs.",
+      "source": "empire-app/status/stages.json (stage 2)",
+      "source_field": "fields.posts_total",
+      "read_at": "2026-12-13T13:28:32Z"
+    },
+    "pages": {
+      "value": 108,
+      "public": true,
+      "label_ar": "صفحة ثابتة",
+      "label_en": "static pages",
+      "definition_ar": "مجموع فيد الصفحات (about, contact, privacy) لكل مدونة من المدونات الـ٢٠. بيتقرا في كل تشغيل لـrefresh_counts.py.",
+      "definition_en": "Sum of each blog's pages feed (about, contact, privacy) over the 20 blogs. Read on every refresh_counts.py run.",
+      "source": ".github/counts/refresh_counts.py (blogger_pages, live)",
+      "source_field": "computed at run time",
+      "read_at": "2026-12-28T02:59:44Z",
+      "read_at_note_ar": "آخر تشغيل كامل ناجح (.github/counts/last-run.txt)"
+    },
+    "sitearticles": {
+      "value": 4330,
+      "public": false,
+      "label_ar": "مقال في المواقع",
+      "label_en": "site articles",
+      "definition_ar": "روابط المقالات في خرائط المواقع الخمسة، بعد استبعاد صفحات الهيكل. مقيس، بس main قرر إنه مايظهرش على الصفحة.",
+      "definition_en": "Article URLs in the five sites' sitemaps, chrome excluded. Measured, but main decided it does not appear on the page.",
+      "source": ".github/counts/refresh_counts.py (site_articles, live)",
+      "source_field": "computed at run time",
+      "read_at": "2026-12-28T02:59:44Z"
+    }
+  },
+  "internal_only": {
+    "note_ar": "أرقام بتتولد من قوائم الواجهة، مش من قياس. ممنوع تظهر للجمهور، ومكتوبة هنا بس عشان محدش يرجع يخترعها.",
+    "channels_cards_ar": 28,
+    "blogs_cards_ar": 37,
+    "videos_in_list_ar": 41,
+    "channels_subscribe_line_ar": 31,
+    "why_ar": "الأربعة دول عدّ كروت في مصفوفة DATA في index.html (counts() بيعدي عليها ويعدّ بالنوع ch/bl/vd). مش عدد قنوات ولا عدد فيديوهات منشورة."
+  }
+}

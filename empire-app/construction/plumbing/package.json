@@ -1,0 +1,85 @@
+{
+ "schema": "empire.package/1",
+ "id": "M-PACKAGE-2026-12-16-RevB",
+ "title_ar": "حزمة التخصص الصحي/الميكانيكا (M)",
+ "generated_at": "2026-12-16T15:25:00+02:00",
+ "status": "design-stage — مش للتنفيذ",
+ "files": [
+  {
+   "path": "plumbing.json",
+   "bytes": 3811,
+   "sha256": "56f789815d179d4d42e00a2dbea23d50689389f960824c1a8f9c0a05986fd443"
+  },
+  {
+   "path": "project.json",
+   "bytes": 1586,
+   "sha256": "53a2b0c701897fa8efa31f8364cdec747834638f83547ca9ef435af2f321c774"
+  },
+  {
+   "path": "plumb_engine.py",
+   "bytes": 3997,
+   "sha256": "70a0cb35b7f82f467bd92845f55c9eec43bb2ab03441bbd2eddc6f38caf1bbb0"
+  },
+  {
+   "path": "gen_m.py",
+   "bytes": 11073,
+   "sha256": "9d784a6705bf863e01a615c90f265a75b7eafb849cc44616b6a9b650867d5ae6"
+  },
+  {
+   "path": "gen_cover_m.py",
+   "bytes": 4649,
+   "sha256": "64f4114d532131758a809a1362e9a8a6a696836a3d2cc2c45b0f27363ce1eea4"
+  },
+  {
+   "path": "out/plumb_design.json",
+   "bytes": 3121,
+   "sha256": "82430b40ebebc11ef95d98891e0c489c959d82818bd16971bafa689138229b40"
+  },
+  {
+   "path": "out/M-101.pdf",
+   "bytes": 163918,
+   "sha256": "590286e03b2293eb7011d4e761850ca47aa4dc39f0287e2a0c5b9ca0dbbc0141"
+  },
+  {
+   "path": "out/M-102.pdf",
+   "bytes": 85236,
+   "sha256": "a92b4061380588cad82357f6df0d0a0da2594f7213db2fd7a6272f065a6819ad"
+  },
+  {
+   "path": "out/M-103.pdf",
+   "bytes": 74753,
+   "sha256": "19df24fc0aeed0eed6798405eca7c21b5ce7c6f143e9199e28881592bbcbffd1"
+  },
+  {
+   "path": "M-PACKAGE_PLUMBING_2026-12-16_RevB.pdf",
+   "bytes": 342079,
+   "sha256": "95a3a54f7b5274bda601e6efcf4ea69f05ace62139bbc5ac1e5c9cb3d18c7c8c"
+  },
+  {
+   "path": "superseded/M-PACKAGE_PLUMBING_2026-12-15.pdf",
+   "bytes": 328322,
+   "sha256": "5dbadb6d4a6257029478c6e27a24f284fecd0f9be68a71223f403a76a21c101b"
+  },
+  {
+   "path": "plumb_design.json",
+   "bytes": 3121,
+   "sha256": "82430b40ebebc11ef95d98891e0c489c959d82818bd16971bafa689138229b40"
+  }
+ ],
+ "claims": [
+  "كل رقم على اللوحات مولّد من out/plumb_design.json",
+  "أساس التصميم مصدرين بتواريخ قراءة (plumbing.json)",
+  "مفيش نسخة JS للتخصص ده — المحرك بايثون بس"
+ ],
+ "revisions": [
+  {
+   "sheet": "M-101 · M-102 · M-103",
+   "rev": "B",
+   "date": "2026-12-16",
+   "note": "Rev B (16 Dec 2026): تعديل هندسة الفراغات لتحقيق المادة 94 — نفس التعديل المطبق على الكهرباء والحريق والداخلي.",
+   "previous": "superseded/M-PACKAGE_PLUMBING_2026-12-15.pdf",
+   "previous_package": "superseded/M-PACKAGE_PLUMBING_2026-12-15.pdf",
+   "why": "أطوال المواسير من العمود اتغيرت في 5 فراغات: MST 8.1 ← 8.4 م · BED2 5.3 ← 5.8 م · BED3 2.9 ← 3.2 م · BATH2 2.4 ← 2.6 م · COR 3.9 ← 4.1 م. وحدات التحميل 23 والتصريف 11.9 والماسورة 32x5.4 والـStack DN 100 زي ما هم."
+  }
+ ]
+}

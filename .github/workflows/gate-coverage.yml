@@ -1,0 +1,46 @@
+name: gate coverage
+
+# 2026-12-29 (main): الحارس بيسجّل الرفض بس، والـpush اللي ما بيفجّرش workflows (publisher
+# بـGITHUB_TOKEN) ما بيوصلهوش أصلًا. القياس ده بيمسح آخر ٤٠ كوميت كل ٦ ساعات، ويكتب صف
+# `log-only` لكل كوميت ما اتفحصش بسببه، وبيكتب التغطية في gate-coverage.json.
+# مش بيمنع حاجة — بيخلّي الغياب مقاس ومقروء بدل ما يتقري «نضيف».
+on:
+  schedule:
+    - cron: '35 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: gate-coverage
+  cancel-in-progress: true
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Measure the last 40 commits and name the ones the gate never saw
+        run: |
+          set -euo pipefail
+          git config user.name "gate-coverage"
+          git config user.email "gate-coverage@users.noreply.github.com"
+          git fetch origin main -q
+          python3 .github/gate_coverage.py
+      - name: Commit the coverage and the missing rows
+        run: |
+          set -euo pipefail
+          git add gate-exits.jsonl gate-coverage.json
+          if git diff --cached --quiet; then
+            echo "no change"; exit 0
+          fi
+          git commit -q -m "gate coverage: measure the last 40 commits" -m "Agent: gate-coverage"
+          for i in 1 2 3; do
+            git fetch origin main -q || true
+            git rebase --autostash -q origin/main || true
+            if git push -q origin HEAD:main; then echo "pushed on attempt $i"; exit 0; fi
+            sleep 5
+          done
+          echo "::error::coverage could not be pushed"
+          exit 1

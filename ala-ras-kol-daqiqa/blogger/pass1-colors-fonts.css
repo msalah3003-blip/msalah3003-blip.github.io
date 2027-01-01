@@ -1,0 +1,77 @@
+/* ============================================================
+   على رأس كل دقيقة — بلوجر · الملف الأول (آمن)
+   ألوان + خطوط + مقاسات حروف + تباعد أسطر. مفيهوش أي حاجة
+   بتلمس العرض أو الـdisplay أو الـflex/grid أو الـposition.
+   A-14 · 2026-12-26
+   ============================================================ */
+
+@font-face{
+  font-family:'Amiri Site';font-style:normal;font-weight:700;font-display:swap;
+  src:url(https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/fonts/amiri-ar-700-sub.woff2) format('woff2');
+}
+@font-face{
+  font-family:'Naskh Site';font-style:normal;font-weight:400 700;font-display:swap;
+  src:url(https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/fonts/naskh-ar-sub.woff2) format('woff2');
+}
+
+:root{
+  --paper:#f8f5ee; --paper-2:#f1ece1; --paper-3:#e9e2d3;
+  --ink:#12100c; --ink-2:#3a332a; --muted:#7b7266;
+  --rule:#ded5c4; --rule-2:#c9bea9;
+  --accent:#9c1d15; --accent-2:#7a1610; --accent-wash:#f4e7e3;
+  --dark:#14110c; --dark-2:#1e1a14;
+  --display:'Amiri Site','Amiri','Noto Naskh Arabic',serif;
+  --body:'Naskh Site','Noto Naskh Arabic','Geeza Pro',Tahoma,serif;
+  --ui:'Noto Naskh Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+}
+
+/* ---------- النص والألوان ---------- */
+body{background:var(--paper);color:var(--ink);
+  font-family:var(--body);font-size:19px;line-height:1.95;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--display);font-weight:700;line-height:1.3;color:var(--ink)}
+
+/* ---------- الهيدر ---------- */
+.Header h1.title,.Header .title a{font-family:var(--display);font-weight:700;
+  font-size:clamp(30px,4.4vw,46px);line-height:1.15;color:var(--ink)}
+.Header h1.title a:hover{color:var(--accent)}
+.Header .description,.Header .description a{font-family:var(--ui);font-size:12.5px;color:var(--muted)}
+
+/* ---------- البوست ---------- */
+.post-title,.post h2.post-title,.post h3.post-title{font-family:var(--display);font-weight:700;
+  font-size:clamp(22px,2.6vw,30px);line-height:1.35}
+.post-title a{color:var(--ink)}
+.post-title a:hover{color:var(--accent)}
+.post-body{font-family:var(--body);font-size:19px;line-height:1.95;color:var(--ink)}
+.post-body a{color:var(--accent)}
+.post-body a:hover{color:var(--accent-2)}
+.post-body h2,.post-body h3,.post-body h4{font-family:var(--display)}
+.post-body blockquote{background:var(--accent-wash);color:var(--ink)}
+.post-body code,.post-body pre{background:var(--paper-3)}
+.post-footer,.post-timestamp,.post-author,.post-comment-link{font-family:var(--ui);font-size:12px;color:var(--muted)}
+.post-footer a{color:var(--ink-2)}
+.post-labels a{color:var(--accent);background:var(--accent-wash);font-family:var(--ui);font-size:11px;font-weight:600}
+.blog-pager{font-family:var(--ui);font-size:13px}
+.blog-pager a{color:var(--ink)}
+
+/* ---------- الودجتس ---------- */
+.widget h2,.widget .title{font-family:var(--ui);font-size:13px;font-weight:700;color:var(--ink)}
+.widget,.widget-content,.widget li{font-family:var(--body);font-size:15px;line-height:1.8;color:var(--ink-2)}
+.widget a{color:var(--ink-2)}
+.widget a:hover{color:var(--accent)}
+
+/* ---------- الفوتر ---------- */
+.footer-outer,.footer-inner,.footer-outer .widget{background:var(--dark-2);color:#e9e2d5}
+.footer-outer .widget h2,.footer-outer .widget .title{font-family:var(--ui);font-size:11px;
+  font-weight:600;color:rgba(233,226,213,.5)}
+.footer-outer .widget,.footer-outer .widget-content,.footer-outer p{color:rgba(233,226,213,.72);
+  font-family:var(--body);font-size:14px;line-height:1.85}
+.footer-outer a{color:rgba(233,226,213,.78)}
+.footer-outer a:hover{color:#fff}
+.footer-outer li{font-size:13px}
+
+/* ---------- صندوق اللينك المشترك ---------- */
+.ala-readon{background:var(--paper-2);color:var(--ink);font-family:var(--ui);font-size:14px;line-height:1.8}
+.ala-readon a{color:var(--accent);font-weight:700}
+.ala-readon span{color:var(--muted);font-size:11.5px}

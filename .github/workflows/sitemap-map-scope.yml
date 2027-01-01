@@ -1,0 +1,56 @@
+name: sitemap map scope
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  scope:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: keep three retired paths out of the map
+        run: |
+          python3 - <<'PY'
+          import pathlib, sys
+          p = pathlib.Path('.github/sitemap_finalize.py')
+          s = p.read_text(encoding='utf-8')
+          if 'EXCLUDE_MAP' in s:
+              print('already applied'); sys.exit(0)
+          a1 = "               'node_modules/', '_site/')"
+          add = a1 + '''
+
+
+          # 2026-12-27 (main): three paths stay off the map on purpose, and only the map changes -
+          # the pages keep serving 200 and keep their canonical.
+          #   /simple-explainers/     retired into /sharh-bebasata/ (noindex + banner on its pages)
+          #   /market/disclosure/     kept live, out of the map
+          #   /market/en/disclosure/  kept live, out of the map
+          EXCLUDE_MAP = ('/simple-explainers', '/market/disclosure', '/market/en/disclosure')
+
+
+          def excluded(rest):
+              r = rest.rstrip('/')
+              return any(r == p or r.startswith(p + '/') for p in EXCLUDE_MAP)
+          '''
+          if a1 not in s:
+              print('anchor 1 not found'); sys.exit(1)
+          s = s.replace(a1, add, 1)
+          a2 = "    if rest in dead:\n        return False\n"
+          if a2 not in s:
+              print('anchor 2 not found'); sys.exit(1)
+          s = s.replace(a2, "    if rest in dead or excluded(rest):\n        return False\n", 1)
+          p.write_text(s, encoding='utf-8')
+          print('sitemap_finalize now excludes the three paths')
+          PY
+          python3 -c "import sys; sys.path.insert(0,'.github'); import sitemap_finalize as f; print(f.excluded('/simple-explainers/'), f.excluded('/simple-explainers/about.html'), f.excluded('/market/disclosure'), f.excluded('/market/disclosure/'), f.excluded('/market/en/disclosure/'), f.excluded('/market/other/'))"
+      - name: commit and push with a checked status
+        run: |
+          git config user.name "msalah3003-blip"
+          git config user.email "msalah3003-blip@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to change"; exit 0; fi
+          git commit -m "sitemap: keep simple-explainers and both disclosure pages out of the map" -m "Only the map changes. All three keep serving 200 and keep their canonical; the retired hub also gets noindex and a banner in its own repo." -m "Agent: agent-01MAVAQEGFY027E91946DHW2GY"
+          ok=0
+          for i in 1 2 3 4; do git pull --rebase --autostash -q origin main || true; if git push origin HEAD:main; then ok=1; break; fi; sleep 6; done
+          if [ "$ok" != 1 ]; then echo "PUSH FAILED after 4 attempts"; exit 1; fi
+          echo "pushed $(git rev-parse HEAD)"

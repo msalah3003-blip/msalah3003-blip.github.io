@@ -1,0 +1,1177 @@
+name: trends
+
+# Runs the trend engine here, in the hub, and publishes the feed into data/trends/.
+#
+# Why the hub and not trend-engine: GITHUB_TOKEN is scoped to the repository it runs in, so a workflow
+# in trend-engine can commit its own archive copy but can never write this feed. Measured 2026-12-12:
+# seven scheduled runs of trend-engine's trends.yml, all green, and this feed did not move once.
+#
+# Why it needs the ceiling it has: the run of 2026-12-12T11:12Z was cut at 720s inside the engine stage
+# and wrote the payload it already had, so the commit carried the previous generated_at and the feed
+# stayed 26 hours old. The engine's ceiling is CPU time now, not wall clock, and this job gives it a
+# bigger budget and a source cache so a slow network cannot eat the pass.
+#
+# 2026-12-13: this workflow now also runs the builder. Until tonight nothing did. The four artifacts
+# under empire-app/data/trends were committed by hand from a local build, which is why a fix could be
+# real and absent at the same time: the served queue-export.json was generated_at 17:27:37Z with 112
+# rows while a local build produced 114 rows with the age fields that had just been added.
+
+# Reading a run that looks stuck: run.updated_at moves on transitions, not as a heartbeat, and the job
+# logs endpoint returns BlobNotFound while the job is in flight, so neither tells you whether the
+# runner is alive. Step status is the only live signal, and it means something only against a
+# baseline: "Run the engine" has taken 18-19 minutes on every pass measured so far, and the job's
+# ceiling is 45. Check the step's started_at against the clock before calling it a hang.
+
+on:
+  # RESTORED 2026-12-13T08:55Z, on a newer measurement than the one that removed it. With no cron in this
+  # file the line took 0 scheduled triggers against 8 expected, while gapscan (07:30) and refresh-counts
+  # (04:43) both recorded scheduled runs in the same period. So scheduling works in this repository and
+  # this line was the one not waking up on its own. The minute is the one the old hourly line used
+  # (its 01:17Z and 02:17Z fires are named below), so a fire can be compared with the old ones directly.
+  # What to check when a fire is missing: the workflow's own state first (disabled_manually or
+  # disabled_inactivity), then whether the file with the cron is on the default branch. The cron is the
+  # last thing to suspect, not the first.
+  schedule:
+    # 2026-12-24: hourly at :17, and the feed was 112 minutes old when it was measured. The owner's
+    # requirement is that a story reaches the site inside 60 minutes of appearing, which an hourly
+    # clock cannot meet even when every fire lands: one build takes about seven minutes, so an hourly
+    # build leaves the feed 7-67 minutes old. Every 20 minutes puts the steady state at 20-27 minutes.
+    # GitHub's scheduler is imprecise (a fire can arrive minutes late) and this repository has
+    # measured schedule delivery failing for whole hours, which is why the workflow_run and push
+    # triggers stay: they are what carries the clock when a cron fire is missed.
+    # 2026-12-29 07:39 (main): the 20-minute cron was a claim the scheduler does not keep. Measured on
+    # this workflow's own runs: one event=schedule in the last thirty, every other run a push. A cron
+    # that fires once in thirty is not a clock. Six hours is what this repository actually delivers,
+    # and the clock is the push and workflow_run triggers below.
+    - cron: "0 */6 * * *"
+
+  # --- the reasoning that removed the cron, kept because it was a real measurement and may hold again ---
+  # There is no cron here, and that is a measurement rather than a preference. Between 2026-12-13T01:18Z
+  # and 02:37Z this repository created 300 runs and not one had event=schedule, across every workflow that
+  # declares a cron: the 01:17Z and 02:17Z fires of the hourly line that used to sit here produced nothing
+  # at all. A schedule that never fires reads as a fallback and is not one, so the line is gone rather than
+  # left as reassurance. What replaces it is the push trigger below, which is driven by the app line's
+  # hourly refresh commit: that push is the clock now, and if it ever stops, the feed stops with it.
+  # A push is the clock, and it needs no credential: the app line's hourly refresh commits already start
+  # workflow runs, so a push can start this one too. The generated files are
+  # ignored so this workflow's own publish cannot retrigger itself, and the gate job below decides
+  # whether a push is worth a run at all.
+  # 2026-12-13: the clock was a push, and a push made with GITHUB_TOKEN does not start another
+  # workflow. Every commit the registry and the publisher lines make is such a push, so those commits
+  # woke nothing: measured between 15:23Z and 16:23Z, four commits landed (16:02, 16:03, 16:05, 16:10)
+  # and the trends feed did not move once - it was 75 minutes old and nothing was scheduled to look.
+  # workflow_run is not suppressed by that rule (pages.yml relies on the same fact since 2026-12-13).
+  # The gate below still decides: this only wakes the line, it does not make it run every time.
+  # REMOVED 2026-12-15: workflow_run on publishing and site registry. Those two
+  # fire on every push, so one push produced four trends runs inside two minutes
+  # (1581 running, 1582 and 1583 cancelled, 1584 pending). GitHub keeps one
+  # pending run per group, so each new trigger took the pending slot and dropped
+  # the one behind it: the work was not queued, it was thrown away. The hourly
+  # cron below is the trigger that stays.
+  # 2026-12-29 09:03 (main): one workflow, the least frequent of the three. Measured since 28 Dec 00:00Z:
+  # publishing 255 runs, today pages 334, sitemap daily 53 - so sitemap daily is the only one that
+  # cannot outrun a fourteen-minute cycle. The trigger storm that froze the feed for 79 minutes came
+  # from wiring all three: 20 runs in 17 minutes, 15 cancelled, and the run that was waiting to start
+  # was the one each new trigger cancelled.
+  workflow_run:
+    workflows: ["sitemap daily"]
+    types: [completed]
+    branches: [main]
+  # 2026-12-29 09:01: the three-workflow clock was measured and removed. Between 06:43Z and 07:00Z this
+  # workflow took 20 runs from those three workflows, 15 of them cancelled and 2 skipped, and the feed
+  # did not move for 79 minutes: a cycle takes fourteen minutes and the triggers arrived every thirty
+  # seconds, and GitHub keeps only one pending run per concurrency group, so every new trigger cancelled
+  # the run that was waiting to start. Work is still the right clock - it just has to arrive slower than
+  # a cycle. Until there is a trigger that fires once per cycle, the push trigger below is the clock.
+  push:
+    branches: [main]
+    # 2026-12-13: a list of inputs instead of a list of exclusions. With paths-ignore, every push
+    # anywhere in the repository started this workflow, and the build takes nineteen minutes in a
+    # concurrency group that keeps only one pending run: four trends runs were cancelled in an hour by
+    # ordinary pushes to unrelated files, and the delivery report stayed a day old while the workflow
+    # read "completed". Now only a change to something this build actually reads starts it.
+    # 2026-12-29 02:08 (main): every entry here starts a full run on a commit, and the gate can only
+    # turn it into a run that does nothing. Audited against what the job actually calls:
+    #   trends.yml            the build definition itself - an edit must be validated by a run
+    #   trends-build.sh       called by "Build the trend artifacts" (and reads blocked_topics.json)
+    #   trends-publish.py     called three times, it writes the feed
+    #   prerender_trends.py   called by "Put the trend list in the page itself"
+    #   desks.json            read and refreshed by "Refresh the desk list"
+    #   properties.json       copied into the engine as its routing registry
+    #   blocked_topics.json   read by trends-build.sh
+    # Removed: empire-app/tools/trend-app.py. This workflow never calls it (one reference in the file,
+    # this list), its last commit was 2026-12-13, and it was starting a run for a script this build
+    # does not use. A path that is not read by the run is not a trigger, it is a wake-up call.
+    paths:
+      - ".github/workflows/trends.yml"
+      - "empire-app/tools/trends-build.sh"
+      - "empire-app/tools/trends-publish.py"
+      - "empire-app/tools/prerender_trends.py"
+      - "empire-app/tools/desks.json"
+      - "empire-app/tools/properties.json"
+      - "empire-app/tools/blocked_topics.json"
+  # The daily desk pass is still CLOSED ON PURPOSE. The desk list was verified at 2026-12-12T23:46:30Z and
+  # trends-build.sh refuses a desk list older than 48 hours, so that refusal arms 2026-12-15T23:46Z: this
+  # must be opened, or deliberately decided against, before then.
+  #   # THE DESK CLOCK, AND WHY THIS CRON IS NOT THE ANSWER. Scheduled delivery in this repo runs at about
+  #   # four percent, so a daily cron would refresh the list a few times a month at best. The desk pass now
+  #   # runs inside the hourly job as a conditional step: if desks.json is older than 24 hours the job
+  #   # refreshes it before it builds. That rides the push trigger and the hourly run, so the trap cannot
+  #   # spring, because the thing that would spring it is checked every hour by the run that would be
+  #   # stopped by it. The build refuses on a list older than 48 hours; the refreshes on 2026-12-12T23:46Z
+  #   # and 2026-12-13T00:36:37Z both came from manual dispatches, which is the pattern this replaces.
+  #   #
+  #   # The deadline arithmetic, so nobody has to redo it: the desk step refreshes at 24 hours, the build
+  #   # refuses at 48, and the external alarm fires when the feed passes next_expected_by, which is the feed
+  #   # stamp plus 120 minutes. A push stall therefore announces itself within two hours and leaves about
+  #   # 46 hours before the 48-hour refusal can arm. Clock policy for the whole repository: .github/CLOCKS.md.
+  #   - cron: "23 3 * * *"
+  # 2026-12-21: the hourly cron above fires at about four percent in this repository, and nothing else
+  # was waking this line, so the feed went stale (measured 10:47 EET: last run 02:18Z, feed 381 minutes
+  # old while the page served it with the age printed on it). workflow_run on publishing was removed on
+  # 2026-12-15 when publishing and site registry both fired on every push and four trends runs landed in
+  # two minutes. Re-measured before putting it back, over the 100 most recent runs (2026-12-20T22:34Z to
+  # 2026-12-21T08:05Z): publishing produced 7 runs in 9.5 hours, about one every eighty minutes, so the
+  # trigger is back on publishing alone. The gate job still decides whether a wake-up earns a build, so
+  # this changes when the line is asked, not how often it builds.
+  # REMOVED 2026-12-24: workflow_run on publishing. Measured on that evening: four trigger sources
+  # (this workflow's own cron, push, workflow_run on publishing, and the new trends-clock dispatch)
+  # were all asking one concurrency group for a build, and GitHub keeps one running and one PENDING
+  # run per group - so every new ask cancelled the pending one. Between 16:00Z and 16:16Z eleven runs
+  # were created and eight of them were cancelled, including a dispatch from the clock that was the
+  # one ask that had actually checked the feed's age first. The clock is the clock now: it reads the
+  # published feed, checks that no build is running, and dispatches only when the feed is worth a
+  # build. The push trigger stays as the safety net. The `if:` conditions below still name
+  # workflow_run; they can never be true now, and they are left in place so the reasoning stays
+  # readable rather than being rewritten into a shape nobody can follow.
+  # 2026-12-28 21:35: an input, so a diagnostic can run against an engine ref without editing this
+  # file. Empty (the default) means main, so every schedule, push and workflow_run is unchanged. It
+  # exists because the engine's arabic_run.py is shared with another agent: when a pass has to be run
+  # against one branch only, editing the checkout in place would change production for every other run.
+  workflow_dispatch:
+    inputs:
+      engine_ref:
+        description: trend-engine ref to check out (empty = main)
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  # 2026-12-30 (main): السؤال كان «هل الـAction يقدر يولّد نص من غير مفتاح API؟». GitHub Models
+  # بيقبل GITHUB_TOKEN نفسه مع الصلاحية دي، ومفيش أي مفتاح موديل في الـsecrets (متحقق: كل ملفات
+  # الـworkflow بتستخدم secrets.GITHUB_TOKEN بس). الوظيفة model-probe تحت هي الاختبار.
+  models: read
+  # 25 Dec: this file dispatches the Pages deploy itself (see the last step), because a commit made
+  # with GITHUB_TOKEN starts no workflow and the feed commit was waking nothing.
+  actions: write
+
+concurrency:
+  # 2026-12-30 (main): المجموعة على مستوى التشغيل نفسه، مش على مستوى الـworkflow.
+  # المقيس: من 10:22Z لـ10:47Z اتعملت ٦ تشغيلات، ٥ منهم cancelled — 3100 و3102 اتلغوا وهما pending،
+  # و3103 اتلغي بعد ٩ دقايق شغل، والفيد واقف من 08:50Z. السبب إن جيت هاب بيحتفظ بتشغيل واحد pending
+  # لكل مجموعة، فأي trigger جديد بيستبدل اللي مستني. والمدة الحقيقية للدورة ١٥-١٧ دقيقة، والـtriggers
+  # بتوصل كل ١-١٠ دقايق — يعني الجدولة أسرع من الدورة نفسها.
+  # الحل: مفيش إلغاء على مستوى الـworkflow. بوابة الـfreshness هي اللي تقرر (وبتاخد ثواني)،
+  # والتشغيل اللي بياخد ١٦ دقيقة بيفضل متسلسل على مجموعة `trends-writes` جوه الـjob — تشغيل واحد بيكتب.
+  group: trends-${{ github.run_id }}
+  cancel-in-progress: false
+# 2026-12-27 07:14 (A-14): اقرا ده قبل ما تشك في الملف.
+# «pending + 0 jobs» مش دليل إن الـworkflow بايظ. جيت هاب مابيعملش صفوف jobs غير لما التشغيل
+# يبدأ، فالتشغيل المستني بيبان دايمًا بـ0 jobs. الدليل الحقيقي حاجتين:
+#   1. لو فيه تشغيل شغّال في الريبو (in_progress > 0) → طابور، استنى.
+#   2. لو مفيش ولا تشغيل شغّال والتشغيل مستني دقايق → عالق، اعمله cancel وdispatch تاني؛
+#      اللي بعده بيطلع بـjobs على طول. (حصل 27/12: اتنين قعدوا 8 دقايق بـ0 jobs و0 in_progress،
+#      وبعد cancel + dispatch طلع jobs: 2 فورًا.)
+# ملف بايظ علامته إن التشغيل بيخلص failure بـ0 jobs من غير ما يبدأ، واسمه بيظهر بمسار الملف
+# بدل اسم الـworkflow.
+jobs:
+  gate:
+    # The cheap half of the push cadence: read the feed on main and answer in seconds, so a push that
+    # lands minutes after a publish costs a runner's start-up and nothing else. A push only earns a full
+    # run when the published feed is older than the window. It reads main and not the pushed commit
+    # because a run can wait minutes for the lock, and by then main may already carry a newer payload.
+    #
+    # The window is 30 minutes, and the cadence that follows from it is NOT hourly. With pushes about an
+    # hour apart, a push arriving 12-20 minutes after a publish is held back, so the refresh lands on the
+    # next push and the cycle settles nearer ninety minutes than sixty. That is deliberate for a trend
+    # feed and it is the number to leave alone: tightening the window to make the cadence look hourly
+    # doubles the runs and the deploys for a feed nobody reads more often than this. Measured 2026-12-13:
+    # three consecutive pushes at 12.2, 19.2 and 19.8 minutes were all held back, and the feed advanced
+    # once, on the run that had waited for the lock.
+    # 2026-12-21, two narrowings on the workflow_run trigger added earlier today. Publishing pushed
+    # seven times in twenty minutes and each push created a gate run; the gate is cheap, but GitHub keeps
+    # one pending run per group and a new trigger replaces the pending one, so a 19-minute build sitting
+    # pending could be dropped rather than delayed.
+    #   (a) only a SUCCESSFUL publishing run counts: a failed one says nothing about whether the feed is
+    #       stale. This is still in the `if:` below.
+    #   (b) REMOVED 2026-12-22: the triggering commit had to touch data/** or akhbar/content/news.json.
+    #       It rejected every publishing run in a full day of measurement (see the note on the first
+    #       step), because a publishing commit is a page, not a feed input.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # 2026-12-24: the window is the cadence, not a separate number. At 30 minutes a push or a
+    # workflow_run could not start a build until the feed was half an hour old, so the 20-minute cron
+    # was the only trigger that could hold a 20-minute cadence and any missed fire left a 40-minute
+    # gap. At 15 minutes a trigger that arrives early is still skipped, but a trigger that arrives
+    # late is not thrown away on top of the delay.
+    env:
+      # 2026-12-29 07:39 (main): 15 minutes held a whole cycle on a feed 13.4 minutes old. The feed is
+      # rebuilt every twenty at best, so a window of 8 still refuses a duplicate cycle and no longer
+      # throws one away.
+      FRESH_MINUTES: "8"
+      # 2026-12-29 09:03 (main): the protection belongs in the work, not in the trigger. However often a
+      # trigger fires, a cycle may not start if the last successful one started less than this many
+      # minutes ago: the work then advances at the speed of the work, not of the trigger.
+      CYCLE_FLOOR_MINUTES: "20"
+    outputs:
+      go: ${{ steps.decide.outputs.go }}
+    steps:
+      # 2026-12-22: the scope filter is gone, and it is a measurement rather than a preference.
+      # It required the commit behind a publishing run to touch data/** or akhbar/content/news.json
+      # before a build was allowed, on the reasoning that a page edit has no bearing on the feed. But
+      # the feed is built from 180 fetched sources, not from the repository: no commit is an input, and
+      # the trigger is only a clock. Measured today: 33 publishing runs woke this workflow, the gate
+      # ran and said "not in scope" every time, and the run job was skipped 33 times - 8 of 8 sampled
+      # publishing head commits touched only pages, tools or workflow files. What was left was a cron
+      # that fires about a quarter of its hours and a push trigger on five engine paths, so the feed
+      # fell to 4-5 builds a day with gaps of six to nine hours (data/trends/history.json: 25-30 runs a
+      # day on 13-16 December, 4-5 from 19 December). Freshness is the only question a wake-up has to
+      # answer, and the 30-minute window below already answers it. A push is already narrowed by the paths
+      # list in the trigger itself, so it cannot be woken by this workflow's own publish.
+      - name: Is the published feed older than the freshness window?
+        id: age
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os, urllib.request
+          WINDOW = float(os.environ.get("FRESH_MINUTES") or 30)
+          # Read the feed on main, not the one at the pushed commit. A run that waited for the lock starts
+          # minutes after its push, and by then main may already carry a newer payload: reading the pushed
+          # commit told run 49050556981 the feed was 35.6 minutes old when main held one 14 minutes old,
+          # so it ran a pass the gate should have skipped. The API is used rather than raw.githubusercontent
+          # because the CDN can serve a file minutes old, and a stale read here costs a whole run.
+          token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
+          url = ("https://api.github.com/repos/msalah3003-blip/msalah3003-blip.github.io/"
+                 "contents/data/trends/latest.json?ref=main")
+          stamp, age = None, None
+          try:
+              req = urllib.request.Request(url, headers={"Authorization": "Bearer %s" % token,
+                                                         "Accept": "application/vnd.github.raw"})
+              stamp = json.load(urllib.request.urlopen(req, timeout=20)).get("generated_at")
+              t = datetime.datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
+              if t.tzinfo is None:
+                  t = t.replace(tzinfo=datetime.timezone.utc)
+              age = (datetime.datetime.now(datetime.timezone.utc) - t).total_seconds() / 60.0
+          except Exception as exc:
+              print("cannot read the published feed through the API (%s: %s); trying raw" % (type(exc).__name__, exc))
+              try:
+                  stamp = json.load(urllib.request.urlopen(
+                      "https://raw.githubusercontent.com/msalah3003-blip/msalah3003-blip.github.io/"
+                      "main/data/trends/latest.json", timeout=20)).get("generated_at")
+                  t = datetime.datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
+                  if t.tzinfo is None:
+                      t = t.replace(tzinfo=datetime.timezone.utc)
+                  age = (datetime.datetime.now(datetime.timezone.utc) - t).total_seconds() / 60.0
+              except Exception as exc2:
+                  print("cannot read the published feed at all (%s); treating it as stale and running"
+                        % type(exc2).__name__)
+          go = "true" if age is None or age >= WINDOW else "false"
+          print("feed generated_at=%s age=%s min, window %.0f min, go=%s"
+                % (stamp, ("%.1f" % age) if age is not None else "unknown", WINDOW, go))
+          # 2026-12-13: four runs in a row read "completed success" in the run list while the run job
+          # never executed, and nobody noticed until the published queue had been frozen for an hour.
+          # A held push now carries an annotation, which is the only signal that shows on the run list
+          # itself rather than one page deeper.
+          if go == "false":
+              print("::notice title=Build held by the freshness gate::feed %s is %.1f min old, inside the "
+                    "%.0f-min window, so the run job did not execute and nothing was rebuilt. This is the "
+                    "designed behaviour; it is announced because a held run otherwise looks like a run."
+                    % (stamp, age, WINDOW))
+          else:
+              print("::notice title=Gate passed::feed %s is %.1f min old, at or past the %.0f-min window, so "
+                    "the build runs." % (stamp, age if age is not None else -1.0, WINDOW))
+          # A skip that is only a log line gets read as a fault sooner or later, and then somebody widens
+          # the window to make it stop. Say what it means, not just that it happened.
+          if go == "false":
+              summary = os.environ.get("GITHUB_STEP_SUMMARY")
+              if summary:
+                  with open(summary, "a") as f:
+                      f.write("### Push skipped: the published feed is fresh\n\n"
+                              "The feed on main is %.1f minutes old, inside the %.0f-minute window, so this push "
+                              "did not start a run. That is the design and not a fault: the next push that "
+                              "arrives after the feed passes %.0f minutes will run, and so will the hourly "
+                              "cron and any dispatch.\n" % (age, WINDOW, WINDOW))
+          # 2026-12-29 09:03 (main): the cycle floor. A trigger can arrive as often as it likes; the work
+          # may not start again until a full cycle has had time to run.
+          FLOOR = float(os.environ.get("CYCLE_FLOOR_MINUTES") or 0)
+          if go == "true" and FLOOR:
+              try:
+                  q = ("https://api.github.com/repos/msalah3003-blip/msalah3003-blip.github.io/"
+                       "actions/workflows/trends.yml/runs?status=success&per_page=1")
+                  req = urllib.request.Request(q, headers={"Authorization": "Bearer %s" % token,
+                                                           "Accept": "application/vnd.github+json"})
+                  last = (json.load(urllib.request.urlopen(req, timeout=20)).get("workflow_runs") or [{}])[0]
+                  started = last.get("run_started_at")
+                  if started:
+                      st = datetime.datetime.fromisoformat(str(started).replace("Z", "+00:00"))
+                      mins = (datetime.datetime.now(datetime.timezone.utc) - st).total_seconds() / 60.0
+                      if mins < FLOOR:
+                          go = "false"
+                          print("::notice title=Build held by the cycle floor::the last successful run "
+                                "started %.1f min ago, inside the %.0f-min floor, so this trigger did "
+                                "not start a cycle." % (mins, FLOOR))
+                      else:
+                          print("last successful run started %.1f min ago, floor %.0f min"
+                                % (mins, FLOOR))
+              except Exception as exc:
+                  print("cannot read the last successful run (%s: %s); the cycle floor does not apply"
+                        % (type(exc).__name__, exc))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("go=%s\n" % go)
+          PY
+      - name: Is another pass already running?
+        # 2026-12-30 (main): الإلغاءات ما وقفتش بإصلاح مجموعة الـworkflow، لأن الـjob نفسه ليه مجموعة
+        # `trends-writes` بتشيل واحد pending بس — فأي trigger جديد بيستبدل اللي مستني. المقيس بعد الإصلاح:
+        # 3107 و3108 و3109 اتلغوا، و3106 فشل في «Commit and push» (تشغيلين بيكتبوا مع بعض)،
+        # والفيد واقف على 08:50Z. الحل إن البوابة تعرف إن فيه pass شغال فتقول go=false قبل ما يتعمل
+        # تشغيل يتزاحم — البوابة نفسها بتاخد ثواني ومش بتتزاحم.
+        id: inflight
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          n=$(curl -s -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" \
+                "https://api.github.com/repos/${{ github.repository }}/actions/workflows/trends.yml/runs?status=in_progress&per_page=50" \
+                | jq --argjson me "${{ github.run_id }}" '[.workflow_runs[] | select(.id != $me)] | length' 2>/dev/null || echo 0)
+          case "${n:-0}" in ''|*[!0-9]*) n=0 ;; esac
+          echo "gate: other passes in flight = $n"
+          if [ "$n" -gt 0 ]; then echo "busy=yes" >> "$GITHUB_OUTPUT"; else echo "busy=no" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Decide on freshness alone
+        id: decide
+        run: |
+          set -euo pipefail
+          go="${{ steps.age.outputs.go }}"
+          ev="${{ github.event_name }}"
+          # a dispatch or a scheduled fire is a person or a clock asking: it ignores freshness
+          if [ "$ev" = "workflow_dispatch" ] || [ "$ev" = "schedule" ]; then go=true; fi
+          # but nothing starts while another pass is running: that is what got the pending run cancelled
+          if [ "${{ steps.inflight.outputs.busy }}" = "yes" ]; then go=false; fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"
+          echo "gate: freshness=${{ steps.age.outputs.go }} event=$ev busy=${{ steps.inflight.outputs.busy }} -> go=$go"
+
+  run:
+    needs: [gate]
+    runs-on: ubuntu-latest
+    # 2026-12-28 19:17 (main's hypothesis checked, and it was half right): cancel-in-progress is
+    # already false here and in both concurrency groups, so nothing cancels a running build by hand.
+    # What kills it is this timeout. Run 52320110169 started 14:55:24Z and ended 15:40:48Z - 45
+    # minutes and 24 seconds, then "The operation was canceled" - and no feed was published, which
+    # is the 75-minute hole in the history. A cycle that runs long is killed at the worst moment:
+    # after paying the queue and the engine, before the commit. 60 gives the slow ones room to
+    # finish while still refusing a run that is genuinely hung.
+    timeout-minutes: 60
+    # both jobs push to main, and a manual dispatch fires both. One shared group serialises them, so the
+    # hourly job's reset to origin/main can never discard a desk-list commit that landed a moment earlier.
+    concurrency:
+      group: trends-writes
+      cancel-in-progress: false
+    # the desk verification job owns the daily cron; this job owns the hourly one and any manual run
+    # a dispatch is a person asking, so it always runs; a push or a workflow_run runs only when the
+    # gate says the published feed is old enough to be worth another pass.
+    # 2026-12-14: workflow_run was missing here. The workflow_run trigger woke this line every few
+    # minutes (the publishing and site-registry workflows finish constantly), the gate ran and said
+    # "the build runs", and then this job was skipped because its condition never mentioned
+    # workflow_run. Green runs, nothing built, and the published feed aged past the dispatch limit
+    # while the log looked healthy. The gate already runs for workflow_run, so its answer decides.
+    # 2026-12-30 (main): شرط واحد لكل الأحداث. الـdispatch والـschedule بيعتبروا «عايزين نشغّل»
+    # جوه البوابة، والبوابة بترجع go=false لو فيه pass شغال — فالشرط هنا واحد ومفيش تشغيل بيتعمل
+    # عشان يستنى في طابور ويتلغي.
+    if: needs.gate.outputs.go == 'true'
+    # 2026-12-29 03:00: job-level, because the briefs are built in more than one place. It was put on the
+    # engine step first, where nothing reads it, then on the publish step, and the feed still kept five
+    # facts: a cycle that loses the push race republishes inside the retry loop, a different step, and
+    # that call saw no setting. A brief carries eight source sentences, and only ones the source states -
+    # brief_from_html keeps one copy of a sentence and number_details drops a figure it has already seen.
+    env:
+      FEED_BRIEF_FACTS: "8"
+    steps:
+      - name: Checkout the hub
+        uses: actions/checkout@v4
+        with:
+          # 28 Dec (main): the map dates a page from its own commit, so the history has to be in the
+          # clone. A shallow checkout answers `git log -1 -- <path>` with the HEAD commit for every
+          # path - the checkout date wearing a different hat. blob:none keeps the objects out of it.
+          fetch-depth: 0
+          filter: blob:none
+
+      # The desk list is the gate's evidence, so it is refreshed by the run that depends on it rather
+      # than by a separate schedule that four-percent delivery would rarely fire. Older than 6 hours:
+      # run the pass, commit it, and carry on with the fresh local copy whether or not the push lands.
+      # 2027-01-01 (main): 24 hours let a source sit at "ok" for a day after it started answering 403 -
+      # measured 04:24Z: almodon 403 while desks.json still said ok, verified 2026-12-31T11:05:09Z. A
+      # wrong status is not a delay, it is data a decision is taken on.
+      - name: Refresh the desk list if it is older than 6 hours
+        run: |
+          # A durable artifact that fails to land must not be a warning only: the annotation scrolls away
+          # and the step summary is what a person reads the morning after.
+          fail_note() {  # $1 level, $2 title, $3 detail, $4 raw output
+            echo "::$1::$3"
+            if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+              {
+                echo "### $2"
+                echo ""
+                echo "$3"
+                if [ -n "${4:-}" ]; then echo ""; echo '```'; printf '%s\n' "$4" | head -5; echo '```'; fi
+              } >> "$GITHUB_STEP_SUMMARY"
+            fi
+          }
+          STALE=$(python3 - <<'PY'
+          import json, datetime
+          d = json.load(open("empire-app/tools/desks.json"))
+          ts = d.get("verified_at")
+          t = datetime.datetime.fromisoformat(str(ts).replace("Z", "+00:00"))
+          age = (datetime.datetime.now(datetime.timezone.utc) - t).total_seconds() / 3600.0
+          print("desk list verified_at=%s age=%.1f h (refresh threshold 6)" % (ts, age))
+          print("stale" if age > 6 else "fresh")
+          PY
+          )
+          echo "$STALE"
+          if [ "$(echo "$STALE" | tail -1)" != "stale" ]; then echo "desk list is fresh, no pass"; exit 0; fi
+          python3 empire-app/tools/verify-desks.py empire-app/tools/desks.json
+
+      # 2027-01-01 (main): the probe that decides what the gate believes is checked on every pass, not by
+      # hand. It measures two desks with known answers and compares each with the list: the first run read
+      # arabnews_ar as blocked while it answered 200 with 50 items, and almodon as ok while it answered
+      # 403. continue-on-error because a desk disagreement must be visible without costing the feed a
+      # cycle - the annotation and the step summary carry it, and the pass still publishes.
+      - name: Prove the desk probe agrees with the desk list
+        continue-on-error: true
+        run: |
+          if ! python3 empire-app/tools/verify-desks.py empire-app/tools/desks.json --selftest; then
+            echo "::warning::desk probe and desk list disagree - the probe is the thing to check, not the source"
+          fi
+          git config user.name "one-world publisher"
+          git config user.email "publisher@users.noreply.github.com"
+          git add empire-app/tools/desks.json
+          if git diff --cached --quiet; then echo "desk list unchanged by the pass"; exit 0; fi
+          if ! git commit -m "trends: desk list verified $(date -u +%Y-%m-%dT%H:%MZ)"; then
+            fail_note error "Desk list commit failed" "desk list commit failed: $(git status --porcelain | head -3)" ""
+            exit 1
+          fi
+          if push_out=$(timeout 60 git push --porcelain 2>&1); then
+            echo "$push_out"
+            git fetch -q origin main
+            if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+              echo "::error::desk push reported success but HEAD is not origin/main"; exit 1
+            fi
+            echo "desk list refreshed and pushed"
+          else
+            fail_note warning "Desk list refreshed locally but NOT pushed" "desk list refreshed locally but not pushed: $push_out (this run uses the fresh copy)" "$push_out"
+          fi
+
+      - name: Checkout the engine
+        uses: actions/checkout@v4
+        with:
+          repository: msalah3003-blip/trend-engine
+          # inputs.engine_ref is only ever set by a workflow_dispatch; everything else gets main.
+          ref: ${{ inputs.engine_ref || 'main' }}
+          path: .engine
+
+      - name: Restore engine state (first_seen stamps and the translation cache)
+        run: |
+          mkdir -p .engine/data
+          for f in topics.json translations.json; do
+            if [ -f "data/trends/state/$f" ]; then cp "data/trends/state/$f" ".engine/data/$f"; fi
+          done
+
+      # The engine ships its own copy of the estate registry and it had drifted: 68 rows against the
+      # 116 this repository maintains. 47 properties - six of them seeded editorial blogs - could never
+      # be routed to, and the dashboard's routing table showed the short list because it reads the
+      # properties block the run writes. One registry, read by the run and shown by the page.
+      - name: Point the run at the estate registry this repository maintains
+        run: |
+          cp empire-app/tools/properties.json .engine/data/properties.json
+          python3 - <<'PY'
+          import json
+          hub = json.load(open("empire-app/tools/properties.json"))["properties"]
+          eng = json.load(open(".engine/data/properties.json"))["properties"]
+          assert len(hub) == len(eng), (len(hub), len(eng))
+          print("registry: %d properties, copied from the hub" % len(eng))
+          PY
+
+      - name: Restore the fetch cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ github.workspace }}/.cache
+          key: trend-cache-${{ github.run_id }}
+          restore-keys: |
+            trend-cache-
+
+      # Two seconds instead of twenty minutes. On 2026-12-24 a hand edit removed the block that defined
+      # ROOT, DATA and DOCS; trends.py still imported, because those names are only read inside
+      # functions, so every pass ran its full twenty minutes and died at its last write with
+      # "NameError: name 'DOCS' is not defined". This step reads the names and scans the modules for a
+      # name nothing binds, so that fault fails here with the name in the log.
+      - name: Load the engine modules before spending twenty minutes in them
+        run: |
+          cd .engine
+          python3 -c "import trends, build_dashboard; print('module paths:', trends.ROOT, trends.DATA, trends.DOCS)"
+          python3 undef_check.py trends.py build_dashboard.py arabic_run.py consume.py dupcheck.py
+
+      # 26 Dec: a commit of mine defined a constant 300 lines below the place that read it. The engine
+      # ran twenty minutes, published, and the run died at the commit step with a NameError that read
+      # like a push rejection. The unit tests passed because they never ran the file. This runs it, on a
+      # throwaway payload, in about a second - so a broken publisher costs a second instead of a build.
+      - name: Smoke the publisher before spending twenty minutes in the engine
+        run: python3 empire-app/tools/test_trends_publish_smoke.py
+
+      - name: Run the engine
+        id: engine
+        env:
+          # Reuse a fetch made by the previous hourly run (60 minutes old) instead of refetching the
+          # whole source list; anything older than 90 minutes is fetched again.
+          # 2026-12-22: 90 minutes was longer than the cadence it fed: a build every 30-50 minutes
+          # reused fetches up to 90 minutes old, so the feed advanced while its evidence did not. An
+          # hour is the ceiling now - at most one fetch per source per hour, which is the rate the
+          # hourly design always had, and no more 429 exposure than that.
+          # 2026-12-24: 3600 was longer than the cadence it feeds. At a build every 20 minutes a
+          # one-hour cache means two builds in three read a fetch that is already up to an hour old,
+          # so the feed's clock advances faster than its sources and a story ten minutes old waits
+          # an hour to appear. 1800 leaves half the hour for the gate and the publish, which is the
+          # budget the 60-minute target gives. 1200 was measured as too aggressive: it triples the
+          # request count and the estate already answers 429. If a 429 appears in the source list,
+          # this goes back to 3600 - a rate limit costs more than the minutes it buys.
+          TREND_ENGINE_CACHE_TTL: "1800"
+          # 2026-12-30 19:45 (main): الفيد بيقول 429=11 وده فوق الحد (١٠)، وقاعدة main: الكاش يبقى
+          # ٨ ساعات. الكاش ده هو كاش أخبار الإصدارات في arabic_run.py (NEWS_CACHE_TTL)، افتراضيه
+          # ٦ ساعات. ٨ ساعات = ٢٨٨٠٠. الرقم بيتقري من run.http_429 في الفيد، يعني من المسار ده بالظبط
+          # — مش من باس الرادار الساعي (اللي مش بيسجل 429 أصلاً).
+          TREND_NEWS_CACHE_TTL: "28800"
+          # 26 Dec: the niche/desk feed cache was four hours (FEED_TTL_MIN in trends.py), longer than the
+          # twelve-hour window a story has to be a trend in, so a desk story could not be seen fresh even
+          # when it was. One hour keeps one fetch per desk per hour; the eleven single-source rows on the
+          # 10:37:31Z feed all came from desk feeds.
+          FEED_TTL_MIN: "60"
+          # CPU seconds. A healthy pass spends 90-150; this is a ceiling, not a target.
+          TREND_PASS_DEADLINE: "900"
+          # 2026-12-30 12:20 (main): 900 was below the healthy maximum, not above it. Measured across
+          # the twenty most recent successful runs (Actions jobs API, step "Run the engine",
+          # completed_at - started_at): min 494s, p50 769s, p90 818s, max 824s - every one of them over
+          # 480s. A ceiling of 900s therefore sat 9% above the longest healthy pass, and run 52368331294
+          # (28 Dec 19:25) died at exactly 900s. The ceiling now leaves 45% headroom over the measured
+          # maximum; the runaway guard still fires inside a cycle (#1558).
+          TREND_WALL_CEILING: "1200"
+          # 2026-12-28 21:26: stdout in CI is a pipe, so Python block-buffers it and a pass that dies
+          # takes its last minutes of log lines with it. Unbuffered, the stage and source lines are in
+          # the log when the ceiling fires.
+          PYTHONUNBUFFERED: "1"
+        run: |
+          cd .engine
+          python3 arabic_run.py
+
+      # 2026-12-28 21:55: the attempt record is what a dead pass knows: the stage it was in, the ceiling
+      # that stopped it, and - since the engine measures them - the time each source cost. It is written
+      # into the workspace when the ceiling fires, and until now it died with the runner because the
+      # commit step below is skipped once the engine fails. Uploaded always, so the next failure says
+      # which source ate the pass instead of costing another cycle to find out (#1558).
+      - name: Keep the engine's attempt record even when the pass dies
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trend-attempt
+          path: |
+            data/trends/last-attempt.json
+            .engine/data/last-attempt.json
+          if-no-files-found: ignore
+          retention-days: 7
+
+      # 2026-12-26: the duplicate gate is the only thing between the feed and publishing the same story
+      # twice. A revert of the publisher would restore the old behaviour silently - a second session on
+      # this repository already deleted board rules three times tonight - so the test runs here, before
+      # the publish, and a broken gate fails the run instead of reaching the feed. It takes 0.1s.
+      - name: Check the duplicate gate before it publishes
+        run: python3 empire-app/tools/test_trends_publish_dupcheck.py
+
+      # 26 Dec, main: the engine read news sites only, so it could never see a trend before it became a
+      # story. Google Trends' own RSS is the strongest free feed in this field and answers without a key;
+      # Reddit's rising feed is the second and may refuse this host, which is recorded rather than fixed
+      # by pretending. X's trends need a paid key and are named as not-read. Never stops a publish.
+      # 26 Dec, main: two candidates a cycle is not enough, and the fix is more sources rather than a lower
+      # quality floor. Nine Arabic wires that answered 200 on the first measurement, read directly; the
+      # eleven that refused are recorded in the script. Never stops a publish.
+      - name: Read the Arabic news wires
+        continue-on-error: true
+        run: python3 empire-app/tools/trends-arabic-feeds.py
+
+      - name: Read the world's trend feeds
+        continue-on-error: true
+        run: python3 empire-app/tools/trends-global.py
+
+      - name: Publish the feed and its history
+        run: |
+          python3 empire-app/tools/trends-publish.py; rc=$?
+          # 78 is the script's "nothing to publish" code: the hub already carries this payload or
+          # newer. It has already printed why, and for a stale payload it exits 1 instead.
+          if [ "$rc" = "78" ]; then echo "nothing published this run"; exit 0; fi
+          exit "$rc"
+
+      # 2026-12-30 12:36 (main): the feed is the product; the pages are the rest. The commit and push
+      # used to be the last thing in a twenty-five minute run, so a run cancelled at that step threw the
+      # whole pass away - the feed included. Measured today: run 52727316451 built the feed in 898s and
+      # 66s, then sat 595s in the push step and was cancelled there; data/trends/latest.json on main did
+      # not move. This pushes the payload the moment it exists, so a later cancellation costs the pages,
+      # not the news. Failure here is a warning on purpose: the commit step below still carries it.
+      - name: Push the feed the moment it exists
+        timeout-minutes: 10
+        env:
+          GIT_TERMINAL_PROMPT: "0"
+          GIT_ASKPASS: /bin/true
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          git config --global http.postBuffer 524288000
+          git config user.name "one-world publisher"
+          git config user.email "publisher@users.noreply.github.com"
+          # 2026-12-30 13:12 (main): every cycle that lands is a commit, and every commit is a Pages
+          # rebuild. The repository was rebuilt 371 times today and Search Console reports the sitemap
+          # as unfetchable - 0 of 3690 pages discovered. A feed pushed four times an hour is not
+          # fresher to a reader than one pushed hourly; it is a rebuild the crawler keeps missing. At
+          # most one feed push per hour; the payload still advances in the working tree every cycle and
+          # the next hourly window carries the newest one.
+          # 2026-12-30 15:15 (main): an hourly window that skipped a changed payload left the feed on
+          # the 12:30Z payload while this run had 24 enriched rows ready. The rule is now "push when the
+          # payload is new", not "push once an hour": a cycle that found the same payload pushes nothing,
+          # and a cycle that found a new one pushes in seconds instead of waiting for a window.
+          git show origin/main:data/trends/latest.json > /tmp/committed.json 2>/dev/null || echo '{}' > /tmp/committed.json
+          python3 -c "import json,sys; a=json.load(open('/tmp/committed.json',encoding='utf-8')).get('generated_at'); b=json.load(open('data/trends/latest.json',encoding='utf-8')).get('generated_at'); print('feed: committed %s, this run %s' % (a,b)); sys.exit(0 if b and b!=a else 1)" || {
+            echo "feed: the payload on main is already this run's payload; nothing to push"
+            touch "$RUNNER_TEMP/feed-unchanged"
+            exit 0
+          }
+          # 2026-12-30 13:14 (main): the first early push carried a payload the publisher had not
+          # finished enriching - 35 rows, every one with source_verdict None and publishable false -
+          # because it went out before the source probes had written their answers. A payload with no
+          # verdicts is a half-built payload, and pushing it is worse than waiting a cycle. Refuse it.
+          if ! python3 -c "import json,sys; j=json.load(open('data/trends/latest.json',encoding='utf-8')); it=j.get('items') or []; have=sum(1 for i in it if i.get('source_verdict')); print('feed: %d of %d rows carry a source verdict' % (have,len(it))); sys.exit(0 if have else 1)"; then
+            echo "feed: the payload has no source verdicts yet; not pushing a half-built payload"
+            touch "$RUNNER_TEMP/feed-half-built"
+            exit 0
+          fi
+          git add data/trends empire-app/data/trends-status.json 2>/dev/null || true
+          if [ -f ala-ras-kol-daqiqa/feed.xml ]; then git add ala-ras-kol-daqiqa/feed.xml; fi
+          if git diff --cached --quiet; then echo "feed: nothing new to push"; touch "$RUNNER_TEMP/feed-unchanged"; exit 0; fi
+          git commit -q -m "trends: feed $(date -u +%Y-%m-%dT%H:%MZ), pushed before the pages"
+          for delay in 3 8 15; do
+            git fetch -q origin main 2>/dev/null || true
+            if timeout 120 git push -q origin HEAD:main 2>/tmp/feed-push.err; then
+              echo "feed pushed before the pages"
+              touch "$RUNNER_TEMP/feed-published"
+              exit 0
+            fi
+            echo "::warning::feed push rejected: $(head -1 /tmp/feed-push.err)"
+            sleep "$delay"
+            timeout 60 git rebase -q origin/main 2>/dev/null || git rebase --abort 2>/dev/null || true
+          done
+          echo "::warning::the feed did not push here; the commit step below still carries it"
+          exit 0
+
+      # 2026-12-29 00:33 (main): the brief was material and nothing turned it into work. from_brief.py
+      # has existed since 26 Dec and no workflow called it - grep found zero callers - so the 25 briefs
+      # a cycle produced stayed in the feed and editorial/ never received a record from them. It runs
+      # here, after the feed exists and before the commit, and writes a record whose body is still owed:
+      # `_needs` names what the writer must supply (body, dek, a named speaker, a second domain). A
+      # record below the depth floor is not published - gen.py lists it as below_depth_floor - so a
+      # record waiting for a writer cannot reach the site by accident.
+      - name: Turn the cycle's briefs into editorial records
+        continue-on-error: true
+        run: |
+          cd ala-ras-build
+          python3 tools/from_brief.py --feed ../data/trends/latest.json --write
+
+      # 26 Dec, main 17:34: the target is visitors, and a feed nobody can land on is not distribution.
+      # Measured baseline: 1 page for 44 rows. One page per eligible row, written AFTER the feed exists
+      # (it reads data/trends/latest.json, which the publish step above writes) and before the commit,
+      # so the pages land in the same cycle. Idempotent by slug, never fatal.
+      # 27 Dec, the owner's law: no article goes live without an image. The card is drawn here from
+      # the row's own facts (headline, corroboration count, age) - nothing borrowed. Pillow is the only
+      # thing this needs and the runner does not ship it, so it is installed once per run, and a failure
+      # to install leaves the page building without a card rather than stopping the cycle.
+      - name: Make sure the card renderer can run
+        continue-on-error: true
+        run: |
+          python3 -c "import PIL" 2>/dev/null || python3 -m pip install --quiet --user pillow
+
+      # 27 Dec: fourteen records went through the editorial gate clean because five rules were checked
+      # by hand before every push. A rule enforced by hand lasts as long as the agent remembers it, so
+      # the check is a step now. It never blocks the publish: it names what is wrong and the run shows it.
+      - name: Check the trend articles against the gate's five rules
+        continue-on-error: true
+        run: python3 empire-app/tools/trends-articles-check.py
+
+      # 27 Dec, 22:53: the check above is soft on purpose - a rule broken in a body is visible to
+      # anyone who reads the page. This one is not soft, because its failure is invisible: twice
+      # tonight a record was published and its queue entry was gone, and every check passed. An
+      # article the reader cannot find is not published, so the pair disagreeing stops the commit
+      # instead of being noted beside it.
+      - name: Refuse a record the queue does not carry
+        run: python3 empire-app/tools/trends-articles-check.py --parity-only
+
+      - name: Build the trend pages
+        continue-on-error: true
+        env:
+          # 2026-12-30 (main): مفتاح الكاتب. من غير المفتاح الصفحة بتتكتب زي النهاردة (بطاقة
+          # وقائع) والخطوة بتقول في اللوج إن المفتاح مش موجود - مش بتقع.
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TREND_WRITER_MODEL: gemini-3.8-flash
+        run: python3 empire-app/tools/trends-pages.py
+
+      # 2026-12-30 18:45 (A-132): المولّد بقى بياخد خاصية. المقيس على فيد 16:09:06Z: ١١ صف
+      # publishable على ٨ خصائص، والمولّد كان بيكتبهم كلهم في مجلد ala-ras-kol-daqiqa/trends.
+      # الخصائص اللي ليها موقع بيرد 200 بس هي اللي بتتنادى هنا (قياس 18:22 على الاستضافة):
+      # architecture-engineer 200 · thikaa 200 · akhbar 200. وtarikh-hadarat وatlas-water
+      # وmostaqbal-alalam بيرجعوا 404، فصفحة عليهم تبقى رابط ميت — مش بتتكتب.
+      - name: Build the trend pages on their own properties
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TREND_WRITER_MODEL: gemini-3.8-flash
+        run: |
+          for p in architecture-engineer thikaa akhbar ashum; do
+            echo "--- pages: $p"
+            python3 empire-app/tools/trends-pages.py --property "$p" || echo "::warning::pages for $p failed"
+          done
+
+      # A page is written once and then skipped by slug, which is right for the cycle that wrote it and
+      # wrong for the sixty-one written before the owner's image law. This gives them the same card,
+      # drawn from the facts the page already states, and swaps their site-wide og:image for it.
+      - name: Give the pages written before the card the same card
+        continue-on-error: true
+        run: python3 empire-app/tools/trends-pages.py --backfill
+
+      # main, 2026-12-29 00:20: the generator is idempotent by slug, so a card whose row has left the
+      # feed is never rendered again and a template change reaches only the pages the current feed
+      # still carries - measured tonight: 18 of 230 had the timeline and known-unknown blocks. The
+      # migration below adds whatever block a page on disk is missing, from the page's own facts, and
+      # refuses any page whose text would change. It runs every cycle so the stock cannot freeze again.
+      - name: Every card on disk carries the blocks the template writes
+        continue-on-error: true
+        run: python3 .github/trend-cards-migrate.py .
+
+      # 2026-12-14: القياس بيتجدد من نفسه. بوابة البناء بترفض backlog أقدم من 48 ساعة، وكان
+      # مفيش حاجة بتحدّث تاريخه، فالساعة كانت بتقدم لوحدها والببناء يقف. الخطوة دي بتقيس
+      # نشاط القنوات من RSS وتكتب generated_at = وقت القياس الفعلي.
+      # 2026-12-25: YouTube answered 503 for every channel and this measurement killed the run before
+      # the commit, so a feed that had already been built never reached the hub and sat at 57 minutes
+      # old while the runs stayed red. A measurement is not allowed to stop a publication: the build
+      # gate still refuses a backlog older than 48 hours and says so by name, so a real staleness
+      # still stops the build at the next step with a reason instead of a silent 503.
+      # 2026-12-27: معطّلة — المصدر نفسه ميّت، مش السكربت. YouTube RSS بيرجّع 503 لكل قناة
+      # (حتى قنوات مش بتاعتنا) من ١٤/١٢، وصفحة القناة مبترجّعش تواريخ رفع من غير جلسة متصفح.
+      # متشغّلهاش تاني قبل ما تتأكد إن الأمر ده بيرجّع 200:
+      #   curl -s -o /dev/null -w '%{http_code}' 'https://www.youtube.com/feeds/videos.xml?channel_id=UC_x5XG1OV2P6uZZ5FSM9Ttw'
+      # الأثر: نشاط القنوات (آخر رفع · الفاصل · عدد الرفعات) مش مقاس من ١٤/١٢، وbacklog بتاعه
+      # بيقدم لوحده؛ بوابة trends-build.sh بتحذّر وبتكمّل (٢٧/١٢) فمش بتوقف النشر.
+      # - name: Refresh the channel backlog measurement
+      #   continue-on-error: true
+      #   run: |
+      #     python3 empire-app/tools/channel-backlog-measure.py .engine/data/channel_backlog.json || \
+      #       echo "::warning::channel backlog not refreshed this run (the measurement failed); the build gate decides on the backlog's own age"
+
+      # 2026-12-13: the builder step. It assembles its own input directory and refuses to run on a
+      # stale payload, a stale desk list, or an unreadable ledger. Everything it reads is named in the
+      # script it calls, so no path here is a person's typed path.
+      - name: Build the trend artifacts
+        run: bash empire-app/tools/trends-build.sh
+
+      # 2026-12-22: the list is in the HTML, not only in the browser. The page fetched
+      # data/trends/latest.json and built every row in JavaScript, so a crawler that runs no
+      # JavaScript saw 334 words on the estate's trend page. This writes the same rows into
+      # trends/index.html from the feed that was just published; the page's own script still
+      # rebuilds them on load, so the live view is unchanged. It is checked against the feed,
+      # so a page that drifted from its data fails here rather than serving quietly.
+      - name: Put the trend list in the page itself
+        run: |
+          python3 empire-app/tools/prerender_trends.py
+          python3 empire-app/tools/prerender_trends.py --check
+
+      - name: Commit and push
+        id: push28
+        # ١/١ ٠٨:٥٦ (main): خطوة ٢٨ بتفشل والخطوة ٢٩ بتنجح، والرن بيبقى أحمر على شغل نزل.
+        # الأحمر الكاذب بيعلّم اللي بيبص إنه يتجاهل الأحمر. الفشل بيفضل ظاهر في
+        # `steps.push28.outcome`، والخطوة الأخيرة هي اللي بتحكم على الرن كله.
+        continue-on-error: true
+        # 2026-12-30 12:20 (main): a push that waits on a lock is not work. The step is capped at five
+        # minutes, each push at 300s, and the loop retries once instead of ten times. Measured before
+        # this change: 620s in this step on run 52722881450 before it was cancelled by hand.
+        #
+        # 2026-12-30 12:31 (main): a push can also wait on a credential prompt that nothing answers,
+        # and a prompt is invisible in the log. No terminal prompt, no askpass, and the token sits in
+        # the remote URL rather than in a helper that can decide to ask.
+        timeout-minutes: 5
+        env:
+          GIT_TERMINAL_PROMPT: "0"
+          GIT_ASKPASS: /bin/true
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -x
+          git config --global http.postBuffer 524288000
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git config user.name "one-world publisher"
+          git config user.email "publisher@users.noreply.github.com"
+          # The status file is written on the happy path too. Writing it only in the retry loop meant the
+          # first run after the fix published 111 rows and left the file at 404: a green run with nothing
+          # to read from main is the same blindness the file exists to remove.
+          # 2027-01-01 (main): the stamp was read from empire-app/data/trends/queue-export.json, a file
+          # whose rows had not changed since 2026-12-29 15:19Z while its generated_at advanced every
+          # pass - so the status file carried the stamp of a dead queue and read alive. The stamp is the
+          # payload this build actually published, and nothing else.
+          export BUILD_STAMP="$(python3 -c 'import json;print(json.load(open("data/trends/latest.json")).get("generated_at",""))')"
+          export BUILD_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          export ATTEMPT=0
+          unset LAST_ERROR
+            python3 -c 'import json,os,pathlib;p=pathlib.Path("empire-app/data/trends-status.json");d=json.loads(p.read_text()) if p.exists() else {};d.update({"schema":"empire.trends-status/1","what_ar":"حالة بناء التريندات لتُقرأ من بره الCI: آخر بناء، آخر دفع مؤكد، وآخر خطأ.","built_at":os.environ["BUILD_AT"],"built_stamp":os.environ["BUILD_STAMP"],"build_attempt":int(os.environ["ATTEMPT"])});d.setdefault("last_push_ok_at",None);d.setdefault("last_push_attempts",None);d["last_error_28"]=os.environ.get("LAST_ERROR") or None;p.write_text(json.dumps(d,ensure_ascii=False,indent=1),encoding="utf-8")'
+            # 2026-12-29 02:13 (main): the stale counters are read from outside the CI, not only from the
+            # feed: a high stale_unverified means the reader cannot date its sources, which is a problem
+            # to fix rather than a number to watch quietly.
+            python3 -c 'import json,pathlib;q=pathlib.Path("empire-app/data/trends/queue-export.json");sl=(json.loads(q.read_text()).get("feed_enrichment") or {}).get("shortlist") or {};p=pathlib.Path("empire-app/data/trends-status.json");d=json.loads(p.read_text());d.update({"stale_story":sl.get("stale_story"),"stale_unverified":sl.get("stale_unverified"),"stale_checked":sl.get("stale_checked"),"stale_hours":sl.get("stale_hours")});p.write_text(json.dumps(d,ensure_ascii=False,indent=1),encoding="utf-8");print("status: stale",d["stale_story"],"unverified",d["stale_unverified"])'
+          # 2026-12-30 13:40 (main): the rebuild path re-runs the publisher and trends-build.sh after a
+          # git reset, and what lands in the tree then is the raw engine payload - 33 rows on the 11:24Z
+          # feed, every one with source_verdict None and body_words None. Committing that replaces a
+          # verified payload with an unverified one. If the tree copy carries no verdicts, the
+          # committed copy is kept instead.
+          if ! python3 -c "import json,sys; j=json.load(open('data/trends/latest.json',encoding='utf-8')); it=j.get('items') or []; have=sum(1 for i in it if i.get('source_verdict')); print('feed: %d of %d rows carry a source verdict' % (have,len(it))); sys.exit(0 if have else 1)"; then
+            echo "::warning::the payload in the tree has no source verdicts; keeping the committed one"
+            git checkout origin/main -- data/trends/latest.json 2>/dev/null || true
+          fi
+          # 2026-12-30 14:23 (main): the feed pushes at most once an hour, and the early step is the only
+          # place that does it in seconds - this step measured 300s and hit its own cap twice today, so
+          # letting it carry the payload made the hourly rule meaningless and the feed late. Inside the
+          # hour this step keeps the committed payload and commits only the pages; the next hourly window
+          # pushes the newest payload from the early step.
+          # 2026-12-30 15:15 (main): the feed is the early step's job and it runs first. If it landed,
+          # origin/main already carries this payload and this step keeps it. If it did not, this step
+          # carries it - a rejected early push is a delay, not a lost cycle. The step's cap is ten
+          # minutes now, because its rebuild path runs the whole build again.
+          if git show origin/main:data/trends/latest.json 2>/dev/null | grep -q "$(python3 -c "import json;print(json.load(open('data/trends/latest.json',encoding='utf-8')).get('generated_at') or '')")"; then
+            echo "feed: the early step already landed this payload; this commit carries the pages"
+            git checkout origin/main -- data/trends/latest.json 2>/dev/null || true
+          else
+            echo "feed: the early step did not land this payload; this commit carries it"
+          fi
+          # 2027-01-01 04:35 (main): الكوميت كان بياخد ala-ras-kol-daqiqa/trends بس، وصفحات
+          # akhbar وarchitecture-engineer وthikaa كانت بتتكتب وتضيع. القايمة بتتقرا من
+          # PROPERTY_SITES نفسها (مصدر واحد) وبيتاخد منها الموجود على الديسك بس — مش glob.
+          _props=$(python3 -c 'import re; s=open("empire-app/tools/trends-pages.py",encoding="utf-8").read(); m=re.search(r"PROPERTY_SITES\s*=\s*\{(.*?)\n\}", s, re.S); print(" ".join(sorted(set(re.findall(r"\"([A-Za-z0-9_-]+)\"\s*:", m.group(1))))) if m else "ala-ras-kol-daqiqa")') || _props=ala-ras-kol-daqiqa
+          _prop_dirs=""; for _p in $_props; do if [ -d "$_p/trends" ]; then _prop_dirs="$_prop_dirs $_p/trends"; fi; done
+          git add data/trends empire-app/data trends/index.html $_prop_dirs || { echo "::error::git add failed: $(git status --porcelain | head -5)"; exit 1; }
+          if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
+          git commit -m "trends: publish $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "::error::git commit failed: $(git status --porcelain | head -5)"; exit 1; }
+          # 2026-12-30 (main): مهلة الدفع الواحد ٣٠٠ → ٦٠ ثانية. الدفع المرفوض بيرجع في أقل من ثانيتين،
+          # فالميه اللي بعدها مش بتستنى حاجة — بتاكل سقف الخطوة (٥ دقايق) وتمنع الـfallback من إنه يشتغل.
+          # المقيس: 3112 و3116 فشلوا بـ«attempt 1/2 rejected» بعدين «timed out after 5 minutes».
+          # المحاولات الأربع زي ما هي.
+          # a push that reports success while leaving HEAD behind is undetectable without this check,
+          # which is how the estate lost an hour tonight (ea899ab, ab5c1c2 added it to the live file).
+          if push_out=$(timeout 20 git push --porcelain 2>&1); then
+            echo "$push_out"
+            git fetch -q origin main
+            if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+              echo "::error::push reported success but HEAD is not origin/main: HEAD $(git rev-parse --short HEAD), origin/main $(git rev-parse --short origin/main)"
+              exit 1
+            fi
+            echo "pushed and verified"
+            touch "$RUNNER_TEMP/feed-published"
+            python3 -c 'import json,pathlib,datetime;p=pathlib.Path("empire-app/data/trends-status.json");d=json.loads(p.read_text());d["last_push_ok_at"]=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ");d["last_push_attempts"]=0;p.write_text(json.dumps(d,ensure_ascii=False,indent=1),encoding="utf-8");print("status: push ok at",d["last_push_ok_at"])'
+            git add empire-app/data/trends-status.json
+            git commit -q -m "trends: status $(date -u +%Y-%m-%dT%H:%MZ), first attempt" || exit 0
+            for s2 in 2 4 8; do
+              if timeout 120 git push -q 2>/dev/null; then echo "status pushed"; exit 0; fi
+              sleep "$s2"; git pull -q --rebase origin main 2>/dev/null || git reset -q --hard origin/main
+            done
+            echo "::warning::status commit did not land; the published status keeps the previous push time"
+            exit 0
+          fi
+          echo "::warning::push rejected: $push_out"
+          # A generated file must never be merged, only rebuilt. The failed run 49030133616 rejected
+          # the push and then hit a rebase conflict in four files that change on every run, so the
+          # retry below never merges: it resets to the current head, republishes the engine payload,
+          # and rebuilds against the newer base.
+          #
+          # 2026-12-13: two attempts became five, with backoff. Twenty-five agents push to this one
+          # repository and a build takes nineteen minutes, so the base moves under almost every run and
+          # two rejections is the normal case, not a sign of two writers disagreeing. The old comment
+          # said a third attempt would hide that disagreement; it no longer hides it, because the
+          # attempt count and the last error are written into empire-app/data/trends-status.json, which
+          # any reader of main can see without opening Actions.
+          attempt=0
+          # 2026-12-29 06:41 (main): the rebuild is what loses the race, not the push. A commit lands on
+          # main every 30-60 seconds from the other agents now, and the reset-and-rebuild below takes
+          # about fifty, so five attempts can all be rejected by a repository that never stopped moving:
+          # the feed froze at 03:14:34Z while runs at 03:59 and 04:12 rebuilt five times each and lost
+          # every push. The cheap path replays our own commit on the new head and pushes it unchanged.
+          # -X theirs during a rebase keeps the commit being replayed - our rebuilt artifacts - over the
+          # head it lands on, which is the right side for a generated file. The rebuild stays as the
+          # fallback for a real conflict, and the loop is twice as long with a capped backoff.
+          # 2026-12-30 12:20 (main): two attempts, not ten. The ten-attempt loop existed because the
+          # rebuild inside each attempt took minutes and lost the race anyway; with the step capped at
+          # five minutes, a second rebuild cannot fit, so the loop retries once on the cheap
+          # rebase-replay path and fails loudly if that is rejected too.
+          for delay in 3 6 9 12; do
+            attempt=$((attempt + 1))
+            sleep "$delay"
+            git fetch -q origin main
+            # A conflict is resolved in our favour only for the paths this job regenerates. -X theirs
+            # over the whole rebase would also override a file we do not own, so the conflict is walked
+            # path by path: inside the generated set our version wins, outside it the rebase is aborted
+            # and the rebuild below runs instead. main, 29 Dec 06:43.
+            rebased=0
+            # 2026-12-30 18:29 (main): الـrebase كان بيفشل فورًا و`conflict_paths` فاضي — يعني مش تعارض
+            # محتوى، ده شجرة متسخة: الباس بيكتب ملفات مولّدة (زي data/taxonomy.json) مش في قائمة
+            # `git add`، وgit بيرفض rebase على شجرة فيها تعديلات غير محفوظة. المقيس في #3135:
+            # `git rebase -q origin/main` → `conflict_paths=` (فاضي) → `rebase --abort` في كل محاولة،
+            # فالدفع التاني عمره ما اتنفّذ. `--autostash` بيحفظ التعديلات ويرجّعها بعد الـrebase.
+            # والخطأ بقى متطبع بدل ما يتخفى، عشان الفشل الجاي يتقرا من اللوج مش يتخمّن.
+            if rebase_err=$(git rebase -q --autostash origin/main 2>&1); then
+              rebased=1
+            else
+              echo "::warning::rebase failed: $(printf '%s' "$rebase_err" | head -3 | tr '\n' ' ')"
+              conflict_paths="$(git diff --name-only --diff-filter=U)"
+              ours_ok=1
+              for cf in $conflict_paths; do
+                case "$cf" in
+                  data/trends/*|empire-app/data/*|trends/index.html|ala-ras-kol-daqiqa/trends/*)
+                    git checkout --theirs -- "$cf" 2>/dev/null && git add -- "$cf" ;;
+                  *) ours_ok=0; echo "::warning::conflict outside the generated set: $cf" ;;
+                esac
+              done
+              if [ "$ours_ok" = "1" ] && [ -n "$conflict_paths" ] && git -c core.editor=true rebase --continue >/dev/null 2>&1; then
+                rebased=1
+              else
+                git rebase --abort 2>/dev/null || true
+              fi
+            fi
+            if [ "$rebased" = "1" ]; then
+              if push_out=$(timeout 20 git push --porcelain 2>&1); then
+                echo "$push_out"
+                git fetch -q origin main
+                if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then
+                  echo "pushed and verified on attempt $attempt without a rebuild"
+                  touch "$RUNNER_TEMP/feed-published"
+                  python3 -c 'import json,pathlib,datetime;p=pathlib.Path("empire-app/data/trends-status.json");d=json.loads(p.read_text());d["last_push_ok_at"]=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ");d["last_push_attempts"]=int(d.get("build_attempt") or 0);p.write_text(json.dumps(d,ensure_ascii=False,indent=1),encoding="utf-8")'
+                  exit 0
+                fi
+                echo "::warning::push reported success but HEAD is not origin/main; continuing"
+              else
+                echo "::warning::push rejected after rebase: $push_out"
+                # 2026-12-29 09:28 (main): the build is done and the tree carries it. A rejected push
+                # means main moved again, not that the artifacts are wrong, so the next attempt replays
+                # the same commit on the newer head instead of rebuilding: the rebuild inside every
+                # attempt is what made this step 8.7 minutes of a 14-minute cycle.
+                continue
+              fi
+            else
+              git rebase --abort 2>/dev/null || true
+            fi
+            # 2026-12-30 (main): الـfallback (إعادة البناء) اتنقل لخطوة تانية بسقفها.
+            continue
+          done
+          echo "::error title=Push rejected::الدفع اتصادم ٤ مرات — الدورة الجاية هتنشر. (push rejected on all four cheap attempts; the rebuild runs in its own step)"
+          echo "::error::last push error: $LAST_ERROR"
+          exit 1
+
+      # 25 Dec: the feed commit was waking nothing. A push made with GITHUB_TOKEN does not start
+      # another workflow, and this job commits with GITHUB_TOKEN, so "Deploy to GitHub Pages" was
+      # never triggered by it. Measured tonight: three feed commits (23:52:58Z, 00:18:02Z,
+      # 00:40:58Z) and zero deploys, so the served feed ran up to 66 minutes behind a repository
+      # that was current. A visitor was reading yesterday's news on a feed that had already moved.
+      #
+      # So the deploy is dispatched here, on purpose, and only when this run actually pushed a feed:
+      # a run that found nothing to publish must not spend a Pages build (the repository spent hours
+      # tonight learning that lesson the other way round).
+      - name: Republish after a lost push race
+        # 2026-12-30 (main): الـfallback (إعادة البناء) كان جوّه خطوة الدفع اللي سقفها ٥ دقايق، فكان
+        # بيحوّل تصادم دفع نادر لفشل كامل بعد ٥ دقايق انتظار (3112 · 3116 · 3121). بقى خطوة لوحده
+        # بسقف ٢٠ دقيقة: خطوة الدفع بتفشل في أقل من دقيقتين برسالة واحدة، والبناء بيكمّل هنا.
+        # اتعاد تطبيقه بعد ما كوميت تاني كتب trends.yml من نسخة قديمة ومسحه (b8e91814 ← 9f2a5538).
+        # ١/١ ٠٨:٥٦ (main): `continue-on-error` على ٢٨ بيخلّي `failure()` مابتنفعش — الخطوة
+        # بتبقى «نجحت بتحذير» والـfallback كان هيتخطى بصمت. الشرط بقى على نتيجة ٢٨ نفسها.
+        if: steps.push28.outcome == 'failure'
+        timeout-minutes: 20
+        env:
+          GIT_TERMINAL_PROMPT: "0"
+          GIT_ASKPASS: /bin/true
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -x
+          git config --global http.postBuffer 524288000
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git config user.name "one-world publisher"
+          git config user.email "publisher@users.noreply.github.com"
+          attempt=1
+          export ATTEMPT=1
+          export BUILD_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          export BUILD_STAMP="$BUILD_AT"
+          unset LAST_ERROR
+            git reset --hard origin/main
+            # The reset throws away everything the first pass wrote that was not committed, and the
+            # wire reads were exactly that: on 2026-12-27T07:34Z the Arabic step had written 11 feeds
+            # and 238 items, the reset put back the committed 9-feed file from ten hours earlier, and
+            # the rebuild published the old one. Every cycle that loses the push race lands here, so
+            # the wires are read again before the payload is built from them.
+            python3 empire-app/tools/trends-arabic-feeds.py || true
+            python3 empire-app/tools/trends-global.py || true
+            python3 empire-app/tools/trends-publish.py; rc=$?
+            if [ "$rc" = "78" ]; then echo "nothing to publish after rebuild: the hub already carries this payload or newer"; exit 0; fi
+            [ "$rc" = "0" ] || exit "$rc"
+            # the reset above removed the pages the first pass wrote; build them again before the add
+            python3 empire-app/tools/trends-pages.py || true
+            bash empire-app/tools/trends-build.sh
+            # 2027-01-01 (main): the stamp was read from empire-app/data/trends/queue-export.json, a file
+          # whose rows had not changed since 2026-12-29 15:19Z while its generated_at advanced every
+          # pass - so the status file carried the stamp of a dead queue and read alive. The stamp is the
+          # payload this build actually published, and nothing else.
+          export BUILD_STAMP="$(python3 -c 'import json;print(json.load(open("data/trends/latest.json")).get("generated_at",""))')"
+            export BUILD_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            export ATTEMPT="$attempt"
+            unset LAST_ERROR
+            python3 -c 'import json,os,pathlib;p=pathlib.Path("empire-app/data/trends-status.json");d=json.loads(p.read_text()) if p.exists() else {};d.update({"schema":"empire.trends-status/1","what_ar":"حالة بناء التريندات لتُقرأ من بره الCI: آخر بناء، آخر دفع مؤكد، وآخر خطأ.","built_at":os.environ["BUILD_AT"],"built_stamp":os.environ["BUILD_STAMP"],"build_attempt":int(os.environ["ATTEMPT"])});d.setdefault("last_push_ok_at",None);d.setdefault("last_push_attempts",None);d["last_error_29"]=os.environ.get("LAST_ERROR") or None;p.write_text(json.dumps(d,ensure_ascii=False,indent=1),encoding="utf-8")'
+            # 2026-12-30 13:40 (main): the rebuild path re-runs the publisher and trends-build.sh after a
+            # git reset, and what lands in the tree then is the raw engine payload - 33 rows on the 11:24Z
+            # feed, every one with source_verdict None and body_words None. Committing that replaces a
+            # verified payload with an unverified one. If the tree copy carries no verdicts, the
+            # committed copy is kept instead.
+            if ! python3 -c "import json,sys; j=json.load(open('data/trends/latest.json',encoding='utf-8')); it=j.get('items') or []; have=sum(1 for i in it if i.get('source_verdict')); print('feed: %d of %d rows carry a source verdict' % (have,len(it))); sys.exit(0 if have else 1)"; then
+              echo "::warning::the payload in the tree has no source verdicts; keeping the committed one"
+              git checkout origin/main -- data/trends/latest.json 2>/dev/null || true
+            fi
+            # 2027-01-01 04:35 (main): نفس القاعدة في مسار إعادة البناء — القايمة من
+            # PROPERTY_SITES، والموجود على الديسك بس.
+            _props=$(python3 -c 'import re; s=open("empire-app/tools/trends-pages.py",encoding="utf-8").read(); m=re.search(r"PROPERTY_SITES\s*=\s*\{(.*?)\n\}", s, re.S); print(" ".join(sorted(set(re.findall(r"\"([A-Za-z0-9_-]+)\"\s*:", m.group(1))))) if m else "ala-ras-kol-daqiqa")') || _props=ala-ras-kol-daqiqa
+            _prop_dirs=""; for _p in $_props; do if [ -d "$_p/trends" ]; then _prop_dirs="$_prop_dirs $_p/trends"; fi; done
+            git add data/trends empire-app/data trends/index.html $_prop_dirs || { echo "::error::git add failed after rebuild"; exit 1; }
+            if git diff --cached --quiet; then echo "nothing to publish after rebuild"; exit 0; fi
+            git commit -m "trends: publish $(date -u +%Y-%m-%dT%H:%MZ) (rebuilt against head, attempt $attempt)" || exit 1
+            if push_out=$(timeout 60 git push --porcelain 2>&1); then
+              echo "$push_out"
+              git fetch -q origin main
+              if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+                echo "::warning::push reported success but HEAD is not origin/main; retrying"
+                continue
+              fi
+              echo "pushed and verified after rebuild on attempt $attempt"
+              touch "$RUNNER_TEMP/feed-published"
+              python3 -c 'import json,pathlib,datetime;p=pathlib.Path("empire-app/data/trends-status.json");d=json.loads(p.read_text());d["last_push_ok_at"]=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ");d["last_push_attempts"]=int(d["build_attempt"]);p.write_text(json.dumps(d,ensure_ascii=False,indent=1),encoding="utf-8");print("status: push ok at",d["last_push_ok_at"])'
+              git add empire-app/data/trends-status.json
+              git commit -m "trends: status $(date -u +%Y-%m-%dT%H:%MZ), pushed on attempt $attempt" || exit 0
+              for s2 in 2 4 8; do
+                if timeout 120 git push -q 2>/dev/null; then echo "status pushed"; exit 0; fi
+                sleep "$s2"; git pull -q --rebase origin main 2>/dev/null || git reset -q --hard origin/main
+              done
+              echo "::warning::status commit did not land; the published status keeps the previous push time"
+              exit 0
+            fi
+            echo "::warning::attempt $attempt rejected: $push_out"
+            export LAST_ERROR="attempt $attempt rejected: $(printf '%s' "$push_out" | head -1)"
+            python3 -c 'import json,os,pathlib;p=pathlib.Path("empire-app/data/trends-status.json");d=json.loads(p.read_text()) if p.exists() else {};d.update({"schema":"empire.trends-status/1","what_ar":"حالة بناء التريندات لتُقرأ من بره الCI: آخر بناء، آخر دفع مؤكد، وآخر خطأ.","built_at":os.environ["BUILD_AT"],"built_stamp":os.environ["BUILD_STAMP"],"build_attempt":int(os.environ["ATTEMPT"])});d.setdefault("last_push_ok_at",None);d.setdefault("last_push_attempts",None);d["last_error_29"]=os.environ.get("LAST_ERROR") or None;p.write_text(json.dumps(d,ensure_ascii=False,indent=1),encoding="utf-8")'
+
+
+      - name: حكم الدورة — الرن أحمر لو المحرك ما خلصش سليم أو الفيد طلع half-built
+        # ١/١ ٠٩:٥٠ (main): الحكم على **شغل الرن**، مش على الدفع. الشرط اللي اتفقنا عليه:
+        #   أخضر = المحرك خلص سليم  AND  (الفيد اتدفع أو اتقال صراحة إنه ما اتغيّرش)
+        #   أحمر = المحرك فشل أو ما اشتغلش  OR  الفيد طلع half-built
+        # «محرك اشتغل وما لاقاش جديد» = شغل سليم، مش عطل. والحالة دي هي الحالة الطبيعية للموقع.
+        # العطل اللي الخطوة دي بتصلحه (رن 53108476442): الخطوات ١١–٢٩ كلها skipped، والخطوة دي
+        # قالت «الدفع مؤكد — الرن أخضر» لأنها كانت بتقرا `last_push_ok_at`/`built_at` من الدورة
+        # الناجحة اللي فاتت. دلوقتي بتقرا outcome المحرك نفسه، والأرقام بتتطبع قبل أي خروج.
+        if: always()
+        env:
+          ENGINE_OUTCOME: ${{ steps.engine.outcome }}
+        run: |
+          set -uo pipefail
+          python3 - <<'PYV'
+          import json, os, pathlib, sys
+          rt = os.environ.get("RUNNER_TEMP", "")
+          def mark(name):
+              return os.path.exists(os.path.join(rt, name)) if rt else False
+          engine = (os.environ.get("ENGINE_OUTCOME") or "").strip()
+          published = mark("feed-published")
+          unchanged = mark("feed-unchanged")
+          half = mark("feed-half-built")
+          ok = built = None
+          p = pathlib.Path("empire-app/data/trends-status.json")
+          if p.exists():
+              try:
+                  d = json.loads(p.read_text(encoding="utf-8"))
+                  ok, built = d.get("last_push_ok_at"), d.get("built_at")
+              except Exception as e:
+                  print("cycle-verdict: trends-status.json مش مقروء: %s" % e)
+          print("cycle-verdict: engine=%s feed_published=%s feed_unchanged=%s feed_half_built=%s "
+                "last_push_ok_at=%s built_at=%s"
+                % (engine or "(none)", published, unchanged, half, ok, built))
+          if engine != "success":
+              print("::error title=cycle-verdict::المحرك ما خلصش سليم (outcome=%s) — الرن أحمر" % (engine or "(none)"))
+              sys.exit(1)
+          if half:
+              print("::error title=cycle-verdict::الفيد طلع half-built (من غير source_verdict) — الرن أحمر")
+              sys.exit(1)
+          if published:
+              print("cycle-verdict: المحرك خلص سليم والفيد اتدفع — الرن أخضر")
+          elif unchanged:
+              print("cycle-verdict: المحرك خلص سليم والفيد ما اتغيّرش — الرن أخضر")
+          else:
+              # ١/١ ٠٩:٥١ (main): كل مسار خروج شرعي بقت بتحط علامة. «نجح ومفيش علامة» معناها إن
+              # فيه مسار خرج من غير ما نعرفه — وده اللي بنقفله، مش بنسيبه يعدّي أخضر.
+              print("::error title=cycle-verdict::محرك نجح ومفيش أي علامة (لا published ولا unchanged ولا half-built) — مسار خروج غير معروف، الرن أحمر")
+              sys.exit(1)
+          PYV
+
+      - name: Deploy the pages that carry this feed
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          if [ ! -f "$RUNNER_TEMP/feed-published" ]; then
+            echo "no feed commit from this run; no deploy dispatched"
+            exit 0
+          fi
+          code=$(curl -sS -o /tmp/deploy.out -w '%{http_code}' -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/dispatches" \
+            -d '{"ref":"main"}')
+          echo "pages dispatch answered $code"
+          if [ "$code" != "204" ]; then
+            cat /tmp/deploy.out 2>/dev/null || true
+            echo "::error title=Deploy not dispatched::the feed was published but the Pages deploy answered $code, so the served feed will lag the repository"
+            exit 1
+          fi
+          echo "deploy dispatched for the feed published in this run"
+
+  model-probe:
+    # 2026-12-30 (main): طلب واحد للموديل، والرد هو الدليل - نص عربي أو خطأ صريح. بيشتغل على
+    # workflow_dispatch بس عشان ميكلّفش حاجة على الفايرات المجدولة.
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ask one model one question and print the answer
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -u
+          code=$(curl -sS -m 90 -o /tmp/m.json -w '%{http_code}' \
+            https://models.github.ai/inference/chat/completions \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "Content-Type: application/json" \
+            -d '{"model":"openai/gpt-4o-mini","messages":[{"role":"user","content":"اكتب جملة عربية واحدة عن مباراة كرة قدم انتهت 2-1."}],"max_tokens":80}')
+          echo "http=$code"
+          echo "--- body:"
+          head -c 3000 /tmp/m.json || true
+          echo
+          if [ "$code" != "200" ]; then
+            echo "::error title=Model probe::HTTP $code - GitHub Models غير متاح للتشغيل ده"
+            exit 1
+          fi
+          echo "::notice title=Model probe::رد 200 - شوف المتن فوق"
