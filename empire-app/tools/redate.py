@@ -146,7 +146,11 @@ def image_signal(html, seen=None, page_url=None):
             continue
         if page_url and not same_site(u, page_url):
             continue
-        for d in re.finditer(r"(?<!\d)(20\d{2})[-/](\d{1,2})[-/](\d{1,2})(?!\d)", u):
+        # 2027-01-01 (main): a full date that is a DIRECTORY, not the start of a file name. Measured on the
+        # 59 feeds: "/wp-content/uploads/2021/12/3-84.jpg" is a year/month folder with a file that begins
+        # with a number, and reading that as 3 Dec 2021 put six healthy sources on the list. A dated asset
+        # folder is the source saying the picture was uploaded that day.
+        for d in re.finditer(r"(?<!\d)(20\d{2})[-/](\d{2})[-/](\d{2})(?=/)", u):
             try:
                 hits.append((dt.date(int(d.group(1)), int(d.group(2)), int(d.group(3))), u))
             except Exception:
