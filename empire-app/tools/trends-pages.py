@@ -1828,6 +1828,18 @@ def write_sitemap(rows=None):
                     continue
         except Exception:
             pass
+        # 2027-01-01 (main): a page whose canonical names a twin is not the URL of record. Measured
+        # on the live map: 51 locs, 29 of them canonicalised elsewhere. Listing those tells the
+        # crawler that two maps claim the same page under two names, so the map carries only pages
+        # that are their own canonical. The twins stay on disk and stay reachable; they leave the map.
+        try:
+            with open(idx, encoding="utf-8") as _f:
+                _m = re.search(r'<link[^>]*rel="canonical"[^>]*href="([^"]+)"', _f.read())
+            if _m and urllib.parse.unquote(_m.group(1)).rstrip("/") != \
+                    urllib.parse.unquote(encode_url(SITE + slug + "/")).rstrip("/"):
+                continue
+        except Exception:
+            pass
         stamp = feed_when.get(slug) or _git_date(slug)
         urls.append("<url><loc>%s</loc>%s</url>"
                     % (encode_url(SITE + slug + "/"),
