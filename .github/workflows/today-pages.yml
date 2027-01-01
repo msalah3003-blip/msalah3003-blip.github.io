@@ -43,6 +43,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # 2027-01-01 (main): the ownership gate judges a commit range, so the base has to exist
+          # locally. Depth 1 has no origin/main and the gate would answer "cannot judge".
+          fetch-depth: 50
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -92,18 +96,58 @@ jobs:
         run: |
           set -e
           git config user.name "today-pages bot"
-          git config user.email "agents@msalah3003-blip.github.io"
+          # 2027-01-01 (main): "الـworkflow بيتشغّل بـcron، فالنسبة الصح إنه يبان بوت (البوابة بتقرا
+          # إيميل البوت كده أصلًا)". The commit is made by GITHUB_TOKEN, so it is a bot commit; with an
+          # address the gate cannot classify, the gate reads it as an unregistered pusher and refuses it.
+          git config user.email "actions@users.noreply.github.com"
           PATHS="ala-ras-kol-daqiqa/akhbar-misr-al-yom ala-ras-kol-daqiqa/al-ahly-heylab-emta ala-ras-kol-daqiqa/al-taqs-fi-al-qahira ala-ras-kol-daqiqa/al-dollar-bkam-al-yom ala-ras-kol-daqiqa/qism/egypt/index.html ala-ras-kol-daqiqa/qism/sport/index.html ala-ras-kol-daqiqa/qism/money/index.html ala-ras-build/data/dollar-history.json"
+          # 2027-01-01 (main): the gate ran as its own workflow, and a push made with GITHUB_TOKEN does
+          # not trigger workflows - so no today-pages commit was ever judged (0 of the last 60 gate runs
+          # touched one, while 5 landed since 12:00Z; a manual run on de5def7363 found 8 problems and
+          # rc=1 that nobody saw). The judgement moves inside this job, before the push: nothing reaches
+          # the repository unjudged.
+          # The gate that judges is the one on origin/main, not the one in this working tree - the same
+          # rule ownership_gate.yml follows (a pushed commit must not run its own version of the gate).
+          # rc: 0 pass · 1 an owned path was refused -> fail · 2 could not judge -> fail
+          # · 3 a path with no owner in owners.json -> recorded and the publish continues (main: the
+          #   daily publish must not stop for an unowned path).
+          gate() {
+            set +e
+            # actions/checkout with a depth fetches the built ref only, so origin/main may not exist.
+            # Without it the gate answers "cannot judge" and the publish stops for the wrong reason.
+            if ! git rev-parse --verify -q refs/remotes/origin/main >/dev/null 2>&1; then
+              git fetch --no-tags --depth=50 origin +refs/heads/main:refs/remotes/origin/main
+            fi
+            git show HEAD~1:.github/ownership_gate.py > /tmp/gate_base.py 2>/dev/null
+            if [ ! -s /tmp/gate_base.py ]; then
+              echo "::error title=ownership::مفيش نسخة من البوابة على origin/main — مش بحكم ومش بدفع"
+              set -e
+              return 2
+            fi
+            python3 /tmp/gate_base.py --base HEAD~1 --head HEAD
+            RC=$?
+            set -e
+            echo "ownership gate rc=$RC"
+            case "$RC" in
+              0) echo "ownership: pass" ;;
+              3) echo "::warning title=ownership::مسار بلا مالك في owners.json — متسجل والدفع بيكمّل (rc=3)" ;;
+              *) echo "::error title=ownership::البوابة رفضت الكوميت (rc=$RC) — مش هيتدفع"; return 2 ;;
+            esac
+            return 0
+          }
           commit() {
             git add $PATHS
             if git diff --cached --quiet; then echo "nothing changed"; return 1; fi
             STAMP=$(date -u +%Y-%m-%dT%H:%MZ)
-            git commit -m "today pages: rebuilt $STAMP" -m "Agent: agent-01MAF4N09QRP0YYR0RX94ECTFT"
+            git commit -m "today pages: rebuilt $STAMP"
+            gate || return 2
           }
           # 2026-12-28 20:25Z: three identical pushes under peak load was #1398. Each retry now
           # rebuilds on the remote head instead of retrying the same rejected commit.
           for i in 1 2 3; do
-            if ! commit; then exit 0; fi
+            RC=0; commit || RC=$?
+            if [ "$RC" = "1" ]; then echo "nothing changed"; exit 0; fi
+            if [ "$RC" = "2" ]; then echo "::error title=ownership::الدفع اتوقف لأن البوابة رفضت الكوميت"; exit 1; fi
             if git push; then echo "pushed on attempt $i"; exit 0; fi
             echo "push rejected (attempt $i), rebuilding on remote head"
             git fetch origin main
