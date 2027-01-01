@@ -215,6 +215,22 @@ def write_gate(counter):
         "refused_facts": counter.get("refused_facts", 0),
         "refused_fetch": counter.get("refused_fetch", 0),
         "refused_total": counter.get("refused_total", 0),
+        # 2027-01-01 10:09 (main): أي شرط بيوقف صف لازم يكتب عدّاده. الملف ده كان فيه خمس مفاتيح،
+        # والاتنين اللي بيوقفوا الصف قبل بوابة النضافة — `noquote` و`noroute` — مكانوش فيه، فملف
+        # البوابة كان بيقول `eligible: 0` و`refused_total: 0` ومش قادر يفرّق بين «اترفض» و«محدش
+        # بصّ عليه». مقيس على 08:04Z: gate-akhbar وgate-thikaa صفر/صفر، وكل خاصية فيها صف بيعدّي
+        # الشروط ١–٦. مولّد بيقول «صفر» من غير ما يقول «صفر ليه» = مولّد أعمى.
+        "noquote": counter.get("noquote", 0),
+        "noroute": counter.get("noroute", 0),
+        "already": counter.get("already", 0),
+        "thin_born": counter.get("thin_born", 0),
+        "skipped": counter.get("skipped", 0),
+        "made": counter.get("made", 0),
+        "written": counter.get("written", 0),
+        "queued": counter.get("queued", 0),
+        "unclean": counter.get("unclean", 0),
+        "feed_items": counter.get("feed_items", 0),
+        "property": counter.get("property"),
         "note": ("eligible = rows whose source body passed the cleanliness gate this run. "
                  "refused_* are the rows that did not, by reason: too few clean words, too few facts, "
                  "or the source could not be fetched. A refused row is not published, not noindexed, "
@@ -2050,6 +2066,12 @@ def main():
                 pass
     print("trends-pages: على الديسك %d غنية · %d رقيقة · تخطّي النسخة الأرقّ في التشغيل ده: %d · "
           "من غير اقتباس ومتنشرتش: %d" % (_rich, _thin_n, skipped_thin, noquote))
+    # 2027-01-01 10:09 (main): العدّادات اللي كانت في اللوج بس بتتكتب في الملف دلوقتي، قبل الكتابة
+    # عشان `made` تبقى قيمة التشغيل مش صفر.
+    _gate.update({"noquote": noquote, "noroute": _noroute, "already": already,
+                  "thin_born": thin_born, "skipped": skipped, "made": made, "written": written,
+                  "queued": queued, "unclean": unclean, "feed_items": len(feed.get("items") or []),
+                  "property": _prop})
     write_gate(_gate)
     _fc_total, _fc_changed = fix_card_canonicals(dry=False)
     if _fc_changed:
