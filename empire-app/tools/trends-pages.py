@@ -703,6 +703,34 @@ def fix_card_canonicals(dry=True):
         return 0, []
     for path in cards:
         slug = os.path.basename(os.path.dirname(path))
+        # 2027-01-01 10:50 (main): كارت عنده مقال `trends/trend-<slug>` جنبه لازم يعلنه.
+        # القاعدة دي بالاسم مش بالنص: `trend-<slug>` هو التوأم البنيوي للكارت، وده أقوى من
+        # تشابه عنوانين. وبتشتغل **قبل** بوابة _PHASE1_SLUGS لأنها مش محتاجة قرار لكل زوج:
+        # المقال موجود، يبقى الكارت بيعلنه. اتقاس ١/١: ٢٧٩ كارت، ٤ في الحالة دي
+        # (أسوان + ٣ عربية)، وكلهم بره الفيد — يعني مفيش دورة جاية هتصلّحهم، دي هي التمريرة.
+        _twin_art = os.path.join(OUTDIR, "trend-" + slug, "index.html")
+        if os.path.isfile(_twin_art):
+            try:
+                _th = open(path, encoding="utf-8", errors="replace").read()
+            except OSError:
+                _th = ""
+            _tm = re.search(r'<link[^>]*\brel=["\']canonical["\'][^>]*>', _th, re.I)
+            _tmm = re.search(r'href=["\']([^"\']+)["\']', _tm.group(0)) if _tm else None
+            _want_twin = SITE + "trend-" + slug + "/"
+            # بس الكارت اللي `canonical` على نفسه. الكارت اللي بيعلن مقال تاني بالفعل
+            # (زي كارت مقاله في جذر الموقع) مش بيتلمس — التوأم `trend-<slug>` عنده كارت
+            # مكرر مش مقال، وتحويله عليه يخلق سلسلة كارت→كارت→مقال.
+            _is_self = _tmm and _tmm.group(1).rstrip("/") == (SITE + slug + "/").rstrip("/")
+            if _is_self and _tmm.group(1).rstrip("/") != _want_twin.rstrip("/"):
+                changed.append((slug, _tmm.group(1), _want_twin))
+                if not dry:
+                    _new = re.sub(r'(<link[^>]*\brel=["\']canonical["\'][^>]*\bhref=["\'])([^"\']+)(["\'])',
+                                  lambda mm2: mm2.group(1) + _want_twin + mm2.group(3),
+                                  _th, count=1, flags=re.I)
+                    if _new != _th:
+                        with open(path, "w", encoding="utf-8") as f:
+                            f.write(_new)
+            continue
         if _PHASE1_SLUGS and slug not in _PHASE1_SLUGS:
             continue
         try:
