@@ -1083,12 +1083,35 @@ def page_html(it, brief, index_rows, article=None, para_cap=12, is_article=False
     if not is_article:
         out = out.replace('<meta name="robots" content="index,follow',
                           '<meta name="robots" content="noindex,follow', 1)
+    # 2026-12-31 (main، بعد ارتداد 03:29): كارت الـcanonical بتاعه بيشاور على صفحة تانية =
+    # مش الصفحة الأصلية للقصة، فلازم يطلع noindex,follow **من المولّد**. الإصلاح على HTML
+    # منشور اتمسح في أول بناء (الأزواج الحية ٩ ← ٢٩ في ساعة ونص). القاعدة هنا، مش في sweep.
+    if canon and canon_self and canon.rstrip("/") != canon_self.rstrip("/"):
+        out = out.replace('<meta name="robots" content="index,follow',
+                          '<meta name="robots" content="noindex,follow', 1)
     # 2026-12-30 18:32 (A-132): الستايلين الزيادة بتوع ala-ras مش موجودين على الخصائص التانية
     # (قياس 18:30: /akhbar/ala-share.css و/akhbar/ala-extra.css = 404، و/akhbar/style.css = 200)،
     # وطلب 404 على كل صفحة ضوضاء مش ستايل.
     if "ala-ras-kol-daqiqa" not in SITE:
         out = out.replace('<link rel="stylesheet" href="../../ala-share.css">\n', "")
         out = out.replace('<link rel="stylesheet" href="../../ala-extra.css">\n', "")
+    # 2026-12-31 (مسار ١٠، وكيل ١٢٤): صفحات /trends/<slug>/ ليها قالبها الخاص، فمش بتاخد لينك
+    # «الفهرس الكامل» اللي بيتولّد في nav() بتاع ala-ras. القياس 20:14: 0 من 15 عيّنة تحت /trends/
+    # فيها اللينك، مقابل 11 من 15 برّه. اللينك بيتحط **بشرط وجود الملف**: ala-ras عنده
+    # /all-pages.html (200)، وarchitecture-engineer/thikaa/akhbar مالهمش (404 — قياس 20:15).
+    # رابط بيوصل 404 أسوأ من مفيش رابط.
+    # ولو الـnav مش مطابق بالحرف، بنطبع تحذير بدل ما نمرّ بلا أثر — replace الصامت بيخلي
+    # اللي مش واخد باله يفتكر إن الشغل اتعمل.
+    _prop = SITE.rstrip("/").split("/")[-2]
+    if os.path.exists(os.path.join(ROOT, _prop, "all-pages.html")):
+        _nav_old = '<nav class="trend-nav"><a href="../">كل الترندات</a></nav>'
+        if _nav_old in out:
+            out = out.replace(
+                _nav_old,
+                '<nav class="trend-nav"><a href="../">كل الترندات</a>'
+                '<a href="../../all-pages.html">الفهرس الكامل</a></nav>')
+        else:
+            print("trends-pages: تحذير — nav مش مطابق، لينك الفهرس ما اتحطش (%s)" % SITE)
     return out
 
 
@@ -2038,6 +2061,35 @@ def main():
     # 2026-12-31 15:58 (A-132): مقال من غير صورة صار له عدّاد.
     print("trends-pages: مقالات بلا صورة: %d%s"
           % (len(MISSING_IMAGE), (" — " + ", ".join(sorted(MISSING_IMAGE)[:8])) if MISSING_IMAGE else ""))
+    # 2026-12-31 (main): حارس الرجوع. أي كارت معاه مقال (canonical بيشاور على صفحة تانية)
+    # وطلع index,follow = البناء يفشل ويقول عددهم. رقم في تقرير بيتقرا بعد ساعة مش حارس.
+    _bad_cards = []
+    try:
+        _names = sorted(os.listdir(OUTDIR))
+    except OSError:
+        _names = []
+    for _name in _names:
+        _p = os.path.join(OUTDIR, _name, "index.html")
+        if not os.path.isfile(_p):
+            continue
+        try:
+            _h = open(_p, encoding="utf-8", errors="replace").read()
+        except OSError:
+            continue
+        _cm = re.search(r'<link[^>]*\brel=["\']canonical["\'][^>]*>', _h, re.I)
+        if not _cm:
+            continue
+        _hm = re.search(r'href=["\']([^"\']+)["\']', _cm.group(0))
+        if not _hm:
+            continue
+        _canon_u = _hm.group(1).rstrip("/")
+        _self_u = (SITE + "trends/" + _name + "/").rstrip("/")
+        if _canon_u and _canon_u != _self_u and 'content="index,follow' in _h:
+            _bad_cards.append(_name)
+    if _bad_cards:
+        print("::error::trends-pages: %d كارت معاه مقال وطلع index,follow — البناء مرفوض: %s"
+              % (len(_bad_cards), ", ".join(_bad_cards[:10])))
+        return 1
     return 0
 
 
