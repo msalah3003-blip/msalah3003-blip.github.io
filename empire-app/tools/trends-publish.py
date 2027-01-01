@@ -911,6 +911,23 @@ def _outlet_union_save():
     return len(pruned)
 
 
+# 2027-01-01 (main): قاعدة المصدرين تحمي من النقل الأعمى، مش تمنع الخبر الرسمي.
+# مستند رسمي = مصدر تاني — ومش منفذ.
+# سجل عنده منفذ صحفي واحد + مستند رسمي (بيان وزارة، بنك مركزي، برلمان، رئاسة، وكالة أنباء رسمية،
+# بيان مؤسسة دولية) عنده مصدرين مستقلين. والمستند مبيتحسبش منفذ تالت: هو مصدر الخبر نفسه، مش ناشر
+# بيأكده. عشان كده المستند بيتشال من عدّ المنافذ (ومن الـunion كمان) وبيتسجل في primary_documents.
+_PRIMARY_DOMAIN = re.compile(
+    r"(?:^|\.)(?:[a-z0-9-]+\.gov(?:\.[a-z]{2})?|gov\.[a-z]{2}|mil|int|europa\.eu|un\.org|"
+    r"unesco\.org|unicef\.org|worldbank\.org|imf\.org|elysee\.fr|bundesregierung\.de|gov\.uk|"
+    r"spa\.gov\.sa|wam\.ae|qna\.org\.qa|kuna\.net\.kw|petra\.gov\.jo|mena\.org\.eg|sana\.sy|"
+    r"suna-news\.net)$", re.I)
+
+
+def _is_primary_domain(d):
+    """True when this domain is an official document, not a newsroom."""
+    return bool(_PRIMARY_DOMAIN.search(str(d or "").strip().lower()))
+
+
 def _outlet_entry(raw):
     """One outlet as {name, url, domain} - from a name, a bare domain, or a full URL."""
     if isinstance(raw, dict):
@@ -3344,13 +3361,20 @@ def enrich(payload):
         # domains (measured: 3 of 9 rows mislabelled). The label is the fact, computed here once,
         # before either branch writes a reason, and both branches read it.
         _verified = sorted({r["domain"] for r in rows if r["domain"]})
+        # 2027-01-01 (main): the document is a second source and never an outlet. It leaves the outlet
+        # count and the union, so a ministry that published the story itself cannot confirm it, and it
+        # is listed in primary_documents so the reason is visible in the feed.
+        _primary = sorted({d for d in (list(_verified) + list(it.get("source_domains") or []))
+                           if _is_primary_domain(d)})
+        _press = [d for d in _verified if d not in _primary]
+        it["primary_documents"] = _primary
         # 2027-01-01 (main): this cycle's set and the window's set, both reported.
-        _union = _outlet_union(it.get("topic_id") or it.get("slug") or it.get("title_ar"), _verified, NOW)
+        _union = _outlet_union(it.get("topic_id") or it.get("slug") or it.get("title_ar"), _press, NOW)
         it["outlets_this_cycle"] = len(_verified)
         if not rows and not dropped:
             # 2026-12-31 (main): a row with no outlet at all was skipped before it could say why.
             # Measured on the 23:20Z cycle: 15 single-source rows, one of them with no reason.
-            it["single_source"] = len(_verified) < MIN_OUTLETS
+            it["single_source"] = not (bool(_primary) and bool(_union))
             it["single_source_reason"] = it.get("single_source_reason") or (
                 "0 verified outlets; google news %s, bing %s, map %s"
                 % ("found" if _google_hit else "none", "found" if _bing_hit else "none",
@@ -3362,7 +3386,11 @@ def enrich(payload):
         # row that fails the outlets gate is not publishable. Measured on the 21:38Z feed: five
         # single-source rows, all five carried why_not="ready" and three of them said
         # publishable=true while page_gates.outlets was false - the reason existed nowhere.
-        it["single_source"] = len(_union) < MIN_OUTLETS
+        # 2027-01-01 (main): one press outlet + one official document is two independent sources.
+        _two_sources = (len(_union) >= MIN_OUTLETS) or (bool(_primary) and bool(_union))
+        it["source_kind"] = ("primary+press" if (_primary and _union)
+                             else ("primary" if _primary else "press"))
+        it["single_source"] = not _two_sources
         if it["single_source"]:
             it["single_source_reason"] = "%d verified outlet%s%s; google news %s, bing %s, map %s" % (
                 len(_verified), "" if len(_verified) == 1 else "s",
@@ -3383,7 +3411,7 @@ def enrich(payload):
         # with outlets=false).
         _gates = it.get("page_gates")
         if isinstance(_gates, dict):
-            _gates["outlets"] = len(_union) >= MIN_OUTLETS
+            _gates["outlets"] = _two_sources
             it["page_gates"] = _gates
             # 2027-01-01 04:29 (main): قرار ٢٦ ديسمبر — المصدر الواحد **label مش بوابة**.
             # الصف اللي عدّى بوابتي المتن والصفحة بيتنشر ومكتوب عليه «مصدر واحد» في الصفحة
@@ -3574,6 +3602,14 @@ def enrich(payload):
                       "topic_links_adjacent_field": sum(1 for i in items for l in (i.get("topic_links") or [])
                                                         if l.get("source") == "field-adjacent"),
                       "quote_missing": sum(1 for i in items if i.get("quote_missing")),
+                      # 2027-01-01 (main): press / primary / primary+press, and the rows that carry a
+                      # document, so "how many stories did an official document unlock" is a number.
+                      "source_kind": {k: sum(1 for i in items if i.get("source_kind") == k)
+                                      for k in ("press", "primary", "primary+press")},
+                      "primary_document_rows": [
+                          {"title_ar": (i.get("title_ar") or "")[:60], "route_to": i.get("route_to"),
+                           "documents": i.get("primary_documents")}
+                          for i in items if i.get("primary_documents")][:10],
                       "publishable": sum(1 for i in items if i.get("publishable")),
                       # 2027-01-01 (main): every funnel number carries its reason, and a feed that
                       # repeats itself names the source doing it. None when no source is above the share.
