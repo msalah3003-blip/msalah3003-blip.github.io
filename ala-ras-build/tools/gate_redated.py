@@ -216,6 +216,21 @@ def note_image(img_url, article_url):
     _save_index(idx)
 
 
+CUTOFF_WORDS = ("as of", "until", "through", "no later than", "thru",
+                "لحد", "حتى", "اعتبارًا من", "اعتبارا من", "منذ", "بحلول")
+SKIPPED_CUTOFF = []
+
+
+def _is_cutoff_date(plain, start):
+    """تاريخ بيحدد حد زمني («حتى ١٧ ديسمبر» / «as of December 17») مش تاريخ نشر.
+
+    قياس ١/١ ١٠:١٢: بيان سبيس إكس بتاريخ ٢١ ديسمبر بيقول إن التوزيع شمل كل حساب
+    «claimed as of December 17, 2026» — والبوابة قرأتها إعادة تأريخ ووقفت ١١ صفحة.
+    """
+    before = plain[max(0, start - 45):start].lower()
+    return any(w in before for w in CUTOFF_WORDS)
+
+
 def early_text(html):
     """أول فقرتين + أي عنصر شكله سطر بيانات — المكان الوحيد اللي التاريخ فيه إشارة.
 
@@ -235,13 +250,21 @@ def early_text(html):
     for mon, num in AR_MONTHS.items():
         for m in re.finditer(r"(\d{1,2})\s*" + mon + r"\s*(20\d{2})", plain):
             try:
-                out.append((dt.date(int(m.group(2)), num, int(m.group(1))), "text-date «%s»" % m.group(0).strip()))
+                _d = dt.date(int(m.group(2)), num, int(m.group(1)))
+                if _is_cutoff_date(plain, m.start()):
+                    SKIPPED_CUTOFF.append((_d.isoformat(), m.group(0).strip()))
+                    continue
+                out.append((_d, "text-date «%s»" % m.group(0).strip()))
             except ValueError:
                 continue
     for mon, num in EN_MONTHS.items():
         for m in re.finditer(mon + r"\s+(\d{1,2}),?\s+(20\d{2})", plain, re.I):
             try:
-                out.append((dt.date(int(m.group(2)), num, int(m.group(1))), "text-date «%s»" % m.group(0).strip()))
+                _d = dt.date(int(m.group(2)), num, int(m.group(1)))
+                if _is_cutoff_date(plain, m.start()):
+                    SKIPPED_CUTOFF.append((_d.isoformat(), m.group(0).strip()))
+                    continue
+                out.append((_d, "text-date «%s»" % m.group(0).strip()))
             except ValueError:
                 continue
     return out
@@ -335,6 +358,9 @@ def judge(url, days, timeout):
             shown.append({"date": d.isoformat(), "signal": sig, "kind": "strong"})
             reasons.append("تاريخ في سطر البيانات/أول فقرتين %s أقدم من المعلن %s بـ%d يوم"
                            % (d.isoformat(), decl.isoformat(), (decl - d).days))
+    if SKIPPED_CUTOFF:
+        notes.append("تاريخ حد زمني اتجاهل (مش تاريخ نشر): %s"
+                     % ", ".join("%s «%s»" % (d, x) for d, x in SKIPPED_CUTOFF[:3]))
     wc = weekday_conflict(html, decl)
     if wc:
         reasons.append("تناقض يوم: " + wc)
