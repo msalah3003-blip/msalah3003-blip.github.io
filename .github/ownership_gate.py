@@ -25,7 +25,12 @@ import sys
 # أمر لحد من غير رقم رسالة (`agentmsg-…` / `chatevent-…`) — الأمر من غير رقم هو نفس النمط اللي
 # البوابة بترفضه، ومينفعش يبقى جوّه الملف اللي بيحكم. تعديل التعليقات لوحده ممنوع يغيّر المنطق.
 
-TRAILER = re.compile(r'Agent:\s*(A-\d{2}|agent-[A-Z0-9]{20,})')
+# 2027-01-01 (main): the trailer is a LINE of its own, not a word in prose. Measured that day: commit
+# 8fce22e3d quoted the old fixed trailer inside its message while explaining why it was removed, the
+# gate took the FIRST match, and the commit was attributed to an agent that does not exist. A mention
+# inside a sentence, in quotes, or in backticks is now text; only a line that starts with `Agent:`
+# declares the identity. Same shape as ORDER_TRAILER below.
+TRAILER = re.compile(r'^[ \t]*Agent:[ \t]*(A-\d{2}|agent-[A-Z0-9]{20,})', re.M)
 # A claim of authority must name the message it came from. Measured 2026-12-29 07:40Z: commit
 # bc9f5a0abc set `cancel-in-progress: true`, wrote "2026-12-29 07:50 (main)" in the file, and no such
 # message existed - it stopped the feed for two hours. So a commit that touches a `concurrency:` block
@@ -1228,6 +1233,14 @@ def selftest():
     msg = 'ads: something\n\nAgent: A-14\n'
     ok &= bool(TRAILER.search(msg))
     ok &= not TRAILER.search('ads: no trailer here\n')
+    # 2027-01-01 (main): three cases the gate must tell apart - a trailer on its own line, the same
+    # trailer quoted inside the explanation, and a message with no trailer at all.
+    _id = 'agent-01MAF4N09QRP0YYR0RX94ECTFT'
+    ok &= bool(TRAILER.search('subject\n\nAgent: %s\n' % _id))
+    ok &= not TRAILER.search('removing the fixed "Agent: %s" trailer\n' % _id)
+    ok &= not TRAILER.search('the old `Agent: %s` line is gone\n' % _id)
+    ok &= not TRAILER.search('removed: Agent: %s\n' % _id)
+    ok &= not TRAILER.search('no trailer here\n')
     # the subject bracket names the agent too, and a message that names nobody still fails
     ok &= bool(SUBJECT_AGENT.search('[agent-01MAF4BZ249HSNGQPZ2SN4M6TY][trend-engine] a fix\n'))
     ok &= not SUBJECT_AGENT.search('gate log 2026-12-26 (4 lines)\n')
