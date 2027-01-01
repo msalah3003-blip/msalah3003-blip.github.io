@@ -1056,7 +1056,10 @@ def page_html(it, brief, index_rows, article=None, para_cap=12, is_article=False
           "author": {"@type": "Person", "name": "محمد صلاح",
                      "url": _site_root + "author/mohamed-salah/"},
           "isBasedOn": src or None,
-          "publisher": {"@type": "Organization", "name": "آخر كول دقيقة",
+          # 2027-01-01 19:00 (main): الصفحة كانت بتخرج بـ NewsArticle وحده. `build_seo` بيبني
+          # الـ@graph الكامل من `articleSection` — من غيره ما بيطلعش BreadcrumbList أصلًا.
+          "articleSection": field or None,
+          "publisher": {"@type": "Organization", "name": "على رأس كل دقيقة",
                         "url": _site_root}}
     ld = {k: v for k, v in ld.items() if v}
     read_more = ('<p class="trend-readmore"><a href="%s">اقرأ التحقيق كامل</a></p>' % esc(article_rel)
@@ -1883,6 +1886,32 @@ def write_sitemap(rows=None):
     return len(urls)
 
 
+def _seo_pass(trends_dir, base_url):
+    """2027-01-01 19:00 (main): `build_seo` بيتشغّل جوه خطوة `seo` في gen.py، و`trends-pages`
+    بيكتب صفحاته بعده — فالعشر صفحات `trends/trend-*` كانت بتخدم بـ NewsArticle وحده، من غير
+    NewsMediaOrganization ولا WebSite ولا publisher ولا mainEntityOfPage، وهي index,follow.
+    الشكل اللي بيتكتب هنا هو نفسه اللي بتاخده الصفحات العادية، لأنه نفس السكربت.
+    مش بوقف التشغيل لو فشل: الصفحات اتنشرت خلاص، والناقص بيتقال في اللوج."""
+    _seo = os.path.join(ROOT, "ala-ras-build", "tools", "build_seo.py")
+    if not os.path.isfile(_seo):
+        print("trends-pages: build_seo مش موجود — الـ@graph الكامل ما اتكتبش")
+        return False
+    _site = os.path.dirname(str(trends_dir).rstrip(os.sep))
+    _cmd = [sys.executable, _seo, "--site", _site,
+            "--base-url", str(base_url).rstrip("/") + "/", "--compose"]
+    try:
+        _r = subprocess.run(_cmd, capture_output=True, text=True, timeout=900)
+    except Exception as _e:  # noqa: BLE001
+        print("trends-pages: build_seo ما اشتغلش (%s)" % type(_e).__name__)
+        return False
+    if _r.returncode != 0:
+        print("trends-pages: build_seo رجع %d — %s"
+              % (_r.returncode, (getattr(_r, "stderr", "") or "")[-300:]))
+        return False
+    print("trends-pages: build_seo على المخرج — @graph كامل (%s)" % _site)
+    return True
+
+
 def main():
     try:
         feed = json.load(open(FEED, encoding="utf-8"))
@@ -2164,6 +2193,8 @@ def main():
         # The pages are worth nothing if nothing points at them: the site's own sitemap is contested
         # (#871) and 34 of 3093 pages are indexed.
         write_sitemap(rows)
+    # 2027-01-01 19:00 (main): الصفحات دي بتتكتب بعد خطوة seo، فلازم تعيد المرور عليها هنا.
+    _seo_pass(OUTDIR, SITE.replace("/trends/", "/"))
     _rich = _thin_n = 0
     if os.path.isdir(OUTDIR):
         for _n in sorted(os.listdir(OUTDIR)):
