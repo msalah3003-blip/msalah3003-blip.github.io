@@ -147,6 +147,30 @@ def _save_index(idx):
         pass
 
 
+def _host(u):
+    m = re.match(r"https?://([^/]+)", u or "")
+    return (m.group(1).lower() if m else "")
+
+
+def _registrable(host):
+    h = host.split(":")[0]
+    parts = h.split(".")
+    if len(parts) >= 3 and parts[-2] in ("co", "com", "net", "org", "gov", "ac", "edu"):
+        return ".".join(parts[-3:])
+    return ".".join(parts[-2:]) if len(parts) >= 2 else h
+
+
+def same_site(img_url, article_url):
+    """الصورة على دومين المصدر نفسه؟ (main، ١/١ ٠٣:١٣)
+
+    الفرق الحقيقي مش حجم الفرق الزمني، هو مين مستضيف الصورة: مجلد أصول بتاريخ على
+    دومين المصدر معناه إن الصورة اترفعت يوم الخبر. صورة على CDN أو دومين تالت
+    (رويترز · static.independent) = ستوك اترفع قبل كده بأي مدة، فتاريخها مش دليل.
+    """
+    a, b = _registrable(_host(img_url)), _registrable(_host(article_url))
+    return bool(a) and a == b
+
+
 def image_is_stock(img_url, article_url, html, timeout):
     """True لو نفس الصورة مستخدمة في أكتر من مقال عند نفس المصدر.
 
@@ -280,8 +304,12 @@ def judge(url, days, timeout):
         shown.append({"date": img_date.isoformat(), "signal": img_sig + (" (ستوك)" if stock else ""), "kind": "strong"})
         if stock:
             notes.append("صورة ستوك (متكررة على أكتر من مقال) — تاريخها اتجاهل")
+        elif gap >= 14 and same_site(img_url, url):
+            reasons.append("صورة المقال في %s، والمعلن %s — فرق %d يوم (الصورة على دومين المصدر)"
+                           % (img_date.isoformat(), decl.isoformat(), gap))
         elif gap >= 14:
-            reasons.append("صورة المقال في %s، والمعلن %s — فرق %d يوم" % (img_date.isoformat(), decl.isoformat(), gap))
+            notes.append("فرق الصورة %d يوم لكنها مش على دومين المصدر (%s) — تقرير مش حاجز"
+                         % (gap, _host(img_url)))
         elif gap >= 3:
             notes.append("فرق الصورة %d يوم — تقرير مش حاجز" % gap)
     if img_url:
