@@ -816,6 +816,15 @@ OUTLET_EXCLUDE_DOMAINS = (
     "news.google.com", "google.com", "msn.com", "bing.com", "yahoo.com", "flipboard.com",
     "t.me", "telegram.me", "telegram.org", "whatsapp.com",
     "blogspot.com", "blogger.com", "msalah3003-blip.github.io", "ala-ras-kol-daqiqa.com",
+    # 2027-01-01 09:15 (main): قايمة المجمّعات المقيسة. كل مدخل لازم معاه دليله: اتقاس إمتى، ورجّع
+    # إيه. **مش شرط «لازم يرد ٢٠٠»** — قِست ٢٠٧ منفذ (كل اللي مش مصدر) على صفحتهم الرئيسية:
+    # ٣٣ بيرجعوا ٤xx، ومنهم reuters.com · france24.com · phys.org · alarabiya.net · alquds.co.uk.
+    # شرط الرد كان هينزّل ٥١ من ٥٩٠ صف تحت منفذين — منع نشر بسبب حجب بوتس، مش بسبب مصدر واحد.
+    #   mqalat.nl — اتقاس 2027-01-01 09:10: ar.mqalat.nl و mqalat.nl الاتنين ٤٠٣ (Cloudflare)؛
+    #   ظهر منفذ تاني في ٤٤ صف-لقطة على ٦ نطاقات مصدر مختلفة؛ عمره ما كان نطاق مصدر بنجيب منه نص؛
+    #   وarticle_url فاضي في الـ٤٤ كلهم. فيد 06:35:54Z: ٣ صفوف كانوا بيعدّوه منفذ تاني وواحد منهم
+    #   publishable. (msader-ye.net اتقاس 09:10 ورجّع خطأ اتصال — مش مجمّع مثبت، بره القايمة.)
+    "mqalat.nl",
 )
 OUTLET_EXCLUDE_NAMES = ("google news", "msn", "yahoo", "youtube", "يوتيوب", "telegram", "تيليجرام",
                         "facebook", "فيسبوك", "instagram", "انستجرام", "tiktok", "تيك توك")
