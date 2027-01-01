@@ -39,7 +39,6 @@ INDEXNOW = "https://api.indexnow.org/indexnow"
 KEY = "c9020452ce434411ba17ab17d90c1843"
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATE = os.path.join(HERE, "state.json")
-SETS = os.path.join(HERE, "sitemap-sets.json")
 REPORT = os.path.join(HERE, "last-report.json")
 UA = "ONE-WORLD-crawl-queue/1.0"
 # Hosts that are not blogs in sites.txt: the repo's own GitHub Pages site.
@@ -58,6 +57,11 @@ def targets(engine, blogs, extras):
     if engine == "google" and GOOGLE_ONLY_BLOGS:
         return list(blogs)
     return list(blogs) + list(extras)
+
+
+def url_hash(url):
+    """A short stable id for a URL, so the enter/leave counter fits inside the committed state."""
+    return hashlib.sha1(url.encode("utf-8")).hexdigest()[:12]
 
 
 def fingerprint(urls):
@@ -272,8 +276,8 @@ def main():
         print(json.dumps(load(REPORT, {"note": "no report yet"}), ensure_ascii=False, indent=1))
         return
 
-    state = load(STATE, {"sites": [], "submitted": {}})
-    prev_sets = load(SETS, {})
+    state = load(STATE, {"sites": [], "submitted": {}, "sets": {}})
+    prev_sets = state.setdefault("sets", {})
     sets_out = {}
     blogs, extras = site_list()
     sites = blogs + extras
@@ -287,7 +291,7 @@ def main():
         entries = sitemap_entries(site)
         urls = sorted({u for u, _ in entries})
         old = set(prev_sets.get(site) or [])
-        cur = set(urls)
+        cur = {url_hash(u) for u in urls}
         sets_out[site] = sorted(cur)
         ready = indexnow_ready(site)
         row = {"site": site, "urls": len(urls), "indexnow_ready": ready, "submitted": None,
@@ -375,8 +379,7 @@ def main():
         "rows": rows,
     }
     if not args.dry_run:
-        with open(SETS, "w", encoding="utf-8") as f:
-            json.dump(sets_out, f, ensure_ascii=False)
+        state["sets"] = sets_out
         state["sites"] = sites
         with open(STATE, "w", encoding="utf-8") as f:
             json.dump(state, f, ensure_ascii=False, indent=1)
