@@ -957,6 +957,7 @@ jobs:
                     # ١/١ (main): الطرف التاني يكسب هنا. في rebase، `--ours` هو الـhead الجاي من
                     # origin/main و`--theirs` هو كوميتي أنا — فـ`--theirs` هنا كان هيكتب نسختي فوق
                     # نسخته، وده اللي main منعه. بناخد نسخة الـhead ونكمّل الدفع.
+                    # سطر واحد للّي جاي: في rebase `--ours` = نسخة origin/main (الطرف التاني) و`--theirs` = كوميتي أنا — فـ`--ours` هنا هو الصح بأمر main، ومتصلّحهاش.
                     git checkout --ours -- "$cf" 2>/dev/null || git checkout origin/main -- "$cf" 2>/dev/null || true
                     git add -- "$cf" 2>/dev/null || true ;;
                   *) ours_ok=0; echo "::warning::conflict outside the generated set: $cf" ;;
