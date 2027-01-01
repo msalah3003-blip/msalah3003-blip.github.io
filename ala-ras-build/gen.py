@@ -53,6 +53,9 @@ _CFG = _sitecfg.load()
 SITE = _CFG["site"]
 BASE = _CFG["base"]
 BRAND = _CFG["brand"]
+PREFIX = _CFG["prefix"]          # one site per run; --site / SITE_PREFIX picks it
+_ed = _CFG["editorial_dir"]
+EDITORIAL_DIR = _ed if os.path.isabs(_ed) else os.path.join(os.path.dirname(HERE), _ed)
 
 LANGS = [
     ("ar", "العربية", "rtl"),
@@ -771,7 +774,7 @@ def esc(x):
 
 
 def fetch(url, timeout=25, headers=None):
-    h = {"User-Agent": "Mozilla/5.0 (compatible; ala-ras-kol-daqiqa/1.0)"}
+    h = {"User-Agent": "Mozilla/5.0 (compatible; %s/1.0)" % PREFIX}
     if headers:
         h.update(headers)
     # 2026-12-28 (main 19:22): نطاقات بتشحن روابط عربية خام في المسار بترجع 400 (DW).
@@ -851,8 +854,8 @@ def check_image(url, timeout=8):
         if kind:
             return {"ok": True, "status": 200, "ct": kind, "why": ""}
         return {"ok": False, "status": 200, "ct": "", "why": "not_an_image"}
-    ua = ("ala-ras-kol-daqiqa-image-check/1.0 "
-          "(+https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/)")
+    ua = (PREFIX + "-image-check/1.0 "
+          "(+" + BASE + "/)")
     last = None
     for attempt in (1, 2):
         req = urllib.request.Request(url, headers={
@@ -1640,7 +1643,7 @@ def cmd_sources(args):
 
 def load_editorial():
     recs = []
-    d = os.path.join(HERE, "editorial")
+    d = EDITORIAL_DIR
     if not os.path.isdir(d):
         return recs
     for fn in sorted(os.listdir(d)):
@@ -1826,7 +1829,7 @@ def update_ok(rec):
     num = _flat_digits((u.get("new_number") or "").strip())
     if not old_slug or not num:
         return None, "update_missing_slug_or_number"
-    old_path = os.path.join(HERE, "editorial", old_slug + ".json")
+    old_path = os.path.join(EDITORIAL_DIR, old_slug + ".json")
     if not os.path.exists(old_path):
         return None, "update_target_missing:%s" % old_slug
     try:
@@ -2491,7 +2494,7 @@ def image_kind(url):
     try:
         from PIL import Image
         import io
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; ala-ras-kol-daqiqa/1.0)"})
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; %s/1.0)" % PREFIX})
         with urllib.request.urlopen(req, timeout=20) as r:
             raw = r.read()
         im = Image.open(io.BytesIO(raw)).convert("RGB")
@@ -3421,7 +3424,7 @@ def merge_trend_editorial(feed_path):
     if not isinstance(arts, list):
         print("trend merge: articles.json has no article list — skipped")
         return 0
-    d = os.path.join(HERE, "editorial")
+    d = EDITORIAL_DIR
     if not os.path.isdir(d):
         return 0
     wrote = 0
@@ -5004,7 +5007,7 @@ def cmd_status(args):
         # بيتحسب من الـcwd → بره الريبو → صفر صفحات → null. المسار بيتحسب من HERE مش من الـcwd.
         # مقيس: `../ala-ras-kol-daqiqa` من الجذر = ٠ صفحات · `ala-ras-kol-daqiqa` = ٤٨٠ صفحة (٦ أزواج).
         import glob as _glob   # ٣٠/١٢ ٠٣:٤٦ (main): الـalias كان محلي في الدالة التانية -> NameError
-        _dp_root = getattr(args, "outdir", "") or os.path.join("..", "ala-ras-kol-daqiqa")
+        _dp_root = getattr(args, "outdir", "") or os.path.join("..", PREFIX)
         if not os.path.isabs(_dp_root):
             # ٣٠/١٢ ٠٣:٤٤ (main): الصيغتين مستخدمتين في الوركفلو — `../ala-ras-kol-daqiqa` (خطوة
             # البناء) و`ala-ras-kol-daqiqa` (خطوة الحارس) — والأولى نسبةً لـHERE والتانية لجذر
@@ -5105,10 +5108,7 @@ def cmd_status(args):
             for _x, _y in ((_a, _b), (_b, _a)):
                 if str(_x).startswith("trends/"):
                     _s = str(_x)[len("trends/"):].strip("/")
-                    # 2027-01-01 (main): التوأم نوعين — `trend-<slug>` في الجذر (القديم)،
-                    # و`trends/trend-<slug>` جوه مجلد trends (اللي الناشر بقى يكتبه من
-                    # ٠٨:٠٤Z). التاني كان بيعدّي الاستثناء فيرفع العدّاد على تصميم سليم.
-                    if str(_y).strip("/") in ("trend-" + _s, "trends/trend-" + _s):
+                    if str(_y).strip("/") == "trend-" + _s:
                         _twin = True
                         break
             if not _twin:
@@ -5149,7 +5149,7 @@ def cmd_status(args):
                         _hm = re.search(r'href=["\']([^"\']+)["\']', _mt.group(0))
                         if _hm:
                             _u = urllib.parse.unquote(_hm.group(1)).rstrip("/")
-                            _tgt = _u.split("/ala-ras-kol-daqiqa/")[-1].strip("/")
+                            _tgt = _u.split("/" + PREFIX + "/")[-1].strip("/")
                 except OSError:
                     _tgt = None
                 _canon_cache[_slug] = _tgt
@@ -5159,18 +5159,11 @@ def cmd_status(args):
                 if _k in _excl_keys:
                     continue
                 _ca, _cb = _canon_target(_k[0]), _canon_target(_k[1])
-                # 2027-01-01 (main): «معالج» مش بس إن واحد يشاور على التاني. لو الاتنين
-                # بيشاوروا على نفس الصفحة التالتة، جوجل شايفهم واحد — وده بالظبط حالة
-                # كروت المنيا التلاتة (كلهم على مقال واحد في الجذر). العدّاد كان بيقول
-                # عليهم «مش متعالجين» وهو غلط: ٣ من ٤ إنذارات كاذبة في تقرير ١/١.
-                if (_cb == str(_k[0]).strip("/") or _ca == str(_k[1]).strip("/")
-                        or (_ca and _ca == _cb)):
+                if _cb == str(_k[0]).strip("/") or _ca == str(_k[1]).strip("/"):
                     duplicate_pairs_handled += 1
                     duplicate_pairs_handled_list.append(
                         {"pair": [_k[0], _k[1]],
-                         "why": ("canonical الطرف التاني بيشاور على الأول — متعالج"
-                                 if _cb == str(_k[0]).strip("/") or _ca == str(_k[1]).strip("/")
-                                 else "الاتنين canonical على نفس الصفحة (%s) — متعالج" % _ca)})
+                         "why": "canonical الطرف التاني بيشاور على الأول — متعالج"})
             duplicate_pairs_unhandled = (len(_dp_keys) - len(duplicate_pairs_excluded)
                                          - duplicate_pairs_handled)
         except Exception as _dpe:  # noqa: BLE001
@@ -5235,7 +5228,7 @@ def cmd_status(args):
         _can = _cfg.get("canonical")
         if not _can or str(_cfg.get("robots", "")).startswith("noindex"):
             continue
-        _own = "/ala-ras-kol-daqiqa/" + _rel.replace("index.html", "").strip("/")
+        _own = "/" + PREFIX + "/" + _rel.replace("index.html", "").strip("/")
         _tgt = "/" + _can.split("msalah3003-blip.github.io", 1)[-1].strip("/")
         if _tgt.rstrip("/") != _own.rstrip("/"):
             canonical_mismatch_pages.append(_rel)
@@ -5442,33 +5435,13 @@ def cmd_status(args):
             # مش الوضع الطبيعي: verbatim_evidence (اقتباس متحقق بالإثبات) و
             # translated_skip (ترجمة متخطية). بالتعريف القديم كانوا بيتحسبوا عدم تطابق
             # (٤٠ من ٤٣)، والهدف «صفر» ما كانش قابل للوصول.
-            # ٣١/١٢ ٢٣:٠٠ (main): `verbatim_manual` حالة تحقق شرعية — الاقتباس اتأكد بالإيد
-            # والمصدر رجّع 410. العدّاد كان بيعدّها «عدم تطابق» وهي مش كده.
-            if _st and _st not in ("verbatim", "no_quote", "verbatim_evidence",
-                                   "verbatim_manual", "verbatim_translated",
-                                   "translated_skip"):
+            if _st and _st not in ("verbatim", "no_quote", "verbatim_evidence", "translated_skip"):
                 _mism.append({"slug": _slug, "why": "quote_" + _st})
                 continue
             if (_r.get("sources_declared") is not None
                     and int(_r.get("sources_declared") or 0) != len(_decl)):
                 _moved.append({"slug": _slug, "why": "sources_changed"})
         audit_mismatched_rows = len(_mism)
-        # ١/١ ١١:٠٣ (main): عدّاد جديد بيفصل حالتين كانوا متلخبطين في `body_partial`:
-        # صفحة بمصدر واحد معلن **واتقرأ** = مصدر واحد (بند جودة، وهو اللي بيمنع النشر لأن
-        # بوابة المصدرين محتاجة اتنين)، وصفحة بمصدر مش مقروء = `body_partial` (شفافية).
-        body_single_source_rows = 0
-        body_single_source_slugs = []
-        try:
-            for _rec in load_editorial():
-                _s = _rec.get("slug")
-                _b = QUOTE_AUDIT_ROWS.get((_s, "ar", "body")) or {}
-                if int(_b.get("sources_declared") or 0) == 1 and int(_b.get("sources_fetched") or 0) >= 1:
-                    body_single_source_rows += 1
-                    body_single_source_slugs.append(_s)
-        except Exception as _bse:  # noqa: BLE001
-            print("::warning::body_single_source ما اتحسبش: %s" % type(_bse).__name__)
-            body_single_source_rows = None
-            body_single_source_slugs = []
         audit_mismatched_slugs = _mism
         audit_sources_changed_rows = len(_moved)
         audit_sources_changed_slugs = _moved
@@ -5619,7 +5592,7 @@ def cmd_status(args):
     # index.html على القرص — القرص هو الحقيقة اللي بتتخدم. والفرق بين السجل والقرص بيتقال
     # بالاسم في الاتجاهين: `pages_without_page` (سجل بلا صفحة) و`pages_without_record`
     # (صفحة حيّة بلا سجل) — عشان أي فرق يبان في نفس الدورة مش بعد يومين.
-    _site_dir = getattr(args, "outdir", "") or os.path.join(HERE, "..", "ala-ras-kol-daqiqa")
+    _site_dir = getattr(args, "outdir", "") or os.path.join(HERE, "..", PREFIX)
     _INFRA_DIRS = {"all", "audio", "author", "blogger", "fonts", "img", "qism", "share"}
     page_dirs = []
     if os.path.isdir(_site_dir):
@@ -5701,8 +5674,8 @@ def cmd_status(args):
         # roundup) ومفيش له صفحة — بيتعدّ بالاسم برضه. العدّاد اللي بيشوف قايمة واحدة
         # بس بيقول ٣ وفيه ٤.
         _seen = set(pages_without_page)
-        for _f in sorted(os.path.join(HERE, "editorial", _n)
-                         for _n in os.listdir(os.path.join(HERE, "editorial"))
+        for _f in sorted(os.path.join(EDITORIAL_DIR, _n)
+                         for _n in os.listdir(EDITORIAL_DIR)
                          if _n.endswith(".json")):
             try:
                 _j = json.load(open(_f, encoding="utf-8"))
@@ -6005,7 +5978,6 @@ def cmd_status(args):
             "same_source_urls_skipped": "عدد الروابط المبتورة (بلا معرّف مقال) اللي اتفلترت قبل المقارنة — بتتعلن بدل ما تختفي",
             "same_source_error": "نص الاستثناء اللي وقع أثناء عدّ same_source_pairs، أو null — عشان الصفر يبقى مقيس مش مفقود",
             "body_missing_judgment": "صفوف متن من غير حكم مسجّل",
-            "body_single_source_rows": "صفحة بمصدر واحد معلن واتقرأ فعلًا (مصدر واحد، مش متن ناقص) — منفصلة عن body_partial",
             "dead_source_links": "مداخل unread_sources في data/quote-audit.json المخزّن عليها http_404 أو http_410 — ده الملف المخزّن مش فحص HTTP حي؛ الرقم الحي بيتقاس من HTML الصفحات المخدومة",
             "duplicate_pairs_live": "أزواج صفحات حيّة بتشترك مصدر (الطرفين index,follow، مش بديلين بـhreflang، نفس اللغة) — null لما ما اتقاسش، مش صفر",
             "duplicate_pairs_excluded": "أزواج اتأكد إنها مش تكرار (قايمة الاستثناءات في gen.py) — طولها هو الرقم",
@@ -6088,8 +6060,6 @@ def cmd_status(args):
         "audit_matched_by_article_id_slugs": audit_matched_by_article_id_slugs,
         "audit_sources_changed_slugs": audit_sources_changed_slugs[:20],
         "quote_empty_rows": quote_empty_rows,
-        "body_single_source_rows": body_single_source_rows,
-        "body_single_source_slugs": body_single_source_slugs,
         "quote_empty_slugs": quote_empty_slugs[:20],
         "quote_intentional_rows": quote_intentional_rows,
         "quote_intentional_slugs": quote_intentional_slugs[:20],
@@ -6122,7 +6092,7 @@ def cmd_status(args):
     # 2026-12-29 01:25 (main): `pub` كان بيكتب نفس مسار `sp` — يعني الحالة ما كانتش
     # بتوصل الموقع خالص، و`status.json` بيرجع ٤٠٤. سطح المراقبة الوحيد اللي أي وكيل
     # يقدر يقراه من غير ما يفتح الريبو. بقت بتتكتب في جذر الموقع.
-    pub = os.path.join(os.path.dirname(HERE), "ala-ras-kol-daqiqa", "status.json")
+    pub = os.path.join(os.path.dirname(HERE), PREFIX, "status.json")
     try:
         os.makedirs(os.path.dirname(pub), exist_ok=True)
         with open(pub, "w", encoding="utf-8") as f:
