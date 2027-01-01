@@ -92,10 +92,22 @@ jobs:
           fi
           exit 0
 
-      - name: Record that this range was judged
+      - name: Record the judged range and every pushed path (ONE commit)
         # 2026-12-29 (main): الحارس كان بيسجّل الرفض بس. ملف فيه صف واحد في يومين كان بيتقرا
         # «مفيش مخالفات» وهو في الحقيقة «مفيش رصد». كل مدى بيتفحص بيتكتب بكوميتاته، عشان
         # التغطية تبقى رقم مقيس (gate-coverage.json) بدل استنتاج.
+        # ٣٠/١٢: سطر لكل مسار في كل دفع — البوابة بتكتبه، والخطوة دي بتعمله كوميت تحت
+        # `ownership-gate` (الوكيل الوحيد المعفى من بوابته، زي خطوة gate-exits.jsonl).
+        # الترتيب مهم: `git reset --hard` بيرجّع الشجرة، فالبوابة بتتعاد بعد الريسِت والسطر
+        # بيتكتب من جديد على أحدث main — والبوابة بتتجاهل أي (sha, path) مكتوب قبل كده.
+        # 2027-01-01 03:28 (main's order): الصفّان كانوا كوميتين منفصلين لكل دفع، وكل كوميت
+        # بوابة كان بيولّد دورة كاملة (و`ledger/pushes.jsonl` مش في paths-ignore بتاع pages).
+        # بقوا كوميت واحد لكل دفع وبـ`[skip ci]`: كوميت سجل مش بيغيّر صفحة.
+        # مفيش صف بيتشال ومفيش ملف بيتشال — نفس الصفوف في نفس الملفين.
+        # ومسار الفشل اتصلح (main, 03:26): لو الـledger فاضي، صف الحكم بيتدفع لوحده الأول
+        # وبعدها بنفشل — السجل الأمني ما يضيعش عشان التاني فشل.
+        # «دفعة كل ساعة» مش ممكنة من غير مخزن خارجي: كل run على رانر جديد، والصفوف اللي
+        # مش متكومتة بتضيع مع الرانر.
         if: always() && steps.check.outputs.rc != '2'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -105,14 +117,14 @@ jobs:
           set -uo pipefail
           git config user.name "ownership-gate"
           git config user.email "ownership-gate@users.noreply.github.com"
-          # 2026-12-29 (main): the row used to be appended BEFORE `git reset --hard origin/main`,
-          # and that reset restores the file from origin, so the new row was thrown away and the
-          # commit had nothing to record. Every judged range was lost that way. The row is written
-          # after the reset now, inside the retry loop, so each attempt starts from the newest main
-          # and keeps the row it just wrote.
           for i in 1 2 3; do
             git fetch origin main -q || true
             git reset --hard -q origin/main
+            # 2026-12-29 (main): the row used to be appended BEFORE `git reset --hard origin/main`,
+            # and that reset restores the file from origin, so the new row was thrown away and the
+            # commit had nothing to record. Every judged range was lost that way. The row is written
+            # after the reset now, inside the retry loop, so each attempt starts from the newest main
+            # and keeps the row it just wrote.
             python3 - "$BASE" "${{ github.sha }}" "${RC:-0}" <<'PY'
           import datetime, json, subprocess, sys
           base, head, rc = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -133,43 +145,26 @@ jobs:
           with open('gate-exits.jsonl', 'a', encoding='utf-8') as f:
               f.write(json.dumps(row, ensure_ascii=False) + '\n')
           PY
-            git add gate-exits.jsonl
-            if git commit -q -m "gate-exits: judged ${{ github.sha }} (log-only)" -m "Agent: ownership-gate"; then
-              if git push -q origin HEAD:main; then echo "judged row logged on attempt $i"; exit 0; fi
-            fi
-            sleep 5
-          done
-          echo "::warning::the judged row could not be pushed" 
-      - name: Record every push in the ledger
-        # ٣٠/١٢: سطر لكل مسار في كل دفع — البوابة بتكتبه، والخطوة دي بتعمله كوميت تحت
-        # `ownership-gate` (الوكيل الوحيد المعفى من بوابته، زي خطوة gate-exits.jsonl).
-        # الترتيب مهم: `git reset --hard` بيرجّع الشجرة، فالبوابة بتتعاد بعد الريسِت والسطر
-        # بيتكتب من جديد على أحدث main — والبوابة بتتجاهل أي (sha, path) مكتوب قبل كده.
-        if: always() && steps.check.outputs.rc != '2'
-        env:
-          BASE: ${{ steps.check.outputs.base }}
-        run: |
-          set -uo pipefail
-          git config user.name "ownership-gate"
-          git config user.email "ownership-gate@users.noreply.github.com"
-          for i in 1 2 3; do
-            git fetch origin main -q || true
-            git reset --hard -q origin/main
             python3 .github/ownership_gate.py --base "${BASE:-}" --head "${{ github.sha }}" > /tmp/gate-ledger.out 2>&1 || true
             if [ ! -s ledger/pushes.jsonl ]; then
               echo "::error::the ledger row was not written for ${{ github.sha }} — the push is not accepted"
+              # السجل الأمني يتحفظ حتى لو الـledger فشل: صف الحكم بيتدفع لوحده، وبعدها بنفشل.
+              git add gate-exits.jsonl
+              if git commit -q -m "gate-exits: judged ${{ github.sha }} (ledger missing) [skip ci]" -m "Agent: ownership-gate"; then
+                git push -q origin HEAD:main || echo "::warning::the judged row could not be pushed either"
+              fi
               exit 1
             fi
-            git add ledger/pushes.jsonl
-            if git commit -q -m "ledger: ${{ github.sha }}" -m "Agent: ownership-gate"; then
-              if git push -q origin HEAD:main; then echo "ledger pushed on attempt $i"; exit 0; fi
+            git add gate-exits.jsonl ledger/pushes.jsonl
+            if git commit -q -m "gate-log: judged ${{ github.sha }} [skip ci]" -m "Agent: ownership-gate"; then
+              if git push -q origin HEAD:main; then echo "log committed once on attempt $i"; exit 0; fi
             else
-              echo "ledger already has this sha; nothing to commit"
+              echo "log already has this sha; nothing to commit"
               exit 0
             fi
             sleep 5
           done
-          echo "::error::the ledger row could not be pushed"
+          echo "::error::the gate log could not be pushed"
           exit 1
       - name: Record every owner commit the gate exempted
         # 2026-12-30 (main): الإعفاء على الحساب اللي دفع، ومتسجل في board/owner-commits.txt
@@ -184,7 +179,7 @@ jobs:
           git add board/owner-commits.txt
           git -c user.name="ownership-gate" \
               -c user.email="ownership-gate@users.noreply.github.com" \
-              commit -q -m "owner-commits: سطر لكل كوميت مالك معفى" -m "Agent: ownership-gate" || exit 0
+              commit -q -m "owner-commits: سطر لكل كوميت مالك معفى [skip ci]" -m "Agent: ownership-gate" || exit 0
           for i in 1 2 3; do
             git pull -q --rebase origin main || true
             if git push -q origin HEAD:main; then echo "owner-commits pushed on attempt $i"; exit 0; fi
