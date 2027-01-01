@@ -1063,7 +1063,10 @@ def page_html(it, brief, index_rows, article=None, para_cap=12, is_article=False
        esc(title), esc(desc), esc(canon_self), _og, esc(alt), _tw, esc(alt),
        json.dumps(ld, ensure_ascii=False),
        esc(title), _fig, label_html, (esc(pubs) + " · ") if pubs else "",
-       (esc(str(outlets)) + " مصدر · ") if outlets else "", esc(field),
+       # 2027-01-01 (main): outlet_count هو عدد الجهات اللي نشرت الخبر، مش عدد المصادر اللي
+       # عندنا. الصفحة كانت بتقول فوق «٢٥ مصدر» وتحت «مصدر واحد» — رقمين متضادين عن نفس الحاجة.
+       # المصادر الحقيقية بتتطبع في بلوك «المصادر» من source_urls، واللي فوق بيوصف انتشار الخبر.
+       (esc(str(outlets)) + " جهة نشرت الخبر · ") if outlets else "", esc(field),
        "\n".join(body), read_more, related, more)
     # 2026-12-31 (وكيل ١٣٨): القاعدة بتتولد مع الصفحة، مش sweep بعد الكتابة — أي مسار بيولّد كارت
     # (منها build-missing-cards.yml اللي بينادي الدوال من غير main) لازم ياخدها. كارت بلا مقال
