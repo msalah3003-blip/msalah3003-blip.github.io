@@ -104,8 +104,19 @@ def search(domain, title, timeout=ARTICLE_TIMEOUT):
             if len(text) < 15:
                 continue
             sc = score(title, text)
+            # 2027-01-01 15:12 (main): a relative href is not a source. Measured on the 11:25:30Z feed:
+            # masrawy returned "/news/tech-sciences/section/466/...#nav" - it would be stored as a
+            # source and answer 404 on every later check. Only an absolute http(s) link is a source;
+            # a relative one is joined to the domain, and a fragment-only link is dropped.
             if sc > best:
-                best, best_url = sc, m.group(1)
+                href = m.group(1).strip()
+                if href.startswith("//"):
+                    href = "https:" + href
+                elif href.startswith("/"):
+                    href = "https://%s%s" % (domain, href)
+                if not href.startswith("http"):
+                    continue
+                best, best_url = sc, href
         return best_url if best >= ARTICLE_MIN_SCORE else None
     return None
 
