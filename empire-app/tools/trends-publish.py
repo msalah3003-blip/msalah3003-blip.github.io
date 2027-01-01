@@ -767,6 +767,79 @@ def _save_site_health(sites):
         pass
 
 
+# --- how much a property actually publishes --------------------------------------------------------
+# 2027-01-01 (main): "السقف لازم يغطي خصائص GitHub Pages كمان... اقرا آخر بوست من sitemap.xml بتاعها"
+# and "صفر خاصية زادت أكتر من ١٠ صفحات في ٢٤ ساعة من غير ما أعرف". The estate's own sitemap carries every
+# page on the domain with a lastmod, including folders that are not in the registry at all - which is
+# exactly how a generator nobody capped shows itself. Measured 2027-01-01: 4,492 locs, 2,206 of them
+# dated, prefixes molakhas 1233 · green-encyclopedia 586 · ala-ras-kol-daqiqa 525.
+DOMAIN_SITEMAP = os.environ.get("FEED_DOMAIN_SITEMAP") or "https://msalah3003-blip.github.io/sitemap.xml"
+CAP_EXEMPT = {"ala-ras-kol-daqiqa"}      # main: "ala-ras سقفها الحالي مقبول، متزوّدهوش"
+OVER_PAGES_24H = int(os.environ.get("FEED_OVER_PAGES_24H") or 10)
+
+
+def _sitemap_rows(text):
+    """(loc, lastmod-or-None) per <url> block. A sitemap index is not followed here."""
+    rows = []
+    for blk in re.findall(r"<url>(.*?)</url>", text or "", re.S):
+        m = re.search(r"<loc>\s*([^<\s]+)", blk)
+        if not m:
+            continue
+        d = re.search(r"<lastmod>\s*([^<\s]+)", blk)
+        rows.append((m.group(1), d.group(1) if d else None))
+    return rows
+
+
+def _prefix_of(url):
+    """The first path segment of a property address, which is how the domain sitemap groups pages."""
+    path = re.sub(r"^https?://[^/]+/", "", (url or "").strip())
+    if not path:
+        return ""
+    seg = path.split("/")[0]
+    if seg.endswith(".html") or seg.endswith(".htm") or "." in seg and "/" not in path:
+        return ""
+    return seg
+
+
+def _stats_from_rows(rows):
+    """pages, pages dated, last post, and how many were touched in the last day and week."""
+    if not rows:
+        return None
+    today = NOW.date()
+    last = None
+    d24 = d7 = 0
+    for _loc, mod in rows:
+        dt = parse_dt(mod)
+        if not dt:
+            continue
+        if last is None or dt > last:
+            last = dt
+        age = (NOW - dt).total_seconds()
+        if age <= 86400 or dt.date() == today:
+            d24 += 1
+        if age <= 7 * 86400:
+            d7 += 1
+    return {"pages": len(rows),
+            "pages_dated": sum(1 for _l, m_ in rows if m_),
+            "last_post": iso(last) if last else None,
+            "delta_24h": d24, "delta_7d": d7}
+
+
+def _domain_pages():
+    """prefix -> stats, read once from the estate's own sitemap. None when the read failed."""
+    try:
+        req = urllib.request.Request(DOMAIN_SITEMAP, headers={"User-Agent": BROWSER_UA})
+        with urllib.request.urlopen(req, timeout=PROPERTY_CHECK_TIMEOUT * 3) as r:
+            text = r.read(8000000).decode("utf-8", "replace")
+        groups = {}
+        for loc, mod in _sitemap_rows(text):
+            groups.setdefault(_prefix_of(loc), []).append((loc, mod))
+        out = {k: _stats_from_rows(v) for k, v in groups.items()}
+        return {k: v for k, v in out.items() if v}
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def property_languages(path="empire-app/tools/properties.json"):
     """slug -> the language the estate registry gives for it."""
     try:
@@ -3065,6 +3138,40 @@ def enrich(payload):
     # one live check per property per cycle, cached on the tree so a second pass inside the same window
     # does not repeat it. The address is the registry's, which is the one a reader opens.
     _sh_cache = _load_site_health()
+    # the domain sitemap is one fetch for every page property on it, so it is cached the same way
+    domain_pages = None
+    _d = _sh_cache.get("_domain") or {}
+    _d_at = parse_dt(_d.get("checked_at"))
+    if _d and _d_at and (NOW - _d_at).total_seconds() < SITE_HEALTH_MINUTES * 60:
+        domain_pages = _d.get("prefixes")
+    else:
+        domain_pages = _domain_pages()
+        if domain_pages is not None:
+            # a day-by-day count is the only way to see a generator whose pages carry no lastmod: measured
+            # 2027-01-01, green-encyclopedia lists 586 pages and dates one of them, so a lastmod delta
+            # cannot see it grow while a page count can.
+            _by_day = (_d.get("pages_by_day") or {})
+            _today = NOW.date().isoformat()
+            _by_day[_today] = {k: v.get("pages") for k, v in domain_pages.items()}
+            for _old in sorted(_by_day)[:-8]:
+                _by_day.pop(_old, None)
+            _sh_cache["_domain"] = {"checked_at": iso(NOW), "prefixes": domain_pages,
+                                    "pages_by_day": _by_day}
+            _save_site_health(_sh_cache)
+    # pages added since the last earlier snapshot, per prefix. None until a second day exists.
+    page_delta_total = {}
+    try:
+        _bd = (_sh_cache.get("_domain") or {}).get("pages_by_day") or {}
+        _days = sorted(_bd)
+        _today_s = NOW.date().isoformat()
+        _prev = [d_ for d_ in _days if d_ < _today_s]
+        if _prev and _today_s in _bd:
+            _p = _bd[_prev[-1]] or {}
+            for _k, _v in (_bd[_today_s] or {}).items():
+                if isinstance(_v, int) and isinstance(_p.get(_k), int):
+                    page_delta_total[_k] = _v - _p[_k]
+    except Exception:  # noqa: BLE001
+        page_delta_total = {}
     site_health = {}
     _to_check = []
     for s_ in slugs[:40]:
@@ -3076,10 +3183,24 @@ def enrich(payload):
             _to_check.append(s_)
     if _to_check:
         def _probe_site(s_):
-            st = property_status(urls[s_])
-            stats = _blogspot_stats(urls[s_]) if isinstance(st, int) and st < 400 else None
-            cap = _daily_cap(stats)
-            e = {"url": urls.get(s_), "status": st, "checked_at": iso(NOW)}
+            _url = urls[s_]
+            st = property_status(_url)
+            stats = None
+            _src = None
+            if isinstance(st, int) and st < 400:
+                if "blogspot." in (_url or ""):
+                    stats = _blogspot_stats(_url)
+                    _src = "blog-feed"
+                else:
+                    _d = domain_pages or {}
+                    _p = _prefix_of(_url)
+                    stats = _d.get(_p) if _p in _d else None
+                    _src = "domain-sitemap" if stats else None
+                    if stats:
+                        stats = dict(stats, posts_today=stats.get("delta_24h"),
+                                     posts_7d=stats.get("delta_7d"))
+            cap = None if s_ in CAP_EXEMPT else _daily_cap(stats)
+            e = {"url": _url, "status": st, "checked_at": iso(NOW), "stats_from": _src}
             if stats:
                 e.update(stats)
             if cap:
@@ -3989,11 +4110,37 @@ def enrich(payload):
                               "title_ar": (i.get("title_ar") or "")[:50]}
                              for i in items if i.get("site_status") == "no_site"][:10],
             "daily_cap_rows": sum(1 for i in items if i.get("site_status") == "daily_cap"),
+            # main, 2027-01-01: "page_delta لكل خاصية في التقرير... ولو خاصية زادت أكتر من ١٠ صفحات
+            # في ٢٤ ساعة بلّغني في نفس التقرير بأول سطر". The list is computed from the estate's own
+            # sitemap, so a folder with no registry entry is caught the same way a property is.
+            "page_delta": {k: (page_delta_total.get(k) if k in page_delta_total
+                               else (v or {}).get("delta_24h"))
+                           for k, v in (domain_pages or {}).items()
+                           if page_delta_total.get(k) or (v or {}).get("delta_24h")},
+            "page_delta_source": ("pages-count between daily snapshots" if page_delta_total
+                                  else "lastmod only - no earlier snapshot yet"),
+            "pages_24h": {k: {"pages": v.get("pages"), "delta_24h": v.get("delta_24h"),
+                              "delta_7d": v.get("delta_7d"), "last_post": v.get("last_post"),
+                              "dated": v.get("pages_dated")}
+                          for k, v in sorted((domain_pages or {}).items(),
+                                             key=lambda kv: -(kv[1].get("delta_24h") or 0))[:15]},
+            "over_pages_24h": [{"slug": k,
+                                "delta_24h": (page_delta_total.get(k) if k in page_delta_total
+                                              else v.get("delta_24h")),
+                                "by_lastmod": v.get("delta_24h"), "pages": v.get("pages")}
+                               for k, v in sorted((domain_pages or {}).items(),
+                                                  key=lambda kv: -(max(page_delta_total.get(kv[0]) or 0,
+                                                                       kv[1].get("delta_24h") or 0)))
+                               if max(page_delta_total.get(k) or 0,
+                                      v.get("delta_24h") or 0) > OVER_PAGES_24H],
+            "page_delta_note": ("delta_24h counts pages whose lastmod falls in the last day on the "
+                                "estate sitemap; a page with no lastmod cannot be counted and pages_dated "
+                                "says how many could"),
             "site_health": {s_: {"url": e.get("url"), "status": e.get("status"),
                                  "last_post": e.get("last_post"), "posts_today": e.get("posts_today"),
                                  "cap": e.get("cap"), "revival": e.get("revival"),
                                  "quiet_days": e.get("quiet_days"), "checked_at": e.get("checked_at")}
-                            for s_, e in site_health.items()},
+                            for s_, e in site_health.items() if not str(s_).startswith("_")},
             "unreachable": sorted({s_ for s_, st in health.items() if st == "unreachable"}),
             "note": ("dead means the property answered 404/410 or a 5xx; unreachable is a failed check "
                      "and does not stop a story"),
