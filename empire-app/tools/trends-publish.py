@@ -2169,6 +2169,68 @@ def source_host(url):
     return m.group(1).lower().replace("www.", "") if m else ""
 
 
+_QUOTE_LINK = re.compile(r"(https?://|www\.)")
+_QUOTE_LEAD = re.compile(r"^(و|كما|أما|اما)\s+")
+_QUOTE_VERB = re.compile(
+    r"(^|\s)(ي|ت|ن|أ)[\u0621-\u064A]{3,}"
+    r"|(^|\s)(قال|أعلن|أكد|كشف|أشار|أوضح|ذكر|أضاف|بلغ|سجل|ارتفع|انخفض|وصل|قرر|أطلقت|أطلق|توقع|"
+    r"حذر|نفى|أعلنت|كشفت|أشارت|ذكرت|سجلت|بلغت|ارتفعت|انخفضت|وصلت|قررت|توقعت|حذرت|نفت|أضافت)(\s|$)")
+_QUOTE_CHROME = re.compile(
+    r"(\s\|\s|جاري تحميل|جارٍ تحميل|No Comment|شاهد الفيديو|شاهد ايضا|شاهد أيضا|"
+    r"اقرأ أيضا|اقرأ ايضا|اقرأ المزيد|تابعونا|جميع الحقوق|الأكثر قراءة)")
+_QUOTE_NAMED_SAID = re.compile(r"^\s*(قال|قالت)\s+[\u0621-\u064A]{3,}")
+
+
+def pick_quote(raw):
+    """A sentence that says the news, taken from the first third of the article. Numbers optional.
+
+    2027-01-01 18:01 (main): the rule was "the first sentence carrying a number", and a quotation is
+    not a number - a story with no figure in its opening sentence came out with no quote and fell out
+    of the feed. Measured on the 15:47:34Z feed: 9 of 19 rows carried a quote, 10 did not.
+    The order now: a real sentence (a verb, eight words or more, no link, not a bare "said"), the
+    earliest one in the first 30% of the body, and a figure only breaks a tie - it is not required.
+    """
+    t = re.sub(r"(?is)<(script|style|noscript)[^>]*>.*?</\1>", " ", raw or "")
+    t = re.sub(r"(?is)<(nav|header|footer|aside|form|ul|ol|select)\b[^>]*>.*?</\1>", " ", t)
+    paras = re.findall(r"(?is)<p\b[^>]*>(.*?)</p>", t)
+    para_text = " ".join(paras)
+    body = para_text if len(para_text) >= 800 else t
+    body = re.sub(r"(?s)<[^>]+>", " ", body)
+    body = html_mod.unescape(body)
+    body = re.sub(r"\s+", " ", body)
+    sents = [x.strip() for x in re.split(r"(?<=[.!\u061f\u06d4])\s+", body)]
+    sents = [x for x in sents if 60 <= len(x) <= 400]
+    good = []
+    for s in sents:
+        w = s.split()
+        if not (8 <= len(w) <= 30):
+            continue
+        if _QUOTE_LINK.search(s):
+            continue
+        # 2027-01-01 18:03 (main): one of five sampled quotes was the page's own headline glued to
+        # its chrome - "هونغ كونغ تستقبل 2027 ... | يورونيوز جاري تحميل الفيديو No Comment فيديو."
+        # A headline is not a sentence that says the news, and video pages put theirs in the body.
+        if _QUOTE_CHROME.search(s):
+            continue
+        if _QUOTE_LEAD.match(s):
+            continue
+        if not _QUOTE_VERB.search(s):
+            continue
+        # "قال" with nobody named is a verb with no speaker - not a quotation
+        if re.search(r"(^|\s)قال(\s|$)", s) and not _QUOTE_NAMED_SAID.match(s):
+            continue
+        if not re.search(r"[\u0600-\u06FF]", s) and not re.search(r"[A-Za-z]{3}", s):
+            continue
+        good.append(s)
+    if not good:
+        return None
+    head = good[:max(1, int(len(sents) * 0.3))]
+    for s in head:
+        if numbers_in(s):
+            return s
+    return head[0] if head else good[0]
+
+
 def source_probe(url, timeout=None):
     """What the source page itself gives: does it load, how many words, and its first numbered sentence.
 
@@ -2254,11 +2316,12 @@ def source_probe(url, timeout=None):
     # on the page at all (the empty fetches measured 1, 14, 16 and 17 words), and above it the body is
     # the source's own text whatever its length. The best of the two attempts is kept, not the last.
     out["suspect"] = bool(out["ok"] and out["words"] < 150)
-    for sent in facts:
-        if number_details(sent):
-            out["quote"] = sent.strip()
-            out["quote_source"] = url
-            break
+    # 2027-01-01 18:01 (main): the quote no longer has to carry a figure. pick_quote reads the page
+    # this function already holds and returns the earliest real news sentence in its first third.
+    _q = pick_quote(raw)
+    if _q:
+        out["quote"] = _q
+        out["quote_source"] = url
     # 2027-01-01 (main): this is the only place that holds the page's HTML, so the two date signals are
     # read here and judged in the item loop, where the declared date is known. Only the signals are kept,
     # not the page: a probe result rides in memory for every row of the pass.
