@@ -243,6 +243,31 @@ def deny_pattern(path):
     return ''
 
 
+def path_owner_kind(owner_row, path, me):
+    """'owned' لو المسار مذكور صريحًا لوكل تاني، 'none' لو محدش سمّاه.
+
+    2027-01-01 (main): محاولة أولى بنيت على `allowed()` وفشلت في الاختبار — لأن منح `*`
+    بتخلي أي مسار «مسموح» لواحد على الأقل، فكل حاجة طلعت owned. الفرق الحقيقي هو **ذكر
+    المسار بالاسم** في owners.json، مش السماح المحسوب. و`owner_agent` بيحمل معرّف الوكيل
+    المالك بس — مفيش فيه مسارات (متأكد على الـ٣١ صف كلهم)، فالمطابقة على
+    `who_else_may_write` وحدها: بادئة، و`*` مش ذكر.
+    """
+    if not owner_row:
+        return 'none'
+    for entry in owner_row.get('who_else_may_write') or []:
+        who, _, paths = str(entry).partition(':')
+        who = who.strip()
+        if not who or who == me:
+            continue
+        for pfx in str(paths).split(','):
+            pfx = pfx.strip()
+            if not pfx or pfx == '*':
+                continue
+            if path == pfx or path.startswith(pfx if pfx.endswith('/') else pfx):
+                return 'owned'
+    return 'none'
+
+
 def allowed(owner_row, agent, path):
     if agent == 'github-actions[bot]':
         return not token_denied(path)
@@ -1721,7 +1746,20 @@ def main():
             os.remove('gate-wildcards.json')
     except Exception:
         pass
-    return 1 if problems else 0
+    # 2027-01-01 (main): rc=1 (مسار مملوك لغيرك → رجوع) وrc=3 (مسار بلا مالك → تصعيد).
+    _row = owners().get(repo_name())
+    _owned = False
+    for rev in (sh('git', 'rev-list', '%s..%s' % (base, head)).split() if base else [head]):
+        for _st, _p in commit_files(rev):
+            if path_owner_kind(_row, _p, agent_of(rev)) == 'owned':
+                _owned = True
+                break
+        if _owned:
+            break
+    if problems:
+        print('problems: %d (owned-path refusal: %s)' % (len(problems), _owned))
+        return 1 if _owned else 3
+    return 0
 
 
 if __name__ == '__main__':

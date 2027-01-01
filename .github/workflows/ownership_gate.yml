@@ -329,6 +329,70 @@ jobs:
           done
           exit 0
 
+      - name: Escalate an unowned-path refusal (record + issue, no revert, run stays green)
+        # 2027-01-01 (main): rc=3 = مرفوض ومسار بلا مالك. الشغل نزل ومفيش رجوع، والمشكلة
+        # الحقيقية إن المسار مالوش مالك. الرن يفضل **أخضر** — رن أحمر على شغل سليم بيعلّم
+        # الناس تتجاهل الأحمر. التصعيد: صف `escalated` + إيشو واحد لكل مسار (أو كومنت عليه).
+        # العنوان ASCII عشان البحث يدق بالظبط: `[unowned] <path>`، ومعه ليبل `unowned-path`
+        # — البحث بالنص العربي على عنوان طويل كان بيفتح إيشو مكرر كل كوميت.
+        if: steps.check.outputs.rc == '3'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          git config user.name "ownership-gate"
+          git config user.email "ownership-gate@users.noreply.github.com"
+          sha="${{ github.sha }}"
+          pusher="${{ steps.why.outputs.pusher }}"
+          agent="${{ steps.why.outputs.agent }}"
+          ok=0
+          for i in 1 2 3; do
+            git fetch origin main -q || true
+            git reset --hard -q origin/main
+            python3 - "$sha" "${pusher:-none}" "${agent:-none}" <<'PY'
+          import datetime, json, re, sys
+          sha, pusher, agent = sys.argv[1], sys.argv[2], sys.argv[3]
+          out = open('/tmp/gate.out', encoding='utf-8', errors='replace').read()
+          paths = []
+          for m in re.finditer(r'::error[^:]*::(.*)', out):
+              for tok in m.group(1).replace('`', ' ').split():
+                  tok = tok.strip().strip('";,').rstrip('.:;')
+                  if '/' in tok:
+                      paths.append(tok)
+          paths = sorted(set(paths)) or ['(unreported)']
+          now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat().replace('+00:00', 'Z')
+          with open('gate-exits.jsonl', 'a', encoding='utf-8') as f:
+              for pth in paths:
+                  f.write(json.dumps({'at': now, 'sha': sha, 'pusher': pusher, 'agent': agent,
+                                      'path': pth, 'mode': 'escalated'}, ensure_ascii=False) + '\n')
+          open('/tmp/escalated-paths.txt', 'w', encoding='utf-8').write('\n'.join(paths) + '\n')
+          print('escalated %d path(s) — no revert, run stays green' % len(paths))
+          PY
+            git add gate-exits.jsonl
+            if git commit -q -m "gate-exits: $sha (escalated, unowned path)" -m "Agent: ownership-gate"; then
+              if git push -q origin HEAD:main; then ok=1; break; fi
+            fi
+            sleep 5
+          done
+          if [ "$ok" != "1" ]; then
+            echo "::warning::gate-exits.jsonl could not be pushed; this escalation is in the run log only"
+          fi
+          # إيشو واحد لكل مسار: عنوان ASCII ثابت + ليبل، والبحث بالاتنين.
+          while IFS= read -r pth; do
+            [ -z "$pth" ] && continue
+            export TITLE="[unowned] $pth"
+            body=$(printf 'المسار `%s` اتعدّل في %s من %s، ومفيش حد مسجّل عليه في `owners.json`.\n\nالشغل نزل ولا اترجعش. المطلوب: حد ياخد المسار ويتسجّل مالكه في `owners.json`.\n\n(سجل: `gate-exits.jsonl` — `mode: escalated`)' "$pth" "$sha" "${agent:-$pusher}")
+            num=$(gh issue list --label unowned-path --state open --search "$TITLE in:title" --json number,title --jq '.[] | select(.title==env.TITLE) | .number' 2>/dev/null | head -1 || true)
+            if [ -n "$num" ]; then
+              gh issue comment "$num" --body "$body" >/dev/null 2>&1 || echo "::warning::could not comment on issue $num"
+            else
+              gh issue create --title "$TITLE" --body "$body" --label unowned-path >/dev/null 2>&1 \
+                || gh issue create --title "$TITLE" --body "$body" >/dev/null 2>&1 \
+                || echo "::warning::could not open an issue for $pth"
+            fi
+          done < /tmp/escalated-paths.txt
+          exit 0
+
       - name: Say it in the room, not only in a file
         # 2026-12-29 (main): a record nobody reads is no gate at all. Every refusal is named in one
         # rolling issue so the write gets fixed in the open instead of repeating in a jsonl.
