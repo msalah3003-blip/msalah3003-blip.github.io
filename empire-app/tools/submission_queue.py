@@ -327,6 +327,11 @@ def main():
             changed = changed_since(entries, (state["submitted"].get(site) or {}).get("at"))
             if changed is not None:
                 keep = set(changed)
+                # A URL new to the set is worth announcing even when its sitemap entry has no
+                # lastmod: without this, every page the generator publishes without a date is
+                # never submitted after the first pass, and half the hub is in that state.
+                fresh = cur - old
+                keep.update(u for u in urls if url_hash(u) in fresh)
                 narrowed = [u for u in sendable if u in keep]
                 if not narrowed:
                     row["note"] = "no loc newer than last submit; nothing sent"
