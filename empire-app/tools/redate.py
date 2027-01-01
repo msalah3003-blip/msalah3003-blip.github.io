@@ -158,14 +158,11 @@ def image_signal(html, seen=None, page_url=None):
     if not hits:
         return None, ""
     hits.sort()
-    # 2027-01-01: one old file among new ones is an archive photo, not a redated article - measured on the
-    # 59 feeds, a 2013 file sat in a 2026 article on three sources. A dated asset folder carries the whole
-    # article, so the signal counts only when at least two images share the oldest date, or when it is the
-    # article's only dated image.
-    oldest = hits[0][0]
-    if sum(1 for d, _ in hits if d == oldest) >= 2 or len({d for d, _ in hits}) == 1:
-        return hits[0]
-    return None, ""
+    # main, 1 Jan 2027: the four conditions are the whole rule - own domain, a full date as a directory in
+    # the path, unique to the article, older than fourteen days. No extra count on top: garaanews carries
+    # one dated folder for the story beside the site's own dated assets, and a "two images share it" test
+    # dropped exactly the case this was built for.
+    return hits[0]
 
 
 def _as_date(v):
