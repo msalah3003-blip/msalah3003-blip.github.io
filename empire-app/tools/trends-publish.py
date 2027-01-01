@@ -256,7 +256,13 @@ def page_gates(it):
                          and int(it.get("body_words") or 0) > 0)
                      # اقتباس اتشال لأنه مش عربي على عنوان عربي: المتن هييجي من الوقايع،
                      # فغياب الاقتباس مش غياب متن.
-                     or it.get("quote_dropped") == "not-arabic"),
+                     or it.get("quote_dropped") == "not-arabic"
+                     # 2027-01-01 (main): صف اتشال اقتباسه لأنه off-topic عنده نص المصدر
+                     # (body_words) ومفيش جملة تخص عنوانه. ينشر بلا اقتباس ويقول كده، بدل ما يقع.
+                     # مقيس على فيد 05:00:15Z: صف السفر ٢٬١٧٧ كلمة و٣ مصادر واقف على البوابة دي لوحدها.
+                     # ومفيش اختراع: الصفحة بتمشي بلا اقتباس و`quote_missing` بيقول السبب — واللي
+                     # تحت ٢٠٠ كلمة لسه بيسقط، لأن الرقيق رقيق.
+                     or (bool(it.get("quote_dropped")) and int(it.get("body_words") or 0) >= 200)),
         "no_page": not it.get("page_exists"),
     }
 
@@ -2025,6 +2031,8 @@ def enrich(payload):
                                        and re.search(r"[\u0600-\u06FF]", it.get("title_ar") or "")
                                        else "off-topic")
                 it["quote"] = None
+                # 2027-01-01 (main): السبب بيسافر مع الصف، فالصفحة اللي بلا اقتباس بتقول ليه.
+                it["quote_missing"] = it.get("quote_dropped")
             else:
                 it["quote"] = pr.get("quote")
             it["quote_source"] = pr.get("quote_source")
@@ -3458,6 +3466,7 @@ def enrich(payload):
                                                   if l.get("source") == "field"),
                       "topic_links_adjacent_field": sum(1 for i in items for l in (i.get("topic_links") or [])
                                                         if l.get("source") == "field-adjacent"),
+                      "quote_missing": sum(1 for i in items if i.get("quote_missing")),
                       "publishable": sum(1 for i in items if i.get("publishable")),
                       # 2027-01-01 (main): every funnel number carries its reason, and a feed that
                       # repeats itself names the source doing it. None when no source is above the share.
