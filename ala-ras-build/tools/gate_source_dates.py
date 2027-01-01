@@ -16,6 +16,15 @@
 
     python3 tools/gate_source_dates.py [--days 3] [--max-records 12] [--timeout 20]
 """
+
+# 2027-01-01: رابط فيه عربي خام بيرمي UnicodeEncodeError جوّه Request والاستثناء
+# بيتسجل `other`. الترميز بقى في مكان واحد (urlsafe.encode_url) — مسار بس، ومن غير ترميز مزدوج.
+try:
+    from urlsafe import encode_url
+except ImportError:
+    import os as _os, sys as _sys
+    _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+    from urlsafe import encode_url
 import argparse, datetime, glob, json, os, re, sys, urllib.request
 
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -101,7 +110,7 @@ def main():
             checked += 1
             try:
                 html = urllib.request.urlopen(
-                    urllib.request.Request(url, headers=UA), timeout=args.timeout
+                    urllib.request.Request(encode_url(url), headers=UA), timeout=args.timeout
                 ).read().decode("utf-8", "replace")
             except Exception as e:
                 undated.append((slug, url, "fetch-failed: %s" % str(e)[:60]))

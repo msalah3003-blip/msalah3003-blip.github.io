@@ -23,8 +23,17 @@ ROOT = os.path.dirname(HERE)
 UA = "Mozilla/5.0 (compatible; AlaRasNewsdesk/1.0; +https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/)"
 
 
+
+# 2027-01-01: رابط فيه عربي خام بيرمي UnicodeEncodeError جوّه Request والاستثناء
+# بيتسجل `other`. الترميز بقى في مكان واحد (urlsafe.encode_url) — مسار بس، ومن غير ترميز مزدوج.
+try:
+    from urlsafe import encode_url
+except ImportError:
+    import os as _os, sys as _sys
+    _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+    from urlsafe import encode_url
 def get(url):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "ar,en;q=0.4"})
+    req = urllib.request.Request(encode_url(url), headers={"User-Agent": UA, "Accept-Language": "ar,en;q=0.4"})
     with urllib.request.urlopen(req, timeout=25) as r:
         raw = r.read()
         enc = r.headers.get_content_charset() or "utf-8"

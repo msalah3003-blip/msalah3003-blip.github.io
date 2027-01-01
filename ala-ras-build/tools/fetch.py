@@ -79,8 +79,17 @@ def domain(url):
     return d[4:] if d.startswith("www.") else d
 
 
+
+# 2027-01-01: رابط فيه عربي خام بيرمي UnicodeEncodeError جوّه Request والاستثناء
+# بيتسجل `other`. الترميز بقى في مكان واحد (urlsafe.encode_url) — مسار بس، ومن غير ترميز مزدوج.
+try:
+    from urlsafe import encode_url
+except ImportError:
+    import os as _os, sys as _sys
+    _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+    from urlsafe import encode_url
 def fetch(url):
-    req = urllib.request.Request(url, headers={
+    req = urllib.request.Request(encode_url(url), headers={
         "User-Agent": UA,
         "Accept": "application/rss+xml, application/xml, text/xml, */*",
         "Accept-Language": "ar,en;q=0.5",
