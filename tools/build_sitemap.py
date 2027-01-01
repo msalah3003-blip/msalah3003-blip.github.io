@@ -118,7 +118,7 @@ def main():
             and not ASSET_RE.search(u) and not EXCLUDE_RE.search(u)]
     with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex:
         lastmod = dict(ex.map(head_lastmod, live))
-    today = "2026-12-14"
+    today = __import__("datetime").date.today().isoformat()
     rows = sorted((u, lastmod.get(u) or today) for u in live)
 
     body = ['<?xml version="1.0" encoding="UTF-8"?>',

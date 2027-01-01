@@ -30,6 +30,11 @@ fi
 # بصفحة، فلو نزل قبلها الموقع بيعلن لينك 404 — وده الحاجة الوحيدة اللي القارئ بيشوفها
 # بنفسه. والتقسيم بيحترم حد جيت هاب (~50 ملف في الدفعة)، ولو الدفعة وقعت مرتين على
 # rate limit بنوقف الجولة كلها بدل ما نفضل نخبط (الحظر أغلى من تأخير كروت ليلة).
+# ١/١ ١٧:٢٣ (main): الحارس قبل الدفع — مسار بيتكتب من وكيل تاني يوقف الدفعة
+# قبل الإرسال، بدل ما بوابة الملكية تعمل revert للكوميت كله بعد ما يتبعت.
+if [ -n "$mapf" ]; then
+  python3 tools/grant_guard.py --map "$mapf" || { echo "grant_guard: الدفعة اتوقفت — مفيش إرسال"; exit 1; }
+fi
 mkdir -p /tmp/pushchunks && rm -f /tmp/pushchunks/*
 grep -vE '=ala-ras-kol-daqiqa/(sitemap\.xml|news-sitemap\.xml|feed\.xml)$' "$mapf" > /tmp/pushchunks/pages.txt
 grep -E '=ala-ras-kol-daqiqa/(sitemap\.xml|news-sitemap\.xml|feed\.xml)$' "$mapf" > /tmp/pushchunks/maps.txt
