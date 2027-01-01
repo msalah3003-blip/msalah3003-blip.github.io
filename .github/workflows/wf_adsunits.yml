@@ -108,9 +108,12 @@ jobs:
           curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/${{ github.repository }}/actions/workflows/ala-ras-kol-daqiqa.yml/dispatches" \
             -d '{"ref":"main"}' -w "\nbuild dispatch %{http_code}\n"
-      # 2027-01-01: this step slept 260 seconds and then dispatched pages.yml by hand. The commit above
-      # already touches ala-ras-kol-daqiqa/ala-extra.css, which is NOT in pages.yml's paths-ignore, so
-      # the push itself is the deploy trigger. Measured 2027-01-01: 84 workflows dispatch pages.yml and
-      # 75 of them are wf_* one-shots, which is where the 519 deploys a day come from. This file is the
-      # one test: dispatch removed, everything else untouched. If the deploy still lands, the dispatch
-      # was redundant everywhere it looks like this one.
+      - name: Wait, then dispatch the deploy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          sleep 260
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\npages dispatch %{http_code}\n"
