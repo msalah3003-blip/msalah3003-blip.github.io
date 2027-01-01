@@ -407,7 +407,16 @@ def publishable_verdict(it, gates=None):
         it["publishable_warn"] = ",".join(_warns)
 
     _why = None
-    if it.get("why_not") != "ready":
+    # 2027-01-01 22:10 (main): publishable means "this row can go on the site right now, nothing is
+    # holding it". Everything that holds it is named here, once, in the order it takes effect.
+    # Measured on the 19:51:59Z feed: all 3 rows called publishable carried held.rule=held_for_blog
+    # with held_until 2027-01-06 - held for the Blogger freeze and counted as ready at the same time.
+    _held = it.get("held") if isinstance(it.get("held"), dict) else {}
+    if _held.get("rule") == "held_for_blog":
+        _why = "held_for_blog until %s" % (_held.get("held_until") or "?")
+    # 2027-01-01 22:12 (main): single_source is a label, not a gate - the 26 Dec decision stands.
+    # A one-source story with the label on the page is worth more than a story that never runs.
+    elif it.get("why_not") != "ready":
         _why = "why_not=%s" % it.get("why_not")
     elif not str(it.get("route_to") or "").strip():
         _why = "no route"
