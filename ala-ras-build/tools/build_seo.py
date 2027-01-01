@@ -906,12 +906,49 @@ def _trend_path(url):
     return "/trends/" in u or "/trend-" in u
 
 
+def _html_canonical(site, p):
+    """كانونيكال الصفحة من الملف نفسه — مش من توأم محسوب.
+
+    main، ١ يناير ٠٢:١٠: «الحكم على الكانونيكال والـnoindex من الصفحة نفسها».
+    كانت `_canonical_away` بتحسب توأم بـ`_twin_url`، وده كان بيستبعد كارت ترند
+    كانونيكاله على نفسه (trend-aswan-water-collectors-jobs-jan-2027) من الخريطة
+    رغم إن الصفحة مش noindex. القاعدة بقت: كانونيكال الصفحة هو الحكم.
+    """
+    rel = getattr(p, "rel", "") or ""
+    cands = [os.path.join(site, rel), os.path.join(site, os.path.basename(site), rel), rel]
+    url = getattr(p, "url", "") or ""
+    m = re.match(r"https?://[^/]+/(.*)$", url)
+    if m:
+        path_part = m.group(1)
+        if path_part.endswith("/") or path_part == "":
+            path_part += "index.html"
+        cands = [os.path.join(site, path_part),
+                 os.path.join(site, os.path.basename(site), path_part)] + cands
+    for path in cands:
+        if not path or not os.path.isfile(path):
+            continue
+        try:
+            head = open(path, encoding="utf-8", errors="ignore").read()
+        except OSError:
+            continue
+        m2 = re.search(r'<link[^>]*\brel="canonical"[^>]*>', head)
+        if not m2:
+            return ""
+        m3 = re.search(r'href="([^"]+)"', m2.group(0))
+        return (m3.group(1).strip() if m3 else "")
+    return ""
+
+
 def write_sitemaps(site, cfg, base, pages):
     # 2026-12-31 14:06: صفحة `canonical` بتاعها بيشاور على صفحة تانية **مش** مكانها الخريطة:
     # إعلانها في الخريطة بيبعت لجوجل عنوانين لنفس المحتوى، وجوجل بيختار الكانونيكال ويرمي
     # التاني («Submitted URL not selected as canonical»). القياس 14:06: ١٠ صفحات من الـ١١
     # اللي `audit_site` بيسميها `canon_away` كانت معلنة في `sitemap.xml` (281 loc).
     def _canonical_away(p):
+        # الحكم من الصفحة نفسها أولًا (main، ١/١ ٠٢:١٠)، والتوأم المحسوب آخر حل.
+        _own = _html_canonical(site, p)
+        if _own:
+            return _own.rstrip("/") != (p.url or "").rstrip("/")
         _ov = (cfg["pages"].get(p.rel) or {}).get("canonical")
         if _ov:
             return _ov != p.url
