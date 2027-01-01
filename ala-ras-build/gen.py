@@ -5105,7 +5105,10 @@ def cmd_status(args):
             for _x, _y in ((_a, _b), (_b, _a)):
                 if str(_x).startswith("trends/"):
                     _s = str(_x)[len("trends/"):].strip("/")
-                    if str(_y).strip("/") == "trend-" + _s:
+                    # 2027-01-01 (main): التوأم نوعين — `trend-<slug>` في الجذر (القديم)،
+                    # و`trends/trend-<slug>` جوه مجلد trends (اللي الناشر بقى يكتبه من
+                    # ٠٨:٠٤Z). التاني كان بيعدّي الاستثناء فيرفع العدّاد على تصميم سليم.
+                    if str(_y).strip("/") in ("trend-" + _s, "trends/trend-" + _s):
                         _twin = True
                         break
             if not _twin:
@@ -5156,11 +5159,18 @@ def cmd_status(args):
                 if _k in _excl_keys:
                     continue
                 _ca, _cb = _canon_target(_k[0]), _canon_target(_k[1])
-                if _cb == str(_k[0]).strip("/") or _ca == str(_k[1]).strip("/"):
+                # 2027-01-01 (main): «معالج» مش بس إن واحد يشاور على التاني. لو الاتنين
+                # بيشاوروا على نفس الصفحة التالتة، جوجل شايفهم واحد — وده بالظبط حالة
+                # كروت المنيا التلاتة (كلهم على مقال واحد في الجذر). العدّاد كان بيقول
+                # عليهم «مش متعالجين» وهو غلط: ٣ من ٤ إنذارات كاذبة في تقرير ١/١.
+                if (_cb == str(_k[0]).strip("/") or _ca == str(_k[1]).strip("/")
+                        or (_ca and _ca == _cb)):
                     duplicate_pairs_handled += 1
                     duplicate_pairs_handled_list.append(
                         {"pair": [_k[0], _k[1]],
-                         "why": "canonical الطرف التاني بيشاور على الأول — متعالج"})
+                         "why": ("canonical الطرف التاني بيشاور على الأول — متعالج"
+                                 if _cb == str(_k[0]).strip("/") or _ca == str(_k[1]).strip("/")
+                                 else "الاتنين canonical على نفس الصفحة (%s) — متعالج" % _ca)})
             duplicate_pairs_unhandled = (len(_dp_keys) - len(duplicate_pairs_excluded)
                                          - duplicate_pairs_handled)
         except Exception as _dpe:  # noqa: BLE001
