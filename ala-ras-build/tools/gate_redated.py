@@ -105,13 +105,12 @@ def asset_dates(html):
     return out
 
 
-def og_image_date(html):
-    """تاريخ مجلد صورة المقال التمثيلية (og:image / twitter:image).
+def og_image(html):
+    """(url, date, signal) لصورة المقال التمثيلية.
 
-    ده أقوى إشارة عملية: صورة الغلاف بتتحفظ في مجلد بتاريخ النشر الأصلي.
-    garaanews (١/١): `/assets/2026-06-10/images/5_news_…jpg` في og:image، والصفحة
-    معلنة ٣١/١٢. صور الشريط الجانبي كانت بتاريخ جديد، فقاعدة «أحدث أصل» عدّت الخبر
-    غلط — التمثيلية هي اللي بتحكم.
+    تعديل main ١/١ ٠٣:١٠ بعد قياس وكيل الترند على ٥٩ مصدر: **مسار الصورة لوحده مش دليل** —
+    ١٢ من ١٤ حالة كان تاريخها قديم لأنها صورة ستوك على خبر جديد. فالبوابة بقت تسأل كمان:
+    الصورة دي مستخدمة في أكتر من مقال عند نفس المصدر؟
     """
     for pat in (r'property=["\']og:image["\'][^>]*content=["\']([^"\']+)',
                 r'content=["\']([^"\']+)["\'][^>]*property=["\']og:image',
@@ -119,26 +118,85 @@ def og_image_date(html):
         m = re.search(pat, html, re.I)
         if not m:
             continue
-        url = m.group(1)
+        url = m.group(1).strip()
         dm = ASSET_PREFIX.search(url)
         if dm:
             try:
-                return (dt.date(int(dm.group(1)), int(dm.group(2)), int(dm.group(3))),
+                return (url, dt.date(int(dm.group(1)), int(dm.group(2)), int(dm.group(3))),
                         "og:image path %s" % dm.group(0).strip('/\\"?'))
             except ValueError:
-                return (None, "")
-        return (None, "")
-    return (None, "")
+                return (url, None, "")
+        return (url, None, "")
+    return ("", None, "")
 
 
-def text_dates(html):
-    """تواريخ مكتوبة في نص المقال — سياق مش حكم (المقال ممكن يتكلم عن تاريخ قديم).
+IMG_INDEX = os.path.join(HERE, "data", "redated-images.json")
 
-    youm7 (١/١): «1 أبريل 2025» جوه متن خبر عن تعريفة إنستاباي، وده مرجع تاريخي مش
-    تاريخ نشر. فالإشارة دي بتستخدم للتأكيد بس، مش للرفض لوحدها.
+
+def _load_index():
+    try:
+        return json.load(open(IMG_INDEX, encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def _save_index(idx):
+    try:
+        json.dump(idx, open(IMG_INDEX, "w", encoding="utf-8"), ensure_ascii=False)
+    except OSError:
+        pass
+
+
+def image_is_stock(img_url, article_url, html, timeout):
+    """True لو نفس الصورة مستخدمة في أكتر من مقال عند نفس المصدر.
+
+    دليلين: (١) فهرس محلي للصور اللي شفناها قبل كده مع مقال تاني على نفس الدومين،
+    (٢) اسم الملف بيظهر على صفحة المصدر الرئيسية مرتبط بأكتر من مقال.
     """
+    if not img_url:
+        return False
+    idx = _load_index()
+    dom = re.sub(r"^https?://([^/]+).*$", r"\1", img_url)
+    seen = idx.get(img_url) or []
+    if any(u != article_url for u in seen):
+        return True
+    base = img_url.split("?")[0].rstrip("/").split("/")[-1]
+    if not base or len(base) < 6:
+        return False
+    home = "https://%s/" % dom
+    hh = fetch(home, timeout)
+    if hh:
+        hits = re.findall(r'href=["\']([^"\']+)["\'][^>]*>[^<]{0,80}<[^>]*>?[^<]{0,200}' + re.escape(base), hh)
+        links = set(re.findall(r'href=["\']([^"\']*20\d{2}[^"\']*)["\']', hh)) if base in hh else set()
+        if base in hh and len(links) >= 2:
+            return True
+        if len(hits) >= 2:
+            return True
+    return False
+
+
+def note_image(img_url, article_url):
+    idx = _load_index()
+    lst = idx.get(img_url) or []
+    if article_url not in lst:
+        lst.append(article_url)
+    idx[img_url] = lst[-8:]
+    _save_index(idx)
+
+
+def early_text(html):
+    """أول فقرتين + أي عنصر شكله سطر بيانات — المكان الوحيد اللي التاريخ فيه إشارة.
+
+    تعديل main ١/١ ٠٣:١٠: تاريخ في الفقرة التالتة أو أعمق = خلفية، مش تاريخ نشر.
+    ده اللي كان بيرفض مقالات سليمة («الثلاثاء قال…» جوه المتن).
+    """
+    parts = []
+    for m in re.finditer(r'<(?:p|div|span|time)[^>]*(?:class|id)=["\'][^"\']*(?:date|dateline|publish|time|meta)[^"\']*["\'][^>]*>(.{0,400}?)</', html, re.I | re.S):
+        parts.append(m.group(1))
+    paras = re.findall(r"<p[^>]*>(.*?)</p>", html, re.S | re.I)[:2]
+    parts.extend(paras)
+    plain = ar_digits(re.sub(r"<[^>]+>", " ", " ".join(parts)))
     out = []
-    plain = ar_digits(re.sub(r"<[^>]+>", " ", html))
     for mon, num in AR_MONTHS.items():
         for m in re.finditer(r"(\d{1,2})\s*" + mon + r"\s*(20\d{2})", plain):
             try:
@@ -188,8 +246,11 @@ def weekday_conflict(html, declared):
                         continue
                     if d.weekday() != wd:
                         issues.append("«%s» — %s يوم %d مش %d" % (m.group(0).strip(), d.isoformat(), d.weekday(), wd))
-                    if declared and abs((d - declared).days) > 1:
-                        issues.append("«%s» مش تاريخ النشر المعلن %s" % (m.group(0).strip(), declared.isoformat()))
+                    # بس لو التاريخ أقدم من المعلن. الأحدث معناه إن الصفحة اتحدّثت،
+                    # مش إن الخبر معاد تأريخه (قياس ١/١ ٠٣:١١ على ٢٥ سجل: «الجمعة 01
+                    # يناير 2027» على سجل ٢٧/١٢ = تحديث، والفلاج كان غلط).
+                    if declared and (declared - d).days > 1:
+                        issues.append("«%s» أقدم من المعلن %s" % (m.group(0).strip(), declared.isoformat()))
     for mon, num in EN_MONTHS.items():
         for wd, names in WEEKDAYS.items():
             for nm in names:
@@ -208,40 +269,37 @@ def judge(url, days, timeout):
     if not html:
         return {"verdict": "unavailable", "why": "الصفحة مش متاحة للقراءة", "signals": []}
     decl, how = declared_date(html)
-    assets = asset_dates(html)
-    texts = text_dates(html)
-    shown = []
-    reasons = []
+    img_url, img_date, img_sig = og_image(html)
+    early = early_text(html)
+    shown, reasons, notes = [], [], []
     if decl:
         shown.append({"date": decl.isoformat(), "signal": how, "kind": "weak"})
-    og_date, og_sig = og_image_date(html)
-    if og_date:
-        shown.append({"date": og_date.isoformat(), "signal": og_sig, "kind": "strong"})
-        if decl:
-            gap = (decl - og_date).days
-            if gap >= 8:
-                reasons.append("المعلن %s بعد صورة المقال بـ%d يوم (الصورة في %s)"
-                               % (decl.isoformat(), gap, og_date.isoformat()))
-            elif gap >= 3:
-                near = [d for d, _ in texts if abs((d - og_date).days) <= 2]
-                if near:
-                    reasons.append("المعلن %s بعد صورة المقال بـ%d يوم، والنص فيه تاريخ %s"
-                                   % (decl.isoformat(), gap, near[0].isoformat()))
-                else:
-                    shown.append({"date": og_date.isoformat(),
-                                  "signal": "فرق %d يوم — تقرير مش حاجز" % gap, "kind": "note"})
-    if assets:
-        oldest = min(d for d, _ in assets)
-        newest = max(d for d, _ in assets)
-        shown.append({"date": oldest.isoformat(), "signal": "أقدم أصل في الصفحة (سياق)", "kind": "note"})
-        shown.append({"date": newest.isoformat(), "signal": "أحدث أصل في الصفحة (سياق)", "kind": "note"})
+    if img_date and decl:
+        gap = (decl - img_date).days
+        stock = image_is_stock(img_url, url, html, timeout)
+        shown.append({"date": img_date.isoformat(), "signal": img_sig + (" (ستوك)" if stock else ""), "kind": "strong"})
+        if stock:
+            notes.append("صورة ستوك (متكررة على أكتر من مقال) — تاريخها اتجاهل")
+        elif gap >= 14:
+            reasons.append("صورة المقال في %s، والمعلن %s — فرق %d يوم" % (img_date.isoformat(), decl.isoformat(), gap))
+        elif gap >= 3:
+            notes.append("فرق الصورة %d يوم — تقرير مش حاجز" % gap)
+    if img_url:
+        note_image(img_url, url)
+    if decl:
+        old_early = [(d, s) for d, s in early if (decl - d).days >= 3]
+        if old_early:
+            d, sig = min(old_early, key=lambda x: x[0])
+            shown.append({"date": d.isoformat(), "signal": sig, "kind": "strong"})
+            reasons.append("تاريخ في سطر البيانات/أول فقرتين %s أقدم من المعلن %s بـ%d يوم"
+                           % (d.isoformat(), decl.isoformat(), (decl - d).days))
     wc = weekday_conflict(html, decl)
     if wc:
         reasons.append("تناقض يوم: " + wc)
     if reasons:
         return {"verdict": "redated", "why": " · ".join(reasons), "signals": shown,
                 "declared": decl.isoformat() if decl else ""}
-    return {"verdict": "ok", "why": "", "signals": shown,
+    return {"verdict": "ok", "why": " · ".join(notes), "signals": shown,
             "declared": decl.isoformat() if decl else ""}
 
 
@@ -291,6 +349,8 @@ def main():
     for slug, url, res in jobs:
         if res["verdict"] == "redated":
             print("  ✗ REDATED %s — %s" % (slug, res["why"]))
+        elif res["verdict"] == "ok" and res.get("why"):
+            print("  · %s — %s" % (slug, res["why"]))
         elif res["verdict"] == "unavailable":
             print("  · مش متاح %s — %s" % (slug, res["why"]))
     print("gate_redated: %d سجل · %d معاد تأريخه · %d مش متاح · النافذة %d يوم"
