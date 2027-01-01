@@ -169,20 +169,38 @@ def declared_date(html):
 
 
 def weekday_conflict(html, declared):
-    """اسم يوم في النص مش مطابق ليوم التاريخ المعلن → تناقض."""
-    if not declared:
-        return ""
-    plain = ar_digits(re.sub(r"<[^>]+>", " ", html)).lower()
-    want = WEEKDAYS[declared.weekday()]
-    for wd, names in WEEKDAYS.items():
-        if wd == declared.weekday():
-            continue
-        for nm in names:
-            if re.search(r"(?<![\w])" + re.escape(nm.lower()) + r"(?![\w])", plain):
-                # اليوم المذكور موجود ومش يوم المعلن؛ نرفض بس لو مفيش ذكر ليوم المعلن نفسه
-                if not any(re.search(r"(?<![\w])" + re.escape(w.lower()) + r"(?![\w])", plain) for w in want):
-                    return "weekday «%s» ≠ %s (%s)" % (nm, declared.isoformat(), want[0])
-    return ""
+    """تاريخ مكتوب بصيغة «يوم + رقم + شهر» لازم يومه يطابق الرقم.
+
+    القاعدة الضيقة دي مقصودة: أول تنفيذ كان بيدوّر على أي ذكر ليوم في الصفحة،
+    فرفض مقالات سليمة لأن المتن بيقول «الثلاثاء قال…» عن حدث أقدم (uk-fca ·
+    us-warship في القياس الأول ١/١ ٠٣:٠٨). الفخ الحقيقي هو **عبارة تاريخ** فيها
+    يوم غلط، مش كلمة يوم في أي مكان.
+    """
+    plain = ar_digits(re.sub(r"<[^>]+>", " ", html))
+    issues = []
+    for mon, num in AR_MONTHS.items():
+        for wd, names in WEEKDAYS.items():
+            for nm in names:
+                for m in re.finditer(re.escape(nm) + r"\s*(\d{1,2})\s*" + mon + r"\s*(20\d{2})", plain):
+                    try:
+                        d = dt.date(int(m.group(2)), num, int(m.group(1)))
+                    except ValueError:
+                        continue
+                    if d.weekday() != wd:
+                        issues.append("«%s» — %s يوم %d مش %d" % (m.group(0).strip(), d.isoformat(), d.weekday(), wd))
+                    if declared and abs((d - declared).days) > 1:
+                        issues.append("«%s» مش تاريخ النشر المعلن %s" % (m.group(0).strip(), declared.isoformat()))
+    for mon, num in EN_MONTHS.items():
+        for wd, names in WEEKDAYS.items():
+            for nm in names:
+                for m in re.finditer(re.escape(nm) + r",?\s*" + mon + r"\s*(\d{1,2}),?\s*(20\d{2})", plain, re.I):
+                    try:
+                        d = dt.date(int(m.group(2)), num, int(m.group(1)))
+                    except ValueError:
+                        continue
+                    if d.weekday() != wd:
+                        issues.append("«%s» — %s يوم %d مش %d" % (m.group(0).strip(), d.isoformat(), d.weekday(), wd))
+    return issues[0] if issues else ""
 
 
 def judge(url, days, timeout):
