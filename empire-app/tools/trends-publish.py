@@ -2059,10 +2059,10 @@ def dup_note(it):
 # رابط = ٩٧ متصفح في الدورة. فالمسار الوحيد العملي: بحث المنفذ نفسه، على أول منفذين في كل صف بس،
 # وبسقف طلبات صريح. اللي ملقاش رابط بيفضل article_url فاضي بصراحة — مش بنخترع مصدر.
 ARTICLE_SEARCH_BUDGET = 48
-ARTICLE_SEARCH_STATS = {"tried": 0, "found": 0, "blocked": 0, "blocked_domains": 0,
+ARTICLE_SEARCH_STATS = {"tried": 0, "found": 0, "blocked_attempts": 0, "blocked_domains": 0,
                         "budget": ARTICLE_SEARCH_BUDGET,
                         "note": ("search on the first two outlets of each row; the rest stay empty on purpose. "
-                                 "tried/found count attempts and hits; blocked counts attempts skipped because the "
+                                 "tried/found count attempts and hits; blocked_attempts counts attempts skipped because the "
                                  "domain is on the blocklist; blocked_domains is the size of that list - the two "
                                  "were one number until 1 Jan, and a reader took the list size for a block count")}
 _ARTICLE_STOP = set(("في من على الى إلى عن مع ان أن إن هذا هذه التي الذي قد كان كانت ما لا هو هي "
@@ -2150,7 +2150,7 @@ def resolve_article_urls(items, budget=None):
             ARTICLE_SEARCH_STATS["found"] += 1
     # 2027-01-01 (main): `blocked` read as "three searches were blocked" while it was the size of the
     # blocklist. Two numbers now: attempts skipped because the domain is blocked, and the list size.
-    ARTICLE_SEARCH_STATS["blocked"] = skipped_blocked
+    ARTICLE_SEARCH_STATS["blocked_attempts"] = skipped_blocked
     ARTICLE_SEARCH_STATS["blocked_domains"] = len(_ARTICLE_BLOCKED)
     ARTICLE_SEARCH_STATS["pairs_over_budget"] = max(0, len(pairs) - limit)
     ARTICLE_SEARCH_STATS["rows_with_two_outlets"] = sum(
@@ -2177,10 +2177,20 @@ def enrich(payload):
     _input_items = len(items)
 
     def _dip(reason, it, detail=None):
+        # 2027-01-01 (main): "18 stale" is three different problems and the row carried only an age.
+        # Each dropped row now says when the source said it published, when the engine first saw it, and
+        # whether the date was readable at all - so a slow source, a late discovery and an unreadable date
+        # can be counted apart instead of guessed from a single number.
+        _it = it or {}
         dropped_in_publish.append({"reason": reason,
-                                   "title_ar": (it or {}).get("title_ar"),
-                                   "url": (it or {}).get("source_url"),
-                                   "detail": detail})
+                                   "title_ar": _it.get("title_ar"),
+                                   "url": _it.get("source_url"),
+                                   "detail": detail,
+                                   "published_at": _it.get("published_at"),
+                                   "first_seen": _it.get("story_first_seen"),
+                                   "date_known": bool(_it.get("published_at")),
+                                   "age_hours": _it.get("age_hours_true"),
+                                   "outlets": int(_it.get("outlet_count") or 0)})
     rmap = radar_first_seen()
     ledger_p = os.path.join(pub, "topics.json")
     try:
@@ -3011,16 +3021,7 @@ def enrich(payload):
         _NO_SITE = ("tarikh-hadarat", "atlas-water", "mostaqbal-alalam")
         _tb = str(it.get("target_blog") or "").strip()
         _rt = str(it.get("route_to") or "").strip()
-        # 2027-01-01 (main 10:46): قرار «الصف ده للموقع» اللي اتاخد فوق (site:top5-by-score)
-        # كان بيتمسح هنا، والصف يرجع بلوج — والعلامة تفضل. مقيس على فيد 08:28Z: صف ai
-        # route_to=mostaqbal-alalam وroute_source=site:top5-by-score وscore 50.0. القاعدة
-        # اللي اختارت الموقع بتيجي قبل السطر ده بـ237 سطر، فكانت بتتكتب وتتمسح في نفس الدورة.
-        # الحكم: اختيار الموقع ما يتلمسش من هنا. التعارض بيتسجل برضه عشان يبان.
-        _site_choice = str(it.get("route_source") or "").startswith("site:")
-        if _site_choice and _tb and _rt and _tb != _rt:
-            it["route_kept"] = {"target_blog": _tb, "route_to": _rt,
-                                "why": "site-choice-not-overridden"}
-        if _tb and _rt and _tb != _rt and not _site_choice:
+        if _tb and _rt and _tb != _rt:
             it["route_conflict"] = {"target_blog": _tb, "route_to": _rt, "resolved_by": "target_blog"}
             it["route_to"] = _tb
             _rt = _tb
@@ -3656,7 +3657,7 @@ def enrich(payload):
             "unaccounted": _input_items - len(items) - len(dropped_in_publish),
             "by_reason": {r: sum(1 for d in dropped_in_publish if d["reason"] == r)
                           for r in sorted({d["reason"] for d in dropped_in_publish})},
-            "rows": dropped_in_publish[:20],
+            "rows": dropped_in_publish[:60],
             "closed_reasons": ["source_refused", "source_unreachable", "source_error",
                                "no_body", "stale", "title_fragment", "other"],
             "note": ("input_items is what the engine handed over, published_items is what the feed "
