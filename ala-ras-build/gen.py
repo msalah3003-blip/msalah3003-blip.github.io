@@ -3232,11 +3232,62 @@ OUTDIR = ""          # set by --outdir: where the built pages go (the served tre
 PREVIEW = False      # set by --preview: noindex every page (staging only, never live)
 
 
+_GATE_NOINDEX = None
+
+
+def _gate_noindex_slugs():
+    """سجلات فاشلة في البوابة، ما عدا اللي إنسان قال عليها `force_index: true`.
+
+    main 2/1: الصفحة الفاشلة كانت بتاخد `index,follow` صريح من المولّد، فسكربت
+    thin_noindex بيسيبها (لأنه بيحترم index صريح) — و٥٥ صفحة فضلت في الفهرس.
+    القرار بقى في مكان واحد هنا: فاشلة = noindex,follow. والغياب مش موافقة:
+    الصفحة تاخد index بس لو عدّت البوابة أو السجل فيه force_index: true.
+    المصدر: data/gate-failures.json من آخر بناء.
+    """
+    global _GATE_NOINDEX
+    if _GATE_NOINDEX is not None:
+        return _GATE_NOINDEX
+    failing, forced = set(), set()
+    try:
+        with open(os.path.join(HERE, "data", "gate-failures.json"), encoding="utf-8") as fh:
+            data = json.load(fh)
+        for row in (data.get("failing_live_pages") or []):
+            slug = row.get("slug") if isinstance(row, dict) else str(row).split(":")[0]
+            if slug:
+                failing.add(slug)
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        for name in os.listdir(EDITORIAL_DIR):
+            if not name.endswith(".json"):
+                continue
+            try:
+                with open(os.path.join(EDITORIAL_DIR, name), encoding="utf-8") as fh:
+                    rec = json.load(fh)
+            except Exception:  # noqa: BLE001
+                continue
+            if isinstance(rec, dict) and rec.get("force_index"):
+                forced.add(rec.get("slug") or name[:-5])
+    except Exception:  # noqa: BLE001
+        pass
+    _GATE_NOINDEX = failing - forced
+    print("[robots] %d سجل فاشل هياخد noindex,follow · %d بـforce_index فضلوا index"
+          % (len(_GATE_NOINDEX), len(forced)))
+    return _GATE_NOINDEX
+
+
 def write(path, text):
     # كان هنا حارس «preview»: أي بناء بـ--outdir بيحوّل كل صفحة لـnoindex,nofollow.
     # الحارس ده اتحط لما --outdir كان معناه «معاينة». لما البناء بقى بيكتب في الشجرة
     # المخدومة بـ--outdir، الحارس بقى بيطفي الموقع كله من جوجل: 53 صفحة noindex.
     # اتشال. الـnoindex بقى بيتحط بس لما حد يطلبه بالاسم: --preview.
+    # main 2/1: صفحة فاشلة في البوابة تاخد noindex,follow من المولّد — القرار في مكان واحد.
+    _slug = (path or "").split("/")[0]
+    if _slug and _slug in _gate_noindex_slugs():
+        text = text.replace('<meta name="robots" content="index,follow,max-image-preview:large">',
+                            '<meta name="robots" content="noindex,follow,max-image-preview:large">')
+        text = text.replace('<meta name="robots" content="index,follow">',
+                            '<meta name="robots" content="noindex,follow">')
     if PREVIEW:
         text = text.replace('<meta name="robots" content="index,follow,max-image-preview:large">',
                             '<meta name="robots" content="noindex,nofollow">')
