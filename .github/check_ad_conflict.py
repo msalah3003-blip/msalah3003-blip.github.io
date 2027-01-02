@@ -18,7 +18,13 @@ ROOT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '_site')
 # Hosts that only serve ad code. Matched against the hostname a page actually loads
 # from (script/iframe/data-src), never against prose or a plain link.
 ADSENSE_HOSTS = {'pagead2.googlesyndication.com', 'googlesyndication.com', 'googleads.g.doubleclick.net'}
-ADSENSE_ATTR = re.compile(r'data-ad-(?:client|slot)\s*=', re.I)
+# 2027-01-02 (main): `data-ad-slot` alone is not AdSense. Measured on the deploy of 11:59:46Z:
+# _site/android/app/src/main/assets/index.html was failed as "adsense(data-ad-attr) + network(nap5k)"
+# while it carries no AdSense at all - its `data-ad-slot="b"` / `data-ad-slot="footer"` are the app's
+# own placeholder slots holding Adsterra atOptions. An AdSense page names a client id (ca-pub-...) and
+# loads the adsbygoogle unit; those are the two things this looks for now, so the guard stops flagging
+# a page for a generic attribute name and keeps flagging the real coexistence.
+ADSENSE_ATTR = re.compile(r'data-ad-client\s*=\s*["\']?ca-pub-\d+|\badsbygoogle\b', re.I)
 
 NETWORK_HOSTS = {
     'adsterra.com',
