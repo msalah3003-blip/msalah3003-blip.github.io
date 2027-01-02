@@ -2923,6 +2923,12 @@ LINK_CHECK_BUDGET = int(os.environ.get("LINK_CHECK_BUDGET") or 120)
 _LINK_REFUSED = {403, 406, 429}
 
 
+# 2027-01-02 16:29 (main): the shape check below needs the page's own title and its <h2> count, and the
+# status check already had the connection open. The body is kept here so the shape check costs no second
+# request: 160KB per link, capped by LINK_CHECK_BUDGET links a cycle.
+_LINK_BODY = {}
+
+
 def _link_status(url, timeout=8):
     """HTTP status for one article url, following redirects. 0 when nothing answered."""
     try:
@@ -2932,6 +2938,12 @@ def _link_status(url, timeout=8):
             "Accept": "text/html,application/xhtml+xml,*/*;q=0.8",
             "Accept-Language": "ar,en;q=0.8"})
         with urllib.request.urlopen(req, timeout=timeout) as r:
+            try:
+                _body = r.read(160000).decode("utf-8", "replace")
+            except Exception:
+                _body = ""
+            if _body:
+                _LINK_BODY[url] = _body
             return int(getattr(r, "status", 0) or 0)
     except urllib.error.HTTPError as e:
         return int(e.code or 0)
@@ -3059,14 +3071,96 @@ def _pool_corroborating_rows(items):
     return groups
 
 
+_ARTICLE_PATH_BAD = (("/category/", "path_category"), ("/categories/", "path_category"),
+                     ("/tag/", "path_tag"), ("/tags/", "path_tag"),
+                     ("/section/", "path_section"), ("/sections/", "path_section"),
+                     ("/topic/", "path_topic"), ("/topics/", "path_topic"),
+                     ("/author/", "path_author"), ("/authors/", "path_author"),
+                     ("/search", "path_search"), ("/listing/", "path_listing"))
+ARTICLE_SHAPE_STATS = {"checked": 0, "rejected": 0, "reasons": {},
+                       "note": ("checked counts the links whose shape was tested (the ones the server "
+                                "answered for); rejected counts the ones that were not an article and so "
+                                "do not count as a source; reasons names why: path_category / path_tag / "
+                                "path_section / path_topic / path_author / path_search / path_listing / "
+                                "path_paginated / path_homepage / slug_no_overlap / listing_h2 / "
+                                "title_mismatch")}
+
+
+def _article_path_reason(url):
+    """The url's own shape, with no request: a section page is not an article."""
+    p = urllib.parse.urlsplit(url or "").path.lower()
+    for needle, reason in _ARTICLE_PATH_BAD:
+        if needle in p:
+            return reason
+    if re.search(r"/page/\d+", p):
+        return "path_paginated"
+    if p in ("", "/"):
+        return "path_homepage"
+    return ""
+
+
+def _article_page_reason(url, headline):
+    """Why this answered link is not an article about this story, or "" when it is one.
+
+    2027-01-02 16:29 (main): a row carried attaqa.net/category/private-files/energy-in-iraq/ as a
+    source. It answers 200, so the counter took it - and a row with one real article plus one category
+    page would have counted two sources. Three cheap signals, in order of certainty: the path says
+    section/tag/author/search/page-N; the slug shares no word with the headline; or the page itself
+    says otherwise - more than three distinct <h2> means a listing, and a <title> that shares nothing
+    with the headline means a different story.
+    """
+    reason = _article_path_reason(url)
+    if reason:
+        return reason
+    slug = urllib.parse.unquote((urllib.parse.urlsplit(url or "").path or "").rsplit("/", 1)[-1] or "")
+    st = _article_tokens(slug.replace("-", " ").replace("_", " "))
+    ht = _article_tokens(headline or "")
+    if len(st) >= 3 and ht and not (st & ht):
+        return "slug_no_overlap"
+    body = _LINK_BODY.get(url) or ""
+    if not body:
+        return ""
+    _t = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", body)
+    _pt = re.search(r"(?is)<title[^>]*>(.*?)</title>", body)
+    _pt = html_mod.unescape(re.sub(r"<[^>]+>", " ", _pt.group(1))).strip() if _pt else ""
+    _score = _article_score(headline, _pt) if (_pt and headline) else 1.0
+    # Measured on the three links main named: a real article (mwlana) carries more than three <h2>, so
+    # the count alone rejects articles. It only counts as a listing together with a title that is not
+    # this story - two weak signals agreeing, not one blunt one.
+    _h2 = {re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h)).strip()
+           for h in re.findall(r"(?is)<h2[^>]*>(.*?)</h2>", _t)}
+    _h2.discard("")
+    if len(_h2) > 3 and _score < 0.4:
+        return "listing_h2"
+    if _pt and headline and _score < 0.25:
+        return "title_mismatch"
+    return ""
+
+
+def _shape_count(reason):
+    ARTICLE_SHAPE_STATS["reasons"][reason] = ARTICLE_SHAPE_STATS["reasons"].get(reason, 0) + 1
+    return reason
+
+
 def _check_article_links(items, budget=None):
     """Write `article_url_status`, `article_url_state` and `article_url_ok` on every outlet that has one."""
     limit = LINK_CHECK_BUDGET if budget is None else budget
     todo = []
     for it in items:
         for o in it.get("outlets") or []:
-            if isinstance(o, dict) and str(o.get("article_url") or "").strip():
-                todo.append(o)
+            if not (isinstance(o, dict) and str(o.get("article_url") or "").strip()):
+                continue
+            # 2027-01-02 16:31 (main): a relative path is not a source. Measured on the live feed:
+            # article_url held "/ai-use" (Arageek, four rows), "/2557684" (Cairo 24), "/357031"
+            # (Al-Raees News) and "/الحوادث/..." (Alkhabar Live). A path has no publisher, so it is
+            # rejected and named - never turned into a domain by guessing.
+            if not str(o["article_url"]).strip().lower().startswith(("http://", "https://")):
+                o["article_url_ok"] = False
+                o["article_url_state"] = "not_an_article"
+                o["article_url_reject"] = _shape_count("relative_url")
+                ARTICLE_SHAPE_STATS["rejected"] += 1
+                continue
+            todo.append(o)
     todo = todo[:limit]
     if not todo:
         return 0
@@ -3076,10 +3170,25 @@ def _check_article_links(items, budget=None):
     with ThreadPoolExecutor(max_workers=8) as ex:
         states = list(ex.map(lambda p: _link_state(str(p[0]["article_url"]).strip(), p[1]),
                              zip(todo, codes)))
+    _headline = {}
+    for it in items:
+        for o in it.get("outlets") or []:
+            if isinstance(o, dict):
+                _headline[id(o)] = it.get("title_ar") or it.get("title") or ""
     for o, c, (state, _st) in zip(todo, codes, states):
         o["article_url_status"] = c
         o["article_url_state"] = state
         o["article_url_ok"] = (state == "ok")
+        # 2027-01-02 16:29 (main): a 200 is not a source. The shape check runs only on links the server
+        # answered for, and a rejection is named on the outlet so the row can say why it lost one.
+        if state == "ok":
+            ARTICLE_SHAPE_STATS["checked"] += 1
+            _why = _article_page_reason(str(o["article_url"]).strip(), _headline.get(id(o), ""))
+            if _why:
+                o["article_url_ok"] = False
+                o["article_url_state"] = "not_an_article"
+                o["article_url_reject"] = _shape_count(_why)
+                ARTICLE_SHAPE_STATS["rejected"] += 1
     return len(todo)
 
 
@@ -3109,6 +3218,7 @@ def _final_source_truth(items):
         _src_domains.discard("")
         _linked, _named, _refused, _dead, _gone, _unreachable = [], [], [], [], [], []
         _unchecked = []
+        _not_article = []
         for o in it.get("outlets") or []:
             if not isinstance(o, dict):
                 _named.append(str(o))
@@ -3123,7 +3233,10 @@ def _final_source_truth(items):
             if not o.get("article_url_ok"):
                 _state = o.get("article_url_state") or (
                     "refused" if o.get("article_url_status") in _LINK_REFUSED else "link_dead")
-                if _state == "unchecked":
+                if _state == "not_an_article":
+                    _not_article.append({"domain": _dom or _art,
+                                         "reason": o.get("article_url_reject") or "not_an_article"})
+                elif _state == "unchecked":
                     _unchecked.append(_dom or _art)
                 elif _state == "refused":
                     _refused.append(_dom or _art)
@@ -3163,6 +3276,7 @@ def _final_source_truth(items):
         it["article_links_gone"] = _gone
         it["article_links_unreachable"] = _unreachable
         it["article_links_unchecked"] = _unchecked
+        it["article_links_rejected"] = _not_article
         # 2027-01-02 09:25 (main): a row whose only sources are unreachable is not refused - it is
         # waiting for a publisher to come back. The state is written so a reader can tell the two apart.
         it["waiting_on_publisher"] = bool(_unreachable or _unchecked) and not _linked and not _dead and not _gone
@@ -4960,6 +5074,7 @@ def enrich(payload):
     summary = {
         "schema": "trends.feed-enrichment/1",
         "article_search": ARTICLE_SEARCH_STATS,
+        "article_shape": ARTICLE_SHAPE_STATS,
         "bing_article": BING_ARTICLE_STATS,
         "at": iso(NOW),
         "fresh_hours": FRESH_HOURS,
