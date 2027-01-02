@@ -577,33 +577,14 @@ jobs:
           fi
 
           echo "::warning::rebase/push فشل — إعادة بناء على رأس الريموت"
-          # 2027-01-02 12:39 (A-03، أمر main): إعادة البناء الكاملة (~٣ دقايق) هي اللي كانت
-          # بتخسّر السباق: main بياخد push كل ٢٠-٦٠ ثانية من وكلاء تانيين، فالكوميت بيوصل
-          # بعد ما الرأس اتحرك، والـpush بيترفض، ويعيد البناء تاني ×٣، ويستسلم.
-          # القياس على ٦٧ تشغيل النهاردة: ٤٠ نجحوا من أول محاولة، ١٩ احتاجوا إعادة بناء،
-          # ٨ فشلوا بنفس السطر. الحل: بعد إعادة بناء واحدة، إعادة محاولة سريعة
-          # (fetch + rebase + push) من غير بناء — ثواني مش دقايق. ولو الـrebase نفسه
-          # اتعارض (مش رفض push)، الحل مش إعادة محاولة — نرجع لبناء كامل.
           ok=0
           for i in 1 2 3; do
-            rebuild_on_head || { sleep 5; continue; }
-            for t in 1 2 3 4 5 6; do
-              git fetch -q origin main || { sleep 2; continue; }
-              git rebase --abort 2>/dev/null || true
-              if ! git rebase -q origin/main; then
-                git rebase --abort 2>/dev/null || true
-                echo "::warning::تعارض rebase — رجوع لبناء كامل"
-                break
-              fi
-              if git push -q origin HEAD:main; then
-                ok=1
-                echo "pushed (rebuilt once, fast retry $i/$t)"
-                echo "pushed=true" >> "$GITHUB_OUTPUT"
-                break
-              fi
-              sleep 3
-            done
-            [ "$ok" = "1" ] && break
+            if rebuild_on_head && git push -q origin HEAD:main; then
+              ok=1
+              echo "pushed (rebuilt against head, attempt $i)"
+              echo "pushed=true" >> "$GITHUB_OUTPUT"
+              break
+            fi
             sleep 5
           done
           if [ "$ok" != "1" ]; then
