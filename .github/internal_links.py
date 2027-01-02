@@ -86,8 +86,23 @@ def direct_pages(base, rel):
             continue
         if f == 'index.html' and rel == '.':
             continue
+        # 2027-01-02: a folder whose index.html is a redirect is not a section. It used to count,
+        # so the home page carried a link to a stub next to the real page it points at - measured:
+        # /qisas-al-anbiya/ (104 words) linked beside /qasas-al-anbiya/ (1546 words), and the same
+        # shape repeats for the 17 /lang/ exam stubs. A redirect belongs in the canonical page's
+        # link, not in a second one of its own.
+        if f == 'index.html' and _is_redirect(os.path.join(base, rel, f)):
+            continue
         out.append((rel + '/' + f).lstrip('./'))
     return out
+
+
+def _is_redirect(path):
+    try:
+        head = open(path, encoding='utf-8', errors='ignore').read(2000)
+    except OSError:
+        return False
+    return bool(re.search(r'http-equiv=["\']?refresh', head, re.I))
 
 
 def find_sections(base, depth=2):
