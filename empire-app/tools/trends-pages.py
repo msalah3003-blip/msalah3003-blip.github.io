@@ -20,6 +20,7 @@ import html as html_mod
 import hashlib
 import urllib.parse
 import urllib.request
+import glob
 import json
 import os
 import re
@@ -861,10 +862,6 @@ def page_html(it, brief, index_rows, article=None, para_cap=12, is_article=False
         else:
             article_rel = "../../" + _art_name + "/"
             canon = SITE.replace("/trends/", "/") + _art_name + "/"
-    # ٢/١ ٠٢:٣٠ (main): canonical من الخريطة لو الصفحة متسجلة فيها — بيفضل على أي حساب تاني.
-    _ovr = _canon_overrides().get(str(slug).strip("/"))
-    if _ovr:
-        canon = SITE.replace("/trends/", "/") + _ovr + "/"
     # 2026-12-29 00:06 (main): الوصف كان اقتطاع للاقتباس، فصفحة اقتباسها ٣٤ حرف طلعت بوصف ٣٤ حرف
     # (١١ من ١٢ صفحة في عيّنة قياس كانت تحت ٩٠ حرف). الوصف بيتكتب من القصة: أول فقرتين برييف،
     # وبعدهم الاقتباس، وبعدهم العنوان، وبيتكمّل بسطر وصفي لو لسه قصير — بحد أدنى ١٢٠ وسقف ١٥٥،
@@ -1895,8 +1892,8 @@ _CANON_OVR = None
 
 def _canon_overrides():
     """٢/١ ٠٢:٣٠ (main): توأم بسلَج مختلف (إنجليزي مقابل عربي) مش بيتمسك بـ`has_article`،
-    فبيفضل self-canonical. الخريطة دي بيانات في `data/trends/canonical-overrides.json`
-    (سلَج الصفحة -> السلَج اللي بيتعمل عليه canonical)، مش كود بيتعدّل لكل حالة."""
+    فبيفضل self-canonical. الخريطة بيانات في `data/trends/canonical-overrides.json`
+    (سلَج الصفحة -> السلَج اللي بيتعمل عليه canonical)."""
     global _CANON_OVR
     if _CANON_OVR is not None:
         return _CANON_OVR
@@ -1909,6 +1906,94 @@ def _canon_overrides():
     except Exception:  # noqa: BLE001
         _CANON_OVR = {}
     return _CANON_OVR
+
+
+def _ld_sections():
+    """سلَج/كانونيكال -> القسم، من data/trends/articles.json (المصدر الوحيد اللي فيه `section`)."""
+    _m = {}
+    try:
+        with open(os.path.join(ROOT, "data", "trends", "articles.json"), encoding="utf-8") as _f:
+            _arts = json.load(_f).get("articles") or []
+    except Exception:  # noqa: BLE001
+        return _m
+    def _n(_u):
+        return urllib.parse.unquote(str(_u or "")).strip().rstrip("/").replace("http://", "https://")
+    for _a in _arts:
+        _sec = (_a.get("section") or "").strip()
+        if not _sec:
+            continue
+        if _a.get("canonical"):
+            _m[_n(_a["canonical"])] = _sec
+        if _a.get("slug"):
+            _m[_n("https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/" + str(_a["slug"]).strip("/") + "/")] = _sec
+    return _m
+
+
+def backfill_ld(dry=True, limit=None):
+    """٢/١ ٠٢:٣٠ (main): الصفحات الموجودة على الديسك اتبنت قبل `articleSection`، والمولّد
+    بيتخطى المنشور — فمش هتتصلح لوحدها. الباكفِل بيعيد كتابة الـld (القسم + canonical من
+    الخريطة) للصفحات القائمة، وبعدها `build_seo` بيركّب الـ@graph من جديد.
+    بيحسب قبل/بعد وبيقول الرقم، و`dry=True` بيقيس من غير كتابة."""
+    _sec = _ld_sections()
+    _ovr = _canon_overrides()
+    _pages = sorted(glob.glob(os.path.join(OUTDIR, "*", "index.html")))
+    if limit:
+        _pages = _pages[:limit]
+    _before_bc = _before_sec = _changed = _no_section = 0
+    for _p in _pages:
+        try:
+            _h = open(_p, encoding="utf-8").read()
+        except OSError:
+            continue
+        if "BreadcrumbList" in _h:
+            _before_bc += 1
+        if '"articleSection"' in _h:
+            _before_sec += 1
+        _m = re.search(r'rel="canonical" href="([^"]+)"', _h)
+        _cur = urllib.parse.unquote(_m.group(1)).rstrip("/") if _m else ""
+        _slug = os.path.basename(os.path.dirname(_p))
+        _want_sec = _sec.get(_cur) or _sec.get(_cur.replace("/trends/", "/")) or ""
+        _want_canon = (SITE.replace("/trends/", "/") + _ovr[_slug] + "/") if _slug in _ovr else ""
+        _new = _h
+        if _want_canon and _cur != _want_canon.rstrip("/"):
+            _new = re.sub(r'(rel="canonical" href=")[^"]+(")',
+                          lambda mm: mm.group(1) + _want_canon + mm.group(2), _new, count=1)
+        if _want_sec:
+            _new = _add_article_section(_new, _want_sec)
+        else:
+            _no_section += 1
+        if _new != _h:
+            _changed += 1
+            if not dry:
+                with open(_p, "w", encoding="utf-8") as _f:
+                    _f.write(_new)
+    print("backfill-ld: %d صفحة · فيها BreadcrumbList قبل: %d · فيها articleSection قبل: %d · "
+          "اتغيرت: %d · من غير قسم معروف: %d%s"
+          % (len(_pages), _before_bc, _before_sec, _changed, _no_section,
+             " (dry)" if dry else ""))
+    return _changed
+
+
+def _add_article_section(html, section):
+    """بيضيف articleSection لأول NewsArticle في الـld الموجود، مسطّح أو جوه @graph."""
+    _m = re.search(r'(?is)(<script[^>]+application/ld\+json[^>]*>)(.*?)(</script>)', html)
+    if not _m:
+        return html
+    try:
+        _obj = json.loads(_m.group(2))
+    except Exception:  # noqa: BLE001
+        return html
+    _nodes = _obj.get("@graph") if isinstance(_obj, dict) and isinstance(_obj.get("@graph"), list) else [_obj]
+    _done = False
+    for _n in _nodes:
+        if isinstance(_n, dict) and str(_n.get("@type")) in ("NewsArticle", "Article"):
+            if not _n.get("articleSection"):
+                _n["articleSection"] = section
+            _done = True
+            break
+    if not _done:
+        return html
+    return html[:_m.start(2)] + json.dumps(_obj, ensure_ascii=False) + html[_m.end(2):]
 
 
 def _seo_pass(trends_dir, base_url):
@@ -2299,6 +2384,15 @@ if __name__ == "__main__":
     if "--apply-card-rules" in sys.argv:
         # python3 trends-pages.py --apply-card-rules — لأي مسار بيكتب كارت أو خريطة
         print("trends-pages: %s" % (apply_card_rules_all(),))
+        sys.exit(0)
+    if "--backfill-ld" in sys.argv:
+        # ٢/١ (main): إعادة بناء articleSection + canonical للصفحات القائمة.
+        #   python3 trends-pages.py --backfill-ld [--dry] [--limit N]
+        _lim = int(sys.argv[sys.argv.index("--limit") + 1]) if "--limit" in sys.argv else None
+        _dry = "--dry" in sys.argv
+        _n = backfill_ld(dry=_dry, limit=_lim)
+        if not _dry and _n:
+            _seo_pass(OUTDIR, SITE.replace("/trends/", "/"))
         sys.exit(0)
     if "--backfill" in sys.argv:
         sys.exit(backfill())
