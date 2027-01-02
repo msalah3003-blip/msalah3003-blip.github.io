@@ -2073,12 +2073,11 @@ def apply_card_rules():
             if new != h:
                 open(p, "w", encoding="utf-8").write(new)
                 dup += 1
-        elif not _is_dup and _DUP_MARK in h and _ARTLESS_MARK not in h and _NOSOURCE_MARK not in h:
-            new = h.replace(_DUP_MARK, "").replace(
-                'content="noindex,follow', 'content="index,follow', 1)
-            if new != h:
-                open(p, "w", encoding="utf-8").write(new)
-                restored += 1
+        # 2027-01-02 19:19 (main): فرع الاسترجاع بتاع «مكرر» اتشال. الـTRACE على الكارتين قال
+        # إنه هو اللي بيمسح العلامة: الرندر بيحطها لأن canon (المقال) ≠ canon_self، وبعدها
+        # الـcanonical على الديسك بيكون الصفحة نفسها، فـ`_is_dup` بيطلع False والفرع بيرجّع
+        # index ويمسح العلامة — والحارس بيوقف البناء. الاسترجاع ماله لازمة أصلًا: أي صفحة بتترندر
+        # بتحسب العلامة من جديد، فالرندر هو المرجع، والقاعدة على الديسك بتضيف للناس القديمة بس.
     print("trends-pages: قواعد الكروت — %d اتشال (صفحة سحب) · %d noindex (بلا مقال) · "
           "%d noindex (بلا مصدر) · %d noindex (كارت مكرر) · %d رجع index (بقى له مقال) · "
           "%d redirect اتصلّح canonical"
