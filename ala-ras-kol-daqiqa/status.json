@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-02T00:18:18+00:00",
+ "updated_at": "2027-01-02T00:27:31+00:00",
  "depth": {
   "pages": 254,
   "depth_floor": 1000,
@@ -66,7 +66,7 @@
   "latest": []
  },
  "feed_generated_at": "2027-01-01T23:57:57Z",
- "feed_age_measured_at": "2027-01-02T00:18:18+00:00",
+ "feed_age_measured_at": "2027-01-02T00:27:31+00:00",
  "feed_age_hint": "العمر = دلوقتي − feed_generated_at، مش الرقم المخزّن",
  "expected_interval_minutes": 90,
  "stale_after_minutes": 480,
@@ -104,27 +104,29 @@
   "duplicate_pairs_excluded": "أزواج اتأكد إنها مش تكرار (قايمة الاستثناءات في gen.py) — طولها هو الرقم",
   "duplicate_pairs_confirmed": "duplicate_pairs_live − طول duplicate_pairs_excluded — الرقم اللي يتصرف عليه، وnull لما live ما اتقاسش",
   "duplicate_pairs_handled": "أزواج حيّة مش في قايمة الاستثناءات، وcanonical طرف منها بيشاور على التاني — متعالجة، مش تكرار مفتوح",
-  "duplicate_pairs_unhandled": "duplicate_pairs_live − excluded − handled — التكرار المفتوح اللي البوابة بتتحاسب عليه"
+  "pairs_open": "زوج حيّ الاتنين فيه self-canonical — مفيش أي مسار canonical بيحله. ده الوحيد اللي عيب",
+  "pairs_resolved_by_canonical": "زوج حيّ فيه مسار canonical — واحد بيشاور على التاني أو الاتنين على صفحة تالتة. مش عيب",
+  "duplicate_pairs_unhandled": "alias لـpairs_open — الاسم القديم، والرقم اللي بيتقال في التقرير هو pairs_open"
  },
  "stage_seconds": {
-  "quote-audit": 37.07,
-  "feed+editorial": 0.02,
-  "gates": 0.11,
-  "images": 0.0,
-  "sections": 0.01,
-  "render": 1.52,
+  "quote-audit": 39.27,
+  "feed+editorial": 0.03,
+  "gates": 0.2,
+  "images": 0.03,
+  "sections": 0.02,
+  "render": 2.81,
   "update-log": 0.0,
-  "home+docs": 0.02,
+  "home+docs": 0.05,
   "feed": 0.0,
   "sitemap": 0.0,
-  "layers": 2.18,
+  "layers": 5.88,
   "hub-links": 0.0,
-  "search": 0.09,
-  "guards": 0.06,
-  "share-cards": 0.06,
+  "search": 0.15,
+  "guards": 0.11,
+  "share-cards": 0.11,
   "rejected-log": 0.0,
-  "search-links": 0.11,
-  "read-also": 0.05
+  "search-links": 0.12,
+  "read-also": 0.08
  },
  "pages_in_editorial": 256,
  "pages_without_page": [
@@ -248,7 +250,7 @@
   "outdir_arg": "ala-ras-kol-daqiqa"
  },
  "duplicate_pairs_confirmed": 16,
- "duplicate_pairs_handled": 11,
+ "duplicate_pairs_handled": 15,
  "duplicate_pairs_handled_list": [
   {
    "pair": [
@@ -284,6 +286,13 @@
     "leapmotor-spain-assembly-eu-tariffs"
    ],
    "why": "canonical الطرف التاني بيشاور على الأول — متعالج"
+  },
+  {
+   "pair": [
+    "egypt-fertility-2-3",
+    "trends/egypt-fertility-2-3-first-time"
+   ],
+   "why": "canonical بيشاور على صفحة تالتة (trend-egypt-fertility-2-3-first-time) — متحلول"
   },
   {
    "pair": [
@@ -326,9 +335,32 @@
     "trends/trend-aswan-water-collectors-jobs-jan-2027"
    ],
    "why": "canonical الطرف التاني بيشاور على الأول — متعالج"
+  },
+  {
+   "pair": [
+    "trends/minya-children-heart-committee-returns-weekly",
+    "trends/trend-minya-children-heart-committee-returns-weekly"
+   ],
+   "why": "canonical بيشاور على صفحة تالتة (minya-children-heart-committee-returns-87-health-units) — متحلول"
+  },
+  {
+   "pair": [
+    "trends/minya-children-heart-committee-returns-weekly",
+    "trends/عودة-لجنة-فحص-قلب-الأطفال-بالمنيا-لتخفيف-معاناة-المرضى"
+   ],
+   "why": "canonical بيشاور على صفحة تالتة (minya-children-heart-committee-returns-87-health-units) — متحلول"
+  },
+  {
+   "pair": [
+    "trends/trend-minya-children-heart-committee-returns-weekly",
+    "trends/عودة-لجنة-فحص-قلب-الأطفال-بالمنيا-لتخفيف-معاناة-المرضى"
+   ],
+   "why": "canonical بيشاور على صفحة تالتة (minya-children-heart-committee-returns-87-health-units) — متحلول"
   }
  ],
- "duplicate_pairs_unhandled": 5,
+ "pairs_open": 1,
+ "pairs_resolved_by_canonical": 15,
+ "duplicate_pairs_unhandled": 1,
  "duplicate_pairs_excluded": [
   {
    "pair": [
@@ -456,17 +488,17 @@
   "failed": 0
  },
  "records_since_audit": 0,
- "quotecheck_ran_at": "2027-01-02T00:18:13+00:00",
+ "quotecheck_ran_at": "2027-01-02T00:27:20+00:00",
  "quotecheck_timed_out": false,
  "quotecheck_deadline_s": null,
  "quotecheck_judged_this_round": null,
- "audit_age_seconds": 5,
- "audit_last_validation": "2027-01-02T00:18:18+00:00",
- "audit_validation_age_seconds": 0,
+ "audit_age_seconds": 12,
+ "audit_last_validation": "2027-01-02T00:27:30+00:00",
+ "audit_validation_age_seconds": 2,
  "audit_validated_this_build": false,
  "audit_full_check_max_age_h": 24,
  "quotecheck_skipped_reason": null,
- "quotecheck_seconds": 37.07,
+ "quotecheck_seconds": 39.26,
  "quotecheck_rows_returned": 508,
  "gate_events_today": 45,
  "audit_stale": false,
@@ -736,22 +768,6 @@
  "state": "ok",
  "state_reason": "الفيد جديد وفي صفحات بتتنشر",
  "runs": [
-  {
-   "at": "2027-01-01T12:54:27+00:00",
-   "feed": "2027-01-01T12:36:00Z",
-   "candidates_in": 28,
-   "passed_ar": 12,
-   "published_today": 8,
-   "pages_total": 249
-  },
-  {
-   "at": "2027-01-01T12:56:50+00:00",
-   "feed": "2027-01-01T12:36:00Z",
-   "candidates_in": 28,
-   "passed_ar": 12,
-   "published_today": 8,
-   "pages_total": 245
-  },
   {
    "at": "2027-01-01T12:56:51+00:00",
    "feed": "2027-01-01T12:36:00Z",
@@ -1130,6 +1146,22 @@
   },
   {
    "at": "2027-01-02T00:18:18+00:00",
+   "feed": "2027-01-01T23:57:57Z",
+   "candidates_in": 28,
+   "passed_ar": 12,
+   "published_today": 3,
+   "pages_total": 260
+  },
+  {
+   "at": "2027-01-02T00:27:30+00:00",
+   "feed": "2027-01-01T23:57:57Z",
+   "candidates_in": 28,
+   "passed_ar": 12,
+   "published_today": 3,
+   "pages_total": 256
+  },
+  {
+   "at": "2027-01-02T00:27:31+00:00",
    "feed": "2027-01-01T23:57:57Z",
    "candidates_in": 28,
    "passed_ar": 12,
