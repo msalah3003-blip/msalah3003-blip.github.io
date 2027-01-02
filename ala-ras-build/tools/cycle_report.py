@@ -60,7 +60,13 @@ def main():
     ap.add_argument("--last", type=int, default=50)
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
-    rows = load(os.path.join(HERE, "data", "cycle-log.jsonl"))
+    import glob as _glob
+    rows = []
+    for _f in sorted(_glob.glob(os.path.join(HERE, "data", "cycle-log*.jsonl"))):
+        _part = load(_f) or []
+        if isinstance(_part, list):
+            rows.extend(_part)
+    rows.sort(key=lambda r: (r.get("at") or ""))
     tail = rows[-a.last:]
     table = []
     for i, r in enumerate(tail, 1):

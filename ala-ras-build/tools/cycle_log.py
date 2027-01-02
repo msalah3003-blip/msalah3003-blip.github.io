@@ -16,7 +16,7 @@ import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-LOG = os.path.join(ROOT, "data", "cycle-log.jsonl")
+LOG = os.path.join(ROOT, "data", "cycle-log.ala-ras.jsonl")   # main، ٢/١ ٠٩:٠٨: ملف لكل وكيل — كاتب واحد لكل ملف
 CAIRO = dt.timezone(dt.timedelta(hours=2))
 
 

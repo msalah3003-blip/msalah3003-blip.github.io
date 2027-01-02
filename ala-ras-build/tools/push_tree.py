@@ -279,7 +279,7 @@ def main():
     # 2026-12-31 09:05: سجلات مش محتاجة بناء خالص: كوميت فيه سطر سجل دورة كان بياخد
     # dispatch وبيتبني الموقع كله عشان سطر لوج. لو كل المسارات في الكوميت من النوع ده،
     # مفيش dispatch — البناء مالوش لازمة على تغيير مش بيأثر على صفحة.
-    _NO_BUILD = ("ala-ras-build/data/cycle-log.jsonl",)
+    _NO_BUILD = ("ala-ras-build/data/cycle-log.jsonl", "ala-ras-build/data/cycle-log.ala-ras.jsonl")
     paths = [e["path"] for e in entries]
     covered = any(any(q == p_ or (q.endswith("/") and p_.startswith(q)) for q in _PUSH_TRIGGERED)
                   for p_ in paths)
