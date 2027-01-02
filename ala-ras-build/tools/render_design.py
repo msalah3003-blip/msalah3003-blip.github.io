@@ -1632,6 +1632,34 @@ def related_block(related, prefix):
             f'<ul class="rel-list">{items}</ul></div></section>')
 
 
+
+def _far_canonical_slugs(site):
+    """٢/١ ١٢:٠٥ (تحسين يومي): صفحات نسخة مكررة — canonical بتاعها بيشاور على صفحة تانية.
+    كانت بتتحط في `all/` وصفحات الأقسام، فالقارئ والكراولر بيتوجّهوا للنسخة المكررة بدل الأصل.
+    بنستبعدها من قوائم اللينكات؛ الأصل نفسه موجود ومربوط. القراءة من الديسك مش من السجلات."""
+    import os as _os, re as _re
+    out = set()
+    base = "https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/"
+    try:
+        names = _os.listdir(site or ".")
+    except OSError:
+        return out
+    for _n in names:
+        _p = _os.path.join(site or ".", _n, "index.html")
+        if not _os.path.isfile(_p):
+            continue
+        try:
+            _h = open(_p, encoding="utf-8", errors="ignore").read(6000)
+        except OSError:
+            continue
+        _m = _re.search(r'<link rel="canonical" href="([^"]+)"', _h)
+        if not _m:
+            continue
+        _c = _m.group(1).rstrip("/")
+        if _c.startswith(base) and _c != (base + _n).rstrip("/"):
+            out.add(_n)
+    return out
+
 def all_page(site, stories):
     """صفحة فهرس HTML: كل صفحة على الموقع في مكان واحد، مرتبة بالأقسام.
     السبب: جوجل مبتجيبش الخريطة من الهوست ده، فالاكتشاف لازم يبقى باللينكات.
@@ -1641,9 +1669,10 @@ def all_page(site, stories):
     prefix = '../'
     present = {a['section'] for a in stories}
     order = [n for n, k in SECTIONS]
+    _dups = _far_canonical_slugs(site)
     seen, groups = set(), {}
     for a in stories:
-        if a['slug'] in seen or a['slug'].startswith('trend-'):
+        if a['slug'] in seen or a['slug'].startswith('trend-') or a['slug'] in _dups:
             continue
         seen.add(a['slug'])
         groups.setdefault(a.get('section') or 'عالم', []).append(a)
@@ -1683,6 +1712,8 @@ def all_page(site, stories):
             _extra.append((_n, _t))
     except OSError:
         _extra = []
+    # ٢/١ ١٢:٠٧: صفحات النسخة المكررة (canonical بعيد) ما تدخلش الفهرس ده كمان — الأصل مربوط.
+    _extra = [(n, t) for (n, t) in _extra if n not in _dups]
     if _extra:
         items = ''.join('<li><a href="%s%s/">%s</a></li>' % (prefix, esc(n), esc(t))
                         for n, t in _extra)
@@ -1846,7 +1877,8 @@ def qism_page(site, name, key, stories):
     POPUNDER_OK = True
     prefix = '../../'
     present = {a['section'] for a in stories}
-    sec = [a for a in stories if a['section'] == name]
+    _dups = _far_canonical_slugs(site)
+    sec = [a for a in stories if a['section'] == name and a['slug'] not in _dups]
     # 2027-01-02 (main 10:00): سجل بقسم مش من التمانية (زي «سفر») كان بيتكتب بصفحة
     # وفتات خبزه يشاور على qism/world، بس ما بيتحطش في أي صفحة قسم — يعني صفحة يتيمة
     # بلينك واحد. بنضمّه لقسم عالم (نفس اللي الفتات بيشاور عليه) بدل ما يتوه.
