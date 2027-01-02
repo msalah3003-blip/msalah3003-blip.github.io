@@ -240,7 +240,7 @@ textarea{min-height:150px;resize:vertical;line-height:1.7}
   .orbit{opacity:.35;width:250px;height:250px;inset-inline-end:-70px;top:-60px}
 }
 @media (max-width:600px){
-  .wrap table{font-size:.78rem;table-layout:fixed;width:100%}
+  .wrap table{font-size:.875rem;table-layout:fixed;width:100%}
   .wrap th,.wrap td{padding:7px 6px;word-break:break-word;overflow-wrap:anywhere}
   .brand-txt i{font-size:.62rem;line-height:1.35}
   .brand .mark{width:32px;height:32px;border-radius:11px;font-size:.95rem}
@@ -268,3 +268,14 @@ textarea{min-height:150px;resize:vertical;line-height:1.7}
 .vid h2{margin:.2rem 0 .8rem;font-size:1.15rem;color:var(--ink)}
 .vid video{width:100%;height:auto;border-radius:10px;display:block;background:var(--deep)}
 .vid-note{margin:.6rem 0 0;font-size:.9rem;color:var(--muted)}
+
+/* --- mobile nav: 4 primary + المزيد (added 2026-01-02) --- */
+.nav-more-btn{display:none}
+.nav-more-items{display:contents}
+@media (max-width:600px){
+  .nav-more-btn{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border:0;background:none;border-radius:999px;font-family:inherit;font-size:.8rem;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
+  .nav-more-btn[aria-expanded="true"]{color:var(--ink);background:color-mix(in srgb, var(--accent) 10%, transparent)}
+  .nav-more-items{display:none}
+  .nav.nav-open .nav-more-items{display:contents}
+  .stats{grid-template-columns:1fr}
+}
