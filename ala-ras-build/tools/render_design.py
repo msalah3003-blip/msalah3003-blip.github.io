@@ -298,6 +298,10 @@ def nav(prefix, active='', present=None):
     # قبل كده كان بيتحط بعد البناء بسكربت .github/ala_ras_all_pages.py، وأي rebuild بيعيد توليد
     # الـnav فبيمسحه — قياس 31/12: اللينك موجود 8:56م ومختفي 9:57م. توليده هنا بيخليه ثابت.
     links.append(f'<a class="s idx" href="{prefix}all-pages.html">الفهرس الكامل</a>')
+    # ٢/١ ٠٩:٣١ (main): صفحات الترند كانت مقطوعة — مفيش لينك من الموقع ليها. الفهرس اللي
+    # وكيل الترند بيولّده (`trends/`) بيوصل لـ٢٩٨ من ٣٠٧، فلينك واحد من الـnav بيخلي
+    # كل صفحة ترند على بُعد خطوتين من الرئيسية (الرئيسية → فهرس الترند → الصفحة).
+    links.append(f'<a class="s idx" href="{prefix}trends/">ترند</a>')
     return (f'<nav aria-label="الأقسام" class="nav"><div class="wrap">' + ''.join(links)
             + f'<span class="grow">{THEME_BTN}{SEARCH_ICON.format(p=prefix)}</span></div></nav>')
 
@@ -1764,6 +1768,44 @@ def _cross_block(prefix, key, stories):
             + items + '</ul></section>')
 
 
+_TREND_MAP = None
+
+
+def trend_map(site):
+    """{section_key: [(title, slug)]} من صفحات الترند نفسها (لينك qism) + سجلاتنا trend-*."""
+    global _TREND_MAP
+    if _TREND_MAP is not None:
+        return _TREND_MAP
+    import glob as _g
+    m = {}
+    base = site or "."
+    for f in _g.glob(os.path.join(base, "trends", "*", "index.html")):
+        slug = os.path.basename(os.path.dirname(f))
+        try:
+            h = open(f, encoding="utf-8", errors="ignore").read()
+        except Exception:
+            continue
+        mm = re.search(r"qism/([a-z-]+)/", h)
+        t = re.search(r"<h1>(.*?)</h1>", h, re.S)
+        if not (mm and t):
+            continue
+        m.setdefault(mm.group(1), []).append((re.sub(r"\s+", " ", t.group(1)).strip(), slug))
+    _TREND_MAP = m
+    return m
+
+
+def trend_block(prefix, key, site, limit=8):
+    """بلوك «ترند القسم» — مسار في المتن لصفحات الترند. قسم بلا صفحات ترند = مفيش بلوك."""
+    items = trend_map(site).get(key) or []
+    if not items:
+        return ""
+    items = items[:limit]
+    lis = "".join(f'<li><a href="{prefix}trends/{slug}/index.html">{esc(t)}</a></li>' for t, slug in items)
+    return ('<section class="secblk trendblk"><h3>ترند القسم</h3>'
+            f'<ul class="sec-list">{lis}</ul>'
+            f'<p class="more"><a href="{prefix}trends/">كل الترند ←</a></p></section>')
+
+
 def qism_page(site, name, key, stories):
     global SENSITIVE_PAGE
     SENSITIVE_PAGE = False
@@ -1808,6 +1850,7 @@ def qism_page(site, name, key, stories):
               f'{shot(lead, prefix, site, "r32", "(max-width:760px) 100vw, 560px", widths=(400, 800))}</a></div>'
               f'{_ad}<ul class="sec-list">{rows}</ul>'
             + _latest_block(prefix, sec[1:6])
+            + trend_block(prefix, key, site)
             + _cross_block(prefix, key, stories)
             + daily_services_block(prefix, name)
             + '</div>'
