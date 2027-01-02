@@ -1,0 +1,91 @@
+name: owners guard
+
+# كل تعديل على owners.json لازم يكون معاه رقم إيشو في رسالة الكوميت.
+# من غير رقم → الملف يترجع لحالته قبل الدفعة، ويتعمل كوميت ترجيع.
+# بأمر main ٢/١ ٢:١٠م: «الانتباه بيتعب. الفحص مبيتعبش.»
+#
+# الاستثناءات:
+#   - كوميت الحارس نفسه (فيه owners-guard auto-revert) — عشان مايحصلش حلقة.
+#   - سطر `Owners-Override: main` في الرسالة — لمين فقط.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'owners.json'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: owners-guard
+  cancel-in-progress: false
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: check every commit that touched owners.json
+        id: check
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          set -u
+          git config user.name "owners-guard"
+          git config user.email "owners-guard@users.noreply.github.com"
+
+          if [ -z "${BEFORE:-}" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            echo "new branch — nothing to compare"; echo "bad=" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+
+          SHAS=$(git rev-list "$BEFORE..$AFTER" -- owners.json || true)
+          if [ -z "$SHAS" ]; then echo "owners.json not touched"; echo "bad=" >> "$GITHUB_OUTPUT"; exit 0; fi
+
+          bad=""
+          for SHA in $SHAS; do
+            MSG=$(git log -1 --pretty=%B "$SHA")
+            short=$(echo "$SHA" | cut -c1-8)
+            author=$(git log -1 --pretty=%an "$SHA")
+            echo "=== $short ($author)"
+            echo "$MSG" | head -2
+
+            if printf '%s' "$MSG" | grep -q 'owners-guard auto-revert'; then
+              echo "  skip: guard's own commit"; continue
+            fi
+            if printf '%s' "$MSG" | grep -qE '#[0-9]+'; then
+              echo "  ok: issue number present"; continue
+            fi
+            if printf '%s' "$MSG" | grep -qE '^Owners-Override: *main[[:space:]]*$'; then
+              echo "  ok: main override"; continue
+            fi
+            echo "  BAD: no issue number"
+            bad="$SHA"
+          done
+
+          echo "bad=$bad" >> "$GITHUB_OUTPUT"
+
+      - name: revert owners.json if a commit had no issue number
+        if: steps.check.outputs.bad != ''
+        env:
+          BEFORE: ${{ github.event.before }}
+          BAD: ${{ steps.check.outputs.bad }}
+        run: |
+          set -eu
+          short=$(echo "$BAD" | cut -c1-8)
+          git checkout "$BEFORE" -- owners.json
+          if git diff --quiet --cached -- owners.json && git diff --quiet -- owners.json; then
+            echo "owners.json already at pre-push state"; exit 0
+          fi
+          git add owners.json
+          git commit -m "owners guard: رجّعت owners.json — كوميت ${short} من غير رقم إيشو" \
+                     -m "owners-guard auto-revert of ${BAD}" \
+                     -m "القاعدة: كل تعديل على owners.json لازم يكون معاه رقم إيشو في رسالة الكوميت. بأمر main ٢/١ ٢:١٠م."
+          git push origin HEAD:main
