@@ -27,10 +27,6 @@ on:
       # 2026-12-30 14:14 (main): the ownership gate appends a line to gate-exits.jsonl on every push,
       # and that log started a full deploy each time. A log nobody reads as a page does not deploy.
       - 'gate-exits.jsonl'
-      # 2026-12-30 21:17 (main's order): the push ledger appends a line on every push, and each
-      # line started a full deploy. Measured today: 787 deploys, of which 189 are ledger-only
-      # commits — median gap between deploys 16s. A log nobody reads as a page does not deploy.
-      - 'ledger/**'
   workflow_dispatch:
   # A push made with GITHUB_TOKEN does not start other workflows, so the trends workflow's own commits
   # never reached this one: measured 2026-12-13, commits at 23:45:56Z and 23:46:46Z produced no Pages run
