@@ -270,9 +270,27 @@ def _section_map():
 
 def _published_from_body(body):
     """تاريخ النشر من `<time datetime>` في المتن. البيلد بيكتب الهيد، والمتن بيفضل زي ما
-    الريندرر كتبه — فده مصدر مستقل عن ناتج البيلد."""
+    الريندرر كتبه — فده مصدر مستقل عن ناتج البيلد.
+
+    ٢/١ ١٨:٤٦ (وكيل ١١٩): `<time>` في المتن ممكن يكون تاريخ **حدث** مش تاريخ نشر —
+    `al-ahly-heylab-emta` فيها `2027-01-05T17:00:00+02:00` لماتش جايّ (وفيها ٢٠٢٧-٠١-٠٩ كمان).
+    القاعدة دي (من `05a26d9f2`) خدت أول `<time>` فبقت `date_published` في المستقبل، و`newest`
+    بقى `2027-01-05`، و`cutoff` بقى `2027-01-03` — وخريطة الأخبار وقعت من ٥٣ لـ١ على نفس
+    الشجرة بنفس المدخلات. تاريخ في المستقبل مش تاريخ نشر، وبنرفضه بدل ما نكتب تاريخ كدّاب.
+    """
     m = re.search(r'<time[^>]+datetime="([^"]+)"', body or "")
-    return m.group(1) if m else None
+    if not m:
+        return None
+    _v = m.group(1)
+    try:
+        from datetime import timedelta as _td
+        _d = datetime.fromisoformat(_v.replace("Z", "+00:00"))
+        _now = datetime.now(_d.tzinfo) if _d.tzinfo else datetime.now()
+        if _d > _now + _td(days=1):
+            return None
+    except ValueError:
+        return _v
+    return _v
 
 
 class Page:
@@ -1260,6 +1278,20 @@ def write_sitemaps(site, cfg, base, pages):
                 title=escape(p.headline),
             )
         )
+    # ٢/١ ١٨:٤٧ (main): «خلّي السيلف-تست يفشل البناء لو news نزل تحت رقم معيّن». الخريطة اللي
+    # بتنزل من ٥٣ لـ١ بتفضل ٢٠٠ ومحدش بيلاحظ. بنقرا اللي على القرص قبل ما نكتب فوقه ونقارن؛
+    # النزول الحاد بيفشل البناء، والرقمين بيتطبعوا كل مرة عشان النقص يبان قبل ما يوصل لصفر.
+    _news_old = 0
+    try:
+        _nf = os.path.join(site, "news-sitemap.xml")
+        if os.path.isfile(_nf):
+            _news_old = open(_nf, encoding="utf-8", errors="ignore").read().count("<loc>")
+    except OSError:
+        _news_old = 0
+    if _news_old >= 10 and len(news_rows) * 2 < _news_old:
+        sys.exit("::error::news sitemap guard: العدد نزل من %d لـ%d — النافذة اتحركت "
+                 "(newest=%s · cutoff=%s)" % (_news_old, len(news_rows), newest, cutoff))
+    print("· خريطة الأخبار: %d صف (كانت %d)" % (len(news_rows), _news_old))
     if news_rows:
         write(
             os.path.join(site, "news-sitemap.xml"),
@@ -1350,7 +1382,12 @@ def strict_report(pages, cfg, base, site):
 def write_stamp(site, base, pages, path):
     import hashlib
 
-    newest = max([p.date_published[:10] for p in pages if p.date_published] or [""])
+    # ٢/١ ١٨:٤٦ (وكيل ١١٩): صفحة واحدة بتاريخ مستقبلي بتحرّك نافذة الـ٤٨ ساعة للخريطة كلها.
+    # `newest` بيتحسب من التواريخ ≤ النهاردة بس — حزام تاني لو الحارس الأول اتصدّع.
+    # ٢/١ ١٨:٤٧ (main): ولو مفيش ولا تاريخ صالح، `newest` = النهاردة — مش فاضي ومش None.
+    _today_s = datetime.now().strftime("%Y-%m-%d")
+    newest = max([_d for _d in (p.date_published[:10] for p in pages if p.date_published)
+                  if _d <= _today_s] or [_today_s])
     stamp = {"built_at": newest or "static", "base_url": base, "pages": {}}
     for p in pages:
         with open(p.path, "rb") as f:
@@ -1492,6 +1529,24 @@ def _self_test():
     print("✓ self-test: مقال noindex → NewsArticle بـnoindex · كارت → WebPage بـnoindex")
 
 
+def _self_test_future_date():
+    """٢/١ ١٨:٤٧ (main): `<time>` في المتن ممكن يكون تاريخ حدث مش تاريخ نشر.
+
+    الحالة الحقيقية: `al-ahly-heylab-emta` فيها `2027-01-05T17:00:00+02:00` لماتش جايّ.
+    القاعدة اللي بتاخد أول `<time>` بتحوّل تاريخ الحدث لتاريخ نشر، و`newest` بيتحرك،
+    ونافذة الـ٤٨ ساعة بتسقّط خريطة الأخبار كلها. الاختبار بيمنع رجوعها.
+    """
+    _future = ('<article><header><time datetime="2027-01-05T17:00:00+02:00">5 يناير</time>'
+               '</header><p>متن</p></article>')
+    assert _published_from_body(_future) is None, \
+        "self-test: تاريخ في المستقبل اتحسب تاريخ نشر"
+    _today = ('<article><header><time datetime="2027-01-02T10:00:00+02:00">2 يناير</time>'
+              '</header><p>متن</p></article>')
+    assert _published_from_body(_today), "self-test: تاريخ النهاردة اترفض"
+    _none = '<article><p>مفيش وقت خالص</p></article>'
+    assert _published_from_body(_none) is None, "self-test: متن بلا وقت رجّع تاريخ"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--self-test", action="store_true",
@@ -1507,6 +1562,8 @@ def main():
 
     if args.self_test:
         _self_test()
+        _self_test_future_date()
+        print("✓ self-test: is_article + تاريخ النشر في المستقبل")
         return
     if not args.site:
         ap.error("--site مطلوب (أو --self-test)")
