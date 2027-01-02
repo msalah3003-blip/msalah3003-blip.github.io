@@ -734,9 +734,12 @@ def main():
     _doc = ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + body + '</urlset>\n')
+    _prev_locs = []
     try:
         with open(out, encoding='utf-8') as _f:
-            if _f.read() == _doc:
+            _old = _f.read()
+            _prev_locs = LOC.findall(_old)
+            if _old == _doc:
                 print('sitemap-all: unchanged, left as it is (%d locs)' % len(urls))
                 _doc = None
     except OSError:
@@ -749,6 +752,15 @@ def main():
     # main 2026-12-29 06:20: two numbers readable from outside the run log, so the size of the
     # tracked-sitemap door is measured and not assumed. No timestamp on purpose: the file only
     # changes when a number changes, so it does not add a commit every hour.
+    # 2027-01-02 18:52 (owner, coordination#2130): this script runs twice per workflow - once
+    # before the audit and once after it - so len(_noindex_bad) of the LAST pass is not the map's
+    # loss. Measured that day: the map lost 315 locs and the field read 3, because the second pass
+    # no longer saw the news section sitemap that had carried them. The number a reader wants is
+    # what actually left the file: locs in the previous map, gone from this one, naming a noindex
+    # page. This run's own count stays next to it under its own name.
+    _final_locs = set(urls)
+    _gone_noindex = [u for u in _prev_locs if u not in _final_locs
+                     and _noindex_guard.offending([u], noindex_paths)]
     status = {
         'schema': 'site.sitemap-status/1',
         'what_ar': 'حالة الخريطة الأم: كام loc، ومن أنهي مصدر، وكام اترفض لأن مفيش صفحة وراه.',
@@ -763,7 +775,8 @@ def main():
         # the same lookup entry() uses: a loc can take its date from the 'loc + index.html' key,
         # so counting `u in lastmods` alone printed 1813 against a map carrying 1816.
         'with_lastmod': sum(1 for u in urls if lastmods.get(u) or lastmods.get(u + 'index.html')),
-        'locs_dropped_noindex': len(_noindex_bad),
+        'locs_dropped_noindex': len(_gone_noindex),
+        'locs_dropped_noindex_this_run': len(_noindex_bad),
         'rejected_sample': rejected[:50],
     }
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'status.json'), 'w',
