@@ -277,6 +277,7 @@ def main():
     # contradictory signal to the crawler.
     noindex_paths = set()
     dup_canonical = set()
+    _unread = []   # ملفات HTML اتقرأت وفشلت — بتتطبع، ومش بتوقف البناء (لسه)
     # 2027-01-02 (A-03, main 16:28): the target of each duplicate, kept so the page can be put back
     # when the page its canonical names is not in the map at all. The set alone says "this page is a
     # duplicate" without saying "of what", and without the target the check below cannot be made.
@@ -285,7 +286,11 @@ def main():
                             capture_output=True, text=True).stdout.split('\0'):
         try:
             head = open(f, encoding='utf-8', errors='ignore').read(4000)
-        except OSError:
+        except OSError as _e:
+            # 2027-01-02 17:57 (main): «مش قادر أقرا الملف» كان بيبقى «الصفحة مش موجودة» بهدوء -
+            # continue من غير عدّاد. الخريطة بتطلع ناقصة والبناء بيكمّل. العدّاد ده ما بيغيّرش
+            # السلوك: بيطبع الاسم والسبب و::warning:: عشان الرقم يبقى مقيس قبل ما يبقى شرط فشل.
+            _unread.append('%s (%s)' % (f, type(_e).__name__))
             continue
         if re.search(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\'][^"\']*noindex', head, re.I):
             noindex_paths.add('/' + f)
@@ -321,6 +326,13 @@ def main():
                 dup_target[_own.rstrip('/')] = _target
                 if f.endswith('/index.html'):
                     dup_canonical.add('/' + f)
+
+    # 2027-01-02 17:57 (main): الرقم والأسماء قبل أي شرط فشل. صفر تغيير في السلوك النهاردة.
+    if _unread:
+        print('::warning::map: %d html file(s) could not be read for the noindex/canonical sets - '
+              'first: %s' % (len(_unread), '; '.join(_unread[:5])))
+    else:
+        print('map: 0 html file(s) unreadable - the noindex and canonical sets saw every file')
 
     # 2026-12-27 04:41: some section sitemaps in other repos carry raw Arabic locs (the trends
     # pages). A raw loc is not a valid sitemap entry; the served page is the percent-encoded
