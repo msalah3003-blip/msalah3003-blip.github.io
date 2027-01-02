@@ -560,6 +560,29 @@ DEAL_PRICE = re.compile(r"(\d+(?:[.,]\d+)?\s?(?:دولار|جنيه|ريال|د�
 def is_deal(title):
     return bool(DEAL_PRICE.search(title or ""))
 
+# ٢/١ ١٠:١٥ (main): بوابة المصدر للمقال المكتوب بإيد. `outlet_count: 1` كان **مكتوب بالثابت** لكل
+# مقال من written/ — رقم بيقول «فيه منفذ» من غير ما يسأل. و`build_from_written` كان المسار الوحيد
+# اللي بيبني صفحة من غير أي بوابة مصدر، فمقالان مصدرهم `youm7` (٥٠٣ سايت وايد) و`parlmany` (٤٠٤،
+# دومين ميت) كانوا هيعدّوا. البوابة هنا **بوابة مصدر بس** — الحجز والقدم بيخصوا الفيد، والمقال
+# المكتوب بإيد قرار خلاص. واللي له صفحة أصلًا مايتلمسش: البوابة بتمنع **جديد**، ومش بتحذف موجود.
+_SRC_REFUSED = {403, 406, 429}   # نفس قاعدة الناشر: الصفحة موجودة والسيرفر رفض العميل الآلي
+# عدّاد على مستوى الموديول: `_gate` محلي جوه main، و build_from_written بيتندَه من برّه.
+_WRITTEN_SKIPS = {"source_dead": 0}
+
+
+def _source_alive(url, timeout=8):
+    """هل رابط المصدر بيرد؟ ٢xx/٣xx وأي كود في `_SRC_REFUSED` = أيوه. غير كده لأ."""
+    u = str(url or "").strip()
+    if not u:
+        return False
+    try:
+        req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (trends-pages)"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return 200 <= int(getattr(r, "status", 200)) < 400
+    except Exception as exc:  # noqa: BLE001
+        return getattr(exc, "code", None) in _SRC_REFUSED
+
+
 def build_from_written(prop=None):
     """صفحة لكل مقال في data/trends/written/ ماله صفحة — من غير شرط صف في الفيد.
 
@@ -593,6 +616,11 @@ def build_from_written(prop=None):
         # بتفضل بقالبها للأبد — الستة القديمة على trends.jpg وصفر figcaption وسجلها فيه صورة وكريدت.
         # بنرندر اللي المولّد هيكتبه دلوقتي ونكتب بس لو اختلف، نفس قاعدة مسار الفيد.
         _exists = os.path.exists(idx)
+        if not _exists and not _source_alive(u):
+            # جديد ومصدره مش بيرد -> مايتنشرش. الصفحة الموجودة بتفضل زي ما هي.
+            print("trends-pages: written/%s — المصدر مش بيرد (%s) · الصفحة مش هتتبني" % (sl, u))
+            _WRITTEN_SKIPS["source_dead"] += 1
+            continue
         ww = sum(len(str(x).split()) for x in ps)
         if ww < MIN_ARTICLE_WORDS:
             print("trends-pages: written/%s %d كلمة — مش هتتنشر" % (sl, ww))
@@ -2480,6 +2508,7 @@ def main():
     # عشان `made` تبقى قيمة التشغيل مش صفر.
     _gate.update({"noquote": noquote, "noroute": _noroute, "other_property": _other_property,
                   "made_from_feed": made_from_feed, "made_from_written": made_from_written,
+                  "written_source_dead": _WRITTEN_SKIPS["source_dead"],
                   "rows_with_written_article": written,
                   "not_publishable": _not_publishable, "duplicate_row": _duplicate_row,
                   "already": already,
