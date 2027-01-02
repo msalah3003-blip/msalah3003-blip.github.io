@@ -422,6 +422,48 @@ class Page:
 
 # ---------------------------------------------------------------- head build
 
+_GATE_NOINDEX = None
+
+
+def _gate_noindex_slugs():
+    """سجلات فاشلة في البوابة، ما عدا اللي إنسان قال عليها `force_index: true`.
+
+    main 2/1: build_seo هو **آخر** من يكتب وسم robots (الكود نفسه بيقول كده في تعليق
+    الـtrends). أي noindex بيتحسب في gen.py بيتمسح هنا بقاعدة «مقال مبيتعلّمش noindex».
+    فالقرار لازم يتحسب في المكان ده، وإلا البناء بيقول ٥٧ ويعمل صفر.
+    """
+    global _GATE_NOINDEX
+    if _GATE_NOINDEX is not None:
+        return _GATE_NOINDEX
+    failing, forced = set(), set()
+    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # ala-ras-build/
+    try:
+        with open(os.path.join(here, "data", "gate-failures.json"), encoding="utf-8") as fh:
+            data = json.load(fh)
+        for row in (data.get("failing_live_pages") or []):
+            slug = row.get("slug") if isinstance(row, dict) else str(row).split(":")[0]
+            if slug:
+                failing.add(slug)
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        ed = os.path.join(here, "editorial")
+        for name in os.listdir(ed):
+            if not name.endswith(".json"):
+                continue
+            try:
+                with open(os.path.join(ed, name), encoding="utf-8") as fh:
+                    rec = json.load(fh)
+            except Exception:  # noqa: BLE001
+                continue
+            if isinstance(rec, dict) and rec.get("force_index"):
+                forced.add(rec.get("slug") or name[:-5])
+    except Exception:  # noqa: BLE001
+        pass
+    _GATE_NOINDEX = failing - forced
+    return _GATE_NOINDEX
+
+
 def build_head(page, cfg, base):
     site = cfg["site"]
     name = site["name"]
@@ -453,6 +495,12 @@ def build_head(page, cfg, base):
     robots = cfg["pages"].get(page.rel, {}).get("robots", "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1")
     if _is_retraction_page:
         robots = "noindex,nofollow"
+    # main 2/1: صفحة فاشلة في البوابة = noindex,follow. والغياب مش موافقة — index بس لو
+    # الصفحة عدّت البوابة أو السجل فيه force_index: true. الوسم بيتحسب هنا لأن أي كتابة قبله بتتمسح.
+    _gate_slug = (page.rel or "").split("/")[0]
+    _gate_failing = bool(_gate_slug) and _gate_slug in _gate_noindex_slugs()
+    if _gate_failing:
+        robots = "noindex,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
     # 2026-12-31 (A-119، main 01:17): شرط الـnoindex لصفحات trends بيتحسب هنا، لأن ده آخر مكان
     # بيكتب الوسم: apply_card_rules() في trends-pages.py بتحط noindex، والديبلوي بيكتب فوقه
     # index,follow من الافتراضي — فالحالة كانت بتتقلب كل تشغيل وكل الصفحات بقت index.
@@ -480,7 +528,8 @@ def build_head(page, cfg, base):
     # rotating trend pages themselves.
     _is_trend = _rel.startswith('/trends/') or '/trends/' in _rel or re.search(r'/trend-[^/]+/index\.html$', _rel)
     _is_retraction = _is_retraction_page or str(title).startswith('تصحيح:')
-    if str(robots).startswith('noindex') and page.is_article and not _is_trend and not _is_retraction:
+    if (str(robots).startswith('noindex') and page.is_article and not _is_trend
+            and not _is_retraction and not _gate_failing):
         print('robots: %s مقال مبيتعلّمش noindex — اتساب index,follow' % page.rel)
         robots = 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'
 
