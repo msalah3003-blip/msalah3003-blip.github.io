@@ -1300,6 +1300,11 @@ def _outlet_entry(raw):
         url = str(raw.get("url") or raw.get("link") or "").strip()
         dom = _reg_domain(str(raw.get("domain") or "").strip() or _outlet_domain(url))
         article = str(raw.get("article_url") or "").strip()
+        # 2027-01-02 10:35 (main): a Google News link is a token, and keeping it in article_url made
+        # resolve_article_urls skip that outlet ("already has a link") - the token blocked the very
+        # fallback that could have replaced it. It is emptied here so the fallback can run.
+        if article and _outlet_domain(article).endswith("news.google.com"):
+            article = ""
         # 2027-01-01 (main): an article link the engine already sent is a domain we threw away - but a
         # Google News link is the aggregator, not the publisher, and reading it would hand every row an
         # outlet it does not have. Only a link on a real publisher host is used.
@@ -1348,6 +1353,23 @@ def _story_queries(title):
 
 
 BING_NEWS_RSS = "https://www.bing.com/news/search?q=%s&format=RSS"
+# 2027-01-02 10:20 (main): a link on the row is what counts, and a Google News <link> is a token, not
+# a link - it cannot be unwrapped without a browser. Measured on the 07:59:06Z feed, eight outlets, one
+# request each (site:<domain> + the outlet's own headline): eight of eight came back with a URL on the
+# publisher's host, five of the eight were the right article by content, and the three that were wrong
+# were wrong on date (a 2025 page and a 2024 page both passed HTTP and passed the domain check). So the
+# date decides, and a link that cannot be dated stays empty: a wrong link counts as a right one in every
+# report downstream, and an empty one is visible.
+BING_ARTICLE_BUDGET = int(os.environ.get("FEED_BING_ARTICLE_BUDGET") or 120)  # = NEWS_CHECK_MAX (20
+# rows) x the 6-outlet cap news_corroboration already carries, not a new number: measured 0.16s an attempt.
+BING_ARTICLE_MAX_AGE_HOURS = float(os.environ.get("FEED_BING_ARTICLE_MAX_AGE_HOURS") or 72)
+BING_ARTICLE_STATS = {"tried": 0, "found": 0, "reasons": {}, "budget": BING_ARTICLE_BUDGET,
+                      "max_age_hours": BING_ARTICLE_MAX_AGE_HOURS,
+                      "note": ("one bing news rss request per outlet: site:<domain> plus the outlet's own "
+                               "headline, then the url= parameter it returns. found counts the outlets that "
+                               "ended with a dated link on their own host; reasons names the failure for every "
+                               "outlet that did not - no_url / date_mismatch / date_unreadable / "
+                               "title_mismatch / domain_mismatch / http_000 / http_<code> / budget")}
 BING_RELEVANCE = 0.55      # a Bing item counts only when its title is this close to ours
 
 
@@ -1444,6 +1466,7 @@ def _corroborate_from(raw, title, out, seen, limit):
         if len(out) >= limit:
             break
         it_title = re.search(r"(?is)<title>(.*?)</title>", m.group(1))
+        tt = ""
         if it_title:
             tt = html_mod.unescape(re.sub(r"(?s)<[^>]+>", "", it_title.group(1))).strip()
             if not tt or title_overlap(title, tt) < OUTLET_RELEVANCE:
@@ -1465,9 +1488,113 @@ def _corroborate_from(raw, title, out, seen, limit):
         if key in seen:
             continue
         seen.add(key)
-        out.append({"name": name, "url": site_url, "domain": dom, "article_url": article})
+        real, why = _bing_article_url(dom, tt)
+        out.append({"name": name, "url": site_url, "domain": dom,
+                    "article_url": real, "article_url_reason": why})
         _remember_outlet(name, dom)
         added += 1
+
+
+_MONTHS = {"jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6,
+           "jul": 7, "aug": 8, "sep": 9, "oct": 10, "nov": 11, "dec": 12}
+
+
+def _date_in_url(url):
+    """The date a publisher writes into its own path, when it writes one."""
+    m = re.search(r"/(20\d\d)[/-](\d{1,2})[/-](\d{1,2})(?:[/-]|$)", url or "")
+    if not m:
+        m = re.search(r"/(20\d\d)-(\d{2})-(\d{2})", url or "")
+    if not m:
+        return None
+    try:
+        return datetime.datetime(int(m.group(1)), int(m.group(2)), int(m.group(3)),
+                                 tzinfo=datetime.timezone.utc)
+    except ValueError:
+        return None
+
+
+def _rss_date(body):
+    """<pubDate> as a datetime. Bing writes RFC822 and this file imports no mail parser."""
+    m = re.search(r"(?is)<pubDate>(.*?)</pubDate>", body or "")
+    if not m:
+        return None
+    t = re.sub(r"\s+", " ", m.group(1)).strip()
+    g = re.match(r"[A-Za-z]{3},?\s+(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})\s+(\d{1,2}):(\d{2})", t)
+    if not g:
+        return None
+    mon = _MONTHS.get(g.group(2).lower())
+    if not mon:
+        return None
+    try:
+        return datetime.datetime(int(g.group(3)), mon, int(g.group(1)),
+                                 int(g.group(4)), int(g.group(5)), tzinfo=datetime.timezone.utc)
+    except ValueError:
+        return None
+
+
+def _count_reason(reason):
+    BING_ARTICLE_STATS["reasons"][reason] = BING_ARTICLE_STATS["reasons"].get(reason, 0) + 1
+    return reason
+
+
+def _bing_article_url(domain, headline, timeout=None):
+    """The publisher's own article URL for this outlet and this headline, or "" and a named reason.
+
+    2027-01-02 10:20 (main): measured on the 07:59:06Z feed, eight outlets. site:<domain> plus the
+    outlet's own headline found a URL on the publisher's host eight times out of eight; five were the
+    right article, one was a 2025 page, one a 2024 page, and one answered no connection at all. The two
+    that were wrong passed every check except the date - which is why the date is the filter here.
+    """
+    if not domain or not headline:
+        return "", "no_input"
+    if BING_ARTICLE_STATS["tried"] >= BING_ARTICLE_BUDGET:
+        return "", _count_reason("budget")
+    BING_ARTICLE_STATS["tried"] += 1
+    timeout = BRIEF_TIMEOUT if timeout is None else timeout
+    # No quotes around the headline: a quoted query came back with zero <item> on all eight outlets,
+    # while the plain form returned 12. The overlap test below does the narrowing, not the quoting.
+    url = BING_NEWS_RSS % urllib.parse.quote("site:%s %s" % (domain, headline))
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": BROWSER_UA,
+                                                   "Accept-Language": "ar,en;q=0.8"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            raw = r.read(400000).decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        return "", _count_reason("http_%s" % e.code)
+    except Exception:
+        return "", _count_reason("http_000")
+    cutoff = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(
+        hours=BING_ARTICLE_MAX_AGE_HOURS)
+    reason = "no_url"
+    for blk in re.finditer(r"(?is)<item>(.*?)</item>", raw):
+        body = blk.group(1)
+        t = re.search(r"(?is)<title>(.*?)</title>", body)
+        l = re.search(r"(?is)<link>(.*?)</link>", body)
+        tt = html_mod.unescape(re.sub(r"(?s)<[^>]+>", "", t.group(1))).strip() if t else ""
+        link = html_mod.unescape(l.group(1)).strip() if l else ""
+        if not link:
+            continue
+        target = (urllib.parse.parse_qs(urllib.parse.urlparse(link).query).get("url") or [""])[0]
+        target = target.strip()
+        if not target.startswith("http"):
+            reason = "no_url"
+            continue
+        if _reg_domain(_outlet_domain(target)) != _reg_domain(domain):
+            reason = "domain_mismatch"
+            continue
+        if _article_score(headline, tt) < 0.4:
+            reason = "title_mismatch"
+            continue
+        when = _date_in_url(target) or _rss_date(body)
+        if when is None:
+            reason = "date_unreadable"
+            continue
+        if when < cutoff:
+            reason = "date_mismatch"
+            continue
+        BING_ARTICLE_STATS["found"] += 1
+        return target, ""
+    return "", _count_reason(reason)
     return added
 
 
@@ -4748,6 +4875,7 @@ def enrich(payload):
     summary = {
         "schema": "trends.feed-enrichment/1",
         "article_search": ARTICLE_SEARCH_STATS,
+        "bing_article": BING_ARTICLE_STATS,
         "at": iso(NOW),
         "fresh_hours": FRESH_HOURS,
         "items": len(items),
