@@ -743,7 +743,13 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TREND_WRITER_MODEL: gemini-3.8-flash
         run: |
-          for p in architecture-engineer thikaa akhbar ashum; do
+          # ٢/١ ١٥:٣٠ (main): القايمة المكتوبة بالنص هي العيب — أي خاصية جديدة مش بتتبني، وكل مرة
+          # حد لازم يفتكر يعدّلها. القايمة بتتولّد من `PROPERTY_SITES` نفسها (مصدر واحد)، واللي
+          # بيتنادى هو المسجّل بس. الموقع اللي مش بيرد 200 لسه بيتبني ومش بيتنشر — والفرق بين
+          # «مش مسجّل» و«مش شغّال» بقى في السجل مش في الوركفلو.
+          _props=$(python3 -c 'import re; s=open("empire-app/tools/trends-pages.py",encoding="utf-8").read(); m=re.search(r"PROPERTY_SITES\s*=\s*\{(.*?)\n\}", s, re.S); print(" ".join(sorted(set(re.findall(r"\"([A-Za-z0-9_-]+)\"\s*:", m.group(1))))))')
+          echo "properties from PROPERTY_SITES: $_props"
+          for p in $_props; do
             echo "--- pages: $p"
             python3 empire-app/tools/trends-pages.py --property "$p" || echo "::warning::pages for $p failed"
           done
