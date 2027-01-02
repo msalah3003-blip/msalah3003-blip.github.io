@@ -38,7 +38,6 @@
   document.documentElement.classList.add('js');
   var els = document.querySelectorAll('.rv');
   setTimeout(function () {
-    if (document.querySelector('.rv.in')) return;
     els.forEach(function (e) { e.classList.add('in'); });
   }, 1200);
   if (reduce || !('IntersectionObserver' in window)) {
