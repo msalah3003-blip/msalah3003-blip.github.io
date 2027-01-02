@@ -21,6 +21,16 @@ from concurrent.futures import ThreadPoolExecutor
 TAKABLE = re.compile(r"^ala-ras-kol-daqiqa/(?!trends/|all-pages\.html)(?:[^/]+/)*index\.html$")
 
 
+def _state_path():
+    """ملف بصمات الدفع. ٢/١ ١١:٣٤ (main): push-state.json بقى عليه وكيلين — كل وكيل ليه ملفه.
+    ALA_PUSH_STATE بيحدد المسار (نسبي لجذر ala-ras-build)، والافتراضي القديم لو مش متحدد."""
+    p = os.environ.get("ALA_PUSH_STATE")
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if p:
+        return p if os.path.isabs(p) else os.path.join(root, p)
+    return os.path.join(root, "data", "push-state.json")
+
+
 def log_take(paths, prev_shas):
     """سطر في known-issues.txt لكل --take: الملفات + النسخة اللي كانت + الوقت (main، ٢/١ ٠٩:٣٨)."""
     import datetime as _dt
@@ -153,11 +163,10 @@ def main():
     # قبل كده `--drift` كان بيبلّغ بس، والدفع كان بيكتب فوقه — ١١٠ ملف ترند اتلمسوا
     # من أكتر من وكيل في أسبوع واحد.
     mine = {}
-    _state_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                               "data", "push-state.json")
-    if os.path.exists(_state_path):
+    _mine_path = _state_path()
+    if os.path.exists(_mine_path):
         try:
-            mine = (json.load(open(_state_path, encoding="utf-8")) or {}).get("files") or {}
+            mine = (json.load(open(_mine_path, encoding="utf-8")) or {}).get("files") or {}
         except Exception:  # noqa: BLE001
             mine = {}
     entries, todo, left, took = [], [], [], []
@@ -251,8 +260,7 @@ def main():
     # سجل البصمات: كل ملف كتبناه وبصمة الـblob اللي حطيناها. الدورة الجاية بتقارن بيه عشان
     # تعرف الملفات اللي وكيله غيّرها، وتسيبها في حالها.
     if st in (200, 201):
-        state_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                                  "data", "push-state.json")
+        state_path = _state_path()
         state = {}
         if os.path.exists(state_path):
             try:

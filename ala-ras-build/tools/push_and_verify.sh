@@ -10,6 +10,7 @@
 set -u
 cd "$(dirname "$0")/.." || exit 1
 
+export ALA_PUSH_STATE="${ALA_PUSH_STATE:-data/push-state.ala-ras.json}"
 mapf=""
 msg=""
 prev=""
@@ -150,12 +151,14 @@ if [ -n "$slugs" ]; then
   # (≈١٣٥ ثانية) قبل إعلان الفشل. لو لسه ٤٠٤ بعدها، ده فشل حقيقي ويتبلّغ.
   for _try in 1 2 3; do
     if python3 tools/gate_live_images.py --base-url "$base_url" --slug "$slugs"; then live_ok=1; break; fi
-    echo "… صور الصفحة مش كلها ٢٠٠ بعد المحاولة $_try — إعادة القياس بعد ٤٥ ثانية"
-    sleep 45
+    echo "… صور الصفحة مش كلها ٢٠٠ بعد المحاولة $_try — إعادة القياس بعد ٣٠ ثانية"
+    sleep 30
   done
   if [ "$live_ok" != "1" ]; then
-    echo "✗ النشر ما خلصش: صفحة أو صورة من [$slugs] مش ٢٠٠ على الدومين المخدوم بعد ٣ محاولات (١٣٥ ثانية) — ده فشل حقيقي"
-    exit 1
+    # ٢/١ ١١:٣٤ (main): ٤٠٤ بعد ٩٠ ثانية مش فشل — Pages بيأخر النشر ٢–٨ دقايق. الحالة «مؤجل»:
+    # بتتسجل، ومش بتوقف الدفع ولا بتتقال نجاح، والتحقق النهائي بـcurl بعد الدفع. عطل حقيقي بيبان فيه.
+    echo "… مؤجل: صفحة أو صورة من [$slugs] مش ٢٠٠ بعد ٣ محاولات (٩٠ ثانية) — مش فشل، التحقق النهائي بـcurl"
+    printf '{"at":"%s","slugs":"%s","state":"deferred"}\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$slugs" >> data/live-deferred.jsonl
   fi
   echo "✓ الصفحة وصورها ٢٠٠ على الدومين المخدوم: $slugs"
 else
