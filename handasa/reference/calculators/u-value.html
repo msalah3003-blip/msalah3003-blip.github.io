@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة العزل ومعامل الانتقال الحراري (U-value) | موسوعة المباني الخضراء</title>
+<meta name="description" content="حاسبة تعمل: طبقات بسماكاتها وλ، مقاومة حرارية ومعامل انتقال وفقد سنوي وتكلفة، بطريقة ISO 6946">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=20270103a">
+</head>
+<body>
+<header class="topbar"><div class="wrap bar"> <a class="brand" href="../index.html"><span class="logo"></span><span>موسوعة المباني الخضراء</span></a> <nav class="nav"><a href="../index.html">الرئيسية</a><a href="../domains.html">المجالات</a><a href="../entries.html">المدخلات</a><a href="../calculators/energy.html">حاسبة الطاقة</a><a href="../calculators/pollution.html">حاسبة الانبعاثات</a><a href="../calculators/u-value.html">حاسبة العزل</a><a href="../retrofit.html">التحويل</a><a href="../gaps.html">الفجوات البحثية</a><a href="../plan.html">خطة التغطية</a><a href="../methodology.html">المنهجية</a><a href="../sources.html">المصادر</a></nav> <button id="themeBtn" type="button" aria-label="الوضع الليلي" title="الوضع الليلي">☾</button>
+</div></header>
+<main class="wrap">
+<div class="crumb"><a href="../index.html">الرئيسية</a> › <a href="../methodology.html">المنهجية</a> › <span>حاسبة العزل</span></div>
+<article class="hero"> <span class="kicker">حاسبة تعمل الآن</span> <h1>حاسبة العزل ومعامل الانتقال الحراري (U-value)</h1> <p class="sub">تُدخل طبقات الحائط أو السقف بسماكاتها ومعامل التوصيل λ، فتُخرج المقاومة الحرارية R ومعامل الانتقال U، ثم الفقد السنوي وتكلفته. الطريقة من ISO 6946:2017 — والمقاومتان السطحيتان مأخوذتان منها.</p>
+</article> <section> <h2><span class="n">1</span> الطبقات</h2> <div class="calc-box"> <div class="tscroll"><table class="calc" id="layers" style="min-width:560px"> <thead><tr><th>المادة</th><th>السماكة d [mm]</th><th>λ [W/m·K]</th><th>R = d/λ [m²·K/W]</th><th></th></tr></thead> <tbody id="layerBody"></tbody> </table></div> <div class="calc-actions"> <button type="button" class="btn" onclick="addLayer()">+ أضف طبقة</button> <select id="surf" class="sel" onchange="calc()"> <option value="wall">حائط (R_si 0.13 · R_se 0.04)</option> <option value="roof">سقف — تدفق لأعلى (R_si 0.10 · R_se 0.04)</option> </select> </div> </div>
+</section> <section> <h2><span class="n">2</span> النتيجة</h2> <div class="kpis"> <div class="kpi"><div class="lab">المقاومة الكلية R</div><div class="val" id="rTot">—</div><div class="note">m²·K/W</div></div> <div class="kpi"><div class="lab">معامل الانتقال U</div><div class="val" id="uTot">—</div><div class="note">W/m²·K</div></div> <div class="kpi"><div class="lab">الفقد السنوي</div><div class="val" id="loss">—</div><div class="note">kWh/سنة</div></div> <div class="kpi alt"><div class="lab">تكلفة الفقد</div><div class="val" id="cost">—</div><div class="note">جنيه/سنة</div></div> </div> <div class="chartbox"> <div class="chartcap">مقاومة كل طبقة R [m²·K/W]</div> <svg id="chartR" viewBox="0 0 640 210" role="img" aria-label="مخطط مقاومة طبقات العنصر"></svg> </div> <div class="calc-box"> <div class="row3"> <label>مساحة العنصر A [m²] <input type="number" id="area" value="100" min="1" step="1" oninput="calc()"></label> <label>فرق الحرارة السنوي المكافئ [K·h] <input type="number" id="dd" value="28800" min="0" step="100" oninput="calc()"></label> <label>سعر الكهرباء [جنيه/kWh] <select onchange="if(this.value){document.getElementById('price').value=this.value;calc();}" style="margin-inline-end:6px"><option value="2.33" selected>2.33 منشور</option><option value="2.18">2.18 منشور</option><option value="2.163">2.163 محسوب</option><option value="">يدوي</option></select><input type="number" id="price" value="2.33" min="0" step="0.01" oninput="calc()"></label> </div> <p class="muted" style="margin-top:10px">28,800 K·h تعادل 1,200 درجة-يوم. عدّلها بدرجات-يوم موقعك: <code dir="ltr">K·h = DD × 24</code>.</p> </div> <div class="math"><div class="mlabel">المعادلة المستخدمة</div> <div class="mval"><code dir="ltr">R_total = R_si + Σ(d_i/λ_i) + R_se</code> · <code dir="ltr">U = 1/R_total</code> · <code dir="ltr">E = U · A · ΔT·h</code></div> </div>
+</section> <section> <h2><span class="n">3</span> طبقات جاهزة للتجربة</h2> <div class="grid three"> <button class="card preset" onclick="preset('brick')"><h3>حائط طوب 20 سم</h3><p>طوب مصمت بلا عزل — U ≈ 1.99</p></button> <button class="card preset" onclick="preset('brick50')"><h3>طوب + 50 مم صوف صخري</h3><p>U ≈ 0.51</p></button> <button class="card preset" onclick="preset('brick100')"><h3>طوب + 100 مم صوف صخري</h3><p>U ≈ 0.29</p></button> <button class="card preset" onclick="preset('roof')"><h3>سقف خرساني + 80 مم XPS</h3><p>U ≈ 0.39</p></button> </div>
+</section> <section> <h2><span class="n">4</span> المصادر والحدود</h2> <div class="callout key"><div class="h">المصدر</div> <p>ISO 6946:2017 — طريقة حساب المقاومة ومعامل الانتقال، والمقاومتان السطحيتان (0.13/0.04 للحائط، 0.10/0.04 للسقف): <a href="https://www.iso.org/standard/65708.html" target="_blank" rel="noopener">iso.org/standard/65708.html</a></p></div> <div class="callout warn"><div class="h">حدود الحاسبة</div> <p>الحساب أحادي البعد: لا يرى الجسور الحرارية (عتبات، زوايا، بارابيت) ولا التثبيتات الميكانيكية ولا الرطوبة. النتيجة للمقارنة بين التكوينات، وليست تقريرًا معتمدًا. قيم λ تُؤخذ من ورقة منتج — والقيم الافتراضية هنا تصميمية ومعلنة.</p></div>
+</section> <script>
+var MATS={"طوب مصمت":0.60,"طوب مفرغ":0.40,"خرسانة مسلحة":2.50,"خرسانة خفيفة":0.20,"مونة وبياض":0.57,"صوف صخري":0.034,"XPS":0.034,"EPS":0.038,"بولي يوريثان":0.026,"جبس":0.25,"خشب":0.13,"بلاط":1.00};
+var rows=[];
+function addLayer(name,d,lam){rows.push({name:name||"طوب مصمت",d:(d===undefined?200:d),lam:(lam===undefined?0.60:lam)});render();}
+function delLayer(i){rows.splice(i,1);render();}
+function preset(k){
+  rows=[];
+  if(k==="brick"){rows.push({name:"طوب مصمت",d:200,lam:0.60});}
+  if(k==="brick50"){rows.push({name:"طوب مصمت",d:200,lam:0.60});rows.push({name:"صوف صخري",d:50,lam:0.034});}
+  if(k==="brick100"){rows.push({name:"طوب مصمت",d:200,lam:0.60});rows.push({name:"صوف صخري",d:100,lam:0.034});}
+  if(k==="roof"){rows.push({name:"خرسانة مسلحة",d:150,lam:2.50});rows.push({name:"مونة وبياض",d:50,lam:0.57});rows.push({name:"XPS",d:80,lam:0.034});document.getElementById("surf").value="roof";}
+  render();
+}
+function render(){
+  var tb=document.getElementById("layerBody");
+  tb.innerHTML="";
+  rows.forEach(function(r,i){
+    var tr=document.createElement("tr");
+    var td1=document.createElement("td");
+    var sel=document.createElement("select"); sel.className="sel";
+    Object.keys(MATS).forEach(function(m){var o=document.createElement("option");o.textContent=m;o.value=m;if(m===r.name)o.selected=true;sel.appendChild(o);});
+    sel.addEventListener("change",function(){rows[i].name=sel.value;rows[i].lam=MATS[sel.value];render();});
+    td1.appendChild(sel);
+    var td2=document.createElement("td");
+    var inD=document.createElement("input"); inD.type="number"; inD.min="0"; inD.step="1"; inD.value=r.d;
+    inD.addEventListener("input",function(){rows[i].d=parseFloat(inD.value)||0;calc();});
+    td2.appendChild(inD);
+    var td3=document.createElement("td");
+    var inL=document.createElement("input"); inL.type="number"; inL.min="0.001"; inL.step="0.001"; inL.value=r.lam;
+    inL.addEventListener("input",function(){rows[i].lam=parseFloat(inL.value)||0.001;calc();});
+    td3.appendChild(inL);
+    var td4=document.createElement("td"); td4.className="mono"; td4.id="rr"+i;
+    var td5=document.createElement("td");
+    var b=document.createElement("button"); b.type="button"; b.className="btn-x"; b.textContent="✕";
+    b.addEventListener("click",function(){delLayer(i);});
+    td5.appendChild(b);
+    tr.appendChild(td1);tr.appendChild(td2);tr.appendChild(td3);tr.appendChild(td4);tr.appendChild(td5);
+    tb.appendChild(tr);
+  });
+  calc();
+}
+function drawR(Rsi, Rse){
+  var s=document.getElementById("chartR"); if(!s) return;
+  var cols=["#1f6b4a","#3d8a66","#6aa98a","#a8631b","#c98b4b","#7c9d8c"];
+  var segs=[], tot=Rsi+Rse;
+  segs.push({n:"سطح داخلي", v:Rsi, c:"#c9d6cf"});
+  rows.forEach(function(r,i){ var rr=(r.d/1000)/r.lam; tot+=rr; segs.push({n:r.name, v:rr, c:cols[i%cols.length]}); });
+  segs.push({n:"سطح خارجي", v:Rse, c:"#c9d6cf"});
+  var x0=30, W=580, x=x0;
+  var g='<rect x="0" y="0" width="640" height="210" rx="12" fill="#fbfdfc"/><g direction="ltr">';
+  segs.forEach(function(sg){
+    var w=Math.max(1, sg.v/tot*W);
+    g+='<rect x="'+x.toFixed(1)+'" y="40" width="'+w.toFixed(1)+'" height="36" rx="3" fill="'+sg.c+'"/>';
+    x+=w;
+  });
+  g+='<text x="610" y="24" text-anchor="end" font-size="13" fill="#5b6b63">R total = '+tot.toFixed(3)+' m²·K/W</text>';
+  var ly=104;
+  segs.forEach(function(sg,i){
+    if(ly>200) return;
+    g+='<rect x="590" y="'+(ly-11)+'" width="12" height="12" rx="3" fill="'+sg.c+'"/>';
+    g+='<text x="574" y="'+ly+'" text-anchor="end" font-size="12.5" fill="#14261f">'+sg.n+'</text>';
+    g+='<text x="30" y="'+ly+'" font-size="12.5" font-weight="700" fill="#134732">'+sg.v.toFixed(3)+'</text>';
+    ly+=24;
+  });
+  s.innerHTML=g+'</g></svg>';
+}
+function calc(){
+  var surf=document.getElementById("surf").value;
+  var Rsi=(surf==="roof")?0.10:0.13, Rse=0.04, R=Rsi+Rse;
+  rows.forEach(function(r,i){
+    var rr=(r.d/1000)/r.lam; R+=rr;
+    var el=document.getElementById("rr"+i); if(el)el.textContent=rr.toFixed(3);
+  });
+  drawR(Rsi, Rse);
+  var U=1/R;
+  document.getElementById("rTot").textContent=R.toFixed(3);
+  document.getElementById("uTot").textContent=U.toFixed(3);
+  var A=parseFloat(document.getElementById("area").value)||0;
+  var ddh=parseFloat(document.getElementById("dd").value)||0;
+  var p=parseFloat(document.getElementById("price").value)||0;
+  var E=U*A*ddh/1000;
+  document.getElementById("loss").textContent=Math.round(E).toLocaleString("en-US");
+  document.getElementById("cost").textContent=Math.round(E*p).toLocaleString("en-US");
+}
+preset("brick50");
+</script> </main>
+<footer><div class="wrap foot"> <div class="fcol"> <b>موسوعة المباني الخضراء</b> <p>مرجع هندسي مبني على مصادر موثقة، يخدم مشروع ماجستير هندسة المباني الخضراء وتحويل مبنى قائم إلى مبنى مستدام.</p> </div> <div class="fcol"> <b>الغرفة</b> <p><span>مشروع ماجيستير هندسة المباني الخضراء</span><br><span class="muted">r-33e2f70ad916</span></p> </div> <div class="fcol"> <b>القاعدة</b> <p>كل رقم بمصدره وتاريخ تحققه. ما مكتوب «مش متحقق» ولا يُستخدم كرقم نهائي.</p> </div>
+</div></footer>
+<script src="../assets/site.js?v=20270102b" defer></script>
+</body></html>
