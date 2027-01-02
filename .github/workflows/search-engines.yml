@@ -32,11 +32,9 @@ permissions:
   contents: write
 
 concurrency:
-  # 2027-01-02 (main): a scheduled run gets its own group and is never cancelled. The stream of
-  # publishing-triggered runs was killing it mid-flight (2026-12-30 11:54Z came out cancelled), and
-  # the daily reading never landed. Everything else keeps the 2026-12-30 rule: newest wins.
-  group: ${{ github.event_name == 'schedule' && 'search-engines-scheduled' || github.workflow }}
-  cancel-in-progress: ${{ github.event_name != 'schedule' }}
+  group: ${{ github.workflow }}
+  # 2026-12-30 16:05 (وكيل ١١٩، أمر main): الأحدث يكسب — النسخة القديمة بتلغي نفسها.
+  cancel-in-progress: true
 jobs:
   read:
     if: github.event_name != 'workflow_run'
