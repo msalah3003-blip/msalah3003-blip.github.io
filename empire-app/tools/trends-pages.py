@@ -72,6 +72,11 @@ PROPERTY_SITES = {
     "tarikh-hadarat": "https://msalah3003-blip.github.io/tarikh-hadarat/trends/",
     "thughrat": "https://msalah3003-blip.github.io/thughrat/trends/",
 }
+# ٢/١ ١٥:٤١ (main): الوركفلو بتاع ala-ras بيكتب نفس المسار (`ala-ras-kol-daqiqa/trends/`)،
+# فبنائين على نفس الملفات = ضياع بيانات. الخاصية دي بتتشال من القايمة المولّدة للوركفلو
+# هنا في السكربت، مش باستثناء في الـyaml — عشان يفضل لو حد عدّل الوركفلو.
+EXTERNALLY_BUILT = {"ala-ras-kol-daqiqa"}
+
 # 2027-01-01: وجهات Blogger الحية — مصدرها `_BLOG_HOSTS` في trends-publish.py. مش مواقع
 # GitHub، فمش مكانها في PROPERTY_SITES، وبتتنشر من مسار تاني. القايمة دي للعدّ بس.
 BLOG_PROPERTIES = {"arabeytak", "alamaq-albihar", "hekayat-alnojoom", "little-hearts-world-tv",
