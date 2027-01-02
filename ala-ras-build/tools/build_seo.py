@@ -348,11 +348,11 @@ class Page:
         # it is the follow-up. Written as a rule, not five edits, so the next pair is born right.
         suffix = " — متابعة" if (self.rel.startswith("trends/") and _trend_has_article(self)) else ""
         if not self.is_article:
-            # 2026-12-29 01:18 (main): when the page's own heading is the site name, "X · X" is not
-            # a title. Say it once.
-            base = (self.h1 or cfg["site"]["name"]).strip() + suffix
-            name = cfg["site"]["name"].strip()
-            return base if base == name else f"{base} · {name}"
+            # ٢/١ ٠٣:٣٤ (main): اسم الموقع كان بيتحط في `<title>` ورا كل عنوان، فبياكل ~١٩ حرف من
+            # الـ٦٠ اللي جوجل بيعرضهم. المقيس على ١٣٥ عنوان منافس: الطول مش العيب — التكرار هو.
+            # الاسم اتشال من `<title>` بس. `og:site_name` و`publisher` في الـJSON-LD زي ما هم،
+            # وجوجل بيضيف اسم الموقع لوحده في نتيجة البحث.
+            return (self.h1 or cfg["site"]["name"]).strip() + suffix
         # 2026-12-29 (A-03): عنوان المقال كامل + اسم الموقع، من غير قص.
         # القص عند ٦٠ حرف كان بيقطع العنوان في نص الكلمة ويرمي البراند،
         # فالصفحة كانت بتظهر في جوجل وفي مشاركة اللينك بعنوان ناقص.
@@ -360,8 +360,9 @@ class Page:
         name = cfg["site"]["name"].strip()
         if not head:
             return name + suffix if suffix else name
-        head = head + suffix
-        return head if head == name else f"{head} · {name}"
+        # ٢/١ ٠٣:٣٤ (main): من غير « · اسم الموقع». الاسم في `<title>` بيتكرر في كل صفحة وبياخد
+        # مساحة من العنوان؛ جوجل بيضيفه لوحده. `og:site_name` و`publisher` متغيروش.
+        return head + suffix
 
     def seo_description(self, cfg):
         override = cfg["pages"].get(self.rel, {}).get("description")
@@ -440,7 +441,8 @@ def build_head(page, cfg, base):
     _is_retraction_page = 'class="kick">تصحيح' in (page.body or "")
     if _is_retraction_page:
         _h1 = (page.h1 or "").strip() or "تصحيح"
-        title = _h1 if _h1 == name else "%s · %s" % (_h1, name)
+        # ٢/١ ٠٣:٣٤ (main): نفس القاعدة على صفحة السحب — الاسم مش في `<title>`.
+        title = _h1
         desc = ("صفحة اتصححت: الخبر اللي كان منشور هنا اتسحب، والمتن الأصلي مش معروض. "
                 "السبب مكتوب في الصفحة.")
     else:
