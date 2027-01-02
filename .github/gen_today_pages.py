@@ -708,6 +708,85 @@ def _piasters(delta):
     return '%s%d قرش' % (sign, abs(n))
 
 
+# --- تقويم التداول المصري ---------------------------------------------------------
+# ٢٠٢٧-٠١-٠٢ (A-119، main 09:40): السوق المصري بيقفل الجمعة والسبت — ١٠٤ يوم في السنة.
+# الصفحة كانت بتعرض آخر سعر معلن كأنه سعر النهاردة، فالقارئ بياخد رقم قديم على إنه جديد.
+# الحالة بقت من تقويم تداول: آخر يوم تداول + السبب. و«أقدم من ٢٤ ساعة» لوحدها مقياس غلط،
+# لأنها بتعلّم على كل ويكند إنه عطل.
+EG_WEEKEND = (4, 5)          # الجمعة والسبت (datetime.weekday: الاثنين = ٠)
+EG_HOLIDAYS_FIXED = {        # أعياد رسمية بتاريخ ثابت
+    (1, 7): 'عيد الميلاد المجيد',
+    (1, 25): 'عيد الشرطة',
+    (4, 25): 'عيد تحرير سيناء',
+    (5, 1): 'عيد العمال',
+    (6, 30): 'ثورة ٣٠ يونيو',
+    (7, 23): 'عيد الثورة',
+    (10, 6): 'عيد القوات المسلحة',
+}
+# الأعياد اللي بتتحدد رسميًا كل سنة (الفطر · الأضحى · رأس السنة الهجرية · المولد · شم النسيم)
+# **مش مكتوبة هنا** لحد ما الجهة الرسمية تعلنها: تاريخ عيد مخمّن على صفحة فلوس أسوأ من
+# «لسه ما اتحدّثش». لما تتعلن، بتتضاف هنا بسطر واحد ومفيش أي كود تاني بيتغيّر.
+EG_HOLIDAYS_MOVABLE = {}
+
+
+def eg_is_trading_day(d):
+    """يوم تداول؟ (الجمعة والسبت والأعياد الرسمية لأ)."""
+    if d.weekday() in EG_WEEKEND:
+        return False
+    if (d.month, d.day) in EG_HOLIDAYS_FIXED:
+        return False
+    if d.isoformat() in EG_HOLIDAYS_MOVABLE:
+        return False
+    return True
+
+
+def eg_last_trading_day(today):
+    """آخر يوم تداول قبل `today` (أو `today` نفسه لو هو يوم تداول)."""
+    d = today
+    for _ in range(20):
+        if eg_is_trading_day(d):
+            return d
+        d = d - datetime.timedelta(days=1)
+    return today
+
+
+def eg_closure_reason(d):
+    """سبب إغلاق `d`، أو '' لو مش مغلق."""
+    if d.weekday() == 4:
+        return 'الجمعة'
+    if d.weekday() == 5:
+        return 'السبت'
+    name = EG_HOLIDAYS_FIXED.get((d.month, d.day)) or EG_HOLIDAYS_MOVABLE.get(d.isoformat())
+    return ('عطلة رسمية: ' + name) if name else ''
+
+
+def market_state(now, bank_date):
+    """حالة السوق كبيانات: {state, label, stale, last_trading_day}.
+
+    state: 'open' (اتحدّث النهاردة) · 'closed' (السوق مقفول النهاردة) ·
+           'not_updated' (يوم تداول والبنك لسه مابعتش).
+    stale: السعر أقدم من يوم تداول كامل → يتعرض كسعر مرجعي مش كرقم أساسي.
+    """
+    today = now.date()
+    last_td = eg_last_trading_day(today)
+    reason = eg_closure_reason(today)
+    if bank_date >= today:
+        state, label = 'open', 'السوق مفتوح — آخر تحديث من البنك النهاردة'
+    elif reason:
+        state = 'closed'
+        label = 'السوق مغلق — %s · آخر سعر %s' % (reason, human(datetime.datetime.combine(
+            bank_date, datetime.time())))
+    else:
+        state = 'not_updated'
+        # ٢٠٢٧-٠١-٠٢ (main 09:42): في يوم تداول والبنك مابعتش، الفرق ممكن يكون عطلة رسمية
+        # لسه ما اتعلنتش (الفطر · الأضحى · المولد · شم النسيم). ده تفسير للفرق، مش اختراع تاريخ.
+        label = ('لم يُحدَّث بعد — آخر سعر %s · ممكن يكون عطلة رسمية لم تُعلن بعد'
+                 % human(datetime.datetime.combine(bank_date, datetime.time())))
+    stale = bank_date < last_td
+    return {'state': state, 'label': label, 'stale': stale,
+            'last_trading_day': last_td, 'reason': reason}
+
+
 def build_dollar(now):
     d = None
     try:
@@ -763,13 +842,26 @@ def build_dollar(now):
     _hist = _write_dollar_history([{'bank_date': _bank_date, 'buy': d['buy'], 'sell': d['sell'],
                                     'read_at': stamp(now)}] + _hist)
 
+    # ٢٠٢٧-٠١-٠٢ (A-119، main 09:40): الحالة من تقويم التداول، والسعر القديم بيتعرض مرجعيًا.
+    _ms = market_state(now, d['date'].date())
+    _state_html = ('<p class="mkt" style="margin:10px 0 0;font-size:15px;color:#5a5148">'
+                   '<b>%s</b></p>' % _ms['label'])
+    if _ms['stale']:
+        _dek_html = ('<p class="dek">السعر الرسمي المعلن آخر مرة: '
+                     '<span class="refp" style="font-size:15px;color:#6b6259">'
+                     '<b>%s جنيه للشراء</b> و<b>%s جنيه للبيع</b></span> '
+                     'بتاريخ <b>%s</b> — <b>سعر مرجعي، مش سعر النهاردة</b>.</p>'
+                     % (d['buy'], d['sell'], human(d['date'])))
+    else:
+        _dek_html = ('<p class="dek">سعر الدولار الرسمي عند البنك المركزي المصري: '
+                     '<b>%s جنيه للشراء</b> و<b>%s جنيه للبيع</b>. الرقم ده بتاريخ '
+                     '<b>%s</b>.</p>' % (d['buy'], d['sell'], human(d['date'])))
+
     main_html = f'''<div class="wrap"><p class="crumbs"><a href="../index.html">الرئيسية</a>
 <span class="sl">›</span><a href="../qism/money/index.html">اقتصاد</a><span class="sl">›</span>
 <span>سعر الدولار اليوم</span></p>
 <header class="ahead"><span class="kick">اقتصاد</span><h1>سعر الدولار اليوم في مصر</h1>
-<div class="stand"><p class="dek">سعر الدولار الرسمي عند البنك المركزي المصري:
-<b>{d['buy']} جنيه للشراء</b> و<b>{d['sell']} جنيه للبيع</b>. الرقم ده بتاريخ
-<b>{human(d['date'])}</b> — ده تاريخ آخر تحديث البنك نفسه، مش تاريخ النهاردة.</p></div>
+<div class="stand">{_dek_html}{_state_html}</div>
 <div class="meta"><time>آخر تحديث من البنك: {human(d['date'])}</time>
 <span class="sep">·</span><span>قراءة الصفحة: {human(now)} · {stamp(now)} بتوقيت القاهرة</span></div>
 </header></div><div class="wrap"><div class="abody"><div><div class="prose">
