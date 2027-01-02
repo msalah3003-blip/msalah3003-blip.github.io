@@ -160,9 +160,7 @@ def _blogger_image_src(src):
 
 
 def _standard_image_tag(rec, localized, img):
-    title = localized.get("title") or rec.get("slug")
-    if not isinstance(title, str) or not title.strip():
-        raise ValueError("missing article title for image alt text")
+    alt = img.get("alt") or ""
     original_src = img.get("original_src") or img.get("original_url") or img.get("src")
     if not original_src:
         raise ValueError("article image source is required")
@@ -172,7 +170,7 @@ def _standard_image_tag(rec, localized, img):
             'data-original-width="%d" data-original-height="%d" '
             'width="%d" height="%d" style="max-width:100%%;height:auto">'
             '<figcaption>%s</figcaption></figure>'
-            % (esc(src), esc(title.strip()), width, height, width, height,
+            % (esc(src), esc(alt), width, height, width, height,
                esc(img.get("credit") or "")))
 
 def _call(url, token, data=None, timeout=45):
