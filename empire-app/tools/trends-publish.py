@@ -2563,7 +2563,11 @@ def dup_note(it):
 # بتفشل. وروابط Google News مش قابلة للفك من غير JS (صفر data-n-au في 200KB)، وفكها = متصفح لكل
 # رابط = ٩٧ متصفح في الدورة. فالمسار الوحيد العملي: بحث المنفذ نفسه، على أول منفذين في كل صف بس،
 # وبسقف طلبات صريح. اللي ملقاش رابط بيفضل article_url فاضي بصراحة — مش بنخترع مصدر.
-ARTICLE_SEARCH_BUDGET = 48
+# ٢/١ ١٠:١٤ (main): السقف كان ٤٨ = ٢ × ٢٤ صف بالظبط — يعني الرقم مش سقف تكلفة، هو «منفذين لكل صف»
+# متحوّل لعادة. المرشحون الحقيقيون النهاردة ٦٩ (٩٣ منفذ مسمّى − ٢٤ عندهم رابط). السقف بقى ٩٦:
+# ٦٩ حاجة النهاردة، والباقي هامش للفيد لما يكبر. **والرقم اللي بيحكم على الصدق هو `outlets_untried`
+# على الصف، مش الثابت ده** — أي قصور في السقف بيبان هناك.
+ARTICLE_SEARCH_BUDGET = int(os.environ.get("ARTICLE_SEARCH_BUDGET") or 96)
 ARTICLE_SEARCH_STATS = {"tried": 0, "found": 0, "blocked_attempts": 0, "blocked_domains": 0,
                         "budget": ARTICLE_SEARCH_BUDGET,
                         "note": ("search on the first two outlets of each row; the rest stay empty on purpose. "
@@ -2623,12 +2627,27 @@ def _search_article_url(domain, title, timeout=8):
 
 
 def resolve_article_urls(items, budget=None):
-    """Fill article_url from the publisher's own search — first two outlets per row, capped."""
+    """Fill article_url from the publisher's own search — first two outlets per row, capped.
+
+    ٢/١ ١٠:١٢ (main): كل منفذ بياخد حالة باسمها. الرقم الواحد كان بيخلط تلات حاجات: منفذ اتأكدنا
+    إنه ناشر الخبر · منفذ فحصناه ومالقيناش عنده · **منفذ عمرنا مافحصناهوش** (البحث بيفتح أول منفذين
+    في الصف بس، والباقي «على قصد»). صف ب٩ منافذ، اتبحث في ٢، وطلعوا فاضيين، كان بيقول «صفر منافذ»
+    — وهو في الحقيقة ٢ فحصهم فاضي و٧ مجاهيل. الحالة بتتكتب على المنفذ وعلى الصف، والسبب بيسمّيها.
+    """
     limit = ARTICLE_SEARCH_BUDGET if budget is None else budget
     pairs = []
     skipped_blocked = 0
     for it in items:
         title = it.get("title_ar") or it.get("title") or ""
+        for o in it.get("outlets") or []:
+            if isinstance(o, dict) and not str(o.get("article_url") or "").strip():
+                o["state"] = "untried"
+        # ٢/١ ١٠:١٤ (main): الأولوية للصفوف الواقفة. صف بصفر رابط بيتفحص **كل** منافذه، وصف عنده
+        # رابط أو أكتر أول اتنين كفاية — مش لأن التاني أهم، لأن الأول هو اللي واقف فعلًا. صف بـ١٢
+        # منفذ وصفر رابط كان بيتفحص في ٢ ويرجع «صفر منافذ»، والعشرة الباقيين مجاهيل.
+        _have = sum(1 for o in (it.get("outlets") or [])
+                    if isinstance(o, dict) and str(o.get("article_url") or "").strip())
+        _need_all = (_have == 0)
         n = 0
         for o in it.get("outlets") or []:
             if not isinstance(o, dict):
@@ -2638,11 +2657,12 @@ def resolve_article_urls(items, budget=None):
             d = str(o.get("domain") or "").strip().lower()
             if d and d in _ARTICLE_BLOCKED:
                 skipped_blocked += 1
+                o["state"] = "blocked"
             if not d or d in _ARTICLE_BLOCKED:
                 continue
             pairs.append((o, d, title))
             n += 1
-            if n >= 2:
+            if not _need_all and n >= 2:
                 break
     if not pairs:
         return ARTICLE_SEARCH_STATS
@@ -2652,11 +2672,25 @@ def resolve_article_urls(items, budget=None):
         ARTICLE_SEARCH_STATS["tried"] += 1
         if url:
             o["article_url"] = url
+            o["state"] = "verified"
             ARTICLE_SEARCH_STATS["found"] += 1
+        else:
+            o["state"] = "absent"
+    # الحالات على الصف: verified = لقينا مقاله · absent = فحصناه ومالقيناش · untried = عمرنا
+    # مافحصناهوش (فوق سقف المنفذين) · blocked = على لستة الحجب. المجموع = عدد المنافذ المسمّاة.
+    for it in items:
+        outs = [o for o in (it.get("outlets") or []) if isinstance(o, dict)]
+        it["outlets_verified"] = sum(1 for o in outs if str(o.get("article_url") or "").strip())
+        it["outlets_untried"] = sum(1 for o in outs if o.get("state") == "untried")
+        it["outlets_absent"] = sum(1 for o in outs if o.get("state") == "absent")
+        it["outlets_blocked"] = sum(1 for o in outs if o.get("state") == "blocked")
     # 2027-01-01 (main): `blocked` read as "three searches were blocked" while it was the size of the
     # blocklist. Two numbers now: attempts skipped because the domain is blocked, and the list size.
     ARTICLE_SEARCH_STATS["blocked_attempts"] = skipped_blocked
+    # ٢/١ ١٠:١٤ (main): العدد لوحده مايقولش حاجة. الأسماء بتتسجل — عشان تعرف إذا اللي اتحجب منفذ
+    # مهم ولا نطاق ضجيج، وعشان الرقم يفضل قابل للتحقق في دورة تانية.
     ARTICLE_SEARCH_STATS["blocked_domains"] = len(_ARTICLE_BLOCKED)
+    ARTICLE_SEARCH_STATS["blocked_names"] = sorted(_ARTICLE_BLOCKED)
     ARTICLE_SEARCH_STATS["pairs_over_budget"] = max(0, len(pairs) - limit)
     ARTICLE_SEARCH_STATS["rows_with_two_outlets"] = sum(
         1 for it in items if len([o for o in (it.get("outlets") or [])
@@ -2669,6 +2703,11 @@ LINK_CHECK_BUDGET = int(os.environ.get("LINK_CHECK_BUDGET") or 120)
 # ٤٠٣ و٤٠٦ و٤٢٩ = السيرفر شاف الصفحة ورفض العميل الآلي بس - الصفحة موجودة، فبتعدّ شغالة
 # (اتأكدت في المتصفح: رابط alaraby بيرد ٤٠٣ على curl وبيفتح عادي). ٤٠٤ و٤١٠ و٤٥١ و٥xx
 # ومفيش اتصال = مش شغال. القاعدة دي مكتوبة هنا مرة واحدة وبتتطبق على كل منفذ.
+# ٢/١ ١٠:١٤ (main): ٤٠٣ في الملف ده ليها **معنيين**، والاتنين صح، ومكتوبين جانب بعض عشان محدش
+# يقرا واحدة ويظنها التانية:
+#   • على **رابط مقال** (`_LINK_REFUSED` تحت): الصفحة موجودة والسيرفر رفض العميل الآلي بس -> **شغالة**.
+#   • على **صفحة بحث المنفذ** (`_ARTICLE_BLOCKED` فوق): المنفذ بيرفض البحث -> **يتحجب ويتشال من الدورة**.
+# نفس الكود، عكس الحكم. الفرق في اللي بنطلبه: مقال موجود ولا بحث مسموح.
 _LINK_REFUSED = {403, 406, 429}
 
 
@@ -2919,20 +2958,25 @@ def _final_source_truth(items):
             it["insufficient_corroboration_reason"] = (
                 "%d outlet%s with a working article link%s; %d refused the automated client%s; "
                 "%d dead; %d gone; %d unreachable (publisher down); %d source url%s (%s); "
-                "%d name%s with no link"
+                "%d name%s with no link; %d verified / %d absent / %d untried (never searched) / %d blocked"
                 % (len(_linked), "" if len(_linked) == 1 else "s",
                    (" (" + ", ".join(_linked) + ")") if _linked else "",
                    len(_refused), (" (" + ", ".join(_refused) + ")") if _refused else "",
                    len(_dead), len(_gone), len(_unreachable),
                    len(set(urls)), "" if len(set(urls)) == 1 else "s",
                    ", ".join(sorted(_src_domains)) or "none",
-                   len(_named), "" if len(_named) == 1 else "s"))
+                   len(_named), "" if len(_named) == 1 else "s",
+                   int(it.get("outlets_verified") or 0), int(it.get("outlets_absent") or 0),
+                   int(it.get("outlets_untried") or 0), int(it.get("outlets_blocked") or 0)))
         if it["no_corroborating_link"]:
             it["no_corroborating_link_reason"] = (
                 "%d outlets with an article link; %d source url%s (%s); %d name%s with no link"
+                "; %d verified / %d absent / %d untried (never searched) / %d blocked"
                 % (len(_linked), len(set(urls)), "" if len(set(urls)) == 1 else "s",
                    ", ".join(sorted(_src_domains)) or "none",
-                   len(_named), "" if len(_named) == 1 else "s"))
+                   len(_named), "" if len(_named) == 1 else "s",
+                   int(it.get("outlets_verified") or 0), int(it.get("outlets_absent") or 0),
+                   int(it.get("outlets_untried") or 0), int(it.get("outlets_blocked") or 0)))
         if it["single_source"]:
             it["single_source_reason"] = (
                 "%d outlet%s with an article link%s; %d source url%s (%s); %d name%s with no link"
