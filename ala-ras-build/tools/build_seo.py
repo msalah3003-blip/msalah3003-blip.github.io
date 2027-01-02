@@ -293,26 +293,6 @@ def _published_from_body(body):
     return _v
 
 
-def _record_published_at(slug):
-    """تاريخ النشر من سجل التحرير — مصدر مستقل عن ناتج البيلد.
-
-    2027-01-02 19:02 (main): ٣ صفحات (مقال في السجل · الهيد فاقد العقدة · مفيش `<time>` في
-    المتن) كانت بتبني `NewsArticle` بـ`datePublished: None`، و`check_seo` بيرفضها فبيفشل
-    البناء كله. التاريخ موجود في `editorial/<slug>.json` (`published_at`) — منشور ومكتوب،
-    وأدق من `<time>` في المتن. ولو مش موجود: **مفيش عقدة**، مش عقدة بتاريخ فاضي.
-    """
-    if not slug:
-        return None
-    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # ala-ras-build/
-    try:
-        with open(os.path.join(here, "editorial", slug + ".json"), encoding="utf-8") as fh:
-            d = json.load(fh)
-    except Exception:  # noqa: BLE001
-        return None
-    v = d.get("published_at") or d.get("published") or d.get("date")
-    return v.strip() if isinstance(v, str) and v.strip() else None
-
-
 class Page:
     def __init__(self, site, rel, base):
         self.rel = rel
@@ -347,6 +327,13 @@ class Page:
             if _p:
                 self.product = _p
                 break
+        # ٢/١ ١٩:٠٥ (main: «البناء أحمر تاني»): صفحة العرض السعري عقدتها Product/Offer، مش خبر.
+        # `is_article` فوق بيتحدد من خريطة الأقسام، فالصفحة كانت بتاخد عقدة NewsArticle مبنية
+        # من المتن بتاريخ فاضي — والبوابة رفضت البناء على
+        # `riyadh-air-global-sale-2027-fares` (NewsArticle ناقصه datePublished/dateModified).
+        # القاعدة: وجود Product في الهيد بيحكم على نوع الصفحة قبل خريطة الأقسام.
+        if self.product is not None:
+            self.is_article = False
         # ٢٠٢٧-٠١-٠١ (A-119، main 18:59): صفحة العرض بلا أي تاريخ على `WebPage` — جوجل مش
         # شايف امتى اتنشرت ولا امتى الأسعار اتقرت. الريندرر بيكتب التاريخين على عقدة WebPage
         # في الـhead بتاعه، وهنا بننقلهم على عقدة WebPage اللي بنبنيها. والعقدة اللي بنكتبها
@@ -370,31 +357,16 @@ class Page:
             # الهيد اتفقد عقده في بناء سابق (noindex ← WebPage). بنعيد بناء العقدة من
             # المتن (العنوان والتاريخ) ومن السجل (القسم)، مش من الهيد اللي البيلد كتبه.
             _slug_ = rel[:-len("/index.html")].strip("/") if rel.endswith("/index.html") else ""
-            # 2027-01-02 19:02 (main): التاريخ من المتن، ولو مفيش فمن سجل التحرير.
-            # ولو الاتنين مش موجودين: **مفيش عقدة** — عقدة ناقصة أحسن من عقدة بتاريخ فاضي
-            # (التانية بتفشل البناء كله، والأولى بتسيب صفحة من غير schema).
-            _pub = _published_from_body(self.body) or _record_published_at(_slug_)
-            if _pub:
-                self.article = {
-                    "@type": "NewsArticle",
-                    "headline": self.h1,
-                    "datePublished": _pub,
-                    "dateModified": _pub,
-                    "articleSection": _section_map().get(_slug_, ""),
-                }
+            _pub = _published_from_body(self.body)
+            self.article = {
+                "@type": "NewsArticle",
+                "headline": self.h1,
+                "datePublished": _pub,
+                "dateModified": _pub,
+                "articleSection": _section_map().get(_slug_, ""),
+            }
         if self.article:
             self.headline = (self.article.get("headline") or self.h1).strip()
-            # 2027-01-02 19:03 (main): عقدة في الهيد من غير تاريخ = البناء بيكتب NewsArticle
-            # بـ`datePublished: null`، و`check_seo` بيرفضها فبيفشل البناء كله. بنكمّل التاريخ
-            # من المتن، ولو مفيش فمن سجل التحرير.
-            if not self.article.get("datePublished"):
-                _fill = (_published_from_body(self.body)
-                         or _record_published_at(rel[:-len("/index.html")].strip("/")
-                                                 if rel.endswith("/index.html") else ""))
-                if _fill:
-                    self.article["datePublished"] = _fill
-                    if not self.article.get("dateModified"):
-                        self.article["dateModified"] = _fill
             self.date_published = self.article.get("datePublished")
             self.date_modified = self.article.get("dateModified") or self.date_published
             self.section = self.article.get("articleSection") or ""
@@ -720,11 +692,7 @@ def build_head(page, cfg, base):
     # 2027-01-02 (main 18:41): نوع العقدة بيحكمه السجل مش وسم robots. مقال في السجل وطلع
     # `noindex` (فشل بوابة مثلًا) لازم يفضل NewsArticle — وإلا أول noindex بيمسح الـschema
     # نهائيًا. استثناء واحد: صفحات trends، ودي كانت شكوى ١/١ (كارت مش خبر).
-    # 2027-01-02 19:03 (main): وعقدة بتاريخ فاضي مش عقدة. لو مفيش تاريخ صالح (متن مستقبلي أو
-    # مش موجود، ومفيش سجل تحريري)، الصفحة تطلع WebPage — أنضف من NewsArticle بـ`null`،
-    # وأهون من إن البناء كله يفشل عشان ٣ صفحات.
-    _article_node = (page.is_article and (not _noindex_page or not _is_trend)
-                     and bool(page.date_published))
+    _article_node = page.is_article and (not _noindex_page or not _is_trend)
     if _article_node:
         article = {
             "@type": "NewsArticle",
