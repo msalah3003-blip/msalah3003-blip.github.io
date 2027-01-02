@@ -861,6 +861,10 @@ def page_html(it, brief, index_rows, article=None, para_cap=12, is_article=False
         else:
             article_rel = "../../" + _art_name + "/"
             canon = SITE.replace("/trends/", "/") + _art_name + "/"
+    # ٢/١ ٠٢:٣٠ (main): canonical من الخريطة لو الصفحة متسجلة فيها — بيفضل على أي حساب تاني.
+    _ovr = _canon_overrides().get(str(slug).strip("/"))
+    if _ovr:
+        canon = SITE.replace("/trends/", "/") + _ovr + "/"
     # 2026-12-29 00:06 (main): الوصف كان اقتطاع للاقتباس، فصفحة اقتباسها ٣٤ حرف طلعت بوصف ٣٤ حرف
     # (١١ من ١٢ صفحة في عيّنة قياس كانت تحت ٩٠ حرف). الوصف بيتكتب من القصة: أول فقرتين برييف،
     # وبعدهم الاقتباس، وبعدهم العنوان، وبيتكمّل بسطر وصفي لو لسه قصير — بحد أدنى ١٢٠ وسقف ١٥٥،
@@ -1884,6 +1888,27 @@ def write_sitemap(rows=None):
     print("trends-pages: sitemap lists %d pages, %d with lastmod"
           % (len(urls), sum(1 for u in urls if "<lastmod>" in u)))
     return len(urls)
+
+
+_CANON_OVR = None
+
+
+def _canon_overrides():
+    """٢/١ ٠٢:٣٠ (main): توأم بسلَج مختلف (إنجليزي مقابل عربي) مش بيتمسك بـ`has_article`،
+    فبيفضل self-canonical. الخريطة دي بيانات في `data/trends/canonical-overrides.json`
+    (سلَج الصفحة -> السلَج اللي بيتعمل عليه canonical)، مش كود بيتعدّل لكل حالة."""
+    global _CANON_OVR
+    if _CANON_OVR is not None:
+        return _CANON_OVR
+    _p = os.path.join(ROOT, "data", "trends", "canonical-overrides.json")
+    try:
+        with open(_p, encoding="utf-8") as _f:
+            _d = json.load(_f)
+        _CANON_OVR = {str(k).strip("/"): str(v).strip("/") for k, v in (_d or {}).items()
+                      if str(k).strip("/") and str(v).strip("/")}
+    except Exception:  # noqa: BLE001
+        _CANON_OVR = {}
+    return _CANON_OVR
 
 
 def _seo_pass(trends_dir, base_url):
