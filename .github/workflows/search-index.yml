@@ -42,22 +42,31 @@ jobs:
             exit 0
           fi
           git commit -m "Rebuild search index and wire site search"
-          # 26 Dec: one push loses on this repo's traffic - two runs failed on 51912834226 and
-          # 51913096992 because a newer commit landed first. The index is generated, so the answer is
-          # to regenerate it on the new head, never to merge two copies of it. Three attempts.
-          for i in 1 2 3; do
-            if git push; then echo "pushed on attempt $i"; exit 0; fi
-            echo "::warning::push rejected on attempt $i; rebuilding the index on the new head"
-            git fetch origin main
-            git reset --hard origin/main
-            python3 .github/scripts/build_search_index.py
-            stage
-            if git diff --cached --quiet; then
-              echo "::notice::the index on main already matches; another run did this work"
-              exit 0
+          # 2027-01-02 (main): three attempts were not enough, and the retry did the wrong thing.
+          # Measured on run 53290535595 (job build, step "Commit if anything changed"): attempts 1, 2
+          # and 3 were all rejected with "fetch first", because the reset+rebuild ran and then the
+          # push went out seconds later against a main that had already moved again - this repo takes
+          # a push every few seconds. The retry now rebases onto the newest main immediately before
+          # each push, and the waits grow (0, 5, 15, 30) so a busy minute is not burned in one go.
+          attempt=0
+          for delay in 0 5 15 30; do
+            if [ "$delay" -gt 0 ]; then sleep "$delay"; fi
+            attempt=$((attempt + 1))
+            git fetch -q origin main || true
+            if ! git pull -q --rebase --autostash origin main; then
+              echo "::warning::rebase onto main failed on attempt $attempt; rebuilding the index on the new head"
+              git rebase --abort >/dev/null 2>&1 || true
+              git reset --hard -q origin/main
+              python3 .github/scripts/build_search_index.py
+              stage
+              if git diff --cached --quiet; then
+                echo "::notice::the index on main already matches; another run did this work"
+                exit 0
+              fi
+              git commit -q -m "Rebuild search index and wire site search (rebuilt)"
             fi
-            git commit -m "Rebuild search index and wire site search (rebuilt)"
-            sleep 5
+            if git push; then echo "pushed on attempt $attempt"; exit 0; fi
+            echo "::warning::push rejected on attempt $attempt; retrying on the newest head"
           done
-          echo "::error::push rejected three times; the index was not committed"
+          echo "::error::push rejected four times; the index was not committed"
           exit 1
