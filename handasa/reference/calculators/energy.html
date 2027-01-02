@@ -61,46 +61,266 @@
   .btn.ghost{background:#fff;color:var(--green);border:1px solid var(--line)}
   .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
   .src{font-size:12px;color:var(--muted)}
-  .chartbox{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fbfdfc}
-  .chartcap{font-size:12.5px;font-weight:700;color:var(--green-d);margin-bottom:6px}
-  .chartbox svg{width:100%;height:auto;display:block}
   .src a{color:var(--green);word-break:break-all}
   .flag{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:20px;background:#fdecea;color:var(--red);border:1px solid #f5c6c0}
   .ok{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:20px;background:#e7f4ec;color:var(--green);border:1px solid #c6e2d2}
-  @media(max-width:760px){
-    .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;min-width:0;display:block}
-    .tscroll table{min-width:560px}
-    .tscroll th,.tscroll td{white-space:nowrap}
-    td input{min-width:84px}
-    .chartbox{overflow-x:auto;-webkit-overflow-scrolling:touch}
-    .chartbox svg{min-width:560px;width:560px;max-width:none}
-    .chartbox::before{content:"اسحب الرسم أفقيًا";display:block;font-size:11.5px;color:#5b6b63;padding-bottom:6px;text-align:center}
-  }
   @media print{
     body{background:#fff;padding:0}
     .card{box-shadow:none;break-inside:avoid}
     .actions{display:none}
   }
 </style>
+<link rel="canonical" href="https://msalah3003-blip.github.io/handasa/reference/calculators/energy.html">
+<link rel="stylesheet" href="../../assets/handasa.css">
+<link rel="stylesheet" href="../../assets/reveal-guard.css">
+<link rel="stylesheet" href="../../assets/site-fixes.css">
 </head>
 <body>
-<div class="wrap"> <header class="top"> <div class="kicker">موسوعة هندسة المباني الخضراء · أداة 1 من 2</div> <h1>حاسبة الطاقة</h1> <p class="sub">من استهلاك خط الأساس إلى الاستهلاك بعد التحويل، والوفر، والانبعاثات، والاسترداد. كل معامل ظاهر مع مصدره.</p>
-</header> <section class="card"> <h2><span class="n">1</span> بيانات المبنى</h2> <div class="grid g3"> <div> <label>المساحة المشروطة <span class="u">(m²)</span></label> <input type="number" id="area" value="1440" min="1" step="10"> </div> <div> <label>عدد المستخدمين <span class="u">(فرد)</span></label> <input type="number" id="users" value="120" min="0" step="1"> </div> <div> <label>نوع الاستخدام</label> <select id="use"> <option>سكني</option> <option selected>مكتبي / إداري</option> <option>تعليمي</option> <option>تجاري</option> <option>صحي</option> </select> </div> </div>
-</section> <section class="card"> <h2><span class="n">2</span> خط الأساس — استهلاك سنة كاملة</h2> <div class="grid g4"> <div> <label>كهرباء <span class="u">(kWh/yr)</span></label> <input type="number" id="elec" value="180000" min="0" step="1000"> </div> <div> <label>ديزل <span class="u">(L/yr)</span></label> <input type="number" id="diesel" value="0" min="0" step="50"> </div> <div> <label>غاز طبيعي <span class="u">(m³/yr)</span></label> <input type="number" id="gas" value="0" min="0" step="100"> </div> <div> <label>LPG <span class="u">(kg/yr)</span></label> <input type="number" id="lpg" value="0" min="0" step="10"> </div> </div> <div class="hint">الكهرباء من فاتورة سنة كاملة أو قراءة عداد. الوقود الموقعي فقط (مولد، غلاية، مطبخ).</div>
-</section> <section class="card"> <h2><span class="n">3</span> الأسعار ومعامل الانبعاث</h2> <div class="grid g4"> <div> <label>تعريفة الكهرباء <span class="u">(EGP/kWh)</span></label> <select id="pElecPreset" style="margin-bottom:6px" onchange="var v=this.value;if(v){var i=document.getElementById('pElec');i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}));}"> <option value="2.33" selected>2.33 — تجاري أكثر من 1000 kWh/شهر (2025، سعر منشور)</option> <option value="2.18">2.18 — سكني 351–650 kWh/شهر (2025، سعر منشور)</option> <option value="2.163">2.163 — متوسط مرجح محسوب (موديل المشروع، ليس سعرًا منشورًا)</option> <option value="">— إدخال يدوي —</option> </select> <input type="number" id="pElec" value="2.33" min="0" step="0.01"> </div> <div> <label>سعر الديزل <span class="u">(EGP/L)</span></label> <input type="number" id="pDiesel" value="0" min="0" step="0.1"> </div> <div> <label>سعر الغاز <span class="u">(EGP/m³)</span></label> <input type="number" id="pGas" value="0" min="0" step="0.1"> </div> <div> <label>سعر LPG <span class="u">(EGP/kg)</span></label> <input type="number" id="pLpg" value="0" min="0" step="0.5"> </div> </div> <div class="grid g2" style="margin-top:14px"> <div> <label>معامل انبعاث الشبكة <span class="u">(kgCO₂e/kWh)</span></label> <select id="ef"> <option value="0.3803" selected>0.3803 — EEHC 2023/24 (مؤشر المحطات الحرارية، من تقرير 2024/25)</option> <option value="0.55891">0.55891 — Ember 2025 (CO₂e، مزيج التوليد)</option> <option value="0.411">0.411 — IFI v3.0 (Operating Margin)</option> <option value="0.483">0.483 — IFI v3.0 (Build Margin)</option> <option value="0">0 — إدخال يدوي</option> </select> <div style="font-size:.8rem;opacity:.8;margin-top:6px;line-height:1.7">الرسمي (EEHC): CO₂ فقط · حدود التوليد · سنة مالية يوليو–يونيو. Ember: CO₂e · محسوب من مزيج التوليد · سنة ميلادية. الفرق بينهما حدود ومنهجية، لا خطأ في أحدهما.</div> <input type="number" id="efManual" value="0.3803" min="0" step="0.001" style="margin-top:8px"> </div> <div> <label>سعر الكربون (اختياري) <span class="u">(EGP/tCO₂e)</span></label> <input type="number" id="pCarbon" value="0" min="0" step="50"> <div class="hint">صفر = لا تُحسب قيمة كربونية.</div> </div> </div>
-</section> <section class="card"> <h2><span class="n">4</span> إجراءات التحويل</h2> <div class="hint" style="margin-bottom:10px">
-    كل إجراء يوفّر نسبة من <b>المتبقي</b> بعد الإجراءات التي قبله (تطبيق تتابعي، ليس جمعًا). النسب قيم توضيحية — استبدلها بأرقام مواصفات منتجاتك أو حسابك. </div> <div class="tscroll"><table class="calc" style="min-width:560px"> <thead> <tr> <th style="width:34%">الإجراء</th> <th style="width:15%">وفر كهرباء %</th> <th style="width:15%">وفر وقود %</th> <th style="width:20%">تكلفة EGP</th> <th style="width:16%">الاسترداد (سنة)</th> </tr> </thead> <tbody id="mrows"></tbody> </table></div> <div class="actions"> <button class="btn ghost" id="addRow">+ إجراء</button> <button class="btn ghost" id="reset">إعادة الضبط</button> <button class="btn" id="print">طباعة / PDF</button> </div>
-</section> <section class="card"> <h2><span class="n">5</span> النتائج</h2> <div class="stats"> <div class="stat"> <div class="k">EUI قبل التحويل</div> <div class="v" id="euiBefore">—<small> kWh/m²·yr</small></div> </div> <div class="stat good"> <div class="k">EUI بعد التحويل</div> <div class="v" id="euiAfter">—<small> kWh/m²·yr</small></div> </div> <div class="stat good"> <div class="k">نسبة وفر الطاقة</div> <div class="v" id="savingPct">—<small> %</small></div> <div class="bar"><i id="savingBar" style="width:0%"></i></div> </div> <div class="stat"> <div class="k">الاسترداد الكلي</div> <div class="v" id="payback">—<small> سنة</small></div> </div> </div> <div class="chartbox"> <div class="chartcap">كثافة الطاقة قبل التحويل وبعده (kWh/m²·yr)</div> <svg id="chartEUI" viewBox="0 0 640 200" role="img" aria-label="مخطط كثافة الطاقة قبل التحويل وبعده"></svg> </div> <table style="margin-top:18px"> <thead> <tr><th>البند</th><th>قبل التحويل</th><th>بعد التحويل</th><th>الفرق</th></tr> </thead> <tbody> <tr><td>الكهرباء (kWh/yr)</td><td id="rElecB">—</td><td id="rElecA">—</td><td id="rElecD">—</td></tr> <tr><td>الانبعاثات (tCO₂e/yr)</td><td id="rCo2B">—</td><td id="rCo2A">—</td><td id="rCo2D">—</td></tr> <tr><td>فاتورة الطاقة (EGP/yr)</td><td id="rCostB">—</td><td id="rCostA">—</td><td id="rCostD">—</td></tr> <tr><td>كثافة الكربون (kgCO₂e/m²·yr)</td><td id="rIntB">—</td><td id="rIntA">—</td><td id="rIntD">—</td></tr> </tbody> </table> <div class="grid g3" style="margin-top:16px"> <div class="stat"><div class="k">انبعاث متفادي سنويًا</div><div class="v" id="avoided">—<small> tCO₂e/yr</small></div></div> <div class="stat"><div class="k">تكلفة الحزم</div><div class="v" id="capex">—<small> EGP</small></div></div> <div class="stat"><div class="k">صافي الوفر 25 سنة</div><div class="v" id="cum25">—<small> EGP</small></div></div> </div> <div class="note" id="carbonNote" style="display:none"></div>
-</section> <section class="card"> <h2><span class="n">6</span> المعادلات المستخدمة</h2>
+<header class="hs-top"><div class="wrap hs-bar"><a class="hs-brand" href="../../index.html"><span class="hs-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M6 20V9l6-4 6 4v11"/><path d="M10 20v-5h4v5"/><path d="M9 9.5h6"/></svg></span><span class="hs-name"><b>هندسة</b><i>مرجع وأدوات الهندسة والبناء</i></span></a><nav class="hs-nav" aria-label="أقسام الموقع"><a href="../../index.html">الرئيسية</a><a href="../../sections.html">الأقسام</a><a href="../../water-atlas/index.html">أطلس الماء</a><a href="../../reference/index.html" class="on">المرجع</a><a href="../../tools.html">الحاسبات</a></nav><button id="themeBtn" class="hs-theme" type="button" aria-label="الوضع الليلي" title="الوضع الليلي">☾</button></div></header>
+<div class="wrap">
+
+<header class="top">
+  <div class="kicker">موسوعة هندسة المباني الخضراء · أداة 1 من 2</div>
+  <h1>حاسبة الطاقة</h1>
+  <p class="sub">من استهلاك خط الأساس إلى الاستهلاك بعد التحويل، والوفر، والانبعاثات، والاسترداد. كل معامل ظاهر مع مصدره.</p>
+</header>
+
+<section class="card">
+  <h2><span class="n">1</span> بيانات المبنى</h2>
+  <div class="grid g3">
+    <div>
+      <label>المساحة المشروطة <span class="u">(m²)</span></label>
+      <input type="number" id="area" value="1440" min="1" step="10">
+    </div>
+    <div>
+      <label>عدد المستخدمين <span class="u">(فرد)</span></label>
+      <input type="number" id="users" value="120" min="0" step="1">
+    </div>
+    <div>
+      <label>نوع الاستخدام</label>
+      <select id="use">
+        <option>سكني</option>
+        <option selected>مكتبي / إداري</option>
+        <option>تعليمي</option>
+        <option>تجاري</option>
+        <option>صحي</option>
+      </select>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2><span class="n">2</span> خط الأساس — استهلاك سنة كاملة</h2>
+  <div class="grid g4">
+    <div>
+      <label>كهرباء <span class="u">(kWh/yr)</span></label>
+      <input type="number" id="elec" value="180000" min="0" step="1000">
+    </div>
+    <div>
+      <label>ديزل <span class="u">(L/yr)</span></label>
+      <input type="number" id="diesel" value="0" min="0" step="50">
+    </div>
+    <div>
+      <label>غاز طبيعي <span class="u">(m³/yr)</span></label>
+      <input type="number" id="gas" value="0" min="0" step="100">
+    </div>
+    <div>
+      <label>LPG <span class="u">(kg/yr)</span></label>
+      <input type="number" id="lpg" value="0" min="0" step="10">
+    </div>
+  </div>
+  <div class="hint">الكهرباء من فاتورة سنة كاملة أو قراءة عداد. الوقود الموقعي فقط (مولد، غلاية، مطبخ).</div>
+</section>
+
+<section class="card">
+  <h2><span class="n">3</span> الأسعار ومعامل الانبعاث</h2>
+  <div class="grid g4">
+    <div>
+      <label>تعريفة الكهرباء <span class="u">(EGP/kWh)</span></label>
+      <select id="pElecPreset" style="margin-bottom:6px" onchange="var v=this.value;if(v){var i=document.getElementById('pElec');i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}));}">
+        <option value="2.33" selected>2.33 — تجاري أكثر من 1000 kWh/شهر (2025، سعر منشور)</option>
+        <option value="2.18">2.18 — سكني 351–650 kWh/شهر (2025، سعر منشور)</option>
+        <option value="2.163">2.163 — متوسط مرجح محسوب (موديل المشروع، ليس سعرًا منشورًا)</option>
+        <option value="">— إدخال يدوي —</option>
+      </select>
+      <input type="number" id="pElec" value="2.33" min="0" step="0.01">
+    </div>
+    <div>
+      <label>سعر الديزل <span class="u">(EGP/L)</span></label>
+      <input type="number" id="pDiesel" value="0" min="0" step="0.1">
+    </div>
+    <div>
+      <label>سعر الغاز <span class="u">(EGP/m³)</span></label>
+      <input type="number" id="pGas" value="0" min="0" step="0.1">
+    </div>
+    <div>
+      <label>سعر LPG <span class="u">(EGP/kg)</span></label>
+      <input type="number" id="pLpg" value="0" min="0" step="0.5">
+    </div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div>
+      <label>معامل انبعاث الشبكة <span class="u">(kgCO₂e/kWh)</span></label>
+      <select id="ef">
+        <option value="0.3803" selected>0.3803 — EEHC 2023/24 (مؤشر المحطات الحرارية، من تقرير 2024/25)</option>
+        <option value="0.55891">0.55891 — Ember 2025 (CO₂e، مزيج التوليد)</option>
+        <option value="0.411">0.411 — IFI v3.0 (Operating Margin)</option>
+        <option value="0.483">0.483 — IFI v3.0 (Build Margin)</option>
+        <option value="0">0 — إدخال يدوي</option>
+      </select>
+      <div style="font-size:.8rem;opacity:.8;margin-top:6px;line-height:1.7">الرسمي (EEHC): CO₂ فقط · حدود التوليد · سنة مالية يوليو–يونيو. Ember: CO₂e · محسوب من مزيج التوليد · سنة ميلادية. الفرق بينهما حدود ومنهجية، لا خطأ في أحدهما.</div>
+      <input type="number" id="efManual" value="0.3803" min="0" step="0.001" style="margin-top:8px">
+    </div>
+    <div>
+      <label>سعر الكربون (اختياري) <span class="u">(EGP/tCO₂e)</span></label>
+      <input type="number" id="pCarbon" value="0" min="0" step="50">
+      <div class="hint">صفر = لا تُحسب قيمة كربونية.</div>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2><span class="n">4</span> إجراءات التحويل</h2>
+  <div class="hint" style="margin-bottom:10px">
+    كل إجراء يوفّر نسبة من <b>المتبقي</b> بعد الإجراءات التي قبله (تطبيق تتابعي، ليس جمعًا). النسب قيم توضيحية — استبدلها بأرقام مواصفات منتجاتك أو حسابك.
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:34%">الإجراء</th>
+        <th style="width:15%">وفر كهرباء %</th>
+        <th style="width:15%">وفر وقود %</th>
+        <th style="width:20%">تكلفة EGP</th>
+        <th style="width:16%">الاسترداد (سنة)</th>
+      </tr>
+    </thead>
+    <tbody id="mrows"></tbody>
+  </table>
+  <div class="actions">
+    <button class="btn ghost" id="addRow">+ إجراء</button>
+    <button class="btn ghost" id="reset">إعادة الضبط</button>
+    <button class="btn" id="print">طباعة / PDF</button>
+  </div>
+</section>
+
+<section class="card">
+  <h2><span class="n">5</span> النتائج</h2>
+  <div class="stats">
+    <div class="stat">
+      <div class="k">EUI قبل التحويل</div>
+      <div class="v" id="euiBefore">—<small> kWh/m²·yr</small></div>
+    </div>
+    <div class="stat good">
+      <div class="k">EUI بعد التحويل</div>
+      <div class="v" id="euiAfter">—<small> kWh/m²·yr</small></div>
+    </div>
+    <div class="stat good">
+      <div class="k">نسبة وفر الطاقة</div>
+      <div class="v" id="savingPct">—<small> %</small></div>
+      <div class="bar"><i id="savingBar" style="width:0%"></i></div>
+    </div>
+    <div class="stat">
+      <div class="k">الاسترداد الكلي</div>
+      <div class="v" id="payback">—<small> سنة</small></div>
+    </div>
+  </div>
+
+  <table style="margin-top:18px">
+    <thead>
+      <tr><th>البند</th><th>قبل التحويل</th><th>بعد التحويل</th><th>الفرق</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>الكهرباء (kWh/yr)</td><td id="rElecB">—</td><td id="rElecA">—</td><td id="rElecD">—</td></tr>
+      <tr><td>الانبعاثات (tCO₂e/yr)</td><td id="rCo2B">—</td><td id="rCo2A">—</td><td id="rCo2D">—</td></tr>
+      <tr><td>فاتورة الطاقة (EGP/yr)</td><td id="rCostB">—</td><td id="rCostA">—</td><td id="rCostD">—</td></tr>
+      <tr><td>كثافة الكربون (kgCO₂e/m²·yr)</td><td id="rIntB">—</td><td id="rIntA">—</td><td id="rIntD">—</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid g3" style="margin-top:16px">
+    <div class="stat"><div class="k">انبعاث متفادي سنويًا</div><div class="v" id="avoided">—<small> tCO₂e/yr</small></div></div>
+    <div class="stat"><div class="k">تكلفة الحزم</div><div class="v" id="capex">—<small> EGP</small></div></div>
+    <div class="stat"><div class="k">صافي الوفر 25 سنة</div><div class="v" id="cum25">—<small> EGP</small></div></div>
+  </div>
+
+  <div class="note" id="carbonNote" style="display:none"></div>
+</section>
+
+<section class="card">
+  <h2><span class="n">6</span> المعادلات المستخدمة</h2>
 <pre>EUI          = E_kWh / A                                  [kWh/m²·yr]
 E_after      = E_before × Π (1 − s_i/100)                  [-]
 CO₂e         = E_kWh × EF_grid + Σ (Q_fuel × EF_fuel)     [kgCO₂e/yr]
 CO₂e_int     = CO₂e / A                                    [kgCO₂e/m²·yr]
 Cost_saved   = (E_b − E_a) × tariff + Σ (Q_b − Q_a) × price [EGP/yr]
-Payback      = Capex / Cost_saved                          [yr]</pre> <div class="hint">الاسترداد بسيط وغير مخصوم (بدون فائدة أو تضخم). الاسترداد لكل إجراء يُحسب على الوفر الذي ينتجه هو في موضعه من التتابع.</div>
-</section> <section class="card"> <h2><span class="n">7</span> المعاملات ومصادرها</h2> <table> <thead><tr><th>المعامل</th><th>القيمة</th><th>المصدر</th><th>الحالة</th></tr></thead> <tbody> <tr> <td>معامل انبعاث شبكة الكهرباء (مصر) — الافتراضي</td> <td class="mono">0.3803 kgCO₂/kWh</td> <td class="src">EEHC Annual Report 2024/25 — مؤشر المحطات الحرارية المطبوع: 380.3 ton CO2/GWh لسنة 2023/2024 · CO₂ فقط · حدود التوليد · سنة مالية يوليو–يونيو · (رقم 2024/25 = 0.38086 يحتاج تأكيدًا)</td> <td><span class="ok">متحقق</span></td> </tr> <tr> <td>معامل انبعاث شبكة الكهرباء (مصر) — للمقارنة</td> <td class="mono">0.55891 kgCO₂e/kWh</td> <td class="src">Ember Yearly Electricity Data (2025) — CO₂e · مزيج التوليد · سنة ميلادية<br><a href="https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv">ملف Ember الأصلي</a></td> <td><span class="ok">متحقق</span></td> </tr> <tr><td colspan="4" class="src"><b>تصحيح 1 يناير 2027:</b> الافتراضي كان 0.55891 (Ember). بقى 0.3803 (المؤشر الرسمي المصري) لأن مشروع الماجستير اتبنى عليه ولأن الجهات المصرية بتحاسب عليه؛ وEmber فضل خيار مقارنة مسمّى. الأمثلة اللي اتحسبت بـ0.55891 بتتحوّل على مراحل، وكل صفحة متأثرة عليها سطر تصحيح.</td></tr> <tr> <td>معاملات الشبكة البديلة</td> <td class="mono">0.411 / 0.483</td> <td class="src">IFI — Dataset of Default Grid Factors v3.0 (Egypt: OM / BM)<br><a href="https://unfccc.int/sites/default/files/resource/Harmonized_Grid_Emission_factor_data_set.pdf">unfccc.int — Harmonized Grid Emission factor data set</a></td> <td><span class="ok">متحقق</span></td> </tr> <tr> <td>ديزل</td> <td class="mono">74,100 kgCO₂/TJ × 43.0 GJ/t = 2.68 kgCO₂/L</td> <td class="src">IPCC 2006 Guidelines, Vol.2 Table 2.2 و Table 1.2 — الكثافة 0.84 kg/L قيمة هندسية شائعة (قابلة للتعديل)</td> <td><span class="ok">متحقق</span></td> </tr> <tr> <td>غاز طبيعي</td> <td class="mono">56,100 kgCO₂/TJ × 48.0 GJ/t = 1.94 kgCO₂/m³</td> <td class="src">IPCC 2006, Vol.2 Table 2.2 و Table 1.2 — الكثافة 0.72 kg/m³</td> <td><span class="ok">متحقق</span></td> </tr> <tr> <td>LPG</td> <td class="mono">63,100 kgCO₂/TJ × 47.3 GJ/t = 2.98 kgCO₂/kg</td> <td class="src">IPCC 2006, Vol.2 Table 2.2 و Table 1.2</td> <td><span class="ok">متحقق</span></td> </tr> <tr> <td>تعريفة الكهرباء</td> <td class="mono">2.33 (منشور 2025) · 2.163 (محسوب)</td> <td class="src">شريحة تجاري &gt; 1000 kWh/شهر، جدول 2025<br><a href="https://www.almasryalyoum.com/news/details/3400662">almasryalyoum.com — شرائح الكهرباء 2025</a></td> <td><span class="ok">متحقق</span></td> </tr> <tr> <td>أسعار الوقود</td> <td class="mono">0 (افتراضي)</td> <td class="src">لم تُدرج — تُدخل من السعر الحالي عندك</td> <td><span class="flag">مش متحقق</span></td> </tr> </tbody> </table> <div class="hint" style="margin-top:12px">
-    الحاسبة لا تحسب الكربون المتجسد للمواد، ولا تحاكي الأحمال بالساعة. نسب الوفر مدخلات منك، لا نتائج. </div>
-</section> </div> <script>
+Payback      = Capex / Cost_saved                          [yr]</pre>
+  <div class="hint">الاسترداد بسيط وغير مخصوم (بدون فائدة أو تضخم). الاسترداد لكل إجراء يُحسب على الوفر الذي ينتجه هو في موضعه من التتابع.</div>
+</section>
+
+<section class="card">
+  <h2><span class="n">7</span> المعاملات ومصادرها</h2>
+  <table>
+    <thead><tr><th>المعامل</th><th>القيمة</th><th>المصدر</th><th>الحالة</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>معامل انبعاث شبكة الكهرباء (مصر) — الافتراضي</td>
+        <td class="mono">0.3803 kgCO₂/kWh</td>
+        <td class="src">EEHC Annual Report 2024/25 — مؤشر المحطات الحرارية المطبوع: 380.3 ton CO2/GWh لسنة 2023/2024 · CO₂ فقط · حدود التوليد · سنة مالية يوليو–يونيو · (رقم 2024/25 = 0.38086 مش متحقق بصريًا)</td>
+        <td><span class="ok">متحقق</span></td>
+      </tr>
+      <tr>
+        <td>معامل انبعاث شبكة الكهرباء (مصر) — للمقارنة</td>
+        <td class="mono">0.55891 kgCO₂e/kWh</td>
+        <td class="src">Ember Yearly Electricity Data (2025) — CO₂e · مزيج التوليد · سنة ميلادية<br><a href="https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv">ملف Ember الأصلي</a></td>
+        <td><span class="ok">متحقق</span></td>
+      </tr>
+      <tr><td colspan="4" class="src"><b>تصحيح 1 يناير 2027:</b> الافتراضي كان 0.55891 (Ember). بقى 0.3803 (المؤشر الرسمي المصري) لأن مشروع الماجستير اتبنى عليه ولأن الجهات المصرية بتحاسب عليه؛ وEmber فضل خيار مقارنة مسمّى. الأمثلة اللي اتحسبت بـ0.55891 بتتحوّل على مراحل، وكل صفحة متأثرة عليها سطر تصحيح.</td></tr>
+      <tr>
+        <td>معاملات الشبكة البديلة</td>
+        <td class="mono">0.411 / 0.483</td>
+        <td class="src">IFI — Dataset of Default Grid Factors v3.0 (Egypt: OM / BM)<br><a href="https://unfccc.int/sites/default/files/resource/Harmonized_Grid_Emission_factor_data_set.pdf">unfccc.int — Harmonized Grid Emission factor data set</a></td>
+        <td><span class="ok">متحقق</span></td>
+      </tr>
+      <tr>
+        <td>ديزل</td>
+        <td class="mono">74,100 kgCO₂/TJ × 43.0 GJ/t = 2.68 kgCO₂/L</td>
+        <td class="src">IPCC 2006 Guidelines, Vol.2 Table 2.2 و Table 1.2 — الكثافة 0.84 kg/L قيمة هندسية شائعة (قابلة للتعديل)</td>
+        <td><span class="ok">متحقق</span></td>
+      </tr>
+      <tr>
+        <td>غاز طبيعي</td>
+        <td class="mono">56,100 kgCO₂/TJ × 48.0 GJ/t = 1.94 kgCO₂/m³</td>
+        <td class="src">IPCC 2006, Vol.2 Table 2.2 و Table 1.2 — الكثافة 0.72 kg/m³</td>
+        <td><span class="ok">متحقق</span></td>
+      </tr>
+      <tr>
+        <td>LPG</td>
+        <td class="mono">63,100 kgCO₂/TJ × 47.3 GJ/t = 2.98 kgCO₂/kg</td>
+        <td class="src">IPCC 2006, Vol.2 Table 2.2 و Table 1.2</td>
+        <td><span class="ok">متحقق</span></td>
+      </tr>
+      <tr>
+        <td>تعريفة الكهرباء</td>
+        <td class="mono">2.33 (منشور 2025) · 2.163 (محسوب)</td>
+        <td class="src">شريحة تجاري &gt; 1000 kWh/شهر، جدول 2025<br><a href="https://www.almasryalyoum.com/news/details/3400662">almasryalyoum.com — شرائح الكهرباء 2025</a></td>
+        <td><span class="ok">متحقق</span></td>
+      </tr>
+      <tr>
+        <td>أسعار الوقود</td>
+        <td class="mono">0 (افتراضي)</td>
+        <td class="src">لم تُدرج — تُدخل من السعر الحالي عندك</td>
+        <td><span class="flag">مش متحقق</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="hint" style="margin-top:12px">
+    الحاسبة لا تحسب الكربون المتجسد للمواد، ولا تحاكي الأحمال بالساعة. نسب الوفر مدخلات منك، لا نتائج.
+  </div>
+</section>
+
+</div>
+
+<script>
 (function(){
   "use strict";
 
@@ -224,8 +444,6 @@ Payback      = Capex / Cost_saved                          [yr]</pre> <div class
     document.getElementById("capex").innerHTML   = fmt(totalCapex, 0) + '<small> EGP</small>';
     document.getElementById("cum25").innerHTML   = fmt(annualMoney * 25 - totalCapex, 0) + '<small> EGP</small>';
 
-    drawEUI(euiB, euiA);
-
     var note = document.getElementById("carbonNote");
     if(pCO2 > 0){
       note.style.display = "block";
@@ -234,22 +452,6 @@ Payback      = Capex / Cost_saved                          [yr]</pre> <div class
     } else {
       note.style.display = "none";
     }
-  }
-
-  function drawEUI(b, a){
-    var s = document.getElementById("chartEUI"); if(!s) return;
-    var max = Math.max(b, a, 1e-9), W = 400, x0 = 120;
-    var h1 = Math.max(3, b/max*W), h2 = Math.max(3, a/max*W);
-    var g = '<rect x="0" y="0" width="640" height="200" rx="12" fill="#fbfdfc"/>';
-    g += '<g direction="ltr">';
-    g += '<text x="112" y="62" text-anchor="end" font-size="14" fill="#14261f">قبل</text>';
-    g += '<rect x="' + x0 + '" y="42" width="' + h1.toFixed(1) + '" height="30" rx="6" fill="#9fc4b2"/>';
-    g += '<text x="' + (x0 + h1 + 10).toFixed(1) + '" y="63" font-size="14" font-weight="700" fill="#134732">' + fmt(b,1) + '</text>';
-    g += '<text x="112" y="128" text-anchor="end" font-size="14" fill="#14261f">بعد</text>';
-    g += '<rect x="' + x0 + '" y="108" width="' + h2.toFixed(1) + '" height="30" rx="6" fill="#1f6b4a"/>';
-    g += '<text x="' + (x0 + h2 + 10).toFixed(1) + '" y="129" font-size="14" font-weight="700" fill="#134732">' + fmt(a,1) + '</text>';
-    g += '</g></svg>';
-    s.innerHTML = g;
   }
 
   buildRows();
@@ -262,23 +464,7 @@ Payback      = Capex / Cost_saved                          [yr]</pre> <div class
   document.getElementById("addRow").addEventListener("click", function(){
     if(MEASURES.length >= 12) return;
     MEASURES.push({name:"", e:0, f:0, capex:0});
-    function drawEUI(b, a){
-    var s = document.getElementById("chartEUI"); if(!s) return;
-    var max = Math.max(b, a, 1e-9), W = 400, x0 = 120;
-    var h1 = Math.max(3, b/max*W), h2 = Math.max(3, a/max*W);
-    var g = '<rect x="0" y="0" width="640" height="200" rx="12" fill="#fbfdfc"/>';
-    g += '<g direction="ltr">';
-    g += '<text x="112" y="62" text-anchor="end" font-size="14" fill="#14261f">قبل</text>';
-    g += '<rect x="' + x0 + '" y="42" width="' + h1.toFixed(1) + '" height="30" rx="6" fill="#9fc4b2"/>';
-    g += '<text x="' + (x0 + h1 + 10).toFixed(1) + '" y="63" font-size="14" font-weight="700" fill="#134732">' + fmt(b,1) + '</text>';
-    g += '<text x="112" y="128" text-anchor="end" font-size="14" fill="#14261f">بعد</text>';
-    g += '<rect x="' + x0 + '" y="108" width="' + h2.toFixed(1) + '" height="30" rx="6" fill="#1f6b4a"/>';
-    g += '<text x="' + (x0 + h2 + 10).toFixed(1) + '" y="129" font-size="14" font-weight="700" fill="#134732">' + fmt(a,1) + '</text>';
-    g += '</g></svg>';
-    s.innerHTML = g;
-  }
-
-  buildRows(); compute();
+    buildRows(); compute();
   });
   document.getElementById("reset").addEventListener("click", function(){ location.reload(); });
   document.getElementById("print").addEventListener("click", function(){ window.print(); });
@@ -286,6 +472,9 @@ Payback      = Capex / Cost_saved                          [yr]</pre> <div class
   compute();
 })();
 </script>
-<script src="/assets/search.js" defer></script>
+<script src="../../assets/reveal-guard.js" defer></script>
+<script src="../../assets/handasa.js" defer></script>
+<footer class="hs-foot"><div class="wrap hs-fcols"><div><b>هندسة</b><p>موقع واحد لعشرة تخصصات هندسية كانت مواقع منفصلة. تصميم واحد ونافيجيشن واحد، وكل رابط قديم لسه شغال بتحويلة.</p></div><div><b>الأقسام</b><ul><li><a href="../../water-atlas/index.html">أطلس الماء</a></li><li><a href="../../reference/index.html">المرجع · الموسوعة</a></li><li><a href="https://msalah3003-blip.github.io/construction-management/" target="_blank" rel="noopener">الإنشاءات وإدارة المشروعات</a></li><li><a href="https://msalah3003-blip.github.io/technical-office/" target="_blank" rel="noopener">المكتب الفني</a></li><li><a href="https://msalah3003-blip.github.io/surveying-gis/" target="_blank" rel="noopener">المساحة ونظم المعلومات الجغرافية</a></li><li><a href="https://msalah3003-blip.github.io/geotech-ar/" target="_blank" rel="noopener">الجيوتكنيك</a></li><li><a href="https://msalah3003-blip.github.io/electrical-systems/" target="_blank" rel="noopener">الكهرباء والأنظمة</a></li><li><a href="https://msalah3003-blip.github.io/water-drainage/" target="_blank" rel="noopener">المياه والصرف</a></li><li><a href="https://msalah3003-blip.github.io/architecture-engineer/" target="_blank" rel="noopener">الهندسة المعمارية</a></li></ul></div><div><b>المرجع</b><ul><li><a href="../../reference/methodology.html">المنهجية</a></li><li><a href="../../reference/sources.html">المصادر</a></li><li><a href="../../reference/gaps.html">الفجوات البحثية</a></li><li><a href="../../reference/plan.html">خطة التغطية</a></li></ul></div><div><b>الحاسبات</b><ul><li><a href="../../reference/calculators/energy.html">حاسبة الطاقة</a></li><li><a href="../../reference/calculators/pollution.html">حاسبة الانبعاثات</a></li><li><a href="../../reference/calculators/u-value.html">حاسبة العزل</a></li></ul></div></div><div class="wrap hs-fbot"><span>© 2027 هندسة · عالم واحد</span><span>كل رقم بمصدره وتاريخه، وما لم يُتحقق مكتوب «مش متحقق».</span></div></footer>
+<script src="../../assets/handasa.js" defer></script>
 </body>
 </html>

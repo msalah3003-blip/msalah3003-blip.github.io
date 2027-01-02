@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ورقة تصميم كمرة خرسانية — موسوعة المباني الخضراء</title>
+<style>
+  :root{
+    --ink:#14261f; --muted:#5b6b63; --line:#d9e3dc; --bg:#f4f7f5;
+    --green:#1f6b4a; --green-d:#134732; --sand:#f6f1e4; --amber:#a8631b;
+    --red:#9b2c2c; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:"Segoe UI","Tahoma",system-ui,-apple-system,sans-serif;line-height:1.7}
+  .wrap{max-width:1100px;margin:0 auto;padding:18px 14px 80px}
+  a{color:var(--green)}
+  .top{background:linear-gradient(135deg,var(--green-d),var(--green));color:#fff;
+       border-radius:16px;padding:20px 18px;margin-bottom:16px}
+  .top .kicker{font-size:12.5px;opacity:.85;letter-spacing:.3px}
+  .top h1{margin:6px 0 4px;font-size:24px}
+  .top p{margin:0;font-size:14px;opacity:.92}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+        padding:16px;margin-bottom:14px}
+  .card h2{margin:0 0 12px;font-size:17px;display:flex;align-items:center;gap:8px}
+  .card h2 .n{background:var(--green);color:#fff;width:24px;height:24px;border-radius:50%;
+              display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+  .grid{display:grid;gap:12px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:760px){.g2,.g3,.g4{grid-template-columns:1fr 1fr}}
+  @media(max-width:480px){.g2,.g3,.g4{grid-template-columns:1fr}}
+  label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+  label .u{color:#8a9a92;font-size:11.5px}
+  input,select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;
+               font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+  input:focus,select:focus{outline:2px solid #bfe0d0;border-color:var(--green)}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:8px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media(max-width:760px){.kpis{grid-template-columns:1fr 1fr}}
+  .kpi{background:var(--sand);border:1px solid #e8dfc9;border-radius:12px;padding:12px}
+  .kpi .v{font-size:22px;font-weight:700;color:var(--green-d);line-height:1.2}
+  .kpi .l{font-size:12.5px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+  th{background:#eef4f0;font-size:12.5px;color:var(--muted);font-weight:600}
+  .mono{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ok{color:#1d7a4d;font-weight:600}
+  .flag{color:var(--amber);font-weight:600}
+  .no{color:var(--red);font-weight:600}
+  .bar{height:10px;background:#e6eee9;border-radius:6px;overflow:hidden}
+  .bar>i{display:block;height:100%;background:var(--green)}
+  .btn{display:inline-block;background:var(--green);color:#fff;border:0;border-radius:10px;
+       padding:10px 16px;font:inherit;font-size:14.5px;cursor:pointer;margin:4px 4px 0 0}
+  .btn.sec{background:#fff;color:var(--green);border:1px solid var(--green)}
+  .note{background:#fff8e8;border:1px solid #efdfb8;border-radius:10px;padding:10px 12px;font-size:13px}
+  .src{font-size:11.5px;color:var(--muted);word-break:break-word;overflow-wrap:anywhere}
+  .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .tw table{min-width:620px}
+  @media(max-width:600px){.tw table{min-width:560px}}
+  .pkg{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+  .pkg h3{margin:0 0 6px;font-size:15px}
+  @media print{.btn{display:none}.wrap{max-width:none}.note{border:2px solid #a8631b !important}header.top{background:#134732 !important;-webkit-print-color-adjust:exact}}
+</style>
+<link rel="canonical" href="https://msalah3003-blip.github.io/handasa/reference/beam.html">
+<link rel="stylesheet" href="../assets/handasa.css">
+<link rel="stylesheet" href="../assets/reveal-guard.css">
+<link rel="stylesheet" href="../assets/site-fixes.css">
+</head>
+<body>
+<header class="hs-top"><div class="wrap hs-bar"><a class="hs-brand" href="../index.html"><span class="hs-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M6 20V9l6-4 6 4v11"/><path d="M10 20v-5h4v5"/><path d="M9 9.5h6"/></svg></span><span class="hs-name"><b>هندسة</b><i>مرجع وأدوات الهندسة والبناء</i></span></a><nav class="hs-nav" aria-label="أقسام الموقع"><a href="../index.html">الرئيسية</a><a href="../sections.html">الأقسام</a><a href="../water-atlas/index.html">أطلس الماء</a><a href="../reference/index.html" class="on">المرجع</a><a href="../tools.html">الحاسبات</a></nav><button id="themeBtn" class="hs-theme" type="button" aria-label="الوضع الليلي" title="الوضع الليلي">☾</button></div></header>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">موسوعة هندسة المباني الخضراء · أداة تصميم</div>
+  <h1>ورقة تصميم كمرة خرسانية</h1>
+  <p>حمل وبحر ومواد داخلة → مقطع بالقياسات + الحسابات بمعادلاتها + المواصفة، في صفحة واحدة تتطبع PDF.</p>
+</header>
+
+<section class="card">
+  <h2><span class="n">1</span> المدخلات</h2>
+  <div class="grid g4">
+    <div><label>البحر الفعّال L <span class="u">(m)</span></label><input type="number" id="L" value="5.0" min="1" step="0.1"></div>
+    <div><label>عرض المقطع b <span class="u">(mm)</span></label><input type="number" id="b" value="300" min="100" step="10"></div>
+    <div><label>عمق المقطع h <span class="u">(mm)</span></label><input type="number" id="h" value="600" min="150" step="10"></div>
+    <div><label>الغطاء الصافي c <span class="u">(mm)</span></label><input type="number" id="c" value="40" min="15" step="5"></div>
+  </div>
+  <div class="grid g4" style="margin-top:12px">
+    <div><label>الحمل الميت g <span class="u">(kN/m)</span></label><input type="number" id="g" value="18" min="0" step="0.5"></div>
+    <div><label>الحمل الحي q <span class="u">(kN/m)</span></label><input type="number" id="q" value="10" min="0" step="0.5"></div>
+    <div><label>γ لحمل الميت</label><input type="number" id="gg" value="1.35" min="1" step="0.05"></div>
+    <div><label>γ للحمل الحي</label><input type="number" id="gq" value="1.50" min="1" step="0.05"></div>
+  </div>
+  <div class="grid g4" style="margin-top:12px">
+    <div><label>مقاومة الخرسانة التصميمية f_cd <span class="u">(MPa)</span></label><input type="number" id="fcd" value="" min="0" step="0.5" placeholder="من الكود"></div>
+    <div><label>إجهاد الحديد التصميمي f_yd <span class="u">(MPa)</span></label><input type="number" id="fyd" value="" min="0" step="5" placeholder="من الكود"></div>
+    <div><label>قطر السيخ <span class="u">(mm)</span></label><input type="number" id="db" value="16" min="8" step="2"></div>
+    <div><label>نوع الإسناد</label><select id="sup"><option value="8" selected>بسيط الإسناد (M = wL²/8)</option><option value="12">مستمر (M = wL²/12)</option></select></div>
+  </div>
+  <div class="note" style="margin-top:12px">
+    <b>f_cd وf_yd مش متحققين هنا عن قصد.</b> القيم بتتحدد من الكود الساري ومعاملاته (γ_c · γ_s)، ومش هحط رقم من غير نص الكود اللي جنبه.
+    <b>القاعدة:</b> f_cd ≈ 0.85·f_ck/γ_c وf_yd = f_yk/γ_s — <b>المعادلة معروفة، لكن قيمة γ لازم تيجي من نص الكود، مش مني.</b>
+    لو دخّلت القيمتين، الحساب كله يشتغل. لو سبتهما فاضيين، الورقة تقول «مش متحقق» ومتحسبش حديد.
+  </div>
+</section>
+
+<section class="card">
+  <h2><span class="n">2</span> الحسابات</h2>
+<div class="note" style="border-color:#c8892a;background:#fff3e0;margin-bottom:14px">
+  <b style="font-size:15px">تحذير لازم يفضل مع الورقة المطبوعة:</b>
+  <div style="margin-top:6px">الورقة دي بتستخدم <b>معادلات اتزان ميكانيكي</b> (عزم، توازن قوى، مقاومة مقطع).
+  <b>الكود المصري 203/2020 مش متحقق في الورقة دي</b> — البنود المصرية (حد أدنى حديد، ليونة، قص، ترخيم، غطاء اسمي) لسه مش مقروءة.
+  <b>لو المبنى هيتنفذ بكود مصري، لازم البنود المصرية تتراجع قبل التنفيذ.</b>
+  <b>والاعتماد النهائي على مراجعة مهندس منشآت.</b></div>
+</div>
+
+  <div class="tw"><table>
+    <thead><tr><th>#</th><th>الخطوة</th><th>المعادلة</th><th>الناتج</th><th>الوحدة</th></tr></thead>
+    <tbody id="steps"></tbody>
+  </table></div>
+  <div class="hint" id="verdict"></div>
+</section>
+
+<section class="card">
+  <h2><span class="n">3</span> المقطع</h2>
+  <div id="sec"></div>
+</section>
+
+<section class="card">
+  <h2><span class="n">4</span> المواصفة</h2>
+  <div id="spec" class="hint"></div>
+  <div class="hint" style="margin-top:10px;border-top:1px solid #d9e3dc;padding-top:8px">
+    <b>الورقة دي مش بديل عن مراجعة مهندس منشآت.</b> الكود المصري 203/2020 مش متحقق فيها، والبنود المصرية (حد أدنى حديد · ليونة · قص · ترخيم) لازم تتراجع قبل أي تنفيذ.
+  </div>
+  <div style="margin-top:10px"><button class="btn" onclick="window.print()">طباعة / PDF</button>
+    <a class="btn sec" href="beam_section.lsp" download>تنزيل أمر أوتوكاد (LISP)</a></div>
+  <div class="hint" style="margin-top:8px">الملف `beam_section.lsp` بيرسم نفس المقطع في أوتوكاد: أمر <b>BEAMSEC</b>، ستة لايرات منفصلة، وبيعمل فحص الخلوص بنفسه ويوزّع طبقتين لو الأسياخ مش داخلة في صف. <b>مش مجرَّب جوه أوتوكاد عندنا — الهندسة متحقق منها حسابيًا بس.</b></div>
+</section>
+
+<div class="note">
+  <b>حدود الورقة:</b> الحساب للانحناء فقط (قطاع مستطيل، تسليح مفرد). <b>مفيش قص ولا ترخيم ولا تفاصيل تسليح</b> — دول بنود لازم تتقرأ من نص الكود الساري. النتيجة استرشادية للتصميم المبدئي، <b>والاعتماد النهائي على مراجعة مهندس منشآت</b>.
+</div>
+<p style="margin-top:16px"><a href="../index.html">→ رجوع للموسوعة</a></p>
+</div>
+<script>
+(function(){
+  "use strict";
+  var $=function(i){return document.getElementById(i);};
+  function n(i){var v=parseFloat($(i).value);return isFinite(v)?v:0;}
+  function blank(i){return $(i).value.trim()==="";}
+  function f(v,d){if(!isFinite(v))return "—";d=d||0;return v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});}
+
+  function calc(){
+    var L=n("L"), b=n("b"), h=n("h"), c=n("c"), g=n("g"), q=n("q"), gg=n("gg"), gq=n("gq"), db=n("db");
+    var div=parseFloat($("sup").value)||8;
+    var d=h-c-db/2;
+    var wu=gg*g+gq*q;
+    var M=wu*L*L/div;          // kN·m
+    var Med=M*1e6;             // N·mm
+    var rows=[], ok=true;
+    rows.push([1,"الحمل التصميمي","w_u = γ_g·g + γ_q·q",f(wu,2),"kN/m"]);
+    rows.push([2,"العزم التصميمي","M_Ed = w_u·L² ÷ "+div,f(M,1),"kN·m"]);
+    rows.push([3,"العمق الفعّال","d = h − c − d_b/2",f(d,0),"mm"]);
+    var fcd=n("fcd"), fyd=n("fyd");
+    if(blank("fcd")||blank("fyd")||fcd<=0||fyd<=0){
+      ok=false;
+      rows.push([4,"مقاومة الخرسانة","f_cd من الكود","مش متحقق","MPa"]);
+      rows.push([5,"إجهاد الحديد","f_yd من الكود","مش متحقق","MPa"]);
+      rows.push([6,"مساحة الحديد","A_s = M ÷ (f_yd·(d − 0.4x))","مش متحقق","mm²"]);
+    } else {
+      // حل بالتكرار: x من توازن القوى مع A_s = M/(f_yd (d-0.4x))
+      var x=0.25*d;
+      for(var i=0;i<40;i++){
+        var As=Med/(fyd*(d-0.4*x));
+        var xn=As*fyd/(0.8*b*fcd);
+        x=x+(xn-x)*0.7;
+      }
+      var As=Med/(fyd*(d-0.4*x));
+      var Ab=Math.PI*db*db/4;
+      var nbars=Math.ceil(As/Ab);
+      var scl=Math.max(25,db);                 // الحد الأدنى للخلوص الصافي
+      var avail=b-2*(c+10);                    // العرض المتاح داخل الكانة (كانة 10 مفترضة)
+      var mmax=Math.floor((avail+scl)/(db+scl));
+      var layers=1, n1=nbars, n2=0, dEff=d, gap=Math.max(25,db);
+      if(nbars>mmax){
+        if(mmax<2){ layers=99; }
+        else {
+          n1=Math.min(Math.ceil(nbars/2), mmax); n2=nbars-n1;
+          if(n2>mmax){ layers=99; }
+          else {
+            layers=2;
+            var y1=c+10+db/2, y2=c+10+db+gap+db/2;
+            var ybar=(n1*y1+n2*y2)/nbars;
+            dEff=h-ybar;
+          }
+        }
+      }
+      var dUse = (layers===2)? dEff : d;
+      var Asprov=nbars*Ab;
+      var xp=Asprov*fyd/(0.8*b*fcd);
+      var MRd=Asprov*fyd*(dUse-0.4*xp)/1e6;
+      var clearSp = (nbars>1 && layers===1) ? (avail-nbars*db)/(nbars-1) : NaN;
+      var rho=Asprov/(b*d)*100;
+      var xd=xp/dUse;
+      rows.push([4,"مقاومة الخرسانة","f_cd (مدخلة)",f(fcd,1),"MPa"]);
+      rows.push([5,"إجهاد الحديد","f_yd (مدخلة)",f(fyd,0),"MPa"]);
+      rows.push([6,"x المطلوب (على الحديد المطلوب)","x_req = A_s·f_yd ÷ (0.8·b·f_cd)",f(x,1),"mm"]);
+      rows.push([7,"مساحة الحديد المطلوبة","A_s = M_Ed ÷ (f_yd·(d − 0.4x))",f(As,0),"mm²"]);
+      rows.push([8,"x الموفَّر (اللي بيحكم التصميم)","x_prov = A_s,prov·f_yd ÷ (0.8·b·f_cd)",f(xp,1),"mm"]);
+      rows.push([9,"مقاومة المقطع بالحديد الموفَّر","M_Rd = A_s,prov·f_yd·(d − 0.4·x_prov)",f(MRd,1),"kN·m"]);
+      rows.push([10,"عدد الأسياخ","n = A_s ÷ (π·d_b²/4)",nbars+" × Ø"+db,"—"]);
+      var layTxt = "طبقة واحدة";
+      if(layers===2){ layTxt = "طبقتين"; }
+      if(layers===99){ layTxt = "مش داخل"; }
+      var clearTxt = "—";
+      if(layers===1 && isFinite(clearSp)){ clearTxt = f(clearSp,1); }
+      rows.push([10.1,"أقصى أسياخ في صف واحد","m_max = (العرض المتاح + الخلوص) ÷ (d_b + الخلوص)",String(mmax),"سيخ"]);
+      rows.push([10.2,"عدد الطبقات","طبقة واحدة لو n ≤ m_max",layTxt,"—"]);
+      rows.push([10.3,"الخلوص الصافي بين الأسياخ","s = (العرض المتاح − n·d_b) ÷ (n−1)",clearTxt,"mm"]);
+      rows.push([11,"الحديد الموفَّر","A_s,prov = n·π·d_b²/4",f(Asprov,0),"mm²"]);
+      rows.push([12,"نسبة التسليح","ρ = A_s,prov ÷ (b·d)",f(rho,2),"%"]); 
+      rows.push([13,"x/d الموفَّر (اللي بيحكم)","x/d = x_prov ÷ d",f(xd,3),"—"]);
+      rows.push([14,"العمق الفعّال المستخدم","d = h − c − الغطاء الداخلي (± الطبقات)",f(dUse,0),"mm"]);
+      if(layers===99){
+        $("verdict").innerHTML = '<span class="no">التسليح مش داخل:</span> '+nbars+'Ø'+db+' مش بيدخل في عرض '+b+
+          ' mm حتى في طبقتين (أقصى '+(mmax*2)+' سيخ، والخلوص المطلوب '+scl+' mm). '+
+          '<b>كبّر العرض أو القطر أو العمق — الورقة مش هتطبع عدد مستحيل.</b>';
+      } else {
+      $("verdict").innerHTML = "التحقق: M_Rd = "+f(MRd,1)+" kN·m مقابل M_Ed = "+f(M,1)+
+        " kN·m → "+(MRd>=M?'<span class="ok">المقطع كافي للانحناء</span>':'<span class="no">المقطع مش كافي — كبّر h أو زوّد الحديد</span>')+
+        ". <b>الخلوص الصافي "+(layers===1?f(clearSp,1)+" mm":"طبقتين")+"</b> (الحد "+scl+" mm) · "+
+        "<b>x/d = "+f(xd,3)+"</b> (على x_prov = "+f(xp,1)+" mm، وهو اللي بيحكم التصميم — مش x_req = "+f(x,1)+" mm) — حد الليونة <b>مش متحقق هنا</b> (لازم يتقرأ من نص الكود).";
+      }
+      drawSection(b,h,c,db,nbars,Asprov);
+    }
+    if(!ok) $("verdict").innerHTML = '<span class="flag">الحساب موقوف:</span> f_cd وf_yd لازم يجوا من الكود الساري. مش هحسب حديد على مقاومة مخترعة.';
+    var tb=$("steps"); tb.innerHTML="";
+    rows.forEach(function(r){
+      var tr=document.createElement("tr");
+      tr.innerHTML="<td class='mono'>"+r[0]+"</td><td>"+r[1]+"</td><td class='src'>"+r[2]+"</td><td class='mono'>"+r[3]+"</td><td>"+r[4]+"</td>";
+      tb.appendChild(tr);
+    });
+    $("spec").innerHTML = ok ?
+      ("كمرة "+f(b,0)+"×"+f(h,0)+" mm · بحر "+f(L,2)+" m · غطاء "+f(c,0)+" mm · حديد سفلي "+nbars+"Ø"+db+(layers===2?" في طبقتين":"")+
+       " (A_s,prov = "+f(Asprov,0)+" mm²) · خرسانة f_cd = "+f(fcd,1)+" MPa · حديد f_yd = "+f(fyd,0)+" MPa. "+
+       "<b>التفاصيل (كانات، تراكب، غطاء اسمي) لسه مش متحققة في الورقة دي.</b>")
+      : "المواصفة مش هتتكتب قبل ما f_cd وf_yd يجوا من الكود الساري.";
+  }
+
+  function drawSection(b,h,c,db,nbars,As){
+    var W=760,H=420, pad=70;
+    var sx=(W-2*pad)/b, sy=(H-2*pad)/h, s=Math.min(sx,sy);
+    var bw=b*s, hh=h*s, x0=(W-bw)/2, y0=(H-hh)/2;
+    var out='<svg viewBox="0 0 '+W+' '+H+'" width="100%" height="'+H+'" role="img" aria-label="مقطع الكمرة">';
+    out+='<rect x="'+x0+'" y="'+y0+'" width="'+bw+'" height="'+hh+'" fill="#eef4f0" stroke="#0b5d43" stroke-width="2"/>';
+    var bars=Math.min(nbars,8), r=Math.max(3,db*s/2);
+    var avail=bw-2*c*s;
+    for(var i=0;i<bars;i++){
+      var cx=x0+c*s+(bars===1?avail/2:avail*i/(bars-1));
+      var cy=y0+hh-c*s-r;
+      out+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="#0b5d43"/>';
+    }
+    // stirrup
+    out+='<rect x="'+(x0+c*s*0.6)+'" y="'+(y0+c*s*0.6)+'" width="'+(bw-1.2*c*s)+'" height="'+(hh-1.2*c*s)+'" fill="none" stroke="#7fb069" stroke-dasharray="6 4"/>';
+    out+='<foreignObject x="'+(x0+bw+8)+'" y="'+y0+'" width="150" height="60"><div xmlns="http://www.w3.org/1999/xhtml" style="direction:rtl;font-size:12.5px;color:#2a3a33">b = '+b+' mm<br/>h = '+h+' mm</div></foreignObject>';
+    out+='</svg>';
+    $("sec").innerHTML=out+'<div class="hint">المقطع مرسوم بمقياس واحد للعرض والعمق. الأسياخ السفلية = العدد المحسوب (الحد الأقصى المرسوم 8).</div>';
+  }
+
+  ["L","b","h","c","g","q","gg","gq","fcd","fyd","db","sup"].forEach(function(i){
+    var el=$(i); el.addEventListener("input",calc); el.addEventListener("change",calc);
+  });
+  calc();
+})();
+</script>
+<script src="../assets/reveal-guard.js" defer></script>
+<script src="../assets/handasa.js" defer></script>
+<footer class="hs-foot"><div class="wrap hs-fcols"><div><b>هندسة</b><p>موقع واحد لعشرة تخصصات هندسية كانت مواقع منفصلة. تصميم واحد ونافيجيشن واحد، وكل رابط قديم لسه شغال بتحويلة.</p></div><div><b>الأقسام</b><ul><li><a href="../water-atlas/index.html">أطلس الماء</a></li><li><a href="../reference/index.html">المرجع · الموسوعة</a></li><li><a href="https://msalah3003-blip.github.io/construction-management/" target="_blank" rel="noopener">الإنشاءات وإدارة المشروعات</a></li><li><a href="https://msalah3003-blip.github.io/technical-office/" target="_blank" rel="noopener">المكتب الفني</a></li><li><a href="https://msalah3003-blip.github.io/surveying-gis/" target="_blank" rel="noopener">المساحة ونظم المعلومات الجغرافية</a></li><li><a href="https://msalah3003-blip.github.io/geotech-ar/" target="_blank" rel="noopener">الجيوتكنيك</a></li><li><a href="https://msalah3003-blip.github.io/electrical-systems/" target="_blank" rel="noopener">الكهرباء والأنظمة</a></li><li><a href="https://msalah3003-blip.github.io/water-drainage/" target="_blank" rel="noopener">المياه والصرف</a></li><li><a href="https://msalah3003-blip.github.io/architecture-engineer/" target="_blank" rel="noopener">الهندسة المعمارية</a></li></ul></div><div><b>المرجع</b><ul><li><a href="../reference/methodology.html">المنهجية</a></li><li><a href="../reference/sources.html">المصادر</a></li><li><a href="../reference/gaps.html">الفجوات البحثية</a></li><li><a href="../reference/plan.html">خطة التغطية</a></li></ul></div><div><b>الحاسبات</b><ul><li><a href="../reference/calculators/energy.html">حاسبة الطاقة</a></li><li><a href="../reference/calculators/pollution.html">حاسبة الانبعاثات</a></li><li><a href="../reference/calculators/u-value.html">حاسبة العزل</a></li></ul></div></div><div class="wrap hs-fbot"><span>© 2027 هندسة · عالم واحد</span><span>كل رقم بمصدره وتاريخه، وما لم يُتحقق مكتوب «مش متحقق».</span></div></footer>
+<script src="../assets/handasa.js" defer></script>
+</body>
+</html>

@@ -208,78 +208,30 @@ html{scroll-behavior:smooth}
 .sref:hover{background:rgba(11,93,67,.08);text-decoration:none}
 [data-theme="dark"] .sref{border-color:var(--line)}
 
-/* ===== رسوم المداخل والصور ===== */
-.diagram{margin:16px 0 22px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;overflow:hidden}
-.diagram svg{width:100%;height:auto;display:block;border-radius:10px}
-.diagram figcaption{font-size:.82rem;color:var(--grey);margin-top:10px;line-height:1.7}
-.diagram figcaption b{color:var(--green-d)}
-.photo{margin:16px 0 22px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)}
-.photo img{display:block;width:auto;max-width:100%;height:auto;max-height:560px;margin:0 auto;background:#f6f8f7}
-.photo figcaption{font-size:.78rem;color:var(--grey);padding:9px 12px;line-height:1.7}
-.photo figcaption a{color:var(--green)}
-[data-theme="dark"] .diagram{background:#0e1815}
+/* نماذج الحاسبات */
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 18px;margin:6px 0 0}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:.88rem;color:var(--grey)}
+.field .u{font-size:.78rem;opacity:.8}
+.field input,.field select{font:inherit;font-size:.95rem;padding:9px 12px;border:1px solid var(--line);
+  border-radius:9px;background:#fff;color:var(--ink);width:100%}
+[data-theme="dark"] .field input,[data-theme="dark"] .field select{background:#0e1815;color:var(--ink)}
+.field input:focus,.field select:focus{outline:2px solid rgba(11,93,67,.35);outline-offset:1px}
+.panel{border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 20px;background:var(--paper)}
+.panel h2{font-size:1.12rem;margin:0 0 14px;display:flex;align-items:center;gap:9px}
+.panel h2 .n{width:26px;height:26px;border-radius:8px;background:var(--green);color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+#matTable{width:100%;border-collapse:collapse;font-size:.9rem}
+#matTable th,#matTable td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right}
+#matTable input,#matTable select{font:inherit;font-size:.88rem;padding:6px 8px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}
+[data-theme="dark"] #matTable input,[data-theme="dark"] #matTable select{background:#0e1815;color:var(--ink)}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
 
-/* ===== أيقونات بطاقات المجالات ===== */
-.card.dom{position:relative}
-.card.dom .di{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;
-  background:#e8f1e9;border:1px solid #cfe4d5;margin-bottom:10px;transition:transform .3s var(--ease),background .3s}
-.card.dom:hover .di{transform:translateY(-2px) scale(1.04);background:#dff0e4}
-.card.dom .di svg{width:24px;height:24px;fill:none;stroke:var(--green);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.card.dom .dn{position:absolute;left:16px;top:12px;font-size:1.3rem;opacity:.3;margin:0;line-height:1}
-[data-theme="dark"] .card.dom .di{background:#14211d;border-color:var(--line)}
+/* رسم مولّد داخل كل مدخل */
+figure.chart{margin:0;padding:14px 12px 8px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+figure.chart svg{display:block;max-width:100%;height:auto}
+figure.chart figcaption{margin-top:8px;font-size:.78rem;color:var(--grey);text-align:center}
 
-/* ===== الجداول على الموبايل ===== */
-@media (max-width:700px){
-  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap}
-  thead th,tbody td{padding:7px 8px}
-  table.calc{white-space:nowrap;font-size:.8rem}
-  table.calc th{width:auto!important}
-  table.calc th,table.calc td{padding:6px 5px;white-space:nowrap}
-  table.calc input,table.calc select{width:96px;min-width:96px;padding:5px 4px;font-size:.82rem}
-  .fld.wide table{font-size:.82rem}
-}
-
-@media(max-width:700px){
-  .diagram{overflow-x:auto;-webkit-overflow-scrolling:touch}
-  .diagram svg{min-width:620px;width:620px;max-width:none}
-  .diagram::before{content:"↔ اسحب الرسم أفقيًا لرؤيته كاملًا";display:block;font-size:.72rem;color:var(--grey);padding:0 0 6px;text-align:center}
-}
-.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 14px;max-width:100%;min-width:0;display:block}
-.tscroll table{display:table;overflow:visible;margin:0}
-@media(max-width:700px){
-  .chartbox{overflow-x:auto;-webkit-overflow-scrolling:touch}
-  .chartbox svg{min-width:560px;width:560px;max-width:none}
-  .chartbox::before{content:"اسحب الرسم أفقيًا";display:block;font-size:.72rem;color:var(--grey);padding-bottom:6px;text-align:center}
-}
-
-/* ===== قائمة الموبايل: زرار واحد يفتح النافيجيشن ===== */
-.navToggle{display:none}
-@media(max-width:760px){
-  .bar{flex-direction:row !important;align-items:center !important;justify-content:space-between !important;
-       height:auto !important;padding:10px 0 !important;gap:10px !important;flex-wrap:nowrap}
-  .brand{margin-inline-end:auto;font-size:.95rem}
-  .navToggle{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;
-       border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit;cursor:pointer;flex:0 0 auto}
-  .navToggle i{display:block;position:relative;width:18px;height:2px;background:currentColor;border-radius:2px}
-  .navToggle i::before,.navToggle i::after{content:"";position:absolute;left:0;width:18px;height:2px;background:currentColor;border-radius:2px}
-  .navToggle i::before{top:-6px}
-  .navToggle i::after{top:6px}
-  .navToggle[aria-expanded="true"] i{background:transparent}
-  .navToggle[aria-expanded="true"] i::before{top:0;transform:rotate(45deg)}
-  .navToggle[aria-expanded="true"] i::after{top:0;transform:rotate(-45deg)}
-  .topbar{background:#fff;backdrop-filter:none}
-  .nav{display:none;position:absolute;top:100%;inset-inline:0;flex-direction:column;gap:0;flex-wrap:nowrap;
-       background:#fff;border-bottom:1px solid var(--line);padding:6px 16px 12px;font-size:.95rem;
-       box-shadow:0 14px 24px rgba(0,0,0,.10);z-index:30}
-  [data-theme="dark"] .topbar{background:#0b1311}
-  [data-theme="dark"] .nav{background:#0b1311}
-  .nav.open{display:flex}
-  .nav a{padding:11px 2px;border-bottom:1px solid rgba(0,0,0,.06);width:100%}
-  .nav a::after{display:none}
-  .topbar .bar{position:relative}
-}
-
-/* بطاقات المفهوم: نسخة عمودية على الموبايل بدل السحب الأفقي */
 .diagram .ctall{display:none}
 @media(max-width:480px){
   .diagram.cardfig{overflow:visible}
@@ -287,4 +239,9 @@ html{scroll-behavior:smooth}
   .diagram.cardfig svg{min-width:0;width:100%;max-width:100%}
   .diagram.cardfig .cwide{display:none}
   .diagram.cardfig .ctall{display:block}
+}
+
+@media(max-width:700px){
+  figure.chart{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  figure.chart svg{min-width:640px;width:640px;max-width:none}
 }

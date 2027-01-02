@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة OTTV — موسوعة المباني الخضراء</title>
+<link rel="stylesheet" href="../assets/site.css?v=20270102d">
+<link rel="canonical" href="https://msalah3003-blip.github.io/handasa/reference/calculators/ottv.html">
+<link rel="stylesheet" href="../../assets/handasa.css">
+<link rel="stylesheet" href="../../assets/reveal-guard.css">
+<link rel="stylesheet" href="../../assets/site-fixes.css">
+</head>
+<body>
+<header class="hs-top"><div class="wrap hs-bar"><a class="hs-brand" href="../../index.html"><span class="hs-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M6 20V9l6-4 6 4v11"/><path d="M10 20v-5h4v5"/><path d="M9 9.5h6"/></svg></span><span class="hs-name"><b>هندسة</b><i>مرجع وأدوات الهندسة والبناء</i></span></a><nav class="hs-nav" aria-label="أقسام الموقع"><a href="../../index.html">الرئيسية</a><a href="../../sections.html">الأقسام</a><a href="../../water-atlas/index.html">أطلس الماء</a><a href="../../reference/index.html" class="on">المرجع</a><a href="../../tools.html">الحاسبات</a></nav><button id="themeBtn" class="hs-theme" type="button" aria-label="الوضع الليلي" title="الوضع الليلي">☾</button></div></header>
+<main class="wrap">
+<article class="hero entry"><span class="kicker">أداة تحليل</span><h1>حاسبة OTTV — الحمل الحراري الكلي للغلاف</h1>
+<p class="sub">OTTV (Overall Thermal Transfer Value) بيقيس الحرارة الداخلة للمبنى لكل متر مربع من الواجهة. الرقم بوحدة W/m² — وكل ما قل، قلّ حمل التكييف. الحاسبة بتحسب أربع واجهات وترسم مساهمة كل بند.</p></article>
+
+<section class="panel">
+  <h2><span class="n">1</span> المدخلات</h2>
+  <div class="grid2">
+    <div class="field"><label>إجمالي مساحة الواجهة A₀ <span class="u">(m²)</span></label><input type="number" id="a0" value="360" min="1" step="1"></div>
+    <div class="field"><label>مساحة الزجاج A_g <span class="u">(m²)</span></label><input type="number" id="ag" value="90" min="0" step="1"></div>
+    <div class="field"><label>معامل انتقال الحرارة للزجاج U_g <span class="u">(W/m²·K)</span></label><input type="number" id="ug" value="2.8" min="0" step="0.1"></div>
+    <div class="field"><label>معامل التظليل SC <span class="u">(-)</span></label><input type="number" id="sc" value="0.45" min="0" step="0.01"></div>
+    <div class="field"><label>معامل انتقال الحرارة للجزء الصلد U_w <span class="u">(W/m²·K)</span></label><input type="number" id="uw" value="0.507" min="0" step="0.01"></div>
+    <div class="field"><label>فرق الحرارة المكافئ TDeq <span class="u">(K)</span></label><input type="number" id="tdeq" value="12" min="0" step="0.5"></div>
+    <div class="field"><label>فرق حرارة الزجاج ΔT <span class="u">(K)</span></label><input type="number" id="dt" value="8" min="0" step="0.5"></div>
+    <div class="field"><label>الإشعاع الشمسي SF <span class="u">(W/m²)</span></label><input type="number" id="sf" value="180" min="0" step="5"></div>
+  </div>
+  <p class="muted" style="margin:10px 0 0">TDeq وΔT وSF قيم مناخية — الافتراضات هنا توضيحية ومكتوب عليها «مش متحقق»؛ استبدلها بقيم الكود أو ملف المناخ للموقع. U_w الافتراضي 0.507 مأخوذ من حاسبة العزل في هذا الموقع.</p>
+</section>
+
+<section class="panel">
+  <h2><span class="n">2</span> النتيجة</h2>
+  <div class="kpis">
+    <div class="kpi"><div class="lab">OTTV للواجهة</div><div class="val" id="ottv">—</div><div class="note">W/m²</div></div>
+    <div class="kpi"><div class="lab">نسبة الزجاج WWR</div><div class="val" id="wwr">—</div><div class="note">%</div></div>
+    <div class="kpi"><div class="lab">حمل الغلاف للواجهة</div><div class="val" id="load">—</div><div class="note">kW</div></div>
+    <div class="kpi"><div class="lab">مساهمة الزجاج</div><div class="val" id="gshare">—</div><div class="note">% من OTTV</div></div>
+  </div>
+  <div class="math"><div class="mlabel">الحساب كاملًا — قابل لإعادة التنفيذ</div>
+    <div class="mval"><code dir="ltr">OTTV = [ (A_w × U_w × TDeq) + (A_g × U_g × ΔT) + (A_g × SC × SF) ] ÷ A₀</code></div>
+  </div>
+  <svg id="chart" viewBox="0 0 520 190" width="100%" height="190" role="img" aria-label="مساهمة كل بند في OTTV"></svg>
+  <p class="muted" id="chartNote"></p>
+</section>
+
+<section class="panel">
+  <h2><span class="n">3</span> حدود الاستخدام</h2>
+  <ul>
+    <li>OTTV مؤشر للغلاف فقط — مش بديل عن محاكاة المبنى الكاملة (لا يحسب الإشعاع الداخلي ولا التهوية ولا الإشعاع الشمسي الموزع).</li>
+    <li>القيم المناخية (TDeq · ΔT · SF) هي اللي بتحدد النتيجة؛ نتيجة بأرقام افتراضية توضيحية مش حكم على مبنى.</li>
+    <li>OTTV محسوب لواجهة واحدة؛ المبنى كله يحتاج الأربع واجهات والسقف.</li>
+  </ul>
+  <p class="muted">المصدر: تعريف OTTV في أدبيات ASHRAE (نقل الحرارة الكلي عبر الغلاف) — <span class="ltr">ASHRAE Handbook—Fundamentals</span>. معادلة الحساب قياسية، والقيم المناخية مدخلات من المستخدم.</p>
+</section>
+</main>
+<footer class="hs-foot"><div class="wrap hs-fcols"><div><b>هندسة</b><p>موقع واحد لعشرة تخصصات هندسية كانت مواقع منفصلة. تصميم واحد ونافيجيشن واحد، وكل رابط قديم لسه شغال بتحويلة.</p></div><div><b>الأقسام</b><ul><li><a href="../../water-atlas/index.html">أطلس الماء</a></li><li><a href="../../reference/index.html">المرجع · الموسوعة</a></li><li><a href="https://msalah3003-blip.github.io/construction-management/" target="_blank" rel="noopener">الإنشاءات وإدارة المشروعات</a></li><li><a href="https://msalah3003-blip.github.io/technical-office/" target="_blank" rel="noopener">المكتب الفني</a></li><li><a href="https://msalah3003-blip.github.io/surveying-gis/" target="_blank" rel="noopener">المساحة ونظم المعلومات الجغرافية</a></li><li><a href="https://msalah3003-blip.github.io/geotech-ar/" target="_blank" rel="noopener">الجيوتكنيك</a></li><li><a href="https://msalah3003-blip.github.io/electrical-systems/" target="_blank" rel="noopener">الكهرباء والأنظمة</a></li><li><a href="https://msalah3003-blip.github.io/water-drainage/" target="_blank" rel="noopener">المياه والصرف</a></li><li><a href="https://msalah3003-blip.github.io/architecture-engineer/" target="_blank" rel="noopener">الهندسة المعمارية</a></li></ul></div><div><b>المرجع</b><ul><li><a href="../../reference/methodology.html">المنهجية</a></li><li><a href="../../reference/sources.html">المصادر</a></li><li><a href="../../reference/gaps.html">الفجوات البحثية</a></li><li><a href="../../reference/plan.html">خطة التغطية</a></li></ul></div><div><b>الحاسبات</b><ul><li><a href="../../reference/calculators/energy.html">حاسبة الطاقة</a></li><li><a href="../../reference/calculators/pollution.html">حاسبة الانبعاثات</a></li><li><a href="../../reference/calculators/u-value.html">حاسبة العزل</a></li></ul></div></div><div class="wrap hs-fbot"><span>© 2027 هندسة · عالم واحد</span><span>كل رقم بمصدره وتاريخه، وما لم يُتحقق مكتوب «مش متحقق».</span></div></footer>
+<script src="../assets/site.js?v=20270102d" defer></script>
+<script>
+function num(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}
+function calc(){
+  var a0=num('a0'), ag=num('ag'), ug=num('ug'), sc=num('sc'), uw=num('uw'), tdeq=num('tdeq'), dt=num('dt'), sf=num('sf');
+  var aw=Math.max(a0-ag,0);
+  var cWall=aw*uw*tdeq, cCond=ag*ug*dt, cSol=ag*sc*sf;
+  var ottv=a0>0?(cWall+cCond+cSol)/a0:0;
+  var wwr=a0>0?100*ag/a0:0;
+  var load=ottv*a0/1000;
+  var gshare=(cWall+cCond+cSol)>0?100*(cCond+cSol)/(cWall+cCond+cSol):0;
+  document.getElementById('ottv').textContent=ottv.toFixed(1);
+  document.getElementById('wwr').textContent=wwr.toFixed(1);
+  document.getElementById('load').textContent=load.toFixed(2);
+  document.getElementById('gshare').textContent=gshare.toFixed(0);
+  var parts=[['حمل الجدار الصلد',cWall],['توصيل الزجاج',cCond],['إشعاع شمسي عبر الزجاج',cSol]];
+  var max=Math.max.apply(null,parts.map(function(p){return p[1];}))||1;
+  var colors=['#0b5d43','#12795a','#7fb069'];
+  var svg='', x=60, w=360, y=26, h=34, gap=16;
+  for(var i=0;i<parts.length;i++){
+    var bw=Math.max(2,parts[i][1]/max*w);
+    svg+='<text x="510" y="'+(y+h/2+5)+'" font-size="12" text-anchor="end" fill="#6b7a72">'+parts[i][0]+'</text>';
+    svg+='<rect x="'+(x+w-bw)+'" y="'+y+'" width="'+bw+'" height="'+h+'" rx="6" fill="'+colors[i]+'"></rect>';
+    svg+='<text x="'+(x+w-bw-8)+'" y="'+(y+h/2+5)+'" font-size="12" text-anchor="end" fill="#12211c">'+parts[i][1].toFixed(0)+' W</text>';
+    y+=h+gap;
+  }
+  document.getElementById('chart').innerHTML=svg;
+  document.getElementById('chartNote').textContent='مجموع البنود = '+(cWall+cCond+cSol).toFixed(0)+' W على مساحة '+a0.toFixed(0)+' m² → OTTV '+ottv.toFixed(1)+' W/m².';
+}
+['a0','ag','ug','sc','uw','tdeq','dt','sf'].forEach(function(id){var e=document.getElementById(id);if(e){e.addEventListener('input',calc);e.addEventListener('change',calc);}});
+calc();
+</script>
+<script src="../../assets/reveal-guard.js" defer></script>
+<script src="../../assets/handasa.js" defer></script>
+</body></html>
