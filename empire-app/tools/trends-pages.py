@@ -1838,6 +1838,25 @@ def apply_card_rules():
     return {"removed": removed, "noindex": noindexed, "restored": restored, "redirect": fixed}
 
 
+def _noindex_in_seo(slug):
+    """هل `ala-ras-build/tools/seo.json` بيدي الصفحة `robots` بادئ بـnoindex؟
+
+    ٢/١ ٠٣:١٨ (main): الخريطة كانت بتقرا وسوم الصفحة على الديسك بس، و`build_seo` بيكتب الوسم
+    بعدها — فصفحة اتحدد لها `noindex` في الخريطة كانت بتفضل في `sitemap.xml` وتوصل لجوجل
+    بإشارتين متضادتين. الملف ده هو اللي بيحكم في الآخر، فالخريطة بتقراه."""
+    _rel = "trends/%s/index.html" % slug
+    for _p in (os.path.join(ROOT, "ala-ras-build", "tools", "seo.json"),
+               os.path.join(ROOT, "tools", "seo.json")):
+        try:
+            with open(_p, encoding="utf-8") as _f:
+                _cfg = json.load(_f)
+        except Exception:  # noqa: BLE001
+            continue
+        _r = ((_cfg.get("pages") or {}).get(_rel) or {}).get("robots") or ""
+        return str(_r).strip().lower().startswith("noindex")
+    return False
+
+
 def write_sitemap(rows=None):
     """One writer, and it lists the pages that exist rather than the rows of this run.
 
@@ -1867,12 +1886,17 @@ def write_sitemap(rows=None):
         if not os.path.isdir(d) or not os.path.exists(idx):
             continue
         # _noindex_page's rule, applied here too: a page taken out of the index leaves the map.
+        # ٢/١ ٠٣:١٨ (main): الوسم على الديسك ممكن يكون لسه `index` لأن `build_seo` بيكتبه بعد
+        # الخريطة، و`seo.json` هو المصدر اللي بيحكم في الآخر — فالخريطة بتقرا الاتنين. والمقروء
+        # بقى الملف كله مش أول ٤٠٠٠ بايت (الوسم في الهيد اللي فيه الـJSON-LD).
         try:
-            with open(idx, encoding="utf-8") as _f:
-                if 'content="noindex' in _f.read(4000):
+            with open(idx, encoding="utf-8", errors="replace") as _f:
+                if 'content="noindex' in _f.read():
                     continue
         except Exception:
             pass
+        if _noindex_in_seo(slug):
+            continue
         # 2027-01-01 (main): a page whose canonical names a twin is not the URL of record. Measured
         # on the live map: 51 locs, 29 of them canonicalised elsewhere. Listing those tells the
         # crawler that two maps claim the same page under two names, so the map carries only pages
