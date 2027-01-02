@@ -90,14 +90,16 @@ else
 fi
 
 # the editor takes a few seconds to mount its CodeMirror; wait for it, do not guess
+# ٢/١ ١١:٤٥ (main): المحرّر بقى بيتحمّل بعد ~٤٠ ثانية، والانتظار القديم (٨×٣=٢٤ث) كان بيسقط
+# بوست سليم. بقى ٢٠ محاولة × ٣ ثواني = ٦٠ ثانية، وبيوقف أول ما الكود يونت.
 READY=0
-for i in 1 2 3 4 5 6 7 8; do
+for i in $(seq 1 20); do
  if tools cloud_browser execute-js --lease-id="$LEASE" --tab-id="${TAB:-1}" \
  --script 'const w=document.querySelector(".CodeMirror"); return {cm:!!(w&&w.CodeMirror)};' --json 2>&1 \
  | grep -q '"cm":true'; then READY=1; break; fi
  sleep 3
 done
-[ "$READY" = "1" ] || die "editor never mounted a CodeMirror body (waited ~24s)"
+[ "$READY" = "1" ] || die "editor never mounted a CodeMirror body (waited ~60s)"
 
 # 3. Title by real keystrokes (Blogger ignores synthetic value sets)
 TREF=""
