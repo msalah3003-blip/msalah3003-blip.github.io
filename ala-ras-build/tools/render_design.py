@@ -1847,6 +1847,17 @@ def qism_page(site, name, key, stories):
     prefix = '../../'
     present = {a['section'] for a in stories}
     sec = [a for a in stories if a['section'] == name]
+    # 2027-01-02 (main 10:00): سجل بقسم مش من التمانية (زي «سفر») كان بيتكتب بصفحة
+    # وفتات خبزه يشاور على qism/world، بس ما بيتحطش في أي صفحة قسم — يعني صفحة يتيمة
+    # بلينك واحد. بنضمّه لقسم عالم (نفس اللي الفتات بيشاور عليه) بدل ما يتوه.
+    # دفعة 2027-01-02 10:21 — نفس الإصلاح اللي اتحط في جذر الريبو بالغلط.
+    if key == 'world':
+        _known = set(SECKEY)
+        _orph = [a for a in stories if (a.get('section') or '') not in _known
+                 and a['slug'] not in {b['slug'] for b in sec}]
+        if _orph:
+            sec = sec + _orph
+            sec.sort(key=lambda a: (a.get('first_published') or a.get('published') or ''), reverse=True)
     if not sec:
         return None  # قسم فاضي: مفيش صفحة، والمحرّك بيشيل المجلد القديم
     lead = sec[0]
