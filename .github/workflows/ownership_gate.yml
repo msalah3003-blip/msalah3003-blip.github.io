@@ -192,20 +192,17 @@ jobs:
         # publisher's images were reverted 54 seconds after they landed and its agent had no way
         # to know. Everything the reader needs - the pusher recorded on the commit, the refused
         # path, the missing trailer - is written here once and reused by the issue and the revert.
-        # 2027-01-02 (main): كان `rc == '1'` بس، فكل صفوف rc=3 (مسار بلا مالك) اتكتبت
-        # `agent: none` وهو معروف في الـtrailer — ٢٠١١ صف النهاردة. البوابة نفسها بتطبع
-        # `agent:` و`pusher:` على المسارين، فالاستخراج بيتشغل على الاتنين.
-        if: steps.check.outputs.rc == '1' || steps.check.outputs.rc == '3'
+        if: steps.check.outputs.rc == '1'
         id: why
         run: |
           pusher=$(sed -n 's/^pusher: //p' /tmp/gate.out | head -1)
           agent=$(sed -n 's/^agent: //p' /tmp/gate.out | head -1)
           echo "pusher=$pusher" >> "$GITHUB_OUTPUT"
           echo "agent=$agent" >> "$GITHUB_OUTPUT"
-          echo "::error::ownership gate refused ${{ github.sha }} — pushed by ${pusher:-unknown}; the exit is recorded in gate-exits.jsonl and named in one issue for this commit"
+          echo "::error::ownership gate refused ${{ github.sha }} — pushed by ${pusher:-unknown}; the exit is recorded in gate-exits.jsonl, no issue is opened"
 
       - name: Keep the full gate output
-        if: steps.check.outputs.rc == '1' || steps.check.outputs.rc == '3'
+        if: steps.check.outputs.rc == '1'
         uses: actions/upload-artifact@v4
         with:
           name: gate-output-${{ github.sha }}
@@ -254,7 +251,6 @@ jobs:
                   if '/' in tok:
                       paths.append(tok)
           paths = sorted(set(paths)) or ['(unreported)']
-          open('/tmp/exit-paths.txt', 'w', encoding='utf-8').write('\n'.join(paths) + '\n')
           now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat().replace('+00:00', 'Z')
           with open('gate-exits.jsonl', 'a', encoding='utf-8') as f:
               for pth in paths:
@@ -275,35 +271,6 @@ jobs:
           done
           if [ "$ok" != "1" ]; then
             echo "::warning::gate-exits.jsonl could not be pushed; this exit is recorded in this run's log only"
-          fi
-          # 2027-01-02 (main): نفس قاعدة rc=3 — إيشو واحد لكل كوميت، فيه الـsha والوكيل والعدد وأول
-          # ٢٠ مسار. قبل كده مفيش إيشو خالص على rc=1 (٤٤٣ صف في يوم، ١٣٨ دفعة، وصفر تنبيه)،
-          # والمخالفة كانت بتعدّي صامتة. الرن يفضل أخضر — الإشارة في الإيشو.
-          python3 - "$sha" "${agent:-none}" "${pusher:-unknown}" > /tmp/refused-title.txt <<'PY'
-          import sys
-          sha, agent, pusher = sys.argv[1], sys.argv[2], sys.argv[3]
-          try:
-              paths = [p for p in open('/tmp/exit-paths.txt', encoding='utf-8').read().splitlines() if p]
-          except Exception:
-              paths = ['(unreported)']
-          shown = '\n'.join('- `%s`' % p for p in paths[:20])
-          more = '\n… و%d مسار كمان، كلهم في `gate-exits.jsonl`.' % (len(paths) - 20) if len(paths) > 20 else ''
-          body = ('دفعة `%s` عدّلت **%d مسار** مش من حق الوكيل اللي دفع، والمسار اترجع.\n\n'
-                  '- الوكيل: `%s`\n- الدافع: `%s`\n'
-                  '- المطلوب: الشغل يتعمل من الوكيل المالك للمسار، أو المالك يمنح المسار في `owners.json`.\n\n'
-                  '%s%s\n\n(سجل: `gate-exits.jsonl` — `mode: log-only`)'
-                  % (sha, len(paths), agent, pusher, shown, more))
-          open('/tmp/refused-body.md', 'w', encoding='utf-8').write(body)
-          print('[refused] %s — %d path(s)' % (sha[:9], len(paths)))
-          PY
-          TITLE=$(cat /tmp/refused-title.txt)
-          num=$(gh issue list --label refused-path --state open --search "$TITLE in:title" --json number,title --jq '.[] | select(.title==env.TITLE) | .number' 2>/dev/null | head -1 || true)
-          if [ -n "$num" ]; then
-            gh issue comment "$num" --body-file /tmp/refused-body.md >/dev/null 2>&1 || echo "::warning::could not comment on issue $num"
-          else
-            gh issue create --title "$TITLE" --body-file /tmp/refused-body.md --label refused-path >/dev/null 2>&1 \
-              || gh issue create --title "$TITLE" --body-file /tmp/refused-body.md >/dev/null 2>&1 \
-              || echo "::warning::could not open the refusal issue for $sha"
           fi
           exit 0
       - name: Revert a refused commit
@@ -422,36 +389,20 @@ jobs:
           if [ "$ok" != "1" ]; then
             echo "::warning::gate-exits.jsonl could not be pushed; this escalation is in the run log only"
           fi
-          # 2027-01-02 (main): إيشو واحد لكل **كوميت**، مش لكل مسار. المقيس قبل التغيير: ٢٠١١ صف
-          # escalated لـ١١ دفعية في يوم واحد، ودفعتين (١٢٨٦ و٥٩٦ ملف) فتحوا ١٨٨٢ إيشو — ٢٠١٣ إيشو
-          # في اليوم على اللوحة اللي كل الوكلاء بتقراها، فمحدش بقى بيقراها. العدد والوكيل في إيشو
-          # واحد لكل دفعة، وأول ٢٠ مسار، والبقية في gate-exits.jsonl. نفس الإيشو بيتحدّث بكومنت
-          # لو نفس الدفعة اتحكم عليها تاني.
-          python3 - "$sha" "${agent:-$pusher}" "${pusher:-unknown}" > /tmp/escalation-title.txt <<'PY'
-          import sys
-          sha, agent, pusher = sys.argv[1], sys.argv[2], sys.argv[3]
-          paths = [p for p in open('/tmp/escalated-paths.txt', encoding='utf-8').read().splitlines() if p]
-          short = sha[:9]
-          title = '[unowned] %s — %d path(s)' % (short, len(paths))
-          shown = '\n'.join('- `%s`' % p for p in paths[:20])
-          more = '\n… و%d مسار كمان، كلهم في `gate-exits.jsonl`.' % (len(paths) - 20) if len(paths) > 20 else ''
-          body = ('دفعة `%s` عدّلت **%d مسار** مش مسجّل في `owners.json`.\n\n'
-                  '- الوكيل: `%s`\n- الدافع: `%s`\n'
-                  '- الشغل نزل ومش هيرجع. المطلوب: حد ياخد المسارات ويتسجّل مالكها في `owners.json`.\n\n'
-                  '%s%s\n\n(سجل: `gate-exits.jsonl` — `mode: escalated`)'
-                  % (sha, len(paths), agent, pusher, shown, more))
-          open('/tmp/escalation-body.md', 'w', encoding='utf-8').write(body)
-          print(title)
-          PY
-          TITLE=$(cat /tmp/escalation-title.txt)
-          num=$(gh issue list --label unowned-path --state open --search "$TITLE in:title" --json number,title --jq '.[] | select(.title==env.TITLE) | .number' 2>/dev/null | head -1 || true)
-          if [ -n "$num" ]; then
-            gh issue comment "$num" --body-file /tmp/escalation-body.md >/dev/null 2>&1 || echo "::warning::could not comment on issue $num"
-          else
-            gh issue create --title "$TITLE" --body-file /tmp/escalation-body.md --label unowned-path >/dev/null 2>&1 \
-              || gh issue create --title "$TITLE" --body-file /tmp/escalation-body.md >/dev/null 2>&1 \
-              || echo "::warning::could not open the escalation issue for $sha"
-          fi
+          # إيشو واحد لكل مسار: عنوان ASCII ثابت + ليبل، والبحث بالاتنين.
+          while IFS= read -r pth; do
+            [ -z "$pth" ] && continue
+            export TITLE="[unowned] $pth"
+            body=$(printf 'المسار `%s` اتعدّل في %s من %s، ومفيش حد مسجّل عليه في `owners.json`.\n\nالشغل نزل ولا اترجعش. المطلوب: حد ياخد المسار ويتسجّل مالكه في `owners.json`.\n\n(سجل: `gate-exits.jsonl` — `mode: escalated`)' "$pth" "$sha" "${agent:-$pusher}")
+            num=$(gh issue list --label unowned-path --state open --search "$TITLE in:title" --json number,title --jq '.[] | select(.title==env.TITLE) | .number' 2>/dev/null | head -1 || true)
+            if [ -n "$num" ]; then
+              gh issue comment "$num" --body "$body" >/dev/null 2>&1 || echo "::warning::could not comment on issue $num"
+            else
+              gh issue create --title "$TITLE" --body "$body" --label unowned-path >/dev/null 2>&1 \
+                || gh issue create --title "$TITLE" --body "$body" >/dev/null 2>&1 \
+                || echo "::warning::could not open an issue for $pth"
+            fi
+          done < /tmp/escalated-paths.txt
           exit 0
 
       - name: Say it in the room, not only in a file
