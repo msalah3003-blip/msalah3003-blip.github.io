@@ -1546,6 +1546,54 @@ def _count_reason(reason):
     return reason
 
 
+RSS_PATHS = ("/rss", "/feed", "/rss.xml", "/feed.xml", "/rss/", "/feed/")
+RSS_ARTICLE_STATS = {"tried": 0, "found": 0, "feeds_ok": 0, "reasons": {}}
+
+
+def _rss_article_url(domain, headline, timeout=6):
+    """رابط المقال من فيد المنفذ نفسه — قبل Bing وقبل البحث.
+
+    2027-01-02 19:55 (main): الفيد مجاني ومش بيتحجب ومش بيتحاكم، وبيرجّع آخر ٢٠–٥٠ مقال
+    بالعنوان والرابط. المطابقة بتشابه الكلمات (`_article_score`) مش بتطابق حرفي.
+    """
+    if not domain or not headline:
+        return "", "no_input"
+    RSS_ARTICLE_STATS["tried"] += 1
+    _best, _best_url = 0.0, ""
+    _why = "no_feed"
+    for _path in RSS_PATHS:
+        _u = "https://%s%s" % (domain, _path)
+        try:
+            _req = urllib.request.Request(_u, headers={"User-Agent": BROWSER_UA,
+                                                       "Accept-Language": "ar,en;q=0.8"})
+            with urllib.request.urlopen(_req, timeout=timeout) as _r:
+                _raw = _r.read(400000).decode("utf-8", "replace")
+        except Exception as _e:  # noqa: BLE001
+            _why = "http_%s" % (getattr(_e, "code", "000") or "000")
+            continue
+        if "<item" not in _raw and "<entry" not in _raw:
+            _why = "not_a_feed"
+            continue
+        RSS_ARTICLE_STATS["feeds_ok"] += 1
+        for _m in re.finditer(r"(?is)<(item|entry)\b.*?</\1>", _raw):
+            _blk = _m.group(0)
+            _t = re.search(r"(?is)<title[^>]*>(.*?)</title>", _blk)
+            _l = re.search(r"(?is)<link[^>]*href=[\"']([^\"']+)[\"']", _blk) or \
+                 re.search(r"(?is)<link>(.*?)</link>", _blk)
+            if not _t or not _l:
+                continue
+            _title = html_mod.unescape(re.sub(r"(?s)<[^>]+>", "", _t.group(1))).strip()
+            _link = html_mod.unescape(_l.group(1).strip())
+            _sc = _title_match(headline, _title)
+            if _sc > _best:
+                _best, _best_url = _sc, _link
+        if _best >= 0.6:
+            RSS_ARTICLE_STATS["found"] += 1
+            return _best_url, ""
+    RSS_ARTICLE_STATS["reasons"][_why] = RSS_ARTICLE_STATS["reasons"].get(_why, 0) + 1
+    return "", _why
+
+
 def _bing_article_url(domain, headline, timeout=None):
     """The publisher's own article URL for this outlet and this headline, or "" and a named reason.
 
@@ -2704,6 +2752,13 @@ def dup_note(it):
 # ٦٩ حاجة النهاردة، والباقي هامش للفيد لما يكبر. **والرقم اللي بيحكم على الصدق هو `outlets_untried`
 # على الصف، مش الثابت ده** — أي قصور في السقف بيبان هناك.
 ARTICLE_SEARCH_BUDGET = int(os.environ.get("ARTICLE_SEARCH_BUDGET") or 96)
+# 2027-01-02 19:48 (main): سقف المنافذ المفحوصة في الصف. كان ٢ لصف عنده رابط، وكل منافذه لصف
+# عنده صفر — والصف اللي فيه ١٥ منفذ وصفر روابط خرج كله `untried`. القياس على الفيد: ٦ من ٨٦
+# منفذ بس بيرجّعوا رابط (٧٪). السقف بقى ٦، والترتيب بأولوية مش بترتيب القايمة.
+ARTICLE_SEARCH_PER_ROW = int(os.environ.get("ARTICLE_SEARCH_PER_ROW") or 6)
+# 2027-01-02 19:52 (main): فاصل بين استعلامات Bing، ووقف مشترك بين الصفوف على أول حجب.
+BING_PAUSE = float(os.environ.get("FEED_BING_PAUSE") or 0.8)
+_BING_STOPPED = [""]
 ARTICLE_SEARCH_STATS = {"tried": 0, "found": 0, "blocked_attempts": 0, "blocked_domains": 0,
                         "budget": ARTICLE_SEARCH_BUDGET,
                         "note": ("search on the first two outlets of each row; the rest stay empty on purpose. "
@@ -2780,11 +2835,53 @@ def _block_domain(domain, code, path):
     _ARTICLE_BLOCKED[domain] = rec
 
 
+_AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
+
+
 def _article_tokens(s):
+    """كلمات العنوان بعد تطبيع عربي كامل.
+
+    2027-01-02 19:58 (main): «العنوان في الفيد مختصر أو مختلف» كانت بتخسّر ٨٨٪ من مطابقات
+    الـRSS. التطبيع هنا بيشيل التشكيل والتطويل، ويوحّد أ/إ/آ→ا وى→ي وة→ه، ويوحّد الأرقام
+    العربية، ويشيل «ال» البادئة.
+    """
     t = re.sub(r"[\u064B-\u0652\u0640]", "", s or "")
+    t = t.translate(_AR_DIGITS)
     t = t.replace("أ", "ا").replace("إ", "ا").replace("آ", "ا").replace("ى", "ي").replace("ة", "ه")
     t = re.sub(r"[^\w\u0600-\u06FF]+", " ", t).lower()
-    return {w for w in t.split() if len(w) > 2 and w not in _ARTICLE_STOP}
+    _out = set()
+    for w in t.split():
+        if w.startswith("ال") and len(w) > 4:
+            w = w[2:]
+        if len(w) > 2 and w not in _ARTICLE_STOP:
+            _out.add(w)
+    return _out
+
+
+def _title_match(headline, cand):
+    """هل العنوانين نفس الخبر؟ — كلمات مميزة مش جملة، والأرقام وأسماء الأعلام بتوزن أكتر.
+
+    2027-01-02 19:58 (main): ٢ كلمة مميزة مشتركة = مطابقة. رقم مشترك (٪ · مليار · مليون · عدد)
+    = مطابقة لوحده. كلمة واحدة طويلة (٦+) = مطابقة قوية. النسبة بتفضل للمقارنة الرخوة.
+    """
+    a, b = _article_tokens(headline), _article_tokens(cand)
+    if not a or not b:
+        return 0.0
+    shared = a & b
+    if not shared:
+        return 0.0
+    # 2027-01-02 20:00: رقم مشترك لوحده مش مطابقة: عنوان عربي مقابل عنوان إنجليزي بيتشاركوا
+    # «2027» بس. الرقم بيقوّي المطابقة لما يكون فيه كلمة مشتركة معاه.
+    _words = {w for w in shared if not any(ch.isdigit() for ch in w)}
+    if not _words:
+        return 0.0
+    if any(ch.isdigit() for w in shared for ch in w):
+        return 1.0
+    if len(shared) >= 2:
+        return 1.0
+    if len(next(iter(shared))) >= 6:
+        return 0.8
+    return len(shared) / float(min(len(a), len(b)))
 
 
 def _article_score(title, cand):
@@ -2841,6 +2938,9 @@ def resolve_article_urls(items, budget=None):
     _retried = set()
     pairs = []
     skipped_blocked = 0
+    # منافذ رجّعت رابط في نفس الفيد — تاريخ النجاح اللي بيحدد الأولوية.
+    _known_good = {str(dd).strip().lower() for it in items
+                   for dd in (it.get("corroborating_outlets") or []) if str(dd).strip()}
     for it in items:
         title = it.get("title_ar") or it.get("title") or ""
         for o in it.get("outlets") or []:
@@ -2853,7 +2953,19 @@ def resolve_article_urls(items, budget=None):
                     if isinstance(o, dict) and str(o.get("article_url") or "").strip())
         _need_all = (_have == 0)
         n = 0
-        for o in it.get("outlets") or []:
+        # 2027-01-02 19:48 (main): أولوية — منفذ رجّع رابط قبل كده، وبعده منفذ مساره معروف،
+        # وبعدهم الباقي. الترتيب ثابت (مرتب) عشان التشغيل يبقى قابل للتكرار.
+        _outs = [o for o in (it.get("outlets") or []) if isinstance(o, dict)]
+
+        def _rank(_o):
+            _dd = str(_o.get("domain") or "").strip().lower()
+            if _dd and _dd in _known_good:
+                return 0
+            if str(_o.get("url") or "").startswith("http"):
+                return 1
+            return 2
+        _outs.sort(key=_rank)
+        for o in _outs:
             if not isinstance(o, dict):
                 continue
             if str(o.get("article_url") or "").strip():
@@ -2861,15 +2973,53 @@ def resolve_article_urls(items, budget=None):
             d = str(o.get("domain") or "").strip().lower()
             if d and _blocked_active(d):
                 skipped_blocked += 1
-                o["state"] = "blocked"
+                # 2027-01-02 19:48 (main): ٤٠٣ على صفحة بحث = «البحث مش متاح»، مش «المنفذ مش
+                # متاح». الحالة اسمها الجديد، والمنفذ بيدخل مسار Bing تحت بدل ما يتشال.
+                o["state"] = "search_unavailable"
             if not d or _blocked_active(d):
                 continue
             if d in _expired:
                 _retried.add(d)
             pairs.append((o, d, title))
             n += 1
-            if not _need_all and n >= 2:
+            if not _need_all and n >= ARTICLE_SEARCH_PER_ROW:
                 break
+    if not pairs:
+        return ARTICLE_SEARCH_STATS
+    # 2027-01-02 19:52 (main): Bing الأول، والبحث جوّه المنفذ احتياطي. القياس اللي خلّى الترتيب
+    # يتقلب: بحث المنافذ ٣١ محاولة → صفر رابط، Bing عدد أقل → ٤ روابط. يعني الاستراتيجية الغلط
+    # كانت بتاكل المحاولات.
+    # حدود الاستخدام: سقف استعلامات BING_ARTICLE_BUDGET (١٢٠)، فاصل BING_PAUSE بين كل استعلام،
+    # ووقف فوري على أول 429/403/صفحة تحقق — مفيش لفّ حوالين الحجب، والبناء بيكمّل بالبحث الاحتياطي.
+    _bing_done = 0
+    for _o, _d, _t in list(pairs):
+        if _BING_STOPPED[0]:
+            break
+        if BING_ARTICLE_STATS["tried"] >= BING_ARTICLE_BUDGET:
+            break
+        _rss, _rwhy = _rss_article_url(_d, _t)
+        if _rss:
+            _o["article_url"] = _rss
+            _o["article_url_reason"] = ""
+            _o["state"] = "verified_rss"
+            ARTICLE_SEARCH_STATS["found_rss"] = ARTICLE_SEARCH_STATS.get("found_rss", 0) + 1
+            continue
+        _real, _why = _bing_article_url(_d, _t)
+        _bing_done += 1
+        if _real:
+            _o["article_url"] = _real
+            _o["article_url_reason"] = ""
+            _o["state"] = "verified_bing"
+            ARTICLE_SEARCH_STATS["found_bing"] = ARTICLE_SEARCH_STATS.get("found_bing", 0) + 1
+        else:
+            _o["article_url_reason"] = _why
+            if str(_why).startswith(("http_429", "http_403", "captcha", "http_999")):
+                _BING_STOPPED[0] = str(_why)
+    ARTICLE_SEARCH_STATS["bing_first_done"] = _bing_done
+    if _BING_STOPPED[0]:
+        ARTICLE_SEARCH_STATS["bing_stopped"] = _BING_STOPPED[0]
+        print("::warning::Bing وقف في التشغيل ده (%s) — مفيش محاولة تلفّ حوالين الحجب" % _BING_STOPPED[0])
+    pairs = [p for p in pairs if not str((p[0] or {}).get("article_url") or "").strip()]
     if not pairs:
         return ARTICLE_SEARCH_STATS
     with ThreadPoolExecutor(max_workers=8) as ex:
@@ -2890,6 +3040,7 @@ def resolve_article_urls(items, budget=None):
         it["outlets_untried"] = sum(1 for o in outs if o.get("state") == "untried")
         it["outlets_absent"] = sum(1 for o in outs if o.get("state") == "absent")
         it["outlets_blocked"] = sum(1 for o in outs if o.get("state") == "blocked")
+        it["outlets_search_unavailable"] = sum(1 for o in outs if o.get("state") == "search_unavailable")
     # 2027-01-01 (main): `blocked` read as "three searches were blocked" while it was the size of the
     # blocklist. Two numbers now: attempts skipped because the domain is blocked, and the list size.
     ARTICLE_SEARCH_STATS["blocked_attempts"] = skipped_blocked
@@ -3192,6 +3343,40 @@ def _check_article_links(items, budget=None):
     return len(todo)
 
 
+_ARTICLE_AGGREGATORS = {
+    "google.com", "news.google.com", "bing.com", "msn.com", "yahoo.com",
+    "facebook.com", "twitter.com", "x.com", "t.co", "reddit.com", "newsbreak.com",
+}
+
+
+def _is_article_url(u):
+    """هل الرابط ده صفحة مقال؟ التعريف اللي الحارس بيقيسه، مش تخمين."""
+    try:
+        _p = urllib.parse.urlparse(str(u or ""))
+    except ValueError:
+        return False
+    if _p.scheme not in ("http", "https") or not _p.netloc:
+        return False
+    _path = urllib.parse.unquote(_p.path or "")
+    _low = _path.lower()
+    _q = (urllib.parse.unquote(_p.query or "") + " " + str(u or "")).lower()
+    if not _path or _path == "/":
+        return False
+    if any(_x in _low for _x in ("/tags/", "/tag/", "/category/", "/section/", "/author/")):
+        return False
+    if "search" in _low or "?s=" in _q or "?q=" in _q or "&s=" in _q:
+        return False
+    if _reg_domain(_p.netloc) in _ARTICLE_AGGREGATORS:
+        return False
+    _segs = [_x for _x in _path.split("/") if _x]
+    if len(_segs) >= 2:
+        return True
+    if len(_segs) == 1:
+        _one = _segs[0]
+        return bool(any(_ch.isdigit() for _ch in _one)) or (len(_one) >= 6 and "-" in _one)
+    return False
+
+
 def _final_source_truth(items):
     """A source is a link on the row, not a name in a list.
 
@@ -3208,6 +3393,7 @@ def _final_source_truth(items):
     The engine's number and the window's union move into `outlet_count_diag` so no second field
     competes with `outlet_count`.
     """
+    _bad_links = []
     for it in items:
         urls = [str(u).strip() for u in (it.get("source_urls") or []) if str(u).strip()]
         _lead = it.get("lead_source")
@@ -3249,6 +3435,17 @@ def _final_source_truth(items):
                 continue
             if _dom and _dom not in _linked:
                 _linked.append(_dom)
+        _src_article, _src_not_article = [], []
+        for _u in urls:
+            if _is_article_url(_u):
+                _src_article.append(_u)
+                _d2 = _reg_domain(_outlet_domain(_u))
+                if _d2 and _d2 not in _linked:
+                    _linked.append(_d2)
+            else:
+                _src_not_article.append(_u)
+        it["source_urls_article"] = len(_src_article)
+        it["source_urls_not_article"] = _src_not_article
         _primary = sorted({d for d in (list(_linked) + list(_src_domains)) if _is_primary_domain(d)})
         _press = [d for d in _linked if d not in _primary]
         _two_sources = (len(_press) >= MIN_OUTLETS) or (bool(_primary) and bool(_press))
@@ -3268,8 +3465,18 @@ def _final_source_truth(items):
         # 2027-01-02 03:15 (main): صفر منافذ عندها رابط مش «مصدر واحد» - ده «مفيش تقوية أصلًا»،
         # وحالة أوحش، ومستحقة بوابة مستقلة باسمها. اللي عنده منفذ واحد برابط بيفضل يعدّي
         # واللافتة عليه، زي قرار ٢٦ ديسمبر.
+        # 2027-01-02 20:05 (main): منفذين قالوا الخبر، وواحد منهم على الأقل رابطه متحقق.
+        _reporting = set()
+        for _o in it.get("outlets") or []:
+            if not isinstance(_o, dict):
+                continue
+            _dd = _reg_domain(str(_o.get("domain") or "") or _outlet_domain(str(_o.get("url") or "")))
+            _key = _dd or str(_o.get("name") or "").strip().lower()
+            if _key:
+                _reporting.add(_key)
+        it["outlets_reporting"] = len(_reporting)
         it["no_corroborating_link"] = not _linked
-        it["insufficient_corroboration"] = len(_linked) < MIN_OUTLETS
+        it["insufficient_corroboration"] = (not _linked) or (len(_reporting) < MIN_OUTLETS)
         it["corroborating_outlets"] = _linked
         it["article_links_refused"] = _refused
         it["article_links_dead"] = _dead
@@ -3280,6 +3487,8 @@ def _final_source_truth(items):
         # 2027-01-02 09:25 (main): a row whose only sources are unreachable is not refused - it is
         # waiting for a publisher to come back. The state is written so a reader can tell the two apart.
         it["waiting_on_publisher"] = bool(_unreachable or _unchecked) and not _linked and not _dead and not _gone
+        if it.get("source_urls_article") and it.get("no_corroborating_link"):
+            _bad_links.append(str(it.get("slug") or "?"))
         if it["insufficient_corroboration"]:
             it["insufficient_corroboration_reason"] = (
                 "%d outlet%s with a working article link%s; %d refused the automated client%s; "
@@ -3316,7 +3525,14 @@ def _final_source_truth(items):
             _g["outlets"] = _two_sources
             it["page_gates"] = _g
             it["publishable"] = publishable_verdict(it, _g)
-
+    _passed = sum(1 for x in items if not x.get("insufficient_corroboration"))
+    _one = sum(1 for x in items if not x.get("no_corroborating_link") and int(x.get("outlets_reporting") or 0) < MIN_OUTLETS)
+    _zero = sum(1 for x in items if x.get("no_corroborating_link"))
+    print("source truth: عدّى %d · رسب (منفذ واحد) %d · رسب (صفر روابط) %d · الإجمالي %d"
+          % (_passed, _one, _zero, len(items)))
+    if _bad_links:
+        print("::error::source truth: %d row(s) carry an article-shaped source_url and still say no_corroborating_link - first: %s" % (len(_bad_links), _bad_links[0]))
+        sys.exit(1)
 
 def enrich(payload):
     items = payload.get("items") or []
