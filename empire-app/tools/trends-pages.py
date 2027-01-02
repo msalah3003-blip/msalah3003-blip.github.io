@@ -1320,6 +1320,16 @@ def page_html(it, brief, index_rows, article=None, para_cap=12, is_article=False
     if canon and canon_self and canon.rstrip("/") != canon_self.rstrip("/"):
         out = out.replace('<meta name="robots" content="index,follow',
                           '<meta name="robots" content="noindex,follow', 1)
+    # 2027-01-02 18:18 (main): العلامتين بيتكتبوا في كل رندر، والوسم بيتحسب هنا زي ما هو.
+    # السبب: `build_head()` في build_seo.py هي آخر من بيكتب وسم robots وبتكتب فوق اللي هنا،
+    # فبتحوّل الصفحة لـindex في أول بناء. العلامة هي العقد بين المولّد والمنفّذ: المولّد بيقول
+    # السبب، وbuild_head بتنفّذ. مقيس 18:10: ٩ صفحات شايلين علامة «بلا مصدر» وrobots=index،
+    # و٤٢ صفحة canonical بتاعها ≠ نفسها منهم ٢٨ index — كلهم بيرجعوا في أول بناء.
+    # العلامة بتتحط قبل وسم robots مهما كان الوسم index ولا noindex، لأنها بتسجّل السبب مش النتيجة.
+    if canon and canon_self and canon.rstrip("/") != canon_self.rstrip("/"):
+        out = out.replace('<meta name="robots"', _DUP_MARK + '<meta name="robots"', 1)
+    if not _doms:
+        out = out.replace('<meta name="robots"', _NOSOURCE_MARK + '<meta name="robots"', 1)
     # 2027-01-02 16:52 (main): a page holding no source link has no place in the index. Measured on
     # the tree: 9 of 307 pages carried the «مفيش مصدر» line and every one of them was index,follow,
     # 3 of them listed in the root sitemap. The page stays at 200 for anyone who reaches it; it leaves
@@ -1874,6 +1884,7 @@ def _git_date(slug):
 _RETRACT_WORD = "سحب صفحة"
 _ARTLESS_MARK = "<!--trend-articleless-->"
 _NOSOURCE_MARK = "<!--trend-nosource-->"
+_DUP_MARK = "<!--trend-duplicate-->"
 
 
 def _card_article(slug):
@@ -1977,7 +1988,7 @@ def apply_card_rules():
     """القواعد التلاتة على الكروت اللي على الديسك، مش على صفوف الفيد."""
     if not os.path.isdir(OUTDIR):
         return {"removed": 0, "noindex": 0, "restored": 0, "redirect": 0}
-    removed = noindexed = restored = fixed = nosrc = 0
+    removed = noindexed = restored = fixed = nosrc = dup = 0
     # 2027-01-02 16:56 (main): --no-source-only runs this rule alone. Running the whole function
     # today also flips 17 thin pages that the word floor had never been applied to - correct policy,
     # but not what was asked for, and a change nobody asked for is a change nobody checked.
@@ -2047,10 +2058,32 @@ def apply_card_rules():
             if new != h:
                 open(p, "w", encoding="utf-8").write(new)
                 restored += 1
+        # 2027-01-02 18:18 (main): نفس العقد للكارت المكرر — canonical بيشاور على صفحة تانية ←
+        # علامة + noindex. ده بيملّي الـ٢٨ اللي على الديسك من غير رندر كامل؛ والرندر بيكتب العلامة
+        # بنفسه. العلامة بتتحط حتى لو الصفحة noindex لسبب تاني، لأنها بتسجّل السبب مش النتيجة.
+        _can = re.search(r'<link[^>]*rel="canonical"[^>]*href="([^"]+)"', h)
+        _own = SITE + name + "/"
+        _is_dup = bool(_can) and (urllib.parse.unquote(_can.group(1)).rstrip("/")
+                                  != urllib.parse.unquote(_own).rstrip("/"))
+        if _is_dup and _DUP_MARK not in h:
+            new = h.replace('<meta name="robots" content="index,follow',
+                            _DUP_MARK + '<meta name="robots" content="noindex,follow', 1)
+            if new == h:
+                new = h.replace('<meta name="robots"', _DUP_MARK + '<meta name="robots"', 1)
+            if new != h:
+                open(p, "w", encoding="utf-8").write(new)
+                dup += 1
+        elif not _is_dup and _DUP_MARK in h and _ARTLESS_MARK not in h and _NOSOURCE_MARK not in h:
+            new = h.replace(_DUP_MARK, "").replace(
+                'content="noindex,follow', 'content="index,follow', 1)
+            if new != h:
+                open(p, "w", encoding="utf-8").write(new)
+                restored += 1
     print("trends-pages: قواعد الكروت — %d اتشال (صفحة سحب) · %d noindex (بلا مقال) · "
-          "%d noindex (بلا مصدر) · %d رجع index (بقى له مقال) · %d redirect اتصلّح canonical"
-          % (removed, noindexed, nosrc, restored, fixed))
-    return {"removed": removed, "noindex": noindexed, "no_source": nosrc,
+          "%d noindex (بلا مصدر) · %d noindex (كارت مكرر) · %d رجع index (بقى له مقال) · "
+          "%d redirect اتصلّح canonical"
+          % (removed, noindexed, nosrc, dup, restored, fixed))
+    return {"removed": removed, "noindex": noindexed, "no_source": nosrc, "duplicate": dup,
             "restored": restored, "redirect": fixed}
 
 
