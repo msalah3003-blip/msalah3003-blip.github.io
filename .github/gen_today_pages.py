@@ -296,24 +296,11 @@ def build_egypt(now, hours=72):
                       '<p style="font-size:14px;color:#555">أخبار مصرية أقدم من ٧٢ ساعة وحديثة '
                       'عن أسبوعين — مكتوب عليها مداها عشان ما تتلبسش على إنها النهاردة.</p>'
                       '<ol class="todaylist">' + _a + '</ol>')
-    # 2027-01-02 15:40 (main): the page promises «النهاردة» and can be a day old - the timestamps are
-    # honest, but the visitor reads the title first. Measured at 15:39 on 2 Jan: newest story 1 Jan
-    # 14:20 (25h19m) and the page rebuilt at 15:34. One line above the list, and it disappears by
-    # itself on the first build that has a fresher story - no flag, no manual step.
-    STALE_HOURS = 6
-    stale = ''
-    if rows:
-        _gap = (now - rows[0][0]).total_seconds() / 3600.0
-        if _gap > STALE_HOURS:
-            stale = ('<p class="stale" style="margin:14px 0 0;padding:10px 14px;background:#fff8e6;'
-                     'border-right:4px solid #b8860b;font-size:14.5px;color:#5a4a1a;border-radius:4px">'
-                     'آخر تحديث للخبر: %s · %s — مفيش أخبار جديدة من ساعتها.</p>'
-                     % (human(rows[0][0]), stamp(rows[0][0])))
     main = ('<div class="wrap"><p class="crumbs"><a href="../index.html">الرئيسية</a>'
             '<span class="sl">›</span><span>أخبار مصر اليوم</span></p>'
             '<header class="ahead"><span class="kick">مصر</span>'
             '<h1>أخبار مصر اليوم</h1>'
-            '</header>%s</div><div class="wrap"><div class="abody"><div><div class="prose">%s'
+            '</header></div><div class="wrap"><div class="abody"><div><div class="prose">%s'
             '</div></div>'
             '<aside class="aside"><div class="sticky">'
             '<div class="blk"><p class="dek" style="font-family:var(--body,inherit);font-size:15.5px;'
@@ -336,7 +323,7 @@ def build_egypt(now, hours=72):
             '<li><a href="../qism/world/index.html">عالم<span class="s">عالم</span></a></li>'
             '<li><a href="../all/">كل الصفحات<span class="s">فهرس</span></a></li>'
             '</ul></div></div></aside></div></div>'
-            % (stale, items, hours, len(rows), len(archive_rows), hours))
+            % (items, hours, len(rows), len(archive_rows), hours))
     css = ('<style>.todaylist{list-style:none;padding:0;margin:18px 0}'
            '.todaylist li{border-bottom:1px solid #e2dbcc;padding:12px 0}'
            '.todaylist time{display:block;font-size:12.5px;color:#7b7266;margin-bottom:3px}'
