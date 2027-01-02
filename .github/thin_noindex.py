@@ -27,6 +27,7 @@ ROBOTS = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]*>', re.I)
 # even though a visitor looks them up by name. The rule is right for generated empty pages; it is
 # not a measure of a site's own structural pages. The rest of the rule is unchanged.
 STRUCTURAL = {
+    'about/contact/index.html',
     'news/about.html',
     'market/en/assistant/index.html',
     'shop/compare.html',
@@ -72,7 +73,7 @@ def main():
     ap.add_argument('--limit', type=int, default=500)
     ap.add_argument('--dry-run', action='store_true')
     a = ap.parse_args()
-    scanned = thin = marked = already = nohead = sent = structural = 0
+    scanned = thin = marked = already = nohead = sent = structural = explicit = 0
     for root, _d, files in os.walk(a.site):
         for name in files:
             if not name.endswith(('.html', '.htm')):
@@ -94,13 +95,20 @@ def main():
                 sent += 1
                 continue
             thin += 1
-            if 'noindex' in s:
+            _rob = ROBOTS.search(s)
+            if _rob and 'noindex' in _rob.group(0):
                 already += 1
+                continue
+            if _rob and 'index' in _rob.group(0):
+                explicit += 1
                 continue
             if '</head>' not in s:
                 nohead += 1
                 continue
-            tag = '<meta name="robots" content="noindex,follow">'
+            _dir = 'noindex,follow'
+            if _rob and 'max-image-preview:large' in _rob.group(0):
+                _dir += ',max-image-preview:large'
+            tag = '<meta name="robots" content="%s">' % _dir
             new = ROBOTS.sub(tag, s, count=1) if ROBOTS.search(s) else s.replace('</head>', tag + '</head>', 1)
             if not a.dry_run:
                 open(p, 'w', encoding='utf-8', errors='surrogateescape').write(new)
@@ -109,6 +117,7 @@ def main():
     print('thin (<%d chars): %d' % (a.limit, thin))
     print('noindex added   : %d' % marked)
     print('already noindex : %d' % already)
+    print('explicit index  : %d (kept)' % explicit)
     print('no </head>      : %d' % nohead)
     print('sentence titles kept: %d' % sent)
     print('structural pages skipped: %d' % structural)
