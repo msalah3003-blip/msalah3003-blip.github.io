@@ -567,6 +567,12 @@ def main():
             for loc in LOC.findall(open(out, encoding='utf-8').read()):
                 if loc in kept:
                     continue
+                # ٢/١ (main): الفحص لازم ييجي **قبل** فرع «مش في الشجرة» تحت، لأن المستبعدين
+                # مصدرهم ريبو تاني فبيقعوا في الفرع ده وبيتحسبوا غير مفسّرين — الرن 53266822942
+                # وقف بـ«575 dropped page(s) are neither noindex nor in EXCEPTIONS».
+                if excluded(loc):
+                    _excl_dropped += 1
+                    continue
                 path = loc.split(HOST, 1)[-1].split('?', 1)[0].split('#', 1)[0]
                 f = path.lstrip('/')
                 if not f or not os.path.exists(f if os.path.isfile(f) else os.path.join(f, 'index.html')):
@@ -580,9 +586,6 @@ def main():
                     continue
                 if path in EXCEPTIONS:
                     print('drop  named    %s  (%s)' % (loc, EXCEPTIONS[path]))
-                    continue
-                if excluded(loc):
-                    _excl_dropped += 1
                     continue
                 unexplained.append(loc)
             if unexplained:
