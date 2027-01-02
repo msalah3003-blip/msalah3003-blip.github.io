@@ -66,6 +66,11 @@ PROPERTY_SITES = {
     # `little-hearts-world-tv` مش مواقع GitHub — دول بلوجات Blogger حية (200 على blogspot)،
     # فمش مكانهم هنا، و`mostaqbal-alalam` موقوف بقرار main لحد 6 يناير.
     "ashum": "https://msalah3003-blip.github.io/ashum/trends/",
+    # ٢/١ ١٥:٣٠ (main): وجهتين حيّتين كانوا بيتحسبوا «مسار ميّت» وهم مش مسجّلين.
+    # المقيس ٢ يناير ١٥:٣٠: tarikh-hadarat ٢٠٠ («تاريخ وحضارات») · thughrat ٢٠٠
+    # («ثغرات · أمن الذكاء الاصطناعي»). الاتنين مالهمش مجلد trends/ بعد — الباني هيعمله.
+    "tarikh-hadarat": "https://msalah3003-blip.github.io/tarikh-hadarat/trends/",
+    "thughrat": "https://msalah3003-blip.github.io/thughrat/trends/",
 }
 # 2027-01-01: وجهات Blogger الحية — مصدرها `_BLOG_HOSTS` في trends-publish.py. مش مواقع
 # GitHub، فمش مكانها في PROPERTY_SITES، وبتتنشر من مسار تاني. القايمة دي للعدّ بس.
@@ -2257,13 +2262,27 @@ def main():
     _ROUTE_ALIAS = {"simple-explainers": "sharh-bebasata"}
     _norm_route = lambda _v: _ROUTE_ALIAS.get((_v or "").strip(), (_v or "").strip())
     _route = lambda _i: _norm_route(_i.get("route_to"))
+    # ٢/١ ١٥:٣٠ (main): العدّاد كان بيعدّ الصف مرتين — مرة «خاصية تانية» ومرة «مسار ميّت» —
+    # والاسم كان بيكدب كمان: الوجهات مش ميّتة، هي مش مسجّلة. اتصلح الاتنين:
+    # · `unregistered_property` بدل `route_404` (والاسم القديم فاضل كمرادف دورة واحدة).
+    # · `other_property` بقى يستثني غير المسجّل والبلوجات، فالمجموع بقى تفكيك مش تكرار.
+    # · كل عدّاد بقى جنبه قايمة أسماء: عدّاد برقم بيوصف إن فيه مشكلة، وبالاسم بيوصف المشكلة.
     _gate["route_blog"] = sum(
         1 for _i in (feed.get("items") or [])
         if _route(_i) in BLOG_PROPERTIES)
-    _gate["route_404"] = sum(
+    _gate["route_blog_rows"] = [{"route": _route(_i), "slug": _i.get("slug")}
+                                for _i in (feed.get("items") or [])
+                                if _route(_i) in BLOG_PROPERTIES]
+    _gate["unregistered_property"] = sum(
         1 for _i in (feed.get("items") or [])
         if _route(_i) and _route(_i) not in PROPERTY_SITES
         and _route(_i) not in BLOG_PROPERTIES)
+    _gate["unregistered_property_rows"] = [{"route": _route(_i), "slug": _i.get("slug")}
+                                           for _i in (feed.get("items") or [])
+                                           if _route(_i) and _route(_i) not in PROPERTY_SITES
+                                           and _route(_i) not in BLOG_PROPERTIES]
+    # مرادف دورة واحدة: أي قارئ لسه بيقرا `route_404` بيلاقي نفس الرقم، والاسم الجديد هو الصح.
+    _gate["route_404"] = _gate["unregistered_property"]
     thin_born = 0
     _noroute = 0
     _not_publishable = 0
@@ -2282,7 +2301,11 @@ def main():
             _noroute += 1
             continue
         if _row_prop != _prop:
-            _other_property += 1
+            # غير المسجّل والبلوجات ليهم عدّاداتهم — بيعدّوا هنا بس لو وجهتهم خاصية مسجّلة.
+            if _row_prop in PROPERTY_SITES:
+                _other_property += 1
+                _gate.setdefault("other_property_rows", []).append(
+                    {"route": _row_prop, "slug": it.get("slug")})
             continue
         fr = it.get("freshness")
         if it.get("why_not") != "ready" or fr not in ("new", "followup"):
