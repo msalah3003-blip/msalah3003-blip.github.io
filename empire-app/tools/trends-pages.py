@@ -1080,7 +1080,11 @@ def page_html(it, brief, index_rows, article=None, para_cap=12, is_article=False
     # 2026-12-30 14:26 (main): a single-source page is published with a visible label instead of being
     # held back. The two-source rule was taken to stop 318 thin pages, but thinness is length, and the
     # 200-word floor below answers it directly. The count stays as a badge, not as a gate.
-    if (it.get("outlet_count") or 0) < 2:
+    # 2027-01-02 16:33 (main): the confirmation label read outlet_count, which is how many outlets
+    # published the story - not how many sources this page holds. Measured live on
+    # /trends/aldhka-alastnaay-...: the labels said «مؤكد من أكثر من مصدر» while the المصادر block on
+    # the same page said «مصدر واحد», because outlet_count was 7 names and _doms was 1 link.
+    if len(_doms) < 2:
         labels.append("مصدر واحد — الخبر لسه مش مؤكد من مصدر تاني")
     else:
         labels.append("مؤكد من أكثر من مصدر")
@@ -1261,7 +1265,8 @@ def page_html(it, brief, index_rows, article=None, para_cap=12, is_article=False
        # 2027-01-01 (main): outlet_count هو عدد الجهات اللي نشرت الخبر، مش عدد المصادر اللي
        # عندنا. الصفحة كانت بتقول فوق «٢٥ مصدر» وتحت «مصدر واحد» — رقمين متضادين عن نفس الحاجة.
        # المصادر الحقيقية بتتطبع في بلوك «المصادر» من source_urls، واللي فوق بيوصف انتشار الخبر.
-       (esc(str(outlets)) + " جهة نشرت الخبر · ") if outlets else "", esc(field),
+       (("جهة واحدة نشرت الخبر · " if int(outlets) == 1 else esc(str(outlets)) + " جهة نشرت الخبر · ")
+        if outlets else ""), esc(field),
        "\n".join(body), read_more, related, more)
     # 2026-12-31 (وكيل ١٣٨): القاعدة بتتولد مع الصفحة، مش sweep بعد الكتابة — أي مسار بيولّد كارت
     # (منها build-missing-cards.yml اللي بينادي الدوال من غير main) لازم ياخدها. كارت بلا مقال
