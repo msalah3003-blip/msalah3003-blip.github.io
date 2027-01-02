@@ -1,11 +1,11 @@
 {
  "schema": "empire.trends.queue-export/1",
- "generated_at": "2027-01-02T13:00:22Z",
- "source_payload_generated_at": "2027-01-02T12:48:54Z",
+ "generated_at": "2027-01-02T13:54:50Z",
+ "source_payload_generated_at": "2027-01-02T13:43:48Z",
  "input_age_hours": 0.19,
  "age_note": "generated_at is when this file was BUILT. source_payload_generated_at is the engine payload it was built from, and input_age_hours is how old that input was at build time. Show the input age, not the build age: a fresh stamp on a stale input is how a frozen queue reads as a live one.",
  "note": "every row that passed every gate this build and is waiting for a publishing slot. Fields are the ones the production line asked for. Other surfaces (Medium, Quora, social) can take the same rows: the gate work is already done.",
- "count": 112,
+ "count": 113,
  "rows": [
   {
    "topic_id": "t-1e549db767cd",
@@ -1349,6 +1349,90 @@
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
    "why_it_passed": "kind=evergreen (no dated event, no news verb, no casualty count); site fits: alamaq-albihar; phrase «أعمق نقطة في المحيط» measured at 2 views from YouTube Data API v3 (playlistItems.list + videos.list) at 2026-12-12T03:17:34Z",
+   "age_days": null
+  },
+  {
+   "topic_id": "t-285c994a56b7",
+   "topic": "إزاي آيسلندا بتدفّي 90% من بيوتها بحرارة البراكين؟",
+   "question": "إزاي آيسلندا بتدفّي 90% من بيوتها بحرارة البراكين؟",
+   "entity": "طاقة باطن الأرض",
+   "site_slug": "mostaqbal-alalam",
+   "channel": "mostaqbal-alalam",
+   "language": "ar",
+   "kind": "evergreen",
+   "kind_basis": "no dated event, no news verb, no casualty count",
+   "why_now": "1204 views on «طاقة باطن الأرض»",
+   "demand_volume": 1204,
+   "demand_phrase": "طاقة باطن الأرض",
+   "demand_metric": "own_channel_video_views_total",
+   "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+   "demand_fetched_at": "2026-12-12T03:17:34Z",
+   "demand_status": "the phrase names the story, so the number ranks this row",
+   "source_urls": [
+    "https://ar.wikipedia.org/wiki/طاقة_حرارية_جوفية",
+    "https://news.google.com/rss/articles/CBMixwJBVV95cUxQWVloeF9HWlRUcHJDa2ZCNDJHVUxQd1d2WXV1TUs1WFYwQmFramFpdkgwMTVpbE5BRUEwcVZ4TEczWG9IZjk4VzV1Y0g0RHczRVRfY2pkc0UzX1B2Smd2RVhvS2ZZYkJMZG10Um1hX0xtekRvc0lGel9HZkotZlVOamVidkNDM0VaTVdBX2xyLXhjVzFOeFdaUEJtdld2RlJCcGdybmJfWEdJbXQ1VmRkdEhlTE5yckhGaFlxaUszWkZwV055VFRUNjQtblN3NG81VVZXX0ZjUmFaMUR2elp6Yi1SRU8zN2xaOTdUdXpab3VDclV5WUdfWDUzdkJCTTVEUzl6X1lFejQ4bEhWSGpnb19hY2E5S1U5VTJrZE53ejh2cnBQSFFZUVhRRDFHWHRYN0FLN0d5Ym1IMDcxUjN2aENMQUxGREU?oc=5"
+   ],
+   "source_outlets": [],
+   "predecessor_url": null,
+   "angle_hint": "a question the channel is equipped to answer, with no market number behind it",
+   "surfaces": [
+    {
+     "surface": "blogger",
+     "target": "mostaqbal-alalam",
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
+    },
+    {
+     "surface": "social",
+     "target": "x-mohamedsala7o",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "bluesky-estate",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "telegram-oneworldbyai",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "linkedin-personal",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "pinterest-msalah3003",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "tumblr-msalah3003",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "quora",
+     "target": "question-shaped row",
+     "state": "open",
+     "note": "the row is a question, so it is an answer body, not a headline"
+    },
+    {
+     "surface": "medium",
+     "target": "article with sources",
+     "state": "open",
+     "note": "two or more independent sources are already attached"
+    }
+   ],
+   "gate_status": "passed every gate; waiting for a publishing slot",
+   "why_it_passed": "kind=evergreen (no dated event, no news verb, no casualty count); site fits: mostaqbal-alalam; phrase «طاقة باطن الأرض» measured at 1204 views from YouTube Data API v3 (playlistItems.list + videos.list) at 2026-12-12T03:17:34Z",
    "age_days": null
   },
   {
