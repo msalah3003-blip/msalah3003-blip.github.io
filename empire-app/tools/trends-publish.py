@@ -427,6 +427,10 @@ def publishable_verdict(it, gates=None):
     # مفيش تقوية أصلًا - فبيتحجز هنا، و`single_source` يفضل لافتة زي قرار ٢٦ ديسمبر.
     if it.get("no_corroborating_link"):
         _why = it.get("no_corroborating_link_reason") or "no corroborating link"
+    # 2027-01-02 03:45 (main): الموقع بيوعد بمصدرين مستقلين. صف بأقل من منفذين برابط شغال
+    # بيتحجز باسمه، والسبب منفصل عن «صفر منافذ».
+    elif it.get("insufficient_corroboration"):
+        _why = it.get("insufficient_corroboration_reason") or "insufficient corroboration"
     # 2027-01-01 22:12 (main): single_source is a label, not a gate - the 26 Dec decision stands.
     # A one-source story with the label on the page is worth more than a story that never runs.
     elif it.get("why_not") != "ready":
@@ -2656,6 +2660,58 @@ def resolve_article_urls(items, budget=None):
     return ARTICLE_SEARCH_STATS
 
 
+LINK_CHECK_BUDGET = int(os.environ.get("LINK_CHECK_BUDGET") or 120)
+# 2027-01-02 03:45 (main): «الرابط شغال» يعني السيرفر جاوب على العنوان ده. ٢xx و٣xx شغال.
+# ٤٠٣ و٤٠٦ و٤٢٩ = السيرفر شاف الصفحة ورفض العميل الآلي بس - الصفحة موجودة، فبتعدّ شغالة
+# (اتأكدت في المتصفح: رابط alaraby بيرد ٤٠٣ على curl وبيفتح عادي). ٤٠٤ و٤١٠ و٤٥١ و٥xx
+# ومفيش اتصال = مش شغال. القاعدة دي مكتوبة هنا مرة واحدة وبتتطبق على كل منفذ.
+_LINK_REFUSED = {403, 406, 429}
+
+
+def _link_status(url, timeout=8):
+    """HTTP status for one article url, following redirects. 0 when nothing answered."""
+    try:
+        req = urllib.request.Request(url, headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                          "(KHTML, like Gecko) Chrome/120.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,*/*;q=0.8",
+            "Accept-Language": "ar,en;q=0.8"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return int(getattr(r, "status", 0) or 0)
+    except urllib.error.HTTPError as e:
+        return int(e.code or 0)
+    except Exception:
+        return 0
+
+
+def _link_ok(status):
+    """The rule, in one place: a page the server answered for counts as working."""
+    if not status:
+        return False
+    if 200 <= status < 400:
+        return True
+    return status in _LINK_REFUSED
+
+
+def _check_article_links(items, budget=None):
+    """Write `article_url_status` and `article_url_ok` on every outlet that has an article_url."""
+    limit = LINK_CHECK_BUDGET if budget is None else budget
+    todo = []
+    for it in items:
+        for o in it.get("outlets") or []:
+            if isinstance(o, dict) and str(o.get("article_url") or "").strip():
+                todo.append(o)
+    todo = todo[:limit]
+    if not todo:
+        return 0
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        codes = list(ex.map(lambda o: _link_status(str(o["article_url"]).strip()), todo))
+    for o, c in zip(todo, codes):
+        o["article_url_status"] = c
+        o["article_url_ok"] = _link_ok(c)
+    return len(todo)
+
+
 def _final_source_truth(items):
     """A source is a link on the row, not a name in a list.
 
@@ -2680,7 +2736,7 @@ def _final_source_truth(items):
             urls.append(_lead_link)
         _src_domains = {_reg_domain(_outlet_domain(u)) for u in urls}
         _src_domains.discard("")
-        _linked, _named = [], []
+        _linked, _named, _refused, _dead = [], [], [], []
         for o in it.get("outlets") or []:
             if not isinstance(o, dict):
                 _named.append(str(o))
@@ -2689,6 +2745,11 @@ def _final_source_truth(items):
             _dom = _reg_domain(str(o.get("domain") or "") or _outlet_domain(str(o.get("url") or "")))
             if not _art:
                 _named.append(o.get("name") or _dom or "")
+                continue
+            # 2027-01-02 03:45 (main): المنفذ بيقوّي الصف بس لما رابطه شغال. الرابط اللي
+            # السيرفر رد عليه بـ٤٠٣/٤٠٦/٤٢٩ شغال (الصفحة موجودة)، واللي ٤٠٤/٥xx/مفيش اتصال مش شغال.
+            if not o.get("article_url_ok"):
+                (_refused if o.get("article_url_status") in _LINK_REFUSED else _dead).append(_dom or _art)
                 continue
             if _dom and _dom not in _linked:
                 _linked.append(_dom)
@@ -2712,6 +2773,21 @@ def _final_source_truth(items):
         # وحالة أوحش، ومستحقة بوابة مستقلة باسمها. اللي عنده منفذ واحد برابط بيفضل يعدّي
         # واللافتة عليه، زي قرار ٢٦ ديسمبر.
         it["no_corroborating_link"] = not _linked
+        it["insufficient_corroboration"] = len(_linked) < MIN_OUTLETS
+        it["corroborating_outlets"] = _linked
+        it["article_links_refused"] = _refused
+        it["article_links_dead"] = _dead
+        if it["insufficient_corroboration"]:
+            it["insufficient_corroboration_reason"] = (
+                "%d outlet%s with a working article link%s; %d refused the automated client%s; "
+                "%d dead; %d source url%s (%s); %d name%s with no link"
+                % (len(_linked), "" if len(_linked) == 1 else "s",
+                   (" (" + ", ".join(_linked) + ")") if _linked else "",
+                   len(_refused), (" (" + ", ".join(_refused) + ")") if _refused else "",
+                   len(_dead),
+                   len(set(urls)), "" if len(set(urls)) == 1 else "s",
+                   ", ".join(sorted(_src_domains)) or "none",
+                   len(_named), "" if len(_named) == 1 else "s"))
         if it["no_corroborating_link"]:
             it["no_corroborating_link_reason"] = (
                 "%d outlets with an article link; %d source url%s (%s); %d name%s with no link"
@@ -4477,6 +4553,10 @@ def enrich(payload):
     _all_outlets = [o if isinstance(o, dict) else {"name": str(o)}
                     for it in items for o in (it.get("outlets") or [])]
     resolve_article_urls(items)
+    # 2027-01-02 03:45 (main): a link is checked before it is allowed to corroborate.
+    _checked = _check_article_links(items)
+    if _checked:
+        print("trends-publish: checked %d article links" % _checked)
     # 2027-01-02 03:20 (main): the count runs after the links are resolved, because before
     # resolution every outlet is a name and every row looks corroborated.
     _final_source_truth(items)
