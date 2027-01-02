@@ -335,7 +335,6 @@ def site_alive(prop):
 # 2027-01-02 10:10 (main): 249 و250 مش فرق في الجودة، هما نفس المقال. الحد نزل ٢٥٠ -> ٢٠٠،
 # والصف اللي تحت الحد بيتعلّم `short` باسمه عشان يبان، بدل ما يختفي على رقم.
 MIN_PUBLISH_WORDS = int(os.environ.get("MIN_PUBLISH_WORDS") or 200)
-MIN_QUOTE_WORDS = int(os.environ.get("MIN_QUOTE_WORDS") or 800)
 
 
 def publishable_verdict(it, gates=None):
@@ -404,19 +403,16 @@ def publishable_verdict(it, gates=None):
         _block("short: %d body words (floor %d)" % (_words, MIN_PUBLISH_WORDS))
         return False
 
-    # A quote is proof, not a length test. Under 800 words a row with no quote is not enough to stand
-    # on; above it the row is an article that happens to carry no quotation, and it publishes with
-    # the warning on it. Measured on 13:31:07Z: 4 rows of 812-1671 words carried no quote, and
-    # dropping them cost four pages for a missing citation.
+    # ٢/١ ٠٩:٣٢ (main): `MIN_QUOTE_WORDS = 800` اتشال — من هنا ومن سطر التعريف. كان حد **طول**
+    # بيقوم بشغل «هل الخبر متحقق؟»، والبوابة اللي بتجاوب السؤال ده موجودة تحت بالاسم: منفذين
+    # بروابط شغالة (`no_corroborating_link` و`insufficient_corroboration`). والحصيلة كانت معكوسة:
+    # صف ٨٠٠ كلمة من مصدر واحد بيعدّي، وصف ٢٤٩ كلمة بمصدرين بيقع — الأول مش متحقق والتاني متحقق.
+    # الاقتباس بقى لافتة على الصف (`no_quote` في `publishable_warn`)، والدليل بيتقاس بالمنافذ.
     if not _q:
-        if _words < MIN_QUOTE_WORDS:
-            it["page_gates"] = _g
-            _block("no quote and %d body words (need %d)" % (_words, MIN_QUOTE_WORDS))
-            return False
         _warns.append("no_quote")
         if _g.get("body") is False:
-            # the quote requirement also lived inside page_gates.body, so a long article without a
-            # quotation failed one gate later and dropped with no reason written.
+            # the quote requirement also lived inside page_gates.body; with the 800-word rule gone
+            # the row's proof is its working outlets, checked below, not a quotation.
             _g["body"] = True
             it["page_gates_amended"] = "no_quote_body_ok"
 
