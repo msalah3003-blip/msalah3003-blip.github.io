@@ -83,6 +83,15 @@ def _judge(audit_path):
     import glob as _gg
     _have = {os.path.basename(f)[:-5] for f in (_gg.glob(os.path.join(ROOT, "editorial", "*.json"))
                                                 + _gg.glob(os.path.join(ROOT, "src", "editorial", "*.json")))}
+    # ٢/١ ١٣:٢٠ (main): «data/hold/ مش محترم» — السجل المحتجز كان بيرجع لـeditorial/ كل دورة
+    # ويوقف الدورة للأبد. الحجز بقى بيتحسب هنا كمان، مش في cycle.py بس: أي slug في data/hold
+    # مايتعدّش في البوّابة ولا يحجب دفعة، لحد ما يترجّع بيد صاحبه.
+    _hold = {os.path.basename(f)[:-5] for f in _gg.glob(os.path.join(ROOT, "data", "hold", "*.json"))}
+    if _hold:
+        _before = len(rows)
+        rows = [x for x in rows if x.get("slug") not in _hold]
+        if _before != len(rows):
+            print("  · %d صف محتجز في data/hold — متخطّى" % (_before - len(rows)))
     _orphans = [x for x in rows if x.get("slug") and x.get("slug") not in _have]
     if _orphans:
         print("  · %d صف لسجل مش موجود (يتيم) — متخطّى: %s"
