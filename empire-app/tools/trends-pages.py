@@ -1964,7 +1964,28 @@ def enforce_robots():
             continue
         _sib = (os.path.isfile(os.path.join(_prop_dir_rb, "trend-" + _name, "index.html"))
                 or os.path.isfile(os.path.join(_prop_dir_rb, _name, "index.html")))
-        _want = ("index,follow" if (_sib or article_words(_h) >= MIN_ARTICLE_WORDS)
+        # ٢/١ ١٩:٣٠ (main): الـcanonical الأول. صفحة الـcanonical بتاعها مش عليها = نسخة،
+        # ومينفعش تكون index مهما كان «فيه مقال» أو عدد الكلمات. الاستثناء: كارت trends/<slug>
+        # اللي مقاله `trend-<slug>/` (نمط مقصود، main سمح بيه صريح).
+        _canon_other = False
+        _cm = re.search(r'<link rel="canonical" href="([^"]*)"', _h)
+        if _cm:
+            try:
+                def _up(_u):
+                    _t = str(_u or "")
+                    if "//" in _t:
+                        _t = _t.split("//", 1)[1]
+                        _t = _t.split("/", 1)[1] if "/" in _t else ""
+                        _t = "/" + _t
+                    return _t.rstrip("/")
+                _cpath = _up(_cm.group(1))
+                _mepath = _up(SITE + _name + "/")
+                _own = _cpath.endswith("/trend-" + _name)
+                _canon_other = bool(_cpath) and _cpath != _mepath and not _own
+            except Exception:
+                _canon_other = False
+        _want = ("noindex,follow" if _canon_other
+                 else "index,follow" if (_sib or article_words(_h) >= MIN_ARTICLE_WORDS)
                  else "noindex,follow")
         # أول توكن بس هو اللي بيتغيّر، والباقي (max-image-preview… إلخ) بيفضل زي ما هو،
         # والقاعدة idempotent: تشغيل تاني على نفس الصفحة ما بيكتبش حاجة.

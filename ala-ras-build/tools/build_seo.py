@@ -620,6 +620,32 @@ def build_head(page, cfg, base):
     # الصفحة عدّت البوابة أو السجل فيه force_index: true. الوسم بيتحسب هنا لأن أي كتابة قبله بتتمسح.
     _gate_slug = _gate_slug_of(page.rel)
     _gate_failing = bool(_gate_slug) and _gate_slug in _gate_noindex_slugs()
+    # ٢/١ ١٩:٢٩ (main): صفحة الـcanonical بتاعها مش عليها = نسخة، ومينفعش تكون index.
+    # الاستثناء الوحيد اللي main سمح بيه: كارت `trends/<slug>` اللي الـcanonical بتاعه مقاله
+    # `trend-<slug>/` — مطابقة بالبنية مش بالتسمية (١٢ صفحة في الموقع).
+    # قياس على bd45211f: ٣١ صفحة index,follow والـcanonical مش عليها — ١٩ تتصلّح، ١٢ استثناء.
+    # المكان هنا لأن build_head آخر من بيكتب الوسم: جربت القاعدة في enforce_robots وحدها
+    # فعدّلت ٣ صفحات ورجعت index تاني بعد ما trends-pages نادى build_seo في آخر المسار.
+    _canon_other = False
+    _canon_m = re.search(r'<link rel="canonical" href="([^"]*)"', page.head or "")
+    if _canon_m:
+        def _url_path(_u):
+            # مفيش urllib.parse في الملف ده، وبنقارن المسار بس — الشيم والدومين مش مهمين.
+            _t = str(_u or "")
+            if "//" in _t:
+                _t = _t.split("//", 1)[1]
+                _t = _t.split("/", 1)[1] if "/" in _t else ""
+                _t = "/" + _t
+            return _t.rstrip("/")
+        _cpath = _url_path(_canon_m.group(1))
+        _mepath = _url_path(page.url)
+        _card_name = (page.rel.split("/")[1]
+                      if (page.rel or "").startswith("trends/") and (page.rel or "").count("/") >= 2
+                      else "")
+        _is_card_of_own_article = bool(_card_name) and _cpath.endswith("/trend-" + _card_name)
+        _canon_other = bool(_cpath) and _cpath != _mepath and not _is_card_of_own_article
+    if _canon_other:
+        robots = "noindex,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
     if _gate_failing:
         robots = "noindex,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
     # 2027-01-02 18:13 (main): قاعدة «بلا مصدر» بتتكتب في trends-pages.py، والطبقة دي آخر من
@@ -660,7 +686,7 @@ def build_head(page, cfg, base):
     _is_trend = _rel.startswith('/trends/') or '/trends/' in _rel or re.search(r'/trend-[^/]+/index\.html$', _rel)
     _is_retraction = _is_retraction_page or str(title).startswith('تصحيح:')
     if (str(robots).startswith('noindex') and page.is_article and not _is_trend
-            and not _is_retraction and not _gate_failing):
+            and not _is_retraction and not _gate_failing and not _canon_other):
         print('robots: %s مقال مبيتعلّمش noindex — اتساب index,follow' % page.rel)
         robots = 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'
     # 2027-01-02 18:30 (main): الطبقة دي بتضيف noindex ومش بتشيله. لو حسابها طلع index,follow
@@ -1528,6 +1554,108 @@ def gate_guard_line(g):
     return "· حارس البوابة: %d/%d صفحة فاشلة طلعت noindex" % (g["ok"], g["tot"])
 
 
+def _canon_of(text):
+    """مسار الـcanonical ومسار الصفحة، من نصّين. مفيش urllib.parse في الملف ده."""
+    def _up(_u):
+        _t = str(_u or "")
+        if "//" in _t:
+            _t = _t.split("//", 1)[1]
+            _t = _t.split("/", 1)[1] if "/" in _t else ""
+            _t = "/" + _t
+        return _t.rstrip("/")
+    m = re.search(r'<link rel="canonical" href="([^"]*)"', text)
+    return (_up(m.group(1)) if m else ""), m
+
+
+def _is_own_card(rel, cpath):
+    nm = (rel.split("/")[1]
+          if (rel or "").startswith("trends/") and (rel or "").count("/") >= 2 else "")
+    return bool(nm) and cpath.endswith("/trend-" + nm)
+
+
+def canon_sweep(pages):
+    """كنس أخير: أي صفحة `index,follow` والـcanonical مش عليها → `noindex,follow`.
+
+    ٢/١ ١٩:٣٠ (main): القاعدة في build_head لوحدها مش كفاية — وقت بناء الـhead الـcanonical
+    بيكون على الصفحة، وبعدها بيرجع لمسار المقال. الكنس على الملفات بعد كل كاتب هو اللي يثبّت.
+    """
+    fixed, exempt = [], 0
+    for p in pages:
+        try:
+            t = open(p.path, encoding="utf-8", errors="ignore").read()
+        except OSError:
+            continue
+        cpath, _m = _canon_of(t)
+        mepath = _canon_of('<link rel="canonical" href="%s">' % (p.url or ""))[0]
+        if not cpath or cpath == mepath:
+            continue
+        if _is_own_card(p.rel, cpath):
+            exempt += 1
+            continue
+        if 'content="index' not in t:
+            continue
+        new = t.replace('content="index,follow', 'content="noindex,follow', 1)
+        if new == t:
+            continue
+        try:
+            with open(p.path, "w", encoding="utf-8") as fh:
+                fh.write(new)
+            fixed.append(p.rel)
+        except OSError:
+            pass
+    return {"fixed": fixed, "exempt": exempt}
+
+
+def canon_sweep_line(g):
+    return "· كنس الـcanonical: %d صفحة اتحوّلت noindex · %d استثناء (كارت→مقاله)" % (
+        len(g["fixed"]), g["exempt"])
+
+
+def canon_guard(pages):
+    """أي صفحة `index,follow` والـcanonical مش عليها = فشل البناء (main 19:29).
+
+    الاستثناء الوحيد: كارت `trends/<slug>` اللي الـcanonical بتاعه مقاله `trend-<slug>/`،
+    مطابقة بالبنية. الحارس بيطبع التلات أرقام كل بناء: اتقاس · استثناء · مخالف — عشان
+    الاستثناء لو كبر يبان، والحالة ترجع تبان قبل ما توصل لـGoogle.
+    """
+    scanned = exempt = 0
+    bad = []
+    for p in pages:
+        try:
+            t = open(p.path, encoding="utf-8", errors="ignore").read()
+        except OSError:
+            continue
+        cm = re.search(r'<link rel="canonical" href="([^"]*)"', t)
+        if not cm:
+            continue
+        scanned += 1
+
+        def _up(_u):
+            _t = str(_u or "")
+            if "//" in _t:
+                _t = _t.split("//", 1)[1]
+                _t = _t.split("/", 1)[1] if "/" in _t else ""
+                _t = "/" + _t
+            return _t.rstrip("/")
+        _c = _up(cm.group(1))
+        _me = _up(p.url)
+        if not _c or _c == _me:
+            continue
+        _nm = (p.rel.split("/")[1]
+               if (p.rel or "").startswith("trends/") and (p.rel or "").count("/") >= 2 else "")
+        if _nm and _c.endswith("/trend-" + _nm):
+            exempt += 1
+            continue
+        if 'content="index' in t:
+            bad.append(p.rel)
+    return {"scanned": scanned, "exempt": exempt, "bad": bad}
+
+
+def canon_guard_line(g):
+    return ("· حارس الـcanonical: %d صفحة اتقاست · %d استثناء (كارت→مقاله) · %d مخالف"
+            % (g["scanned"], g["exempt"], len(g["bad"])))
+
+
 def marker_guard(pages):
     """يعدّ العلامتين على المخرج النهائي. بيرجّع أعداد ومجموع من مصدرين مختلفين.
 
@@ -1710,6 +1838,18 @@ def main():
         sys.exit("::error::robots guard: %d من %d صفحة فاشلة لسه index (أول: %s)"
                  % (len(_gg["miss"]), _gg["tot"], _gg["miss"][0]))
     print(gate_guard_line(_gg))
+
+    # ٢/١ ١٩:٣٠ (main): الحارس على الـcanonical — بس مش حارس وبس. جربته حارس فمسك ٢ صفحات
+    # وbuild_head ما كانش بيحلّها: وقت ما بيتبني الـhead الـcanonical بيكون على الصفحة، وبعد
+    # ما build_seo يخلص بيرجع لمسار المقال. فالكنس بيحصل هنا في الآخر، على الملفات، بعد كل
+    # كاتب — وبعده الحارس بيتأكد إن مفيش ولا واحدة فاضلة.
+    _cs = canon_sweep(pages)
+    print(canon_sweep_line(_cs))
+    _cg = canon_guard(pages)
+    if _cg["bad"]:
+        sys.exit("::error::canonical guard: %d صفحة index,follow والـcanonical مش عليها "
+                 "(أول: %s)" % (len(_cg["bad"]), _cg["bad"][0]))
+    print(canon_guard_line(_cg))
 
     # تقرير سريع
     print("\n· عيّنة:")
