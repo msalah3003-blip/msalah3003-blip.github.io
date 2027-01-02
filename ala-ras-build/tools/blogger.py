@@ -67,9 +67,12 @@ def payload(rec):
         parts.append("<h2>الخلفية</h2><ul>" +
                      "".join(f"<li>{esc(c)}</li>" for c in ar["context"]) + "</ul>")
     if ar.get("sources"):
-        parts.append("<h2>المصادر</h2><ol>" +
-                     "".join(f'<li><a href="{esc(s.get("url"))}">{esc(s.get("title"))}</a>'
-                             f' — {esc(s.get("outlet"))}</li>' for s in ar["sources"]) + "</ol>")
+        # ٢/١ ١٣:٠٥ (main): «المصادر تفضل كلها، بس الشكل يتغيّر — بلوجر بيعمل auto-link على
+        # السطور الطويلة جوه <li> وده بيولّد <a></a> فاضية بتتنشر كضجيج.» فالقايمة بقت فقرات
+        # بسطر فاصل <br>، مش <ol><li>. المحتوى زي ما هو، الشكل هو اللي اتغيّر.
+        parts.append("<h2>المصادر</h2><p>" +
+                     "<br>\n".join(f'<a href="{esc(s.get("url"))}">{esc(s.get("title"))}</a>'
+                                    f' — {esc(s.get("outlet"))}' for s in ar["sources"]) + "</p>")
     parts.append(f'<p>المقال الأصلي على الموقع: <a href="{url}">{url}</a></p>')
     return {
         "kind": "blogger#post",
