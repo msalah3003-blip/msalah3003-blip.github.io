@@ -40,6 +40,21 @@ def last_commit_date(rel):
         return ""
 
 
+def is_redirect(path):
+    """A folder whose index.html is a meta-refresh stub is not a section.
+
+    2027-01-02: /qisas-al-anbiya/index.html is a redirect to /qasas-al-anbiya/, and
+    the registry listed it as a section of its own. A redirect belongs in the
+    canonical page's link, not in a second section. Same test as internal_links.py.
+    """
+    try:
+        with open(path, encoding="utf-8", errors="ignore") as fh:
+            head = fh.read(2000)
+    except OSError:
+        return False
+    return bool(re.search(r"http-equiv=[\"\']?refresh", head, re.I))
+
+
 def section_entry(rel):
     """One section, given its path relative to the repository root.
 
@@ -50,7 +65,7 @@ def section_entry(rel):
     """
     full = os.path.join(ROOT, rel)
     index = os.path.join(full, "index.html")
-    if not os.path.exists(index):
+    if not os.path.exists(index) or is_redirect(index):
         return None
     pages = sorted(f for f in os.listdir(full) if f.endswith(".html"))
     return {
