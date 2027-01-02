@@ -154,6 +154,12 @@ on:
         description: trend-engine ref to check out (empty = main)
         required: false
         default: ""
+      # 2027-01-02 18:10 (main): مخرج من عطل run عالق. لما force=true البوابة بترجّع go=true مهما
+      # كان busy — وسطر اللوج بيقول إن ده بأمر شخص، مش نتيجة قياس.
+      force:
+        description: "true = ignore the in-flight gate (a stuck run must not close the line)"
+        required: false
+        default: "false"
 
 permissions:
   contents: write
@@ -340,12 +346,32 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -uo pipefail
-          n=$(curl -s -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" \
-                "https://api.github.com/repos/${{ github.repository }}/actions/workflows/trends.yml/runs?status=in_progress&per_page=50" \
-                | jq --argjson me "${{ github.run_id }}" '[.workflow_runs[] | select(.id != $me)] | length' 2>/dev/null || echo 0)
+          # 2027-01-02 18:10 (main): تشغيل عالق ما يقفلش الخط للأبد. run 53320444734 فضل in_progress
+          # من 15:53Z، فكل دورة بعده شافت busy=yes واتخطّت — ٥ ساعات بلا نشر وسايتماب الأخبار نزل
+          # ٧٥ → ٦٨ → ٦٤. الحارس: أي run in_progress عمره أكتر من ٢٥ دقيقة بيتجاهَل ويتسجّل بالاسم.
+          # ٢٥ دقيقة = أطول دورة ناجحة مقاسة (١٨ دقيقة، run 53311302501) + هامش.
+          resp=$(curl -s -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" \
+                "https://api.github.com/repos/${{ github.repository }}/actions/workflows/trends.yml/runs?status=in_progress&per_page=50" || true)
+          now=$(date -u +%s)
+          n=0
+          stale=0
+          while read -r rid rstart; do
+            [ -z "$rid" ] && continue
+            started=$(date -u -d "$rstart" +%s 2>/dev/null || echo "$now")
+            age=$(( (now - started) / 60 ))
+            if [ "$age" -gt 25 ]; then
+              echo "ignoring stale run $rid in_progress since $rstart (${age}m old)"
+              stale=$((stale + 1))
+            else
+              n=$((n + 1))
+            fi
+          done <<EOF
+          $(printf '%s' "$resp" | jq -r --argjson me "${{ github.run_id }}" '.workflow_runs[]? | select(.id != $me) | "\(.id) \(.created_at)"' 2>/dev/null || true)
+          EOF
           case "${n:-0}" in ''|*[!0-9]*) n=0 ;; esac
-          echo "gate: other passes in flight = $n"
+          echo "gate: other passes in flight = $n (stale ignored = $stale)"
           if [ "$n" -gt 0 ]; then echo "busy=yes" >> "$GITHUB_OUTPUT"; else echo "busy=no" >> "$GITHUB_OUTPUT"; fi
+          if [ "$stale" -gt 0 ]; then echo "stale=$stale" >> "$GITHUB_OUTPUT"; echo "forced go=true (stale run ignored)"; fi
 
       - name: Decide on freshness alone
         id: decide
@@ -357,6 +383,8 @@ jobs:
           if [ "$ev" = "workflow_dispatch" ] || [ "$ev" = "schedule" ]; then go=true; fi
           # but nothing starts while another pass is running: that is what got the pending run cancelled
           if [ "${{ steps.inflight.outputs.busy }}" = "yes" ]; then go=false; fi
+          # 2027-01-02 18:10 (main): force=true من dispatch بيتجاوز busy. السطر بيقول إن ده أمر شخص.
+          if [ "${{ inputs.force }}" = "true" ]; then go=true; echo "gate: forced by dispatch"; fi
           echo "go=$go" >> "$GITHUB_OUTPUT"
           echo "gate: freshness=${{ steps.age.outputs.go }} event=$ev busy=${{ steps.inflight.outputs.busy }} -> go=$go"
 
