@@ -276,35 +276,6 @@ jobs:
           if [ "$ok" != "1" ]; then
             echo "::warning::gate-exits.jsonl could not be pushed; this exit is recorded in this run's log only"
           fi
-          # 2027-01-02 (main): نفس قاعدة rc=3 — إيشو واحد لكل كوميت، فيه الـsha والوكيل والعدد وأول
-          # ٢٠ مسار. قبل كده مفيش إيشو خالص على rc=1 (٤٤٣ صف في يوم، ١٣٨ دفعة، وصفر تنبيه)،
-          # والمخالفة كانت بتعدّي صامتة. الرن يفضل أخضر — الإشارة في الإيشو.
-          python3 - "$sha" "${agent:-none}" "${pusher:-unknown}" > /tmp/refused-title.txt <<'PY'
-          import sys
-          sha, agent, pusher = sys.argv[1], sys.argv[2], sys.argv[3]
-          try:
-              paths = [p for p in open('/tmp/exit-paths.txt', encoding='utf-8').read().splitlines() if p]
-          except Exception:
-              paths = ['(unreported)']
-          shown = '\n'.join('- `%s`' % p for p in paths[:20])
-          more = '\n… و%d مسار كمان، كلهم في `gate-exits.jsonl`.' % (len(paths) - 20) if len(paths) > 20 else ''
-          body = ('دفعة `%s` عدّلت **%d مسار** مش من حق الوكيل اللي دفع، والمسار اترجع.\n\n'
-                  '- الوكيل: `%s`\n- الدافع: `%s`\n'
-                  '- المطلوب: الشغل يتعمل من الوكيل المالك للمسار، أو المالك يمنح المسار في `owners.json`.\n\n'
-                  '%s%s\n\n(سجل: `gate-exits.jsonl` — `mode: log-only`)'
-                  % (sha, len(paths), agent, pusher, shown, more))
-          open('/tmp/refused-body.md', 'w', encoding='utf-8').write(body)
-          print('[refused] %s — %d path(s)' % (sha[:9], len(paths)))
-          PY
-          TITLE=$(cat /tmp/refused-title.txt)
-          num=$(gh issue list --label refused-path --state open --search "$TITLE in:title" --json number,title --jq '.[] | select(.title==env.TITLE) | .number' 2>/dev/null | head -1 || true)
-          if [ -n "$num" ]; then
-            gh issue comment "$num" --body-file /tmp/refused-body.md >/dev/null 2>&1 || echo "::warning::could not comment on issue $num"
-          else
-            gh issue create --title "$TITLE" --body-file /tmp/refused-body.md --label refused-path >/dev/null 2>&1 \
-              || gh issue create --title "$TITLE" --body-file /tmp/refused-body.md >/dev/null 2>&1 \
-              || echo "::warning::could not open the refusal issue for $sha"
-          fi
           exit 0
       - name: Revert a refused commit
         # ٣٠/١٢ ٨:٣٥ (main): «بلوك» اللي بيفشّل الرن بس مش بيمنع الكتابة. الرفض بقى ريفرت:
@@ -422,36 +393,118 @@ jobs:
           if [ "$ok" != "1" ]; then
             echo "::warning::gate-exits.jsonl could not be pushed; this escalation is in the run log only"
           fi
-          # 2027-01-02 (main): إيشو واحد لكل **كوميت**، مش لكل مسار. المقيس قبل التغيير: ٢٠١١ صف
-          # escalated لـ١١ دفعية في يوم واحد، ودفعتين (١٢٨٦ و٥٩٦ ملف) فتحوا ١٨٨٢ إيشو — ٢٠١٣ إيشو
-          # في اليوم على اللوحة اللي كل الوكلاء بتقراها، فمحدش بقى بيقراها. العدد والوكيل في إيشو
-          # واحد لكل دفعة، وأول ٢٠ مسار، والبقية في gate-exits.jsonl. نفس الإيشو بيتحدّث بكومنت
-          # لو نفس الدفعة اتحكم عليها تاني.
-          python3 - "$sha" "${agent:-$pusher}" "${pusher:-unknown}" > /tmp/escalation-title.txt <<'PY'
-          import sys
-          sha, agent, pusher = sys.argv[1], sys.argv[2], sys.argv[3]
-          paths = [p for p in open('/tmp/escalated-paths.txt', encoding='utf-8').read().splitlines() if p]
-          short = sha[:9]
-          title = '[unowned] %s — %d path(s)' % (short, len(paths))
-          shown = '\n'.join('- `%s`' % p for p in paths[:20])
-          more = '\n… و%d مسار كمان، كلهم في `gate-exits.jsonl`.' % (len(paths) - 20) if len(paths) > 20 else ''
-          body = ('دفعة `%s` عدّلت **%d مسار** مش مسجّل في `owners.json`.\n\n'
-                  '- الوكيل: `%s`\n- الدافع: `%s`\n'
-                  '- الشغل نزل ومش هيرجع. المطلوب: حد ياخد المسارات ويتسجّل مالكها في `owners.json`.\n\n'
-                  '%s%s\n\n(سجل: `gate-exits.jsonl` — `mode: escalated`)'
-                  % (sha, len(paths), agent, pusher, shown, more))
-          open('/tmp/escalation-body.md', 'w', encoding='utf-8').write(body)
-          print(title)
+          exit 0
+
+      - name: Report the refusal in one issue per agent per day
+        # 2027-01-02 (main): إيشو واحد لكل **وكيل** في اليوم، بيتحدّث مش بيتكرر. المقيس قبل التغيير:
+        # ٢٠١١ صف escalated لـ١١ دفعة = ١٩٥٥ مسار، ودفعتين لوحدهما فتحوا ١٨٨٢ إيشو في يوم — اللوحة
+        # اللي كل الوكلاء بتقراها بقت غير مقروءة. القاعدة: مفتاح واحد (وكيل + يوم)، الجسم بيتعاد
+        # كتابته من gate-daily.json، ومفيش تعليق على كل رفض (التعليقات هي الضجيج). rc=1 وrc=3 في
+        # نفس الإيشو. المسار اللي بيتكرر عبر أيام بيتكتب «متكرر: N يوم». والإيشو اللي عدّى عليه
+        # ٧ أيام بلا رفض جديد بيتقفل لوحده.
+        if: steps.check.outputs.rc == '1' || steps.check.outputs.rc == '3'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RC: ${{ steps.check.outputs.rc }}
+        run: |
+          set -uo pipefail
+          git config user.name "ownership-gate"
+          git config user.email "ownership-gate@users.noreply.github.com"
+          sha="${{ github.sha }}"
+          agent="${{ steps.why.outputs.agent }}"
+          for i in 1 2 3; do
+            git fetch origin main -q || true
+            git reset --hard -q origin/main
+            python3 - "$sha" "$agent" "${RC:-0}" > /tmp/report-title.txt <<'PY'
+          import datetime, json, os, sys
+          sha, agent, rc = sys.argv[1], (sys.argv[2] or '').strip(), sys.argv[3]
+          if not agent or agent in ('none', 'unknown'):
+              agent = 'unattributed'
+          now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
+          day = now.date().isoformat()
+          src = '/tmp/exit-paths.txt' if rc == '1' else '/tmp/escalated-paths.txt'
+          try:
+              paths = [p for p in open(src, encoding='utf-8').read().splitlines() if p]
+          except Exception:
+              paths = ['(unreported)']
+          paths = sorted(set(paths))
+          path = 'gate-daily.json'
+          try:
+              led = json.load(open(path, encoding='utf-8'))
+          except Exception:
+              led = {}
+          key = '%s|%s' % (agent, day)
+          row = led.setdefault(key, {'agent': agent, 'day': day, 'pushes': 0,
+                                     'rc1': 0, 'rc3': 0, 'last_sha': '', 'paths': {}})
+          row['pushes'] += 1
+          row['rc1' if rc == '1' else 'rc3'] += 1
+          row['last_sha'] = sha
+          for p in paths:
+              e = row['paths'].setdefault(p, {'n': 0, 'days': []})
+              e['n'] += 1
+              if day not in e['days']:
+                  e['days'].append(day)
+          json.dump(led, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1, sort_keys=True)
+          days = sorted({d for k, v in led.items() if v.get('agent') == agent for d in [v['day']]})
+          rep = {p: len([d for d in e['days']]) for p, e in row['paths'].items()}
+          lines = ['**%s** — %s' % (agent, day), '',
+                   '- دفعات: **%d** (rc=1: %d · rc=3: %d) · مسارات مختلفة: **%d** · آخر sha: `%s`'
+                   % (row['pushes'], row['rc1'], row['rc3'], len(row['paths']), sha[:9]),
+                   '- أيام فيها رفض لنفس الوكيل: %s' % ', '.join(days), '',
+                   '| المسار | مرات |', '|---|---|']
+          for p in sorted(row['paths'], key=lambda x: (-row['paths'][x]['n'], x))[:60]:
+              extra = ''
+              if rep[p] > 1:
+                  extra = ' · متكرر: %d يوم' % rep[p]
+              lines.append('| `%s` | %d%s |' % (p, row['paths'][p]['n'], extra))
+          if len(row['paths']) > 60:
+              lines.append('| … و%d مسار كمان | |' % (len(row['paths']) - 60))
+          lines += ['', 'rc=1 = المسار مش من حق الوكيل واترجع · rc=3 = مسار بلا مالك ونزل.',
+                    'السجل الكامل: `gate-exits.jsonl` · التجميع: `gate-daily.json`.',
+                    'الإيشو بيتقفل لوحده بعد ٧ أيام من غير رفض جديد لنفس الوكيل.']
+          open('/tmp/report-body.md', 'w', encoding='utf-8').write('\n'.join(lines))
+          print('[gate] %s — %s' % (agent, day))
           PY
-          TITLE=$(cat /tmp/escalation-title.txt)
-          num=$(gh issue list --label unowned-path --state open --search "$TITLE in:title" --json number,title --jq '.[] | select(.title==env.TITLE) | .number' 2>/dev/null | head -1 || true)
+            git add gate-daily.json
+            if git commit -q -m "gate-daily: $sha [skip ci]" -m "Agent: ownership-gate"; then
+              if git push -q origin HEAD:main; then break; fi
+            else
+              break
+            fi
+            sleep 5
+          done
+          TITLE=$(cat /tmp/report-title.txt)
+          num=$(gh issue list --label gate-daily --state open --search "$TITLE in:title" --json number,title --jq '.[] | select(.title==env.TITLE) | .number' 2>/dev/null | head -1 || true)
           if [ -n "$num" ]; then
-            gh issue comment "$num" --body-file /tmp/escalation-body.md >/dev/null 2>&1 || echo "::warning::could not comment on issue $num"
+            gh issue edit "$num" --body-file /tmp/report-body.md >/dev/null 2>&1 || echo "::warning::could not update issue $num"
           else
-            gh issue create --title "$TITLE" --body-file /tmp/escalation-body.md --label unowned-path >/dev/null 2>&1 \
-              || gh issue create --title "$TITLE" --body-file /tmp/escalation-body.md >/dev/null 2>&1 \
-              || echo "::warning::could not open the escalation issue for $sha"
+            gh issue create --title "$TITLE" --body-file /tmp/report-body.md --label gate-daily >/dev/null 2>&1 \
+              || gh issue create --title "$TITLE" --body-file /tmp/report-body.md >/dev/null 2>&1 \
+              || echo "::warning::could not open the daily issue for $agent"
           fi
+          # الإيشو اللي عدّى عليه ٧ أيام بلا رفض جديد لنفس الوكيل بيتقفل لوحده.
+          python3 - <<'PY'
+          import datetime, json, os, subprocess, urllib.request
+          tok = os.environ.get('GH_TOKEN', '')
+          q = 'https://api.github.com/repos/%s/issues?state=open&labels=gate-daily&per_page=50' % os.environ.get('GITHUB_REPOSITORY', '')
+          try:
+              req = urllib.request.Request(q, headers={'Authorization': 'Bearer %s' % tok,
+                                                       'Accept': 'application/vnd.github+json'})
+              items = json.load(urllib.request.urlopen(req, timeout=20))
+          except Exception as exc:
+              print('stale-close skipped: %s' % exc)
+              items = []
+          cutoff = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=7)
+          for it in items:
+              try:
+                  upd = datetime.datetime.fromisoformat(it['updated_at'].replace('Z', '+00:00'))
+              except Exception:
+                  continue
+              if upd < cutoff and '[gate]' in (it.get('title') or ''):
+                  subprocess.run(['gh', 'issue', 'close', str(it['number']), '--reason', 'not planned'],
+                                 capture_output=True, text=True)
+                  print('closed stale %s' % it['number'])
+          PY
           exit 0
 
       - name: Say it in the room, not only in a file
