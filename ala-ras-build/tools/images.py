@@ -503,6 +503,18 @@ def build(story, site, chars=0):
     cap = story.get("caption") or cap_from_image
     default_alt = alt_from_image
     alt = story.get("alt") or story.get("img_alt") or default_alt
+    # ٢/١ (main): ألت فاضي على ٣ بوستات النهاردة (منهم 40-250-200) — صورة بلا وصف خالص.
+    # الصورة اللي مالهاش اسم في المصدر كانت بترجع ألت ""، والقارئ بيسمع «صورة» وبس.
+    # لما الألت يفضل فاضي، بيتكتب من المقال نفسه: العنوان + أول جملة من المتن.
+    if not (alt or "").strip():
+        try:
+            from story_card import alt_from as _alt_from
+            alt = _alt_from(story)
+        except Exception:
+            _ar = (story.get("langs") or {}).get("ar") or {}
+            _t = (_ar.get("title") or story.get("title") or "").strip()
+            _first = next((x.strip() for x in (_ar.get("body") or []) if len((x or "").strip()) >= 60), "")
+            alt = (_t + (": " + _first if _first else "")).strip()[:220]
     if "langs" in story:
         story["image"] = {"src": f"img/{slug}-1200.webp", "alt": alt, "credit": cap,
                           "license": picked["license"], "source_page": picked["page"]}

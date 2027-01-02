@@ -13,6 +13,7 @@
 import argparse
 import json
 import os
+import re
 import subprocess
 import tempfile
 from datetime import datetime
@@ -54,8 +55,27 @@ body{{width:1200px;height:800px;background:#f5efe1}}
 <div class="mark">ع</div>
 <div class="frame"></div><div class="frame2"></div>
 <div class="top"><span class="kicker">{kicker}</span><span class="brand">على رأس كل دقيقة</span></div>
-<div class="bottom"><span class="date">{date}</span><span class="note">لوحة مصممة — بدون صورة مرخّصة</span></div>
+<div class="bottom"><span class="note">لوحة مصممة — بدون صورة مرخّصة</span></div>
 </div></body></html>"""
+
+
+def alt_from(rec):
+    """الألت من المقال نفسه: العنوان + أول جملة من المتن.
+
+    ٢/١ (main): «لوحة مصممة للقسم: عالم» وصف للوحة مش للمقال — وكل مقالات القسم بتاخد نفس
+    الألت، يعني مفيش ألت. القالب بيكتب الألت من المقال، فكل بوست جديد بياخد وصف من غير ما حد يفتكر.
+    """
+    ar = (rec.get("langs") or {}).get("ar") or {}
+    title = (ar.get("title") or rec.get("title") or "").strip().strip("«»").strip()
+    first = ""
+    for p in (ar.get("body") or []):
+        p = re.sub(r"\s+", " ", (p or "")).strip()
+        if len(p) >= 60:
+            first = re.split(r"(?<=[.!؟])\s", p)[0].strip()
+            break
+    if title and first:
+        return (title + ": " + first)[:220].strip()
+    return (title or first or "").strip() or ("لوحة مصممة للقسم: %s" % AR.get(rec.get("field"), "عالم"))
 
 
 def human(iso):
@@ -80,8 +100,9 @@ def build(rec, site, binary):
     slug = rec["slug"]
     imgdir = os.path.join(site, "img")
     fonts = os.path.join(site, "fonts")
-    html = HTML.format(fonts=fonts, kicker=AR.get(rec.get("field"), "عالم"),
-                       date=human(rec.get("published_at")))
+    # ٢/١ (main): التاريخ اتشال من اللوحة. لوحة القسم بتتستخدم على مقالات من أيام مختلفة،
+    # فأي تاريخ مطبوع عليها غلط بالتعريف — وبعد شهر بيبقى تاريخ قديم على مقال جديد.
+    html = HTML.format(fonts=fonts, kicker=AR.get(rec.get("field"), "عالم"))
     tmp = tempfile.mkdtemp()
     hp = os.path.join(tmp, "plate.html")
     open(hp, "w", encoding="utf-8").write(html)
@@ -108,7 +129,7 @@ def build(rec, site, binary):
 
     img = rec.get("image") or {}
     img.update({"src": f"img/{slug}-1200.webp",
-                "alt": f"لوحة مصممة للقسم: {AR.get(rec.get('field'), 'عالم')}",
+                "alt": alt_from(rec),
                 "credit": "لوحة مصممة — بدون صورة مرخّصة",
                 "license": "لوحة مصممة من الموقع", "source_page": "", "fallback": True})
     rec["image"] = img
