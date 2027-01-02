@@ -656,6 +656,10 @@ def build_head(page, cfg, base):
     # 2027-01-02 18:19 (main): القاعدة التانية من نفس العقد — الكارت المكرر. وكيل الترندات
     # بيكتب العلامة في المولّد (8c22b97)، والطبقة دي بتنفّذها. قبل العلامة كانت الإشارة الوحيدة
     # canonical بيشاور على غير الصفحة، وbuild_head مكانش بيقرا canonical خالص.
+    if "<!--trend-deal-->" in page.html:
+        robots = "noindex,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+    if "<!--trend-dupsrc-->" in page.html:
+        robots = "noindex,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
     if "<!--trend-duplicate-->" in page.html:
         robots = "noindex,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
     # 2026-12-31 (A-119، main 01:17): شرط الـnoindex لصفحات trends بيتحسب هنا، لأن ده آخر مكان
@@ -694,9 +698,9 @@ def build_head(page, cfg, base):
     # الديسك بيفضل. الاستثناء الوحيد: المقال — شرطه بيتغيّر (بيبقى سميك، بيلاقي مصدر)، ومقال
     # عالق في noindex للأبد أسوأ من كارت عالق. التمن المقبول: كارت خرج من الفيد وشرطه اتحل بيفضل
     # noindex — مقبول للكروت، مرفوض للمقالات.
-    if (not str(robots).startswith('noindex') and not page.is_article
-            and 'content="noindex' in (page.head or "")):
-        robots = 'noindex,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'
+    # ٢/١ ٢٠:١٠ (main): «قاعدة بتضيف noindex ومش بتشيله» اتشالت. noindex لازم يبقى دالة في
+    # الحالة الحالية مش ذاكرة: القاعدة دي كانت بتحوّل أي غلطة لحظية لقرار دائم محدش يعرف مصدره.
+    # اللي بيمنع الرجوع الغلط بقى: كل شرط ليه علامة، والحساب من الصفر كل بناء، وسجل انقلاب.
 
 
     org = {
@@ -1611,6 +1615,72 @@ def canon_sweep_line(g):
         len(g["fixed"]), g["exempt"])
 
 
+def _robots_token(text):
+    m = re.search(r'<meta name="robots" content="([^"]*)"', text or "")
+    return (m.group(1).split(",")[0] if m else "")
+
+
+def _robots_reason(page, want_noindex):
+    """السبب من الكود، مكتوب — مش استنتاج بعد كده. بيرجّع '' لو مفيش سبب معروف."""
+    h = page.html or ""
+    if "<!--trend-nosource-->" in h:
+        return "marker:nosource"
+    if "<!--trend-duplicate-->" in h:
+        return "marker:duplicate"
+    if "<!--trend-deal-->" in h:
+        return "marker:deal"
+    if "<!--trend-dupsrc-->" in h:
+        return "marker:dupsrc"
+    if _gate_slug_of(getattr(page, "rel", "")) in _gate_noindex_slugs():
+        return "gate:failed-live-page"
+    if re.search(r'http-equiv="refresh"', h):
+        return "redirect"
+    _cm = re.search(r'<link rel="canonical" href="([^"]*)"', h)
+    if _cm:
+        def _up(_u):
+            _t = str(_u or "")
+            if "//" in _t:
+                _t = _t.split("//", 1)[1]
+                _t = _t.split("/", 1)[1] if "/" in _t else ""
+                _t = "/" + _t
+            return _t.rstrip("/")
+        if _up(_cm.group(1)) and _up(_cm.group(1)) != _up(getattr(page, "url", "")):
+            _nm = (page.rel.split("/")[1]
+                   if (page.rel or "").startswith("trends/") and (page.rel or "").count("/") >= 2 else "")
+            if _nm and _up(_cm.group(1)).endswith("/trend-" + _nm):
+                return "canonical:card-to-own-article(exempt)"
+            return "canonical:not-self"
+    if not want_noindex:
+        return "article:conditions-met"
+    return ""
+
+
+def flip_ledger(pages, before):
+    """سجل الانقلاب: كل صفحة بتتغيّر حالتها بين بناء وبناء، بسطر فيه السبب من الكود."""
+    flips, unknown = [], []
+    for p in pages:
+        try:
+            now = _robots_token(open(p.path, encoding="utf-8", errors="ignore").read())
+        except OSError:
+            continue
+        was = before.get(p.rel, "")
+        if not was or not now or was == now:
+            continue
+        row = {"rel": p.rel, "from": was, "to": now,
+               "why": _robots_reason(p, now == "noindex")}
+        flips.append(row)
+        if not row["why"]:
+            unknown.append(row)
+    return {"flips": flips, "unknown": unknown}
+
+
+def flip_ledger_line(g):
+    idx = sum(1 for f in g["flips"] if f["to"] == "index")
+    ni = sum(1 for f in g["flips"] if f["to"] == "noindex")
+    return ("· انقلاب robots: %d انقلاب (%d → index · %d → noindex) · %d من غير سبب معروف"
+            % (len(g["flips"]), idx, ni, len(g["unknown"])))
+
+
 def canon_guard(pages):
     """أي صفحة `index,follow` والـcanonical مش عليها = فشل البناء (main 19:29).
 
@@ -1794,6 +1864,8 @@ def main():
     pages = [Page(site, rel, base) for rel in discover(site)]
     print(f"· {len(pages)} صفحة، الأساس: {base}")
 
+    # ٢/١ ٢٠:١٠ (main): حالة كل صفحة قبل البناء — أساس سجل الانقلاب.
+    _robots_before = {p.rel: _robots_token(p.head) for p in pages}
     changed = sum(1 for p in pages if patch_page(p, cfg, base))
     print(f"  · اتعدّل الـhead في {changed} صفحة")
 
@@ -1850,6 +1922,32 @@ def main():
         sys.exit("::error::canonical guard: %d صفحة index,follow والـcanonical مش عليها "
                  "(أول: %s)" % (len(_cg["bad"]), _cg["bad"][0]))
     print(canon_guard_line(_cg))
+
+    # ٢/١ ٢٠:١٠ (main): سجل الانقلاب + حارس. صفحة انقلبت من غير سبب في الكود = البناء يفشل.
+    _fl = flip_ledger(pages, _robots_before)
+    if _fl["unknown"]:
+        sys.exit("::error::flip ledger: %d صفحة غيّرت حالتها من غير سبب معروف (أول: %s %s→%s)"
+                 % (len(_fl["unknown"]), _fl["unknown"][0]["rel"],
+                    _fl["unknown"][0]["from"], _fl["unknown"][0]["to"]))
+    print(flip_ledger_line(_fl))
+    _toks = []
+    for _p in pages:
+        try:
+            _toks.append(_robots_token(open(_p.path, encoding="utf-8", errors="ignore").read()))
+        except OSError:
+            pass
+    _idx = sum(1 for _t in _toks if _t == "index")
+    print("· robots على المخرج: %d index · %d noindex" % (_idx, len(_toks) - _idx))
+    if _fl["flips"]:
+        try:
+            _lp = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                               "data", "robots-flips.jsonl")
+            with open(_lp, "a", encoding="utf-8") as _fh:
+                for _f in _fl["flips"]:
+                    _fh.write(json.dumps({"at": datetime.now().isoformat(timespec="seconds"),
+                                          **_f}, ensure_ascii=False) + "\n")
+        except OSError:
+            pass
 
     # تقرير سريع
     print("\n· عيّنة:")

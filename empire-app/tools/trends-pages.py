@@ -1831,6 +1831,9 @@ def _demote_to(path, canonical_url):
                '<meta name="robots" content="noindex,follow">', h, count=1)
     h = re.sub(r'<link rel="canonical" href="[^"]*">',
                '<link rel="canonical" href="%s">' % canonical_url, h, count=1)
+    # ٢/١ ٢٠:١٠ (main): نفس السبب — العلامة بتفضل مع الوسم.
+    if "<!--trend-dupsrc-->" not in h:
+        h = h.replace("</head>", "<!--trend-dupsrc--></head>", 1)
     with open(path, "w", encoding="utf-8") as f:
         f.write(h)
     return True
@@ -1853,6 +1856,10 @@ def _noindex_page(path):
                     '<meta name="robots" content="noindex,follow', 1)
     if new == h:
         return False
+    # ٢/١ ٢٠:١٠ (main): الوسم بقى ليه علامة. قاعدة «مبنشيلش noindex» في build_seo اتشالت،
+    # فأي كاتب بيكتب noindex من غير علامة بيرجع index في البناء اللي بعده. العلامة هي السبب.
+    if "<!--trend-deal-->" not in new:
+        new = new.replace("</head>", "<!--trend-deal--></head>", 1)
     open(path, "w", encoding="utf-8").write(new)
     return True
 
