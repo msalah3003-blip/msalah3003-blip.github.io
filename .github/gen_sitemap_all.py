@@ -695,6 +695,21 @@ def main():
         lm = lastmods.get(u) or lastmods.get(u + 'index.html')
         return ('  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n' % (u, lm)) if lm \
             else ('  <url><loc>%s</loc></url>\n' % u)
+    # 2027-01-02 (coordination#2130, main): the noindex filter above runs on one set at one
+    # moment. ALWAYS, the build hubs and sitemap_finalize all add urls after it, so a noindex
+    # page can re-enter the map and nothing measures it: the served map carried 4,747 locs and a
+    # 40-url systematic sample (every 118th loc, 8s apart) found 2 noindex pages in it, both
+    # under ala-ras-kol-daqiqa/. This is the measurement of the final set, and it refuses the
+    # write instead of filtering quietly - a silent drop hides the rule that put the page back.
+    try:
+        import sitemap_noindex_guard as _noindex_guard
+        _noindex_bad = _noindex_guard.offending(urls, noindex_paths)
+    except Exception as _exc:  # a guard that cannot load must not pass silently either
+        sys.exit('refusing to write: noindex guard not applied (%s)' % _exc)
+    if _noindex_bad:
+        sys.exit('refusing to write: %d loc(s) name a page whose own robots meta says noindex - %s'
+                 % (len(_noindex_bad), ', '.join(_noindex_bad[:10])))
+
     body = ''.join(entry(u) for u in urls)
     # 2026-12-30 (A-119, main 13:12): same rule as gen.py's write() - unchanged bytes are not
     # rewritten. The map used to be replaced on every cycle even when nothing moved, and the one
