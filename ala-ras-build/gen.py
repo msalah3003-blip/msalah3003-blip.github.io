@@ -3234,7 +3234,6 @@ PREVIEW = False      # set by --preview: noindex every page (staging only, never
 
 _GATE_NOINDEX = None
 ROBOTS_NOINDEXED = 0   # عدد الصفحات اللي اتحوّلت noindex فعليًا في هذا البناء
-ROBOTS_ALREADY = 0     # عدد الصفحات اللي وصلت للحارس وهي أصلًا noindex (الشغل كان معمول قبلها)
 
 
 def _gate_noindex_slugs():
@@ -3278,36 +3277,7 @@ def _gate_noindex_slugs():
     return _GATE_NOINDEX
 
 
-def _robots_gate(text, slug, failing):
-    """حارس noindex لصفحة فاشلة في البوابة — بيرجّع (النص، الحالة).
-
-    الحالات تلاتة، مش اتنين:
-      "skip"    — مش سجل فاشل، مفيش شغل هنا.
-      "moved"   — كانت index,follow واتحوّلت دلوقتي. نجاح.
-      "already" — الصفحة كانت أصلًا noindex,follow قبل الحارس (قاعدة الكانونيكال سبقته).
-                   النتيجة المطلوبة موجودة، فمفيش حاجة تتنقل — نجاح، مش فشل.
-    والفشل الحقيقي واحد: الصفحة بتقول index,follow في شكل الاستبدال مش بيمسكه،
-    فتفضل مفهرسة وهي المفروض متبقى لا.
-
-    ٢/١ ١٤:٥٥Z: البناء وقع على nineveh-fire-ashurbanipal-library-tablets لأن الحارس
-    كان بيعدّ «النص ما اتغيّرش» فشل، والصفحة كانت أصلًا noindex من قاعدة الكانونيكال.
-    الحارس كان بيقيس الغلط: «ما اشتغلتش» و«الشغل كان معمول قبل كده» حالتين مختلفتين.
-    """
-    if not slug or slug not in failing:
-        return text, "skip"
-    new = re.sub(r'content="index,follow', 'content="noindex,follow', text, count=1)
-    if new != text:
-        return new, "moved"
-    if 'content="noindex,follow' in text:
-        return text, "already"
-    raise SystemExit(
-        "[robots] %s سجل فاشل في البوابة: الصفحة بتقول index,follow في شكل مش "
-        "<meta name=\"robots\" content=\"index,follow…\"> فمافيش حاجة اتغيّرت — "
-        "البناء واقف بدل ما ينشر صفحة مفهرسة غلط" % slug)
-
-
 def write(path, text):
-    global ROBOTS_NOINDEXED, ROBOTS_ALREADY
     # كان هنا حارس «preview»: أي بناء بـ--outdir بيحوّل كل صفحة لـnoindex,nofollow.
     # الحارس ده اتحط لما --outdir كان معناه «معاينة». لما البناء بقى بيكتب في الشجرة
     # المخدومة بـ--outdir، الحارس بقى بيطفي الموقع كله من جوجل: 53 صفحة noindex.
@@ -3318,13 +3288,15 @@ def write(path, text):
     # صفر مطابقة، واللوج كان بيقول ٥٧ والبناية بتعمل صفر. بقى ريجيكس على بداية القيمة، وبيعدّ
     # الاستبدال الفعلي: صفحة فاشلة ما اتغيّرتش = البناء بيقف، مش سطر لوج كداب.
     _slug = (path or "").split("/")[0]
-    if _slug:
-        text, _robots_state = _robots_gate(text, _slug, _gate_noindex_slugs())
-        if _robots_state == "moved":
-            ROBOTS_NOINDEXED += 1
-        elif _robots_state == "already":
-            ROBOTS_ALREADY += 1
-            print("[robots] %s أصلًا noindex,follow قبل الحارس — عدّى، مفيش حاجة تتنقل" % _slug)
+    if _slug and _slug in _gate_noindex_slugs():
+        _text_before = text
+        text = re.sub(r'content="index,follow', 'content="noindex,follow', text, count=1)
+        if text == _text_before:
+            raise SystemExit(
+                "[robots] %s سجل فاشل في البوابة، ومافيش <meta name=\"robots\" content=\"index,follow…\"> "
+                "اتغيّر — البناء واقف بدل ما ينشر صفحة مفهرسة غلط" % _slug)
+        global ROBOTS_NOINDEXED
+        ROBOTS_NOINDEXED += 1
     if PREVIEW:
         text = text.replace('<meta name="robots" content="index,follow,max-image-preview:large">',
                             '<meta name="robots" content="noindex,nofollow">')
