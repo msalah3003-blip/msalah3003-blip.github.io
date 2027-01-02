@@ -232,3 +232,24 @@
     c.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); c.classList.toggle("on"); } });
   });
 })();
+
+/* mobile nav: keep 4 primary links, put the rest behind «المزيد» (≤600px) */
+(function(){
+  var nav=document.querySelector('.nav');
+  if(!nav||nav.getAttribute('data-more')==='1')return;
+  var links=[].slice.call(nav.children).filter(function(n){return n.tagName==='A';});
+  if(links.length<6)return;
+  var rest=links.slice(4);
+  var box=document.createElement('span');box.className='nav-more-items';
+  nav.insertBefore(box,rest[0]);
+  rest.forEach(function(a){box.appendChild(a);});
+  var btn=document.createElement('button');
+  btn.type='button';btn.className='nav-more-btn';btn.setAttribute('aria-expanded','false');
+  btn.innerHTML='المزيد <span aria-hidden="true">▾</span>';
+  nav.insertBefore(btn,box);
+  btn.addEventListener('click',function(){
+    var open=nav.classList.toggle('nav-open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  nav.setAttribute('data-more','1');
+})();
