@@ -2413,6 +2413,7 @@ def main():
                 _href = "trend-" + _name
             disk_rows.append({"slug": _name, "href": _href, "title": _ti,
                               "when": _git_date(_name)})
+    _sm1 = 0
     if disk_rows:
         os.makedirs(OUTDIR, exist_ok=True)
         # the articles live one level up, at ala-ras-kol-daqiqa/trend-<slug>/ - read them from the
@@ -2454,7 +2455,7 @@ def main():
             f.write(index_html(disk_rows, _art_rows))
         # The pages are worth nothing if nothing points at them: the site's own sitemap is contested
         # (#871) and 34 of 3093 pages are indexed.
-        write_sitemap(rows)
+        _sm1 = write_sitemap(rows)
     # 2027-01-01 19:00 (main): الصفحات دي بتتكتب بعد خطوة seo، فلازم تعيد المرور عليها هنا.
     _seo_pass(OUTDIR, SITE.replace("/trends/", "/"))
     _rich = _thin_n = 0
@@ -2487,6 +2488,15 @@ def main():
     if _fc_changed:
         print("trends-pages: canonical المطابق لرابط المصدر — %d من %d كارت اتصلّح"
               % (len(_fc_changed), _fc_total))
+    # ٢/١ ٠٩:٣٠ (main): نداء تاني للخريطة في آخر المسار. النداء الأول بيمشي **قبل** `_seo_pass`
+    # وقبل `fix_card_canonicals`، والاتنين بيغيّروا الصفحة بعد ما الخريطة اتكتبت: `_seo_pass` بيحط
+    # robots، و`fix_card_canonicals` بيغيّر canonical — والخريطة بتستثني الـnoindex والصفحة اللي
+    # canonical بتاعها على توأم. فصفحة اتصلّح وسمها بعد النداء الأول بتفضل برة الخريطة لحد الدورة
+    # الجاية. اتقاس ٢/١: `aswan-water-collectors-jobs-jan-2027` (٨٠٤ كلمة · canonical على نفسه ·
+    # index,follow) مش في ولا خريطة. الدالة idempotent وبتقرا الديسك، فالنداء التاني تكلفته صفر،
+    # والسطر اللي بعده بيسجّل العدد قبل وبعد عشان الفرق يبقى رقم في اللوج مش استنتاج.
+    _sm2 = write_sitemap(rows)
+    print("trends-pages: خريطة القسم %d loc قبل الـseo والـcanonical · %d بعدهما" % (_sm1, _sm2))
     print("trends-pages: %s: %d eligible rows, %d pages written, %d already there, "
           "%d single-source queued, %d under %d words refused, %d unclean source refused, %d rows with a written article, %d no route, cards %s -> %s"
           % (_prop, len(rows), made, skipped, queued, thin_born, MIN_ARTICLE_WORDS, unclean, written,
