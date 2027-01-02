@@ -82,6 +82,24 @@ FETCH_ERRORS = {}
 # روابط نجحت بUA جوجل بوت بعد ما المتصفح أخد 403 — رقم مقيس، مش تحسين صامت.
 FETCH_UA_FALLBACK = []
 
+# ٢/١ ١٨:٤٤ (main): «مفيش UA واحد صح». مقيس في نفس اللحظة على موقعين:
+# bleepingcomputer = 200 بـUA عميل عادي و403 بـUA متصفح · iflscience = 200 بمتصفح و403 بعميل.
+# يعني الفشل المسجّل كان بيعتمد على مين جرّبنا الأول، مش على الموقع. بنجرّب السلسلة كلها
+# ونسجّل مين نجح، والفشل بيتسجل بعد ما السلسلة كلها تفشل — مش بعد أول محاولة.
+UA_CLIENT = {
+    "User-Agent": "curl/8.5.0",
+    "Accept": "*/*",
+}
+UA_BOT = {
+    "User-Agent": ("Mozilla/5.0 (compatible; Googlebot/2.1; "
+                   "+http://www.google.com/bot.html)"),
+}
+# أي UA نجح بعد ما الأول فشل — الاسم بيتكتب في الصف، مش تحسين صامت.
+FETCH_UA_WON = {}
+# دليل الفشل: كود HTTP + بايتات + كلمات. من غيره كل حاجة بتتسمى `body_partial`،
+# واللي بيقرا الملف بيدوّر في المكان الغلط.
+FETCH_EVIDENCE = {}
+
 
 def evidence_text(slug, url):
     """نص الصفحة اللي اتقارن بيه بالإيد، لو متخزّن مع السجل."""
@@ -259,33 +277,58 @@ def _fetch_via_reader(url):
     return raw
 
 
-def unread_class(reason):
-    """كود واحد لكل مصدر ما اتقرأش: http_404 · blocked_403 · thin · unmeasured · dead.
+_VIDEO_URL_RE = re.compile(r"(/watch/|/watch\?|youtube\.com/watch|youtu\.be/|vimeo\.com/|/video/|/videos/)")
+
+
+def _is_video_url(url):
+    return bool(_VIDEO_URL_RE.search(url or ""))
+
+
+def unread_class(reason, evidence=None, url=""):
+    """كود واحد لكل مصدر ما اتقرأش: dead_404 · blocked_403 · cloudflare_challenge ·
+    js_rendered · source_too_short · video_no_transcript · unmeasured · unverified_blocked.
 
     ٢/١ ١٨:٤٢ (main): الاسم كان `paywall` وهو غلط — الـ١١ مصدر المتسجلين بيه مش paywall،
-    دول ٤٠٣ من مواقع مقالاتها مجانية (youm7 · bleepingcomputer · iflscience · britishmuseum ·
-    mobtada · daralmaref · spa.gov.sa · moe.gov.eg). اللي يقرا «paywall» بيدوّر في مكان غلط:
-    «خلّي الناس تشترك» بدل «غيّر الوكيل أو هات مصدر تاني». الاسم الغلط في البيانات أغلى من
-    الفلتر الغلط، لأن كل واحد بيقرا الملف بيبني عليه قرار.
+    دول ٤٠٣ من مواقع مقالاتها مجانية. اللي يقرا «paywall» بيدوّر في مكان غلط: «خلّي الناس
+    تشترك» بدل «غيّر الوكيل أو هات مصدر تاني».
 
-    ٣٠/١٢ ٠٤:٣٩ (main): «فشل شبكة أو مهلة» ≠ «محجوب» ≠ «ميت». التلاتة كانوا بيرجعوا
-    `dead`/`paywall` فسؤال «ده حجب ولا بطء؟» كان بيتجاوب غلط. `unmeasured` معناها
-    (الاسم القديم `paywall` لسه مقروء في الصفوف المخزّنة قبل ٢/١ ١٨:٤٢ — بيتقبل ومابيتكتبش).
-    «ما قسناش»، مش «الموقع رافض».
+    ٢/١ ١٨:٤٤ (main): «مش كله body_partial». التصنيف بيقول الحقيقة بالأسماء الصح:
+    `js_rendered` (بايتات كتير وكلمات شبه صفر) ≠ `source_too_short` (المصدر نفسه قصير)
+    ≠ `cloudflare_challenge` (٢٠٢ بصفر بايت) ≠ `blocked_403` (رفض على الهوية).
+    القرار بياخد الدليل من `evidence`؛ ولو مفيش دليل بيرجع للتصنيف القديم بدل ما يخمّن.
+
+    ٣٠/١٢ ٠٤:٣٩ (main): «فشل شبكة أو مهلة» ≠ «محجوب» ≠ «ميت». `unmeasured` معناها
+    «ما قسناش»، مش «الموقع رافض». والأسماء القديمة (`paywall` · `http_404` · `thin`)
+    لسه مقروءة في الصفوف المخزّنة قبل ٢/١ — بتتقبل ومابتتكتبش.
     """
     r = (reason or "").lower()
+    e = evidence or {}
+    code = e.get("code")
+    nbytes = e.get("bytes") or 0
+    words = e.get("words")
     # القارئ مقفول بالحصة: مفيش حكم على المصدر، مش ميت.
     if "reader_off" in r:
         return "unverified_blocked"
-    if "http_404" in r or "404" in r:
-        return "http_404"
+    if "http_404" in r or "http_410" in r or "404" in r:
+        return "dead_404"
     if "http_403" in r or "http_401" in r or "http_429" in r or "forbidden" in r:
-        # ٢/١ ١٨:٤٢ (main): `blocked_403` — ٤٠٣/٤٠١/٤٢٩ من موقع حيّ. مش paywall.
+        # ٢/١ ١٨:٤٤: ٢٠٢ بصفر بايت = تحدي JS سحابي، مش رفض على الهوية — حلّه متصفح مش UA.
+        if code == 202 or (code in (200, 503) and nbytes == 0):
+            return "cloudflare_challenge"
         return "blocked_403"
     if "thin" in r or "under 2500" in r:
-        return "thin"
+        if _is_video_url(url):
+            return "video_no_transcript"
+        if nbytes >= 5000 and words is not None and words <= 25:
+            return "js_rendered"
+        return "source_too_short"
     if any(x in r for x in ("timeout", "net", "dns", "empty", "other", "ssl", "reset")):
         return "unmeasured"
+    # ٢/١ ١٨:٤٥: ٥٠٣/٥٠٠/٥٢٠ = الموقع بيرفض الخدمة (youm7 بيرد ٥٠٣ على الفاحص).
+    # `dead` كانت بتقول «المصدر مش موجود» وهو موجود — والفعل المطلوب زي ٤٠٣ بالظبط:
+    # جرّب هوية تانية أو هات مصدر بديل. التسمية الدقيقة محتاجة اسم سابع، وده قرار main.
+    if "http_5" in r:
+        return "blocked_403"
     return "dead"
 
 
@@ -431,9 +474,22 @@ def fetch_text(url, lang=None, allow_reader=True):
                 err = ""
                 break
             err = "thin"
+            # ٢/١ ١٨:٤٤ (main): من غير دليل، «صفحة JS فيها ١٩ كلمة» و«مصدر قصير فيه ٢٠٢ كلمة»
+            # الاتنين `thin`. بنسجّل البايتات والكلمات عشان التصنيف يفرّقهم.
+            try:
+                _wv = len(re.sub(r"(?s)<[^>]+>", " ", raw.decode("utf-8", "ignore")).split())
+            except Exception:
+                _wv = None
+            FETCH_EVIDENCE[url] = {"code": 200, "bytes": len(raw), "words": _wv}
             raw = b""
         except Exception as e:
             err = _fetch_error_code(e)
+            # ٢/١ ١٨:٤٤ (main): ٢٠٢ بصفر بايت = تحدي سحابي، مش رفض على الهوية.
+            try:
+                _c = int(getattr(e, "code", 0) or 0)
+            except Exception:
+                _c = 0
+            FETCH_EVIDENCE[url] = {"code": _c, "bytes": 0, "words": None}
             raw = b""
         # ٢٩/١٢ ٢١:١٥ (main): إعادة المحاولة على 5xx بس. السبب مقيس مش مفترض: أسباب الـ١١٢
         # مصدر الناقص كانت 403 و404 و520 و«نص رفيع» — مفيش timeout واحد بينهم. ٤٠٣ و٤٠٤
@@ -449,22 +505,26 @@ def fetch_text(url, lang=None, allow_reader=True):
     # ٣٠/١٢ ١٢:٢٢ (main): phys.org و alkhaleej.ae بيردّوا ٢٠٠ على UA جوجل بوت و٤٠٣ على
     # المتصفح. جرّب UA تاني مرة واحدة قبل ما تحكم فشل — الحجب على الهوية مش على المحتوى.
     # بيتسجل في FETCH_UA_FALLBACK عشان الرقم يبان في التقرير بدل ما يبقى تحسين مخفي.
-    if not raw and err in ("http_403", "http_401"):
-        try:
-            _gb = dict(UA)
-            _gb.update({
-                "User-Agent": ("Mozilla/5.0 (compatible; Googlebot/2.1; "
-                               "+http://www.google.com/bot.html)"),
-                "Accept-Language": ("%s,%s;q=0.9,en;q=0.5" % (lang, lang)) if lang else "ar,en;q=0.8",
-            })
-            _raw2 = _open_with_deadline(urllib.request.Request(_safe, headers=_gb),
-                                        connect_timeout=12, deadline=18)
-            if len(_raw2) > 500:
-                raw = _raw2
-                FETCH_UA_FALLBACK.append(url)
-                err = ""
-        except Exception:
-            pass
+    # ٢/١ ١٨:٤٤ (main): سلسلة هويات مش هوية واحدة. جوجل بوت اللي كانت هنا فضلت، وضفنا
+    # UA عميل عادي — bleepingcomputer بيرد 200 عليه و403 على المتصفح، وiflscience العكس.
+    # الترتيب: جوجل بوت الأول (مجرّب من ٣٠/١٢ على ٨٥ مصدر) وبعده العميل العادي.
+    if not raw and err in ("http_403", "http_401", "http_429", "http_503"):
+        for _ua_name, _ua_base in (("googlebot", UA_BOT), ("client", UA_CLIENT)):
+            try:
+                _gb = dict(UA)
+                _gb.update(_ua_base)
+                _gb["Accept-Language"] = ("%s,%s;q=0.9,en;q=0.5" % (lang, lang)) if lang else "ar,en;q=0.8"
+                _raw2 = _open_with_deadline(urllib.request.Request(_safe, headers=_gb),
+                                            connect_timeout=12, deadline=18)
+                if len(_raw2) > 500:
+                    raw = _raw2
+                    FETCH_UA_FALLBACK.append(url)
+                    FETCH_UA_WON[url] = _ua_name
+                    FETCH_EVIDENCE.pop(url, None)
+                    err = ""
+                    break
+            except Exception:
+                continue
     # 2026-12-30 20:45 (main): قبل القارئ المحدود بحصة، جرّب الجالب البديل على النطاقات
     # المسمّاة بس. نجاحه = raw، وفشله بيسيب err زي ما هو فالنتيجة تفضل فشل مسجّل.
     if not raw and err:
@@ -496,6 +556,9 @@ def fetch_text(url, lang=None, allow_reader=True):
         FETCH_ERRORS[url] = err or "empty"
         return ""
     FETCH_ERRORS.pop(url, None)
+    # ٢/١ ١٨:٤٥: الجلب نجح (مباشر أو بديل) — الدليل القديم بيتشال، عشان مصدر اتقرا
+    # مايفضلش شايل «403» من محاولة فاتت.
+    FETCH_EVIDENCE.pop(url, None)
     try:
         html = _decode_page(raw)
     except Exception:
@@ -504,6 +567,13 @@ def fetch_text(url, lang=None, allow_reader=True):
     text = re.sub(r"(?s)<[^>]+>", " ", html)
     import html as H
     text = H.unescape(text)
+    # ٢/١ ١٨:٤٤ (main): عدد الكلمات على النص المستخرج — هو اللي بيفرّق js_rendered من
+    # source_too_short، والاتنين كانوا `thin`.
+    if url in FETCH_EVIDENCE:
+        try:
+            FETCH_EVIDENCE[url]["words"] = len(text.split())
+        except Exception:
+            pass
     # ٣٠/١٢ ٠٠:٠١ (trend-engine): نفس الحارس على الجلب المباشر — فيه مواقع بترد ٢٠٠ على
     # صفحة «غير موجودة»، والنص بيعدّي الحد ويبقى «مصدر اتقرا» وهو صفحة خطأ.
     # ٣٠/١٢ ٠٠:٢٥ (trend-engine): الحكم من عنوان الصفحة، مش من نصها — الصفحات الحقيقية فيها
@@ -1021,8 +1091,13 @@ def check_all():
                 # 2026-12-29 20:16 (main): «المصدر ما اتقرأش» كان بيضيع بعد ما الصف بيتكتب، فصفحة
                 # فيها ١ مقروء من ٣ كانت بتتسجل body_partial من غير ما حد يعرف أنهي مصدر ولا ليه.
                 _read = {u for u, _t in texts}
+                # ٢/١ ١٨:٤٤ (main): التصنيف بياخد الدليل (كود/بايتات/كلمات) والرابط، عشان
+                # يقول `js_rendered` أو `cloudflare_challenge` بدل ما يسمّي كل حاجة body_partial.
                 unread = [{"url": u, "reason": FETCH_ERRORS.get(u, "text under 2500 chars"),
-                           "class": unread_class(FETCH_ERRORS.get(u, "text under 2500 chars"))}
+                           "class": unread_class(FETCH_ERRORS.get(u, "text under 2500 chars"),
+                                                 FETCH_EVIDENCE.get(u), u),
+                           "evidence": FETCH_EVIDENCE.get(u) or {},
+                           "ua_won": FETCH_UA_WON.get(u, "")}
                           for u in declared if u not in _read]
                 n, snippet, url = body_overlap(rec, body, texts)
                 # مفيش نص مصدر اتفتح = مفيش مقارنة. «صفر تداخل» هنا معناه إننا ما قارنّاش،
@@ -1327,13 +1402,28 @@ def selftest_unread_class():
 
     ٢/١ ١٨:٤٢ (main): «مش تغيير فلتر — تغيير اسم. بس الاسم الغلط في البيانات أغلى من الفلتر
     الغلط.» الاختبار بيفشل البناء لو حد رجّع `paywall` أو غيّر الخريطة من غير ما يعلن.
+    ٢/١ ١٨:٤٤ (main): وبيغطي التصنيفات الستة بالدليل، مش بالاسم.
     """
-    want = {"http_403": "blocked_403",
-            "http_401": "blocked_403",
-            "http_429": "blocked_403",
-            "HTTP Error 403: Forbidden": "blocked_403",
-            "http_404": "http_404",
-            "text under 2500 chars": "thin",
-            "timeout": "unmeasured",
-            "": "dead"}
-    return [(k, unread_class(k), v) for k, v in want.items() if unread_class(k) != v]
+    want = [
+        ("http_403", None, "", "blocked_403"),
+        ("http_401", None, "", "blocked_403"),
+        ("http_429", None, "", "blocked_403"),
+        ("HTTP Error 403: Forbidden", None, "", "blocked_403"),
+        ("http_404", None, "", "dead_404"),
+        ("http_410", None, "", "dead_404"),
+        ("http_403", {"code": 202, "bytes": 0}, "", "cloudflare_challenge"),
+        ("thin", {"code": 200, "bytes": 178000, "words": 19}, "", "js_rendered"),
+        ("thin", {"code": 200, "bytes": 14000, "words": 202}, "", "source_too_short"),
+        ("thin", {"code": 200, "bytes": 9000, "words": 40},
+         "https://www.bbc.com/arabic/watch/cw777jer7e4yo", "video_no_transcript"),
+        ("http_503", None, "", "blocked_403"),
+        ("http_520", None, "", "blocked_403"),
+        ("timeout", None, "", "unmeasured"),
+        ("", None, "", "dead"),
+    ]
+    bad = []
+    for _r, _e, _u, _want in want:
+        _got = unread_class(_r, _e, _u)
+        if _got != _want:
+            bad.append((_r, _got, _want))
+    return bad

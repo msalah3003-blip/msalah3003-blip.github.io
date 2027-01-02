@@ -5014,7 +5014,8 @@ def cmd_status(args):
         for _r in json.load(open(os.path.join(HERE, "data", "quote-audit.json"), encoding="utf-8")):
             for _u in (_r.get("unread_sources") or []):
                 _rs = str(_u.get("reason") or "") + " " + str(_u.get("class") or "")
-                if "http_404" in _rs or "http_410" in _rs:
+                # ٢/١ ١٨:٤٤ (main): الاسم بقى `dead_404`؛ `http_404`/`http_410` لسه مقروءين.
+                if ("http_404" in _rs or "http_410" in _rs or "dead_404" in _rs):
                     dead_source_links += 1
     except (OSError, ValueError):
         dead_source_links = 0
