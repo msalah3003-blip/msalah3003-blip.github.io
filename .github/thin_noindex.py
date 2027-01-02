@@ -11,6 +11,13 @@ its own the day it grows past the limit.
 Measured the same way as the audit: strip script/style/nav/footer/header, strip tags, collapse whitespace.
 
 Usage: python3 .github/thin_noindex.py --site _site [--limit 500] [--dry-run]
+
+main, 2027-01-02: two fixes.
+1) The "already noindex" test was a plain substring search over the whole document, so any page that merely
+   mentioned the word noindex in a comment, a string or an alt attribute was counted as handled and never got
+   the meta at all. That is how thin pages stayed in the index while the gate looked like it was working.
+2) An explicit content="index" in the page is now respected: a human decision to index is not the script's to
+   undo. The automatic gate still runs on pages with no robots meta at all.
 """
 import argparse
 import os
@@ -20,6 +27,46 @@ import sys
 CHROME = re.compile(r'<(script|style|nav|footer|header)[^>]*>.*?</\1>', re.S | re.I)
 TAGS = re.compile(r'<[^>]+>')
 ROBOTS = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]*>', re.I)
+
+ROBOTS_CONTENT = re.compile(r'content=["\']([^"\']*)["\']', re.I)
+
+
+def robots_decision(html):
+    """noindex | index | None — from the real robots meta, not from a word in the body text."""
+    m = ROBOTS.search(html)
+    if not m:
+        return None
+    c = ROBOTS_CONTENT.search(m.group(0))
+    if not c:
+        return None
+    v = c.group(1).lower()
+    if 'noindex' in v:
+        return 'noindex'
+    if 'index' in v:
+        return 'index'
+    return None
+
+
+def robots_meta_noindex(html):
+    """(old_tag, new_tag): the page's robots meta as noindex,follow, keeping any other directives."""
+    m = ROBOTS.search(html)
+    if not m:
+        return None
+    tag = m.group(0)
+    c = ROBOTS_CONTENT.search(tag)
+    extra = []
+    if c:
+        for part in c.group(1).split(','):
+            part = part.strip()
+            if not part or part.lower() in ('index', 'noindex', 'follow', 'nofollow'):
+                continue
+            extra.append(part)
+    value = 'noindex,follow' + (',' + ','.join(extra) if extra else '')
+    if c:
+        newtag = tag[:c.start(1)] + value + tag[c.end(1):]
+    else:
+        newtag = tag[:-1].rstrip() + ' content="%s">' % value
+    return tag, newtag
 
 # صفحات هيكلية بيقصدها الزائر — القصر مش ضعف، والطول مش مقياس القيمة.
 # 2026-12-29 (main, coordination#1661): about · compare · how-we-pick · assistant were marked
@@ -72,7 +119,7 @@ def main():
     ap.add_argument('--limit', type=int, default=500)
     ap.add_argument('--dry-run', action='store_true')
     a = ap.parse_args()
-    scanned = thin = marked = already = nohead = sent = structural = 0
+    scanned = thin = marked = already = nohead = sent = structural = explicit_index = 0
     for root, _d, files in os.walk(a.site):
         for name in files:
             if not name.endswith(('.html', '.htm')):
@@ -94,14 +141,19 @@ def main():
                 sent += 1
                 continue
             thin += 1
-            if 'noindex' in s:
+            decision = robots_decision(s)
+            if decision == 'noindex':
                 already += 1
+                continue
+            if decision == 'index':
+                explicit_index += 1
                 continue
             if '</head>' not in s:
                 nohead += 1
                 continue
+            pair = robots_meta_noindex(s)
             tag = '<meta name="robots" content="noindex,follow">'
-            new = ROBOTS.sub(tag, s, count=1) if ROBOTS.search(s) else s.replace('</head>', tag + '</head>', 1)
+            new = (s.replace(pair[0], pair[1], 1) if pair else s.replace('</head>', tag + '</head>', 1))
             if not a.dry_run:
                 open(p, 'w', encoding='utf-8', errors='surrogateescape').write(new)
             marked += 1
@@ -112,6 +164,7 @@ def main():
     print('no </head>      : %d' % nohead)
     print('sentence titles kept: %d' % sent)
     print('structural pages skipped: %d' % structural)
+    print('explicit index kept: %d' % explicit_index)
 
 
 if __name__ == '__main__':
