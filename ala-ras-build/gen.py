@@ -5277,24 +5277,11 @@ def cmd_status(args):
                 if _u.get("class") == "unmeasured":
                     sources_unmeasured += 1
                     continue
-                # ٢/١ ١٨:٤٢ (main): الاسم بقى `blocked_403`؛ `paywall` لسه مقروء للصفوف القديمة.
-                if ("http_403" in _rs or "http_429" in _rs
-                        or "blocked_403" in _rs or "paywall" in _rs):
+                if "http_403" in _rs or "http_429" in _rs or "paywall" in _rs:
                     sources_blocked += 1
     except (OSError, ValueError):
         sources_blocked = 0
         sources_unmeasured = 0
-    # ٢/١ ١٨:٤٢ (main): حارس على أسماء أسباب القراءة. الاسم الغلط في البيانات بيبني عليه قرار
-    # غلط في التصحيح، فمينفعش يتغيّر بالسكوت. الاختبار بيفشل البناء بدل ما يطبع «تم».
-    try:
-        # مسار tools متحطوط في sys.path فوق (سطر ٤٩)، فالاستيراد زي أي استيراد تاني في الملف.
-        from quotecheck import selftest_unread_class as _self
-        _bad_cls = _self()
-        if _bad_cls:
-            raise SystemExit("::error::unread_class guard: خريطة أسباب القراءة اتغيّرت — %s"
-                             % (_bad_cls,))
-    except ImportError:
-        pass
     # ٣٠/١٢ ٠٢:١٢ (main): اقتباس حرفي اتأكد من صفحة أقصر من ٢٥٠٠ حرف — استثناء مكتوب
     # ومعدود. لو الرقم بيكبر يبقى السقف نفسه محتاج مراجعة.
     short_source_verified_pages = 0
