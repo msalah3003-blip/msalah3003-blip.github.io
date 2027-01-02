@@ -41,20 +41,6 @@ import urllib.parse
 SKIP = re.compile(r'(^|/)(404|all|all-pages(-\d+)?|index-all|page-\d+|all-articles|feed)\.html$')
 SKIP_DIRS = ('.github/', '_site/', 'node_modules/', 'assets/', 'ala-ras-build/', '_src/', 'data/')
 fin_host = 'https://msalah3003-blip.github.io'
-
-# 2027-01-02: قسم اندمج في موقع «هندسة» الموحّد — أرشيف القسم بيعلن المسار المدموج، مش مسار
-# القسم القديم. الأقسام اللي مش في الخريطة (لسه ما اندمجتش) بتفضل على مسارها زي الأول.
-MERGED_SECTIONS = {
-    'green-building': '/handasa/green-building/all.html',
-    'water-atlas': '/handasa/water-atlas/all.html',
-    'reference': '/handasa/reference/all.html',
-}
-
-
-def archive_url(sec, host):
-    """مسار أرشيف القسم: المسار المدموج لو القسم في الخريطة، وإلا مسار القسم على الموقع."""
-    p = MERGED_SECTIONS.get(sec)
-    return (host + p) if p else '%s/%s/all.html' % (host, sec)
 NOINDEX = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\'][^"\']*noindex', re.I)
 STYLE = ('<style>body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.8;max-width:820px;'
          'margin:0 auto;padding:24px;color:#1a1a1a}h1{font-size:1.6rem}h2{font-size:1.15rem;margin-top:1.8rem}'
@@ -201,7 +187,7 @@ def main():
             made += 1
             continue
         open(os.path.join(d, 'all.html'), 'w', encoding='utf-8').write(
-            shell(sec_head, body, desc, archive_url(sec, fin_host)))
+            shell(sec_head, body, desc, '%s/%s/all.html' % (fin_host, sec)))
         made += 1
     sections = sorted(((s, len(i)) for s, i in by.items() if s != '(الجذر)' and len(i) >= 3), key=lambda x: -x[1])
 
