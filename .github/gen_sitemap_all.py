@@ -26,6 +26,25 @@ SKIP_REPOS = {'msalah3003-blip.github.io'}
 # broken run, not a cleanup. Above this many rejected locs the map is not written at all.
 MAX_GUARD_DROPS = 200
 
+# ٢/١ ٠٩:٣٠ (main): ٥٨٥ loc تحت green-encyclopedia/entries (٥٦٥) و/domains (١٠) هي صفحات كارت،
+# وسيط المتن حوالي ٢٠ كلمة — مش محتوى. المقيس على الخريطة المخدومة قبل الاستبعاد: المقام ٣٦٩٠ →
+# ٤٦١٤، واليتيمة ٣٥٧ → ٩٤٢. محتوى بالحجم ده في الخريطة بيضرّ الدومين أكتر ما بينفعه.
+#
+# الاستبعاد **من الخريطة بس**، مش حذف: الصفحات نفسها لسه بتترد ٢٠٠ (اتأكدت بـHEAD على ٦ منها)،
+# ومصدرها مش في الشجرة دي — ريبو green-encyclopedia بيخدمها على نفس المضيف، والـguard بيقبلها من
+# باب الـsibling من غير ما يلاقي ملف هنا. عشان كده الاستبعاد لازم يقع على المسار، مش على وجود ملف.
+# لو المالك عايزها ترجع، السطرين دول بيتشالوا.
+EXCLUDED_PREFIXES = {
+    '/green-encyclopedia/entries/': 'card pages, ~20-word body (main, 2 Jan 2027)',
+    '/green-encyclopedia/domains/': 'card pages, ~20-word body (main, 2 Jan 2027)',
+}
+
+
+def excluded(u):
+    """True when this loc sits under a prefix the map excludes by a written reason."""
+    path = u.split(HOST, 1)[-1] if HOST in u else u
+    return any(path.startswith(p) for p in EXCLUDED_PREFIXES)
+
 
 def fetch(url):
     try:
@@ -355,6 +374,8 @@ def main():
         last = path.rstrip('/').rsplit('/', 1)[-1]
         if '.' in last and not last.lower().endswith(('.html', '.htm')):
             return False
+        if excluded(u):
+            return False
         return (path not in noindex_paths and path not in dup_canonical
                 and u not in NOINDEX_EXTRA and path not in EXCEPTIONS)
 
@@ -371,7 +392,10 @@ def main():
     ALWAYS = (
         'https://msalah3003-blip.github.io/molakhas-all.html',
     )
+    _excl_n = sum(1 for u in urls if excluded(u))
     urls = sorted(set(u for u in urls if is_page(u)) | set(ALWAYS))
+    print('excluded by written rule: %d loc(s) under %s'
+          % (_excl_n, ', '.join(sorted(EXCLUDED_PREFIXES))))
 
     # 2026-12-27 15:15 (A-14), main's instruction: the served map is the reference, and this map
     # must match it - in that direction only. Two things the publish step does that this one did
@@ -506,7 +530,12 @@ def main():
         except OSError:
             old_locs = []
         kept = set(urls)
-        dropped = [u for u in old_locs if u not in kept]
+        # ٢/١ (main): المسبار تحت بيعيد أي loc بيرجع ٢٠٠ — يعني الاستبعاد بيتلغى بعد سطر.
+        # المستبعدين بيتشالوا من قايمة المسبار قبل ما تتشغّل، وعددهم بيتطبع.
+        _held = [u for u in old_locs if u not in kept and excluded(u)]
+        dropped = [u for u in old_locs if u not in kept and not excluded(u)]
+        if _held:
+            print('[map] %d loc(s) held out of the map by a written exclusion (not probed back)' % len(_held))
         if dropped:
             with ThreadPoolExecutor(max_workers=8) as pool:
                 statuses = list(pool.map(probe, dropped))
@@ -534,6 +563,7 @@ def main():
         if old_n > 500 and len(urls) < old_n * 0.9:
             kept = set(urls)
             unexplained = []
+            _excl_dropped = 0
             for loc in LOC.findall(open(out, encoding='utf-8').read()):
                 if loc in kept:
                     continue
@@ -551,12 +581,15 @@ def main():
                 if path in EXCEPTIONS:
                     print('drop  named    %s  (%s)' % (loc, EXCEPTIONS[path]))
                     continue
+                if excluded(loc):
+                    _excl_dropped += 1
+                    continue
                 unexplained.append(loc)
             if unexplained:
                 sys.exit('refusing to write: %d urls against %d, and %d dropped page(s) are neither '
                          'noindex nor in EXCEPTIONS - first: %s' % (len(urls), old_n, len(unexplained), unexplained[0]))
-            print('[map] large drop accepted: %d -> %d, no dropped page was still indexable'
-                  % (old_n, len(urls)))
+            print('[map] large drop accepted: %d -> %d, no dropped page was still indexable '
+                  '(%d of them under a written exclusion)' % (old_n, len(urls), _excl_dropped))
 
     # 2026-12-27 20:33 (agent-01MAVAQEGFY027E91946DHW2GY, main approved): Mohamed's rule - the bare
     # root https://msalah3003-blip.github.io/ must never be published anywhere, and a sitemap loc is
