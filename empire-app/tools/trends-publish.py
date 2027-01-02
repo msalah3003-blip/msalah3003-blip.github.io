@@ -1310,7 +1310,15 @@ def _outlet_entry(raw):
         # outlet it does not have. Only a link on a real publisher host is used.
         if not dom and article and not _outlet_domain(article).endswith("news.google.com"):
             dom = _reg_domain(_outlet_domain(article))
-        return {"name": name or dom, "url": url, "domain": dom, "article_url": article}
+        # 2027-01-02 12:08 (main): the reason an outlet has no link was built in _corroborate_from and
+        # died here - this function rebuilds the dict from four keys, so `article_url_reason` never
+        # reached the feed (measured: 0 of 65 outlets carried it while bing_article.tried was 9). The
+        # field is carried only when it was set, so its presence means the outlet went through
+        # _bing_article_url: "" is a link found, a name is the reason it was not.
+        out = {"name": name or dom, "url": url, "domain": dom, "article_url": article}
+        if "article_url_reason" in raw:
+            out["article_url_reason"] = str(raw.get("article_url_reason") or "").strip()
+        return out
     text = str(raw or "").strip()
     if not text:
         return None
@@ -2704,7 +2712,72 @@ ARTICLE_SEARCH_STATS = {"tried": 0, "found": 0, "blocked_attempts": 0, "blocked_
                                  "were one number until 1 Jan, and a reader took the list size for a block count")}
 _ARTICLE_STOP = set(("في من على الى إلى عن مع ان أن إن هذا هذه التي الذي قد كان كانت ما لا هو هي "
                     "بعد قبل بين خلال ضد حول منذ حتى او أو ثم لكن كل بعض").split())
-_ARTICLE_BLOCKED = set()
+# 2027-01-02 12:10 (main): the blocklist lived in memory only, so every cycle paid for the same
+# refusals. Measured on the 09:48:55Z feed: blocked_domains 12, tried 49 - 24% of the cycle's attempts
+# went to domains that had already answered 401/403/429. It is kept on disk now, and each entry expires
+# after 24 hours: a refusal is a moment, not a property, so a domain that opens tomorrow is tried again.
+# "blocked" here means the publisher's own search page refused - not that the publisher has no article
+# (almasryalyoum.com sat on this list and carried a working article link in the same cycle). The record
+# names the status, the search path and how many times the domain has been tried and refused, so a
+# permanent refusal and a temporary one are told apart by a number and not by memory.
+_ARTICLE_BLOCKED = {}
+_ARTICLE_BLOCKED_PATH = os.path.join(pub, "state", "article-blocked.json")
+_ARTICLE_BLOCKED_HOURS = float(os.environ.get("FEED_ARTICLE_BLOCK_HOURS") or 24)
+
+
+def _blocked_active(dom):
+    """True while this domain's refusal is still inside its 24-hour window."""
+    rec = _ARTICLE_BLOCKED.get(dom) or {}
+    t = parse_dt(rec.get("until"))
+    return bool(t and t > datetime.datetime.now(datetime.timezone.utc))
+
+
+def _article_blocked_load():
+    """Read the refusals of the last 24 hours. Expired ones stay in the file for their counts."""
+    global _ARTICLE_BLOCKED
+    try:
+        with open(_ARTICLE_BLOCKED_PATH, encoding="utf-8") as f:
+            raw = json.load(f) or {}
+    except (OSError, ValueError):
+        _ARTICLE_BLOCKED = {}
+        return _ARTICLE_BLOCKED
+    _ARTICLE_BLOCKED = {d: dict(r or {}) for d, r in (raw.get("blocked") or {}).items() if d}
+    return _ARTICLE_BLOCKED
+
+
+def _article_blocked_save():
+    """One file, one command to read it: data/trends/state/article-blocked.json."""
+    if not _ARTICLE_BLOCKED:
+        return 0
+    now = datetime.datetime.now(datetime.timezone.utc)
+    try:
+        os.makedirs(os.path.dirname(_ARTICLE_BLOCKED_PATH) or ".", exist_ok=True)
+        with open(_ARTICLE_BLOCKED_PATH, "w", encoding="utf-8") as f:
+            json.dump({"blocked": _ARTICLE_BLOCKED, "read_at": iso(now),
+                       "hours": _ARTICLE_BLOCKED_HOURS,
+                       "note": ("a domain lands here when its own search page answers 401/403/429; "
+                                "until is 24 hours after the last refusal, and the domain is tried again "
+                                "after it. reason is the status, path is the search path that refused, "
+                                "tries/fails count how often it has been attempted and refused")},
+                      f, ensure_ascii=False, indent=1, sort_keys=True)
+    except OSError:
+        return 0
+    return len(_ARTICLE_BLOCKED)
+
+
+def _block_domain(domain, code, path):
+    """Record one refusal with its status and the search path that refused it."""
+    if not domain:
+        return
+    now = datetime.datetime.now(datetime.timezone.utc)
+    rec = dict(_ARTICLE_BLOCKED.get(domain) or {})
+    rec["reason"] = "http_%s" % code
+    rec["path"] = path
+    rec["until"] = iso(now + datetime.timedelta(hours=_ARTICLE_BLOCKED_HOURS))
+    rec["last_refused"] = iso(now)
+    rec["fails"] = int(rec.get("fails") or 0) + 1
+    rec["tries"] = int(rec.get("tries") or 0) + 1
+    _ARTICLE_BLOCKED[domain] = rec
 
 
 def _article_tokens(s):
@@ -2737,7 +2810,7 @@ def _search_article_url(domain, title, timeout=8):
         except Exception as exc:
             code = getattr(exc, "code", None)
             if code in (401, 403, 429):
-                _ARTICLE_BLOCKED.add(domain)
+                _block_domain(domain, code, path.split("=")[0])
                 return None
             continue
         best, best_url = 0.0, None
@@ -2763,6 +2836,9 @@ def resolve_article_urls(items, budget=None):
     — وهو في الحقيقة ٢ فحصهم فاضي و٧ مجاهيل. الحالة بتتكتب على المنفذ وعلى الصف، والسبب بيسمّيها.
     """
     limit = ARTICLE_SEARCH_BUDGET if budget is None else budget
+    _article_blocked_load()
+    _expired = {d for d in _ARTICLE_BLOCKED if not _blocked_active(d)}
+    _retried = set()
     pairs = []
     skipped_blocked = 0
     for it in items:
@@ -2783,11 +2859,13 @@ def resolve_article_urls(items, budget=None):
             if str(o.get("article_url") or "").strip():
                 continue
             d = str(o.get("domain") or "").strip().lower()
-            if d and d in _ARTICLE_BLOCKED:
+            if d and _blocked_active(d):
                 skipped_blocked += 1
                 o["state"] = "blocked"
-            if not d or d in _ARTICLE_BLOCKED:
+            if not d or _blocked_active(d):
                 continue
+            if d in _expired:
+                _retried.add(d)
             pairs.append((o, d, title))
             n += 1
             if not _need_all and n >= 2:
@@ -2817,8 +2895,14 @@ def resolve_article_urls(items, budget=None):
     ARTICLE_SEARCH_STATS["blocked_attempts"] = skipped_blocked
     # ٢/١ ١٠:١٤ (main): العدد لوحده مايقولش حاجة. الأسماء بتتسجل — عشان تعرف إذا اللي اتحجب منفذ
     # مهم ولا نطاق ضجيج، وعشان الرقم يفضل قابل للتحقق في دورة تانية.
-    ARTICLE_SEARCH_STATS["blocked_domains"] = len(_ARTICLE_BLOCKED)
-    ARTICLE_SEARCH_STATS["blocked_names"] = sorted(_ARTICLE_BLOCKED)
+    ARTICLE_SEARCH_STATS["blocked_domains"] = sum(1 for d in _ARTICLE_BLOCKED if _blocked_active(d))
+    ARTICLE_SEARCH_STATS["blocked_names"] = sorted(d for d in _ARTICLE_BLOCKED if _blocked_active(d))
+    # 2027-01-02 12:10 (main): a domain whose window expired was tried again this cycle. retried counts
+    # the ones that got a chance, retry_failed the ones that refused again - the pair is what says
+    # whether a block is permanent or was a bad afternoon.
+    ARTICLE_SEARCH_STATS["blocked_retried"] = len(_retried)
+    ARTICLE_SEARCH_STATS["blocked_retry_failed"] = len([d for d in _retried if _blocked_active(d)])
+    ARTICLE_SEARCH_STATS["blocked_saved"] = _article_blocked_save()
     ARTICLE_SEARCH_STATS["pairs_over_budget"] = max(0, len(pairs) - limit)
     ARTICLE_SEARCH_STATS["rows_with_two_outlets"] = sum(
         1 for it in items if len([o for o in (it.get("outlets") or [])
