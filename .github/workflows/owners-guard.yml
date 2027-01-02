@@ -14,6 +14,10 @@ on:
     branches: [main]
     paths:
       - 'owners.json'
+      # 2027-01-02 (main): a workflow with a `paths:` filter must list its own file, or a
+      # change to the guard itself never runs the guard. ci paths guard named this file
+      # four times; this is the line it was missing.
+      - '.github/workflows/owners-guard.yml'
 
 permissions:
   contents: write
@@ -88,4 +92,18 @@ jobs:
           git commit -m "owners guard: رجّعت owners.json — كوميت ${short} من غير رقم إيشو" \
                      -m "owners-guard auto-revert of ${BAD}" \
                      -m "القاعدة: كل تعديل على owners.json لازم يكون معاه رقم إيشو في رسالة الكوميت. بأمر main ٢/١ ٢:١٠م."
-          git push origin HEAD:main
+          # 2027-01-02 (main): push status guard named this line (owners-guard.yml:91) as a push
+          # whose result nobody reads - a rejected push passed as success and the revert was
+          # silently lost. Retried with a growing wait, and the step fails when all three lose.
+          ok=0
+          for i in 1 2 3; do
+            git fetch -q origin main || true
+            git pull -q --rebase --autostash origin main || true
+            if git push origin HEAD:main; then ok=1; echo "pushed on attempt $i"; break; fi
+            echo "::warning::push rejected on attempt $i; retrying on the newest main"
+            sleep $((i * 5))
+          done
+          if [ "$ok" != "1" ]; then
+            echo "::error::the revert of ${short} could not be pushed after three attempts"
+            exit 1
+          fi
