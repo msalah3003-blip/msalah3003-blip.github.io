@@ -12,10 +12,28 @@ import base64
 import hashlib
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+
+TAKABLE = re.compile(r"^ala-ras-kol-daqiqa/(?!trends/|all-pages\.html)(?:[^/]+/)*index\.html$")
+
+
+def log_take(paths, prev_shas):
+    """سطر في known-issues.txt لكل --take: الملفات + النسخة اللي كانت + الوقت (main، ٢/١ ٠٩:٣٨)."""
+    import datetime as _dt
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "known-issues.txt")
+    stamp = _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    try:
+        with open(f, "a", encoding="utf-8") as fh:
+            fh.write("\n[--take · %s] كتبت فوق نسخة وكيل تاني على %d ملف مولّد:\n" % (stamp, len(paths)))
+            for p_ in paths:
+                fh.write("  · %s (النسخة اللي كانت: %s)\n" % (p_, (prev_shas.get(p_) or "?")[:12]))
+    except Exception as e:  # noqa: BLE001
+        print("take_log_failed:", e)
+
 
 AUTHOR = {"name": "عالم واحد", "email": "349231611+msalah3003-blip@users.noreply.github.com"}
 
@@ -142,7 +160,7 @@ def main():
             mine = (json.load(open(_state_path, encoding="utf-8")) or {}).get("files") or {}
         except Exception:  # noqa: BLE001
             mine = {}
-    entries, todo, left = [], [], []
+    entries, todo, left, took = [], [], [], []
     for pair in pairs:
         local, remote = pair.split("=", 1)
         blob = open(local, "rb").read()
@@ -150,9 +168,14 @@ def main():
         if remote_sha.get(remote) == sha:
             continue                      # نفس المحتوى على الشجرة: مفيش رفع
         was_mine = mine.get(remote)
-        if was_mine and remote_sha.get(remote) and remote_sha.get(remote) != was_mine and not args.take:
-            left.append(remote)
-            continue
+        if was_mine and remote_sha.get(remote) and remote_sha.get(remote) != was_mine:
+            if not args.take:
+                left.append(remote)
+                continue
+            if not TAKABLE.match(remote):
+                print("take_refused: %s — مسار مش مولّد، --take مش مسموح عليه" % remote)
+                return 1
+            took.append(remote)
         todo.append((remote, blob, sha))
     if left:
         print("their_edit=%d — ملفات اتغيّرت من وكيل تاني، ومش بدفع فوقها:" % len(left))
@@ -175,6 +198,9 @@ def main():
                     print("blob failed", remote, st, b.get("message"))
                     return 1
                 entries.append({"path": remote, "mode": "100644", "type": "blob", "sha": b["sha"]})
+    if took:
+        log_take(took, {p_: remote_sha.get(p_) for p_ in took})
+        print("take_logged=%d (سطر في data/known-issues.txt)" % len(took))
     print("unchanged=%d uploaded=%d" % (len(pairs) - len(todo), len(todo)))
     refused = [e["path"] for e in entries if not served_ok(e["path"])]
     if refused:
