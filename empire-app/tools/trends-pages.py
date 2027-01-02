@@ -87,6 +87,24 @@ BLOG_PROPERTIES = {"arabeytak", "alamaq-albihar", "hekayat-alnojoom", "little-he
                    # (blogspot 200) وهو الوجهة اللي /simple-explainers/ اتقفل عليها في sitemap_finalize.py.
                    "arabic-animal-world-ar", "sharh-bebasata"}
 
+# ٢/١ ١٥:٤١ (main): `PROPERTY_SITES` بيقول المسار، مش بيقول مين بيكتب. القايمة المولّدة منه
+# بقت بتشمل `ala-ras-kol-daqiqa` كمان، والوركفلو بيبنيها مرتين (البناء الافتراضي + `--property`).
+# الحل: مالك مكتوب لكل خاصية. الافتراضي `trends` (اللي بيبني من الفيد)، وأي خاصية ليها وركفلو
+# خاص بتتسجل هنا. الاستثناء بالاسم في الوركفلو بيكسر أول ما حد يضيف خاصية — الخريطة دي بتفضل.
+DEFAULT_WRITER = "trends"
+PROPERTY_WRITER = {
+    "ala-ras-kol-daqiqa": "ala-ras-kol-daqiqa",
+}
+
+
+def properties_for(workflow):
+    """الخصائص اللي الوركفلو ده بيكتبها. `all` بترجّع المسجّل كله (للكوميت والنشر)."""
+    if (workflow or "").strip() in ("all", ""):
+        return sorted(PROPERTY_SITES)
+    return sorted(p for p in PROPERTY_SITES
+                  if PROPERTY_WRITER.get(p, DEFAULT_WRITER) == workflow.strip())
+
+
 DEFAULT_PROPERTY = "ala-ras-kol-daqiqa"
 
 
@@ -2611,6 +2629,11 @@ if __name__ == "__main__":
     if "--apply-card-rules" in sys.argv:
         # python3 trends-pages.py --apply-card-rules — لأي مسار بيكتب كارت أو خريطة
         print("trends-pages: %s" % (apply_card_rules_all(),))
+        sys.exit(0)
+    if "--list-properties" in sys.argv:
+        # python3 trends-pages.py --list-properties <workflow|all>
+        _wf = sys.argv[sys.argv.index("--list-properties") + 1] if len(sys.argv) > sys.argv.index("--list-properties") + 1 else "all"
+        print(" ".join(properties_for(_wf)))
         sys.exit(0)
     if "--backfill-ld" in sys.argv:
         # ٢/١ (main): إعادة بناء articleSection + canonical للصفحات القائمة.
