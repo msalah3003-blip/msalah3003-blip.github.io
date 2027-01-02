@@ -706,9 +706,21 @@ def main():
         _noindex_bad = _noindex_guard.offending(urls, noindex_paths)
     except Exception as _exc:  # a guard that cannot load must not pass silently either
         sys.exit('refusing to write: noindex guard not applied (%s)' % _exc)
+    # 2027-01-02 (coordination#2130): a page whose own meta says noindex must not be in the map,
+    # and the page is not lost by dropping it - it stays served, it just stops being promised.
+    # Dropping beats refusing to write: a refusal here stops the whole map over 3 legal stubs
+    # (shop/eg/about.html, shop/eg/disclosure.html, shop/eg/privacy.html - measured 2027-01-02
+    # 18:25Z, all 200 + noindex,follow, their canonical targets noindex too). A drop that big
+    # means the build wrote noindex into everything, so it refuses instead of shipping a gutted map.
     if _noindex_bad:
-        sys.exit('refusing to write: %d loc(s) name a page whose own robots meta says noindex - %s'
-                 % (len(_noindex_bad), ', '.join(_noindex_bad[:10])))
+        _noindex_limit = max(50, int(len(urls) * 0.005))
+        if len(_noindex_bad) > _noindex_limit:
+            sys.exit('refusing to write: %d loc(s) name a noindex page, over the %d allowed - %s'
+                     % (len(_noindex_bad), _noindex_limit, ', '.join(_noindex_bad[:10])))
+        _noindex_dropped = set(_noindex_bad)
+        urls = [u for u in urls if u not in _noindex_dropped]
+        print('noindex dropped from the final set: %d (%s)'
+              % (len(_noindex_bad), ', '.join(_noindex_bad[:10])))
 
     body = ''.join(entry(u) for u in urls)
     # 2026-12-30 (A-119, main 13:12): same rule as gen.py's write() - unchanged bytes are not
@@ -746,6 +758,7 @@ def main():
         # the same lookup entry() uses: a loc can take its date from the 'loc + index.html' key,
         # so counting `u in lastmods` alone printed 1813 against a map carrying 1816.
         'with_lastmod': sum(1 for u in urls if lastmods.get(u) or lastmods.get(u + 'index.html')),
+        'locs_dropped_noindex': len(_noindex_bad),
         'rejected_sample': rejected[:50],
     }
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'status.json'), 'w',
