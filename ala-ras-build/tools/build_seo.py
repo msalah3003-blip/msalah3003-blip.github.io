@@ -243,6 +243,38 @@ def _trend_has_article(page):
     return False
 
 
+_SECTIONS = None
+
+
+def _section_map():
+    """خريطة الصفحة → قسمها التحريري، مصدرها السجل مش الهيد اللي البيلد نفسه بيكتبه.
+
+    2027-01-02 (main 18:41): `is_article` كان بيتقرا من هيد الصفحة. أول ما الصفحة تبقى
+    `noindex`، build_head بيكتب `WebPage` مكان `NewsArticle`، وبعدها `is_article` بيفضل
+    False للأبد — سقّاطة باتجاه واحد: الصفحة بتخرج من الفهرس وبتفقد الـschema، ومفيش رجوع.
+    القاعدة: البيلد ميعتمدش على نفسه كمدخل. `data/page-sections.json` بيكتبه gen.py من
+    السجل التحريري، ومش بيمر على build_seo.
+    """
+    global _SECTIONS
+    if _SECTIONS is not None:
+        return _SECTIONS
+    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # ala-ras-build/
+    try:
+        with open(os.path.join(here, "data", "page-sections.json"), encoding="utf-8") as fh:
+            data = json.load(fh)
+        _SECTIONS = {str(k).strip("/"): str(v) for k, v in (data.get("sections") or {}).items()}
+    except Exception:  # noqa: BLE001
+        _SECTIONS = {}
+    return _SECTIONS
+
+
+def _published_from_body(body):
+    """تاريخ النشر من `<time datetime>` في المتن. البيلد بيكتب الهيد، والمتن بيفضل زي ما
+    الريندرر كتبه — فده مصدر مستقل عن ناتج البيلد."""
+    m = re.search(r'<time[^>]+datetime="([^"]+)"', body or "")
+    return m.group(1) if m else None
+
+
 class Page:
     def __init__(self, site, rel, base):
         self.rel = rel
@@ -251,7 +283,11 @@ class Page:
         self.html = read(self.path)
         self.head, self.body = split_head(self.html)
         self.depth = rel.count("/")
-        self.is_article = '"NewsArticle"' in self.head
+        # 2027-01-02 (main 18:41): القسم التحريري بيفضل إشارة، ووسم NewsArticle في الهيد
+        # بيفضل إشارة تانية — عشان مفيش صفحة كانت مقالة تخسر حالتها.
+        self.is_article = ('"NewsArticle"' in self.head
+                           or (rel.endswith("/index.html")
+                               and rel[:-len("/index.html")].strip("/") in _section_map()))
         self.url = base if rel == "index.html" else base + rel[: -len("index.html")] if rel.endswith("/index.html") else base + rel
         self.slug = rel.split("/")[0] if self.depth else None
         # هل فيه نسخة إنجليزية للصفحة دي على الشجرة؟ (en/<slug>/index.html)
@@ -292,6 +328,18 @@ class Page:
                 self.article = a
                 break
 
+        if self.is_article and not self.article:
+            # الهيد اتفقد عقده في بناء سابق (noindex ← WebPage). بنعيد بناء العقدة من
+            # المتن (العنوان والتاريخ) ومن السجل (القسم)، مش من الهيد اللي البيلد كتبه.
+            _slug_ = rel[:-len("/index.html")].strip("/") if rel.endswith("/index.html") else ""
+            _pub = _published_from_body(self.body)
+            self.article = {
+                "@type": "NewsArticle",
+                "headline": self.h1,
+                "datePublished": _pub,
+                "dateModified": _pub,
+                "articleSection": _section_map().get(_slug_, ""),
+            }
         if self.article:
             self.headline = (self.article.get("headline") or self.h1).strip()
             self.date_published = self.article.get("datePublished")
@@ -599,7 +647,11 @@ def build_head(page, cfg, base):
     # وكل حقول الخبر بتتشال (datePublished · dateModified · articleSection · mainEntityOfPage
     # · author · image). القاعدة: `robots` هي اللي تحكم على نوع العقدة، مش وجود وسم في الملف.
     _noindex_page = str(robots).startswith("noindex")
-    if page.is_article and not _noindex_page:
+    # 2027-01-02 (main 18:41): نوع العقدة بيحكمه السجل مش وسم robots. مقال في السجل وطلع
+    # `noindex` (فشل بوابة مثلًا) لازم يفضل NewsArticle — وإلا أول noindex بيمسح الـschema
+    # نهائيًا. استثناء واحد: صفحات trends، ودي كانت شكوى ١/١ (كارت مش خبر).
+    _article_node = page.is_article and (not _noindex_page or not _is_trend)
+    if _article_node:
         article = {
             "@type": "NewsArticle",
             "@id": page.url + "#article",
@@ -750,7 +802,7 @@ def build_head(page, cfg, base):
         f'<link rel="icon" href="{rel_prefix}{site["logo"]}" sizes="512x512">',
         f'<link rel="apple-touch-icon" href="{rel_prefix}{site["logo"]}">',
         f'<meta name="author" content="{author["name"]}">',
-        f'<meta property="og:type" content="{"article" if (page.is_article and not _noindex_page) else "website"}">',
+        f'<meta property="og:type" content="{"article" if _article_node else "website"}">',
         f'<meta property="og:site_name" content="{name}">',
         f'<meta property="og:locale" content="{site["locale"]}">',
         f'<meta property="og:title" content="{title}">',
@@ -763,13 +815,13 @@ def build_head(page, cfg, base):
         # because headline falls back to the page h1, and the home h1 is the newest article's
         # title. The alt names the page the card belongs to: an article uses its headline, any
         # other page uses its own title.
-        f'<meta property="og:image:alt" content="{escape(page.headline) if page.is_article else escape(title)}">',
+        f'<meta property="og:image:alt" content="{escape(page.headline) if _article_node else escape(title)}">',
         '<meta name="twitter:card" content="summary_large_image">',
         f'<meta name="twitter:title" content="{title}">',
         f'<meta name="twitter:description" content="{desc}">',
         f'<meta name="twitter:image" content="{og}">',
     ]
-    if page.is_article and not _noindex_page:
+    if _article_node:
         lines += [
             f'<meta property="article:published_time" content="{page.date_published}">',
             f'<meta property="article:modified_time" content="{page.date_modified}">',
@@ -1386,16 +1438,78 @@ def marker_guard_line(g):
             % (g["ok_src"], g["tot_src"], g["ok_dup"], g["tot_dup"]))
 
 
+def _self_test():
+    """الحالة المتعمّدة اللي كسرت ٤٣ مقالة النهاردة: مقال في السجل + noindex.
+
+    المفروض: العقدة تفضل NewsArticle (والـnoindex يفضل مكانه). اللي كان بيحصل: WebPage،
+    وبعد كده `is_article` بيفضل False للأبد لأن البيلد بيقرا ناتجه.
+    """
+    import shutil
+    import tempfile
+    global _SECTIONS, _GATE_NOINDEX
+    site = tempfile.mkdtemp(prefix="seo-selftest-")
+    base = "https://example.test/site/"
+    cfg = json.loads(read(os.path.join(HERE, "seo.json")))
+    slug = "zz-selftest-article"
+    filler = "كلمة " * 240
+    page_html = ('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
+                 '<title>عنوان الاختبار</title>'
+                 '<meta name="robots" content="noindex,follow">'
+                 '<script type="application/ld+json">{"@context":"https://schema.org",'
+                 '"@type":"WebPage","url":"https://example.test/site/zz-selftest-article/"}</script>'
+                 '</head><body><main id="main"><article class="story"><header class="ahead">'
+                 '<h1>عنوان الاختبار</h1></header><p class="dek">وصف الاختبار</p>'
+                 '<p><time datetime="2027-01-02T10:00:00+02:00">٢ يناير</time> ' + filler +
+                 '</p></article></main></body></html>')
+    card_html = ('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
+                 '<title>كارت الاختبار</title><meta name="robots" content="noindex,follow">'
+                 '</head><body><main class="trend-main"><h1>كارت الاختبار</h1>'
+                 '<p>' + filler + '</p></main></body></html>')
+    try:
+        os.makedirs(os.path.join(site, slug))
+        os.makedirs(os.path.join(site, "trends", "zz-selftest-card"))
+        with open(os.path.join(site, slug, "index.html"), "w", encoding="utf-8") as fh:
+            fh.write(page_html)
+        with open(os.path.join(site, "trends", "zz-selftest-card", "index.html"), "w", encoding="utf-8") as fh:
+            fh.write(card_html)
+        _SECTIONS = {slug: "tech"}
+        _GATE_NOINDEX = {slug}   # الحالة الحقيقية: مقال فشل البوابة، فبقى noindex
+        art = Page(site, slug + "/index.html", base)
+        assert art.is_article, "self-test: مقال في السجل اتقرا كارت (is_article من الهيد)"
+        assert art.date_published, "self-test: تاريخ النشر ماتقريش من المتن"
+        ahead = build_head(art, cfg, base)
+        assert re.search(r'"@type"\s*:\s*"NewsArticle"', ahead), "self-test: المقال طلع WebPage"
+        assert 'noindex' in ahead, "self-test: الـnoindex اتمسح من المقال"
+        card = Page(site, "trends/zz-selftest-card/index.html", base)
+        assert not card.is_article, "self-test: الكارت اتحسب مقال"
+        chead = build_head(card, cfg, base)
+        assert not re.search(r'"@type"\s*:\s*"NewsArticle"', chead), "self-test: الكارت طلع NewsArticle"
+        assert 'noindex' in chead, "self-test: الكارت فقد الـnoindex"
+    finally:
+        _SECTIONS = None
+        _GATE_NOINDEX = None
+        shutil.rmtree(site, ignore_errors=True)
+    print("✓ self-test: مقال noindex → NewsArticle بـnoindex · كارت → WebPage بـnoindex")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--site", required=True)
-    ap.add_argument("--base-url", required=True)
+    ap.add_argument("--self-test", action="store_true",
+                    help="اختبار الحالة المتعمّدة: مقال noindex لازم يفضل NewsArticle")
+    ap.add_argument("--site", required=False)
+    ap.add_argument("--base-url", required=False)
     ap.add_argument("--config", default=os.path.join(HERE, "seo.json"))
     ap.add_argument("--compose", action="store_true")
     ap.add_argument("--no-og", action="store_true")
     ap.add_argument("--strict", action="store_true", help="يفشل لو مقال ناقصه حاجة أساسية")
     ap.add_argument("--stamp", default=None, help="مكان ملف بصمة البناء (افتراضي: جنب فولدر الموقع)")
     args = ap.parse_args()
+
+    if args.self_test:
+        _self_test()
+        return
+    if not args.site:
+        ap.error("--site مطلوب (أو --self-test)")
 
     site = os.path.abspath(args.site)
     base = args.base_url.rstrip("/") + "/"
