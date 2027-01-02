@@ -23,6 +23,8 @@
   });
 
   /* ---------- reveal ---------- */
+  document.documentElement.classList.add("js");
+  if (/[?&]static=1/.test(location.search)) document.documentElement.classList.add("static");
   var rvs = [].slice.call(document.querySelectorAll(".rv"));
   if ("IntersectionObserver" in window && rvs.length) {
     var io = new IntersectionObserver(function (ents) {
@@ -30,6 +32,10 @@
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
     rvs.forEach(function (el) { io.observe(el); });
   } else { rvs.forEach(function (el) { el.classList.add("in"); }); }
+  /* أمان: لو المراقب ما اشتغلش لأي سبب، المحتوى يظهر بعد ١٫٥ ثانية */
+  setTimeout(function () {
+    rvs.forEach(function (el) { el.classList.add("in"); });
+  }, 1500);
 
   /* ---------- counters ---------- */
   [].forEach.call(document.querySelectorAll("[data-count]"), function (el) {
