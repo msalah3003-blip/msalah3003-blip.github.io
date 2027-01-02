@@ -1,0 +1,60 @@
+
+:root{--ink:#152027;--mut:#5c6b73;--brand:#0b4f6c;--brand2:#0e6b8f;--line:#dbe6eb;--bg:#f7fafb}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Noto Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;font-size:17px}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.topbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.bar{display:flex;align-items:center;gap:14px;min-height:62px;flex-wrap:wrap;padding:8px 18px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;color:var(--ink);font-size:17px}
+.logo{width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:inline-block;flex:0 0 auto}
+.nav{display:flex;gap:4px;flex-wrap:wrap;font-size:15px}
+.nav a{padding:7px 11px;border-radius:9px;color:#274651}
+.nav a:hover{background:#eef5f8;text-decoration:none}
+.nav a.on{background:var(--brand);color:#fff}
+main{padding:26px 0 60px}
+h1{font-size:clamp(17px,4.2vw,30px);line-height:1.45;margin:6px 0 10px}
+h2{font-size:clamp(18px,3vw,22px);color:var(--brand);margin:26px 0 8px;border-bottom:1px solid var(--line);padding-bottom:6px}
+h3{font-size:17px;margin:18px 0 6px;color:#14424f}
+p{margin:0 0 12px}
+.lead{text-align:right;font-size:17px;color:#33454d;background:#fff;border-right:4px solid var(--brand);padding:12px 14px;border-radius:8px;margin:0 0 18px}
+ul,ol{margin:0 0 14px;padding-right:22px}
+ol{list-style-type:arabic-indic}
+li{margin-bottom:6px}
+table{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:15px;background:#fff}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:top}
+th{background:#eaf2f5}
+.note,.warn{padding:12px 14px;border-radius:9px;margin:14px 0;font-size:16px}
+.note{background:#fff8e6;border:1px solid #e6d08a}
+.warn{background:#fdeeee;border:1px solid #e0a5a5}
+.src{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+.src ul{padding-right:18px}
+.src a{word-break:break-all}
+.en,.iso,.ltr{direction:ltr;unicode-bidi:isolate;font-family:'DejaVu Sans',system-ui,sans-serif}
+h1 .iso,h2 .iso,h3 .iso,h1 .ltr,h2 .ltr,h3 .ltr{white-space:nowrap}
+.en{display:block;text-align:left;margin:6px 0 12px;background:#f4f8fa;border-right:3px solid var(--brand);padding:9px 12px;border-radius:6px;font-size:15px}
+.hero{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:20px}
+.kicker{display:inline-block;font-size:13px;color:var(--brand);background:#eaf2f5;padding:4px 10px;border-radius:20px;margin-bottom:10px}
+.sub{color:#3c4c54;margin:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{font-size:13px;background:#f0f5f7;border:1px solid var(--line);border-radius:20px;padding:4px 11px;color:#33525e}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(255px,1fr))}
+.card{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--ink)}
+.card:hover{border-color:var(--brand);box-shadow:0 4px 14px rgba(11,79,108,.09);text-decoration:none}
+.card h3{margin:0 0 6px;font-size:17px;color:var(--brand)}
+.card p{margin:0;font-size:15px;color:var(--mut)}
+.cid{font-size:13px;color:var(--brand2);font-weight:700;margin-bottom:4px}
+.pagenav{display:flex;justify-content:space-between;gap:10px;margin-top:26px;flex-wrap:wrap}
+.pagenav a{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px}
+.crumb{font-size:14px;color:var(--mut);margin-bottom:8px}
+footer{border-top:1px solid var(--line);background:#fff;padding:18px 0;font-size:14px;color:var(--mut)}
+@media(max-width:560px){
+ .bar{padding:8px 14px;gap:8px}
+ .nav{font-size:14px;gap:2px;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .nav a{padding:6px 9px;white-space:nowrap}
+ main{padding:18px 0 44px}
+ body{font-size:16px}
+ table{font-size:14px}
+}
