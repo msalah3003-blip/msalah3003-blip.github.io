@@ -724,7 +724,9 @@ jobs:
         run: python3 empire-app/tools/trends-articles-check.py --parity-only
 
       - name: Build the trend pages
-        continue-on-error: true
+        # ٢/١ (main 17:55): كان `continue-on-error: true` — الخطوة بتفشل كل ساعة والوركفلو
+        # بيبقى success وgate.json ما بيتحدّثش لساعات. ملف قديم = فشل، مش نجاح.
+        continue-on-error: false
         env:
           # 2026-12-30 (main): مفتاح الكاتب. من غير المفتاح الصفحة بتتكتب زي النهاردة (بطاقة
           # وقائع) والخطوة بتقول في اللوج إن المفتاح مش موجود - مش بتقع.

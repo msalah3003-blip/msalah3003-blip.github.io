@@ -272,6 +272,24 @@ def clean_facts(it):
 
 
 GATE_PATH = os.path.join(ROOT, "data", "trends", "gate.json")
+GATE_MAX_AGE_MIN = 60   # ملف أقدم من كده = فشل صامت في تشغيل سابق
+
+
+def gate_age_minutes():
+    """عمر gate.json بالدقايق من `generated_at` جواه — مش من mtime الملف.
+
+    mtime مش بيفيد: الوركفلو بيعمل checkout جديد فكل ملف بيبان عمره صفر.
+    الرقم الحقيقي هو اللي مكتوب في الملف نفسه.
+    """
+    try:
+        with open(GATE_PATH, encoding="utf-8") as fh:
+            d = json.load(fh)
+        ts = str(d.get("generated_at") or "").strip()
+        dt = datetime.datetime.strptime(ts, "%Y-%m-%dT%H:%M:%SZ")
+        dt = dt.replace(tzinfo=datetime.timezone.utc)
+        return (datetime.datetime.now(datetime.timezone.utc) - dt).total_seconds() / 60.0
+    except Exception:  # noqa: BLE001
+        return None
 
 
 def write_gate(counter):
@@ -2322,6 +2340,14 @@ def main():
     except Exception as e:
         print("trends-pages: no feed (%s) - nothing to do" % e)
         return 0
+    # ٢/١ (main 17:55): ملف قديم = فشل، مش نجاح. الخطوة في trends.yml كانت
+    # continue-on-error:true، فالسكربت كان بيفشل كل ساعة والوركفلو success وgate.json
+    # ما بيتحدّثش لساعات. السطر ده بيخلّي العمر القديم يبان قبل أي شغل.
+    _age0 = gate_age_minutes()
+    if _age0 is None or _age0 > GATE_MAX_AGE_MIN:
+        print("::warning::trends-pages: gate.json عمره %s دقيقة (الحد %d) — التشغيل السابق "
+              "ما كتبش الملف. السكربت هيعيد الكتابة الآن ويرجع بفشل لو ما قدرش."
+              % ("مش موجود" if _age0 is None else "%d" % _age0, GATE_MAX_AGE_MIN))
     _prop = use_property(_asked_property() or DEFAULT_PROPERTY)
     print("trends-pages: الخاصية %s -> %s" % (_prop, SITE))
     briefs = {}
@@ -2675,7 +2701,15 @@ def main():
                   "thin_born": thin_born, "skipped": skipped, "made": made, "written": written,
                   "queued": queued, "unclean": unclean, "feed_items": len(feed.get("items") or []),
                   "property": _prop})
-    write_gate(_gate)
+    # ٢/١ (main 17:55): الكتابة في finally — غياب الكتابة كان بيمر في هدوء.
+    try:
+        write_gate(_gate)
+    finally:
+        _age1 = gate_age_minutes()
+        if _age1 is None or _age1 > 5:
+            print("::error::trends-pages: gate.json لسه عمره %s دقيقة بعد الكتابة — "
+                  "الملف ما اتحدّثش" % ("مش موجود" if _age1 is None else "%d" % _age1))
+            return 1
     # ٢/١ ١٣:٤١ (أمر main): النداء على fix_card_canonicals(dry=False) اتشال من هنا.
     # السبب: الملف ده بيشتغل كل ٣٠ دقيقة، وbuild_seo.py بيكتب نفس الـcanonical — كاتبان
     # بيتخانقوا على نفس السطر، والحالة اللي بتوصل لجوجل بتعتمد على مين جرى آخر.
