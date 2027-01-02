@@ -382,15 +382,17 @@ def publishable_verdict(it, gates=None):
     _words = int(it.get("body_words") or 0)
     _q = str(it.get("quote") or "").strip()
 
-    # 2027-01-01 23:05 (main): a held row is held whatever its body says. Measured on the 20:46:55Z
-    # feed: 7 rows carried held.rule=held_for_blog and a `publishable_reason` of "192 body words" -
-    # a reader would fix the words and expect the row to publish, when the calendar holds it until
-    # 6 January. The hold is written first because it is the one blocker the writer cannot clear.
+    # ٢/١ ١٠:٠٧ (main): تجميد البلوجر مايحجبش **الموقع**. الحجز فضل على الصف (`held`) عشان
+    # البلوجر ياخده ٦ يناير، بس بقى **لافتة** مش بوابة: `site_hold_lifted` بتقول إن الصف بيتنشر
+    # على الموقع وبيستنى على البلوجر. السبب اللي اتشال كان بيقول «192 body words» لصف محجوز،
+    # فالقارئ كان هيصلّح الكلمات ويفتكر إن الصف هينشر — والحجب مرتين (هنا وفي `trends-pages.py`).
+    # اتقاس ٢ يناير: ١٨ من ٢٤ صف محجوزين، والموقع بلا مقال جديد من ٢٦ ساعة، وسايتماب الأخبار
+    # بينزل ٧٦ -> ٧١ في ساعة. البلوجر بياخد خبر قديم = مشكلة تحريرية؛ الموقع بيسكت = مشكلة وجود.
     _held = it.get("held") if isinstance(it.get("held"), dict) else {}
     if _held.get("rule") == "held_for_blog":
-        it["page_gates"] = _g
-        _block("held_for_blog until %s" % (_held.get("held_until") or "?"))
-        return False
+        it["site_hold_lifted"] = "held_for_blog until %s: the site publishes, the blog waits" % (
+            _held.get("held_until") or "?")
+        _warns.append("held_for_blog_site")
 
     # A page needs a body, not a headline and a route. Measured on 13:31:07Z: one publishable row
     # carried 91 body words.

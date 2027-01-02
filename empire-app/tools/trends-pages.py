@@ -463,7 +463,10 @@ def _publish_blocked(it, today):
     _held = it.get("held") if isinstance(it.get("held"), dict) else {}
     _until = str(_held.get("held_until") or "")[:10]
     _reason = str(it.get("publishable_reason") or it.get("blocked_reason") or "")
-    if _until and _until <= today and _reason.startswith("held_for_blog"):
+    # ٢/١ ١٠:٠٧ (main): الحجز بقى على البلوجر بس. الصف المحجوز بيتنشر على الموقع، والبوابة
+    # اللي بتقرر هي بوابات الصف نفسه (المصادر · الاقتباس · المتن) — مش تاريخ البلوجر.
+    # كان: `_until <= today` — يعني الحجب بيبطّل يوم ٦ يناير. بقى: بيبطّل دلوقتي، على الموقع.
+    if _reason.startswith("held_for_blog") or _held.get("rule") == "held_for_blog":
         return None
     return _reason or "publishable false"
 
