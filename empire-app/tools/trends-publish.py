@@ -332,7 +332,9 @@ def site_alive(prop):
     return alive
 
 
-MIN_PUBLISH_WORDS = int(os.environ.get("MIN_PUBLISH_WORDS") or 250)
+# 2027-01-02 10:10 (main): 249 و250 مش فرق في الجودة، هما نفس المقال. الحد نزل ٢٥٠ -> ٢٠٠،
+# والصف اللي تحت الحد بيتعلّم `short` باسمه عشان يبان، بدل ما يختفي على رقم.
+MIN_PUBLISH_WORDS = int(os.environ.get("MIN_PUBLISH_WORDS") or 200)
 MIN_QUOTE_WORDS = int(os.environ.get("MIN_QUOTE_WORDS") or 800)
 
 
@@ -395,7 +397,11 @@ def publishable_verdict(it, gates=None):
     # carried 91 body words.
     if _words < MIN_PUBLISH_WORDS:
         it["page_gates"] = _g
-        _block("%d body words (need %d)" % (_words, MIN_PUBLISH_WORDS))
+        # 2027-01-02 10:10 (main): a row under the floor says so by name, so a reader sees a short
+        # row rather than a row that vanished for a number.
+        it["short"] = True
+        it["short_words"] = _words
+        _block("short: %d body words (floor %d)" % (_words, MIN_PUBLISH_WORDS))
         return False
 
     # A quote is proof, not a length test. Under 800 words a row with no quote is not enough to stand
@@ -2681,7 +2687,9 @@ def _link_status(url, timeout=8):
     except urllib.error.HTTPError as e:
         return int(e.code or 0)
     except Exception:
-        return 0
+        # 2027-01-02 10:10 (main): صفر من قراءة فاشلة مش صفر. الطلب اللي ماوصلش بيرجع -1،
+        # و`_link_state` بتقراها «مش عارف» مش «الرابط ميت». الغياب بيتقري غياب.
+        return -1
 
 
 def _link_ok(status):
@@ -2719,6 +2727,8 @@ def _link_state(url, status=None):
       link_dead              - the front page answered and this url did not: the link itself
     """
     st = _link_status(url) if status is None else status
+    if st == -1:
+        return "unchecked", -1
     if _link_ok(st):
         return "ok", st
     root = _root_of(url)
@@ -2849,6 +2859,7 @@ def _final_source_truth(items):
         _src_domains = {_reg_domain(_outlet_domain(u)) for u in urls}
         _src_domains.discard("")
         _linked, _named, _refused, _dead, _gone, _unreachable = [], [], [], [], [], []
+        _unchecked = []
         for o in it.get("outlets") or []:
             if not isinstance(o, dict):
                 _named.append(str(o))
@@ -2863,7 +2874,9 @@ def _final_source_truth(items):
             if not o.get("article_url_ok"):
                 _state = o.get("article_url_state") or (
                     "refused" if o.get("article_url_status") in _LINK_REFUSED else "link_dead")
-                if _state == "refused":
+                if _state == "unchecked":
+                    _unchecked.append(_dom or _art)
+                elif _state == "refused":
                     _refused.append(_dom or _art)
                 elif _state == "publisher_unreachable":
                     _unreachable.append(_dom or _art)
@@ -2900,9 +2913,10 @@ def _final_source_truth(items):
         it["article_links_dead"] = _dead
         it["article_links_gone"] = _gone
         it["article_links_unreachable"] = _unreachable
+        it["article_links_unchecked"] = _unchecked
         # 2027-01-02 09:25 (main): a row whose only sources are unreachable is not refused - it is
         # waiting for a publisher to come back. The state is written so a reader can tell the two apart.
-        it["waiting_on_publisher"] = bool(_unreachable) and not _linked and not _dead and not _gone
+        it["waiting_on_publisher"] = bool(_unreachable or _unchecked) and not _linked and not _dead and not _gone
         if it["insufficient_corroboration"]:
             it["insufficient_corroboration_reason"] = (
                 "%d outlet%s with a working article link%s; %d refused the automated client%s; "
