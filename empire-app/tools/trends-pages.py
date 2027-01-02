@@ -1728,6 +1728,63 @@ def _thinner(have, want):
     return ""
 
 
+# 2026-12-30 22:12 (main): «قبل ما تكتب صفحة، اسأل: فيه صفحة تانية بنفس source_url؟ لو أيوه،
+# اكتب noindex + canonical على الجديدة». الزوج المكرر اللي اتلقى النهاردة اتولد من صفّين في
+# الفيد بنفس المصدر وslug مختلف — فالقاعدة بتتحط هنا، مش على الصفحة.
+_SELF_HOST = "msalah3003-blip.github.io"
+_SOCIAL = ("facebook.com", "twitter.com", "x.com", "instagram.com", "t.me", "telegram",
+           "youtube.com", "whatsapp", "linkedin.com", "threads.net", "tiktok.com")
+
+
+def _page_sources(html_text):
+    """روابط المصدر الظاهرة في صفحة — نفس تعريف duplicate_pairs.py، بس هنا وقت الكتابة."""
+    out = set()
+    for m in re.finditer(r'href="(https?://[^"]+)"', html_text):
+        u = m.group(1)
+        if _SELF_HOST in u:
+            continue
+        low = u.lower()
+        if any(s in low for s in _SOCIAL):
+            continue
+        out.add(u.split("#")[0].split("?")[0].rstrip("/"))
+    return out
+
+
+def _source_index(outdir):
+    """خريطة مصدر → الصفحات اللي بتستشهد بيه، من الصفحات اللي على القرص."""
+    idx = {}
+    try:
+        names = os.listdir(outdir)
+    except OSError:
+        return idx
+    for n in names:
+        p = os.path.join(outdir, n, "index.html")
+        if not os.path.isfile(p):
+            continue
+        try:
+            h = open(p, encoding="utf-8", errors="replace").read()
+        except OSError:
+            continue
+        for u in _page_sources(h):
+            idx.setdefault(u, []).append(n)
+    return idx
+
+
+def _demote_to(path, canonical_url):
+    """noindex,follow + canonical على الصفحة الأصلية. بتتنادى على ملف مكتوب، مش على المولّد."""
+    try:
+        h = open(path, encoding="utf-8", errors="replace").read()
+    except OSError:
+        return False
+    h = re.sub(r'<meta name="robots" content="[^"]*">',
+               '<meta name="robots" content="noindex,follow">', h, count=1)
+    h = re.sub(r'<link rel="canonical" href="[^"]*">',
+               '<link rel="canonical" href="%s">' % canonical_url, h, count=1)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(h)
+    return True
+
+
 def _noindex_page(path):
     """Keep the page at 200 and take it out of the index.
 
@@ -2308,6 +2365,7 @@ def main():
     _gate["route_404"] = _gate["unregistered_property"]
     thin_born = 0
     _noroute = 0
+    _src_index = _source_index(OUTDIR)
     _not_publishable = 0
     _duplicate_row = 0
     _today_iso = datetime.date.today().isoformat()
@@ -2439,9 +2497,20 @@ def main():
             thin_born += 1
             print("trends-pages: %d كلمة — مش هتتنشر صفحة على الموقع %s" % (_words, slug))
             continue
+        # 2026-12-30 22:12 (main): نفس المصدر في صفحة تانية = الصفحة دي نسخة، مش خبر جديد.
+        # الأصل هو أول صفحة (أبجديًا) بتستشهد بنفس المصدر؛ الجديدة بتاخد noindex,follow + canonical
+        # عليها، وبتفضل 200. لو مفيش نسخة، مفيش أي تغيير في الصفحة.
+        _want_srcs = _page_sources(_want)
+        _dups = sorted({s for u in _want_srcs for s in _src_index.get(u, []) if s != slug})
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
             f.write(_want)
+        if _dups:
+            _owner = _dups[0]
+            _demote_to(os.path.join(d, "index.html"), SITE + _owner + "/")
+            print("trends-pages: %s نسخة من %s (نفس المصدر) — noindex + canonical" % (slug, _owner))
+        for _u in _want_srcs:
+            _src_index.setdefault(_u, []).append(slug)
         # A listing gets its page and leaves the index; it is not dropped, because a 404 is a broken
         # link and a 200 with noindex is a correction.
         if is_deal(it.get("title_ar")):
