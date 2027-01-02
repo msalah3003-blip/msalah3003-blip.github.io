@@ -52,3 +52,13 @@
   }
 
 })();
+
+/* تلميح السكرول: بيبان بس لو الرسم فيه سكرول فعلاً، وبيختفي أول ما المستخدم يسحب */
+document.querySelectorAll('figure.chart,figure.diagram').forEach(function (f) {
+  var hint = f.nextElementSibling;
+  if (!hint || !hint.classList || !hint.classList.contains('hs-swipe')) return;
+  function upd() { hint.hidden = !(f.scrollWidth - f.clientWidth > 4); }
+  upd();
+  f.addEventListener('scroll', function () { if (Math.abs(f.scrollLeft) > 8) hint.hidden = true; }, { passive: true });
+  window.addEventListener('resize', upd);
+});
