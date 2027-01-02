@@ -12,12 +12,7 @@ import pathlib, re, sys
 CLIENT = "ca-pub-3196295792867801"
 TAG = ('<script async crossorigin="anonymous" '
        'src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=%s"></script>' % CLIENT)
-SKIP = ('_src', '_i18n', 'ala-ras-build', '.git', '.github', 'node_modules', '_site',
-        # 2027-01-02: android/app/src/main/assets/index.html is the app's own screen, not a
-        # page of the site. A sweep wrote into it on 2026-12-26 and left the app showing the
-        # website; the APK shipped that way for six days. The app's assets stay out of every
-        # site-wide rewrite.
-        'android')
+SKIP = ('_src', '_i18n', 'ala-ras-build', '.git', '.github', 'node_modules', '_site')
 NETWORK = re.compile(r'nap5k|bauval|atOptions|highperformanceformat|effectivegatecpm|monetag|adsterra', re.I)
 # 2026-12-30 14:00: an ad on an error page or on a page the site keeps out of the index is
 # the classic AdSense policy violation. Those stay without the loader on purpose.
