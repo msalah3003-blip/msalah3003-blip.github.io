@@ -880,7 +880,8 @@ def main():
         if any(name.startswith(x) for x in CATCHALL_SKIP):
             continue
         n = len(pages_in(base, name))
-        has_index = os.path.isfile(os.path.join(rel, 'index.html'))
+        has_index = (os.path.isfile(os.path.join(rel, 'index.html'))
+                     and not _is_redirect(os.path.join(rel, 'index.html')))
         if n or has_index:  # a landing folder with only an index.html is still a section
             sections.append((name, n + (1 if has_index else 0)))
     home = os.path.join(base, 'index.html')
