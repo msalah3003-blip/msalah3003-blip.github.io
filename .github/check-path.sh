@@ -50,16 +50,17 @@ for p in paths:
         ok = allowed_agents_for(pat)
         print('محمي: أيوة — النمط: %s' % pat)
         print('مين يقدر يكتب عليه: %s' % (' · '.join(ok) if ok else 'المالك'))
+        print('اكتب في رسالة الكوميت السطرين دول بالحرف:')
+        print('    Order: agentmsg-<ULID>')
+        print('    Agent: %s' % (agent or '<معرّفك>'))
         if p in g.LOCKED_PATHS or p.startswith('owners.d/'):
-            print('محتاج: أمر مسجّل في board/orders.txt + سطر في رسالة الكوميت بالحرف:')
-            print('    Order: agentmsg-<ULID>   (أو chatevent-<ULID>)')
-            print('والكوميت يخص المسار لوحده لو بيسجّل أمر جديد في board/orders.txt.')
-        else:
-            print('محتاج: سطر في رسالة الكوميت:  Order: agentmsg-<ULID>')
-            print('+ الوكيل يكون مسجّل في owners.json (أو يكون من اللي فوق).')
+            print('ده مسار مقفول: الأمر لازم يكون مسجّل في board/orders.txt قبل الكوميت.')
+            print('ولو الكوميت بيسجّل أمر جديد: يخص board/orders.txt لوحده، وترايلره هو السطر اللي بيضيفه.')
+        print('والوكيل لازم يكون مسجّل في owners.json (أو يكون من اللي فوق).')
     else:
         print('محمي: لأ')
-        print('محتاج: سطر في رسالة الكوميت:  Agent: <معرّفك>')
+        print('اكتب في رسالة الكوميت السطر ده بالحرف:')
+        print('    Agent: %s' % (agent or '<معرّفك>'))
         print('+ منحة على المسار في owners.json (owner_agent / who_else_may_write) أو owners.d.')
     if agent:
         try:
