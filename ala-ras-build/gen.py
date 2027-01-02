@@ -370,8 +370,10 @@ def same_event_pair(a, b):
     # الترتيب: القاعدة الأقوى تتحكم الأول، والأضعف تشتغل في المساحة اللي بعدها.
     if jac >= 0.8:
         return True
+    # ٢/١ ٠١:١٥ (main، ١/١ ٢١:٤٤): تحت ٠٫٣ ما نرفضش — نطلب ≥٢ توكن نادر مشترك (DF≤4).
+    # جاكارد لوحده كان بيرفض أزواج حقيقية (بيروت ٠٫٢١٤/٠٫١٥٤/٠٫١٢٥، كوريا ٠٫٢٨٦) ومعاها اسم نادر.
     if jac < 0.3:
-        return False
+        return len([t for t in sh if _DF.get(t, 0) <= EVENT_DF_LIMIT]) >= 2
     if not any(_DF.get(t, 0) <= EVENT_DF_LIMIT for t in sh):
         return False
     return jac >= EVENT_JACCARD or len(sh) >= 3
