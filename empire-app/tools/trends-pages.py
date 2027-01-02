@@ -2516,10 +2516,10 @@ def main():
                   "queued": queued, "unclean": unclean, "feed_items": len(feed.get("items") or []),
                   "property": _prop})
     write_gate(_gate)
-    _fc_total, _fc_changed = fix_card_canonicals(dry=False)
-    if _fc_changed:
-        print("trends-pages: canonical المطابق لرابط المصدر — %d من %d كارت اتصلّح"
-              % (len(_fc_changed), _fc_total))
+    # ٢/١ ١٣:٤١ (أمر main): النداء على fix_card_canonicals(dry=False) اتشال من هنا.
+    # السبب: الملف ده بيشتغل كل ٣٠ دقيقة، وbuild_seo.py بيكتب نفس الـcanonical — كاتبان
+    # بيتخانقوا على نفس السطر، والحالة اللي بتوصل لجوجل بتعتمد على مين جرى آخر.
+    # القرار: build_seo.py هو صاحب الـcanonical. الدالة نفسها لسه موجودة للاستخدام اليدوي.
     # ٢/١ ٠٩:٣٠ (main): نداء تاني للخريطة في آخر المسار. النداء الأول بيمشي **قبل** `_seo_pass`
     # وقبل `fix_card_canonicals`، والاتنين بيغيّروا الصفحة بعد ما الخريطة اتكتبت: `_seo_pass` بيحط
     # robots، و`fix_card_canonicals` بيغيّر canonical — والخريطة بتستثني الـnoindex والصفحة اللي
