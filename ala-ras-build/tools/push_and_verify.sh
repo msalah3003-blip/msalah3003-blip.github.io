@@ -17,6 +17,7 @@ del_args=""
 for a in "$@"; do
   if [ "$prev" = "--map-file" ]; then mapf="$a"; fi
   if [ "$prev" = "--message" ]; then msg="$a"; fi
+  if [ "$a" = "--take" ]; then export TAKE=1; fi
   # ٢٩/١٢: --delete كان مكتوب في الاستخدام ومش مقروء هنا، فالحذف كان بيتجاهل بصمت
   # (السجلين اتركنوا وفضلوا في editorial/ في origin). بيتجمّع وبيتمرّر لـpush_tree.
   if [ "$prev" = "--delete" ]; then del_args="$del_args --delete $a"; fi
@@ -78,7 +79,9 @@ commit=""
 pushed=0
 for f in /tmp/pushchunks/p_* /tmp/pushchunks/maps.txt; do
   [ -s "$f" ] || continue
-  out="$(python3 tools/push_tree.py --message "$msgc" --map-file "$f" $del_args)"
+  # ٢/١ ٠٩:٣٢ (main): صفحات البناء المشتركة (الرئيسية والأقسام) بيعيد بناءها وكيل تاني كمان،
+  # فحارس their_edit بيوقفها. --take بيتمرّر من غير ما يخفّف أي بوابة محتوى — البوابات بتشتغل قبلها.
+  out="$(python3 tools/push_tree.py --message "$msgc" --map-file "$f" $del_args ${TAKE:+--take})"
   echo "$out"
   if echo "$out" | grep -qi 'secondary rate limit'; then
     echo "rate limit — وقفت الدفع في الجولة دي بعد $pushed دفعة. الملفات باقية، والجولة الجاية تعيد اللي فشل."
