@@ -147,7 +147,10 @@ def main():
             continue
         # صفحة سلاج: مسموحة بس لو سجلها معايا في الدفعة أو في origin (سجل بتاعي اتنشر قبل كده)
         m_slug = re.match(r"ala-ras-kol-daqiqa/([^/]+)/index\.html$", repo)
-        if m_slug and m_slug.group(1) not in ("qism", "en", "search", "blogger", "trends"):
+        if m_slug and m_slug.group(1) not in ("qism", "en", "search", "blogger", "trends", "all"):
+            # ٢/١ ١٢:٠٦ (main): استثناء ضيق ومحدد — `all/index.html` صفحة تنقّل مولّدة، مالهاش
+            # سجل بالمصمم، مش ناقصة سجل. الحارس بيسأل سؤال صح على المقالات وغلط على الفهارس.
+            # أي مسار تاني مايعديش؛ لو احتجت تالت، الطلب لـmain بالسبب.
             slug = m_slug.group(1)
             if slug in batch_slugs:
                 continue

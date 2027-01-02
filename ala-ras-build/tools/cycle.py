@@ -166,6 +166,32 @@ def publish_blogger():
         print(f"  ! بلوجر: {len(pending)} بوست جاهز ومستني مفاتيح النشر ({', '.join(pending[:3])}…)")
 
 
+def enforce_hold():
+    """data/hold/ بتحتجز سجل: النسخة اللي في data/hold هي الأصل، وeditorial/ مايقراهاش الدورة.
+
+    ٢/١ ١٢:٣١ (main): «بطّل تجري ورا المسودّات. المشكلة إن data/hold/ مش محترم — أي سجل
+    بتحتجزه بيرجع لـeditorial/ ويفضل يوقف الدورة للأبد.» الحجز كان بيتم بـmv لـdata/hold،
+    وبعدها الدورة كانت بتلاقي السجل في editorial/ تاني (نسخة راجعة من الشجرة)، فالبوّابة
+    ترفضه كل جولة. القاعدة هنا: الاسم الموجود في data/hold مالوش وجود في editorial/ وقت
+    التجميع — بيتشال (نقل، مش مسح: النسخة في data/hold باقية) قبل from_editorial.
+    """
+    hold = os.path.join(ROOT, "data", "hold")
+    ed = os.path.join(ROOT, "editorial")
+    if not (os.path.isdir(hold) and os.path.isdir(ed)):
+        return 0
+    moved = 0
+    for fn in sorted(os.listdir(hold)):
+        if not fn.endswith(".json"):
+            continue
+        src = os.path.join(ed, fn)
+        if os.path.exists(src):
+            os.replace(src, os.path.join(hold, fn))
+            moved += 1
+    if moved:
+        print("    ↳ hold: %d سجل محتجز اتشال من editorial/ (النسخة في data/hold)" % moved, flush=True)
+    return moved
+
+
 def main():
     global slugs_data
     ap = argparse.ArgumentParser()
@@ -241,6 +267,7 @@ def main():
                             f'--files "editorial/ · site/"', timeout=CAP_ANNOUNCE)
         if _ac != 0 or _at > 20:
             print("    ↳ الإعلان: %s بعد %.0fث — الجولة مكمّلة" % ("timeout" if _ac == TIMEOUT_CODE else "كود %s" % _ac, _at), flush=True)
+        enforce_hold()
         step("تجميع السجلات", f"{PY} tools/from_editorial.py --editorial editorial --content src/content.json")
         # quotecheck بيسقّف نفسه من QUOTE_CAP ويكتب صف timeout لكل سجل ويخرج ٠.
         # من غير ما نمرّره، السقف الافتراضي ٣٠٠ث (كل السجلات) والجولة تقعد ٥ دقايق سكوت.
