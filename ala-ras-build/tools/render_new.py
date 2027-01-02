@@ -224,12 +224,20 @@ def write_pages(published, site_dir, write, all_recs=None, roundup_writer=None):
     # بيولّد الملفات — فالصفحات بتتنشر من غير صوت من 25/12. التعديل: أي ملف موجود
     # في <site>/audio/<slug>.mp3 بيتركّب على سجله قبل الرسم، من غير ما حد يلمس السجل.
     _audir = os.path.join(site_dir, "audio")
+    # 2026-12-30 23:00 (main): مشغّل بلا ملف = زرار بيضرب 404. السجل ممكن يبقى فيه `audio`
+    # والملف مش موجود على القرص (ما اتولّدش أو راح)، فالمشغّل بيتشال قبل الرسم. القاعدة على
+    # السجل مش على لستة: الـ166 الشغّالة ما بتتلمسش، وأي ملف يتولّد بعد كده المشغّل يرجع لوحده.
+    # ملاحظة: الـloop دي تحضيرية بتعدّل مفتاح `audio` بس — الـcontinue هنا مش بيتخطى كتابة
+    # صفحة، لأن loop الرسم اللي تحت (for rec in recs) مابتدورش من هنا.
     for _r in recs:
-        if _r.get("audio"):
-            continue
         _slug = _r.get("slug") or ""
-        if _slug and os.path.exists(os.path.join(_audir, "%s.mp3" % _slug)):
-            _r["audio"] = {"src": "audio/%s.mp3" % _slug, "download": "%s.mp3" % _slug}
+        _has = bool(_slug) and os.path.exists(os.path.join(_audir, "%s.mp3" % _slug))
+        if _r.get("audio") and not _has:
+            _r.pop("audio", None)
+            continue
+        if _r.get("audio") or not _has:
+            continue
+        _r["audio"] = {"src": "audio/%s.mp3" % _slug, "download": "%s.mp3" % _slug}
     stories = stories_of(recs)
     for _sr in _so_recs:
         _page = RD.service_offer_page(site_dir, _sr, stories)
