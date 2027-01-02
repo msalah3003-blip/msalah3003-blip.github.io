@@ -634,6 +634,30 @@ def build_head(page, cfg, base):
         _ar_url = _self
         _en_url = (base + "en/" + page.rel.replace("index.html", "")) if getattr(page, "has_en", False) else None
 
+    # 2027-01-01 (main 17:03): صفحة فيها فيديو بتعلن `VideoObject`. الشرط واحد: الإمبيد
+    # نفسه موجود في المتن (data-video-kind/id اللي الريندرر بيكتبه). مفيش فيديو = مفيش عقدة،
+    # ولو الصفحة `noindex` العقدة ما بتتضافش (نفس قاعدة WebPage/NewsArticle).
+    _vm = re.search(r'<figure class="bodyvid"[^>]*data-video-kind="([^"]+)"[^>]*data-video-id="([^"]*)"',
+                    page.body or "")
+    if _vm and not _noindex_page:
+        _vkind, _vid = _vm.group(1), _vm.group(2)
+        _vnode = {
+            "@type": "VideoObject",
+            "@id": page.url + "#video",
+            "name": title,
+            "description": desc,
+            "uploadDate": page.date_published or page.date_modified,
+            "thumbnailUrl": og,
+            "isFamilyFriendly": True,
+            "inLanguage": "ar",
+        }
+        if _vkind == "youtube" and _vid:
+            _vnode["embedUrl"] = "https://www.youtube-nocookie.com/embed/" + _vid
+            _vnode["contentUrl"] = "https://www.youtube.com/watch?v=" + _vid
+        elif _vid:
+            _vnode["contentUrl"] = _vid
+        graph.append(_vnode)
+
     # 2027-01-01 (A-119، main 13:47): الـhead ده بيتبني من الصفر، فالـ@graph اللي
     # الريندرر كتبه (Product/Offer/validThrough) كان بيتشال والنتيجة WebPage لوحدها.
     # بنضم عقدة الريندرر بدل ما نرميها، والـWebPage بيشاور عليها كـmainEntity.

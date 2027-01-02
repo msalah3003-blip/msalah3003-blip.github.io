@@ -106,6 +106,10 @@ def to_story(rec):
         "plate": bool(img.get("fallback")),
         "generated": bool(img.get("generated")),
         "audio": rec.get("audio") or None,
+        # ٢٠٢٧-٠١-٠٢ (A-119، main 17:03 ثم 09:28): حقل `video` الاختياري لازم يوصل للريندرر.
+        # `to_story` بيبني قاموس مفاتيح محددة، فالفيديو كان بيضيع قبل ما `article_page` تشوفه —
+        # يعني الباتش كان هينزل ويبقى كود ميت. بيتقرا من الجذر أو من langs.ar.
+        "video": rec.get("video") or ar.get("video") or None,
     }
 
 

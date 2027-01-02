@@ -1131,12 +1131,41 @@ def article_page(site, a, stories):
     # الفيديو بمربع 16:9 محجوز قبل التحميل عشان مايحصلش إزاحة، وlazy عشان مايتحملش غير لما يقرب من الشاشة.
     body_media = ''
     _m = a.get('media') or {}
+    # 2027-01-01 (main 17:03): حقل `video` في السجل — `youtube_id` أو `mp4`، واختياري.
+    # السجل من غيره بيفضل زي ما هو بالحرف. الإمبيد كسول ومحجوز 16:9 قبل التحميل،
+    # وما بيتحمّلش قبل ما القارئ يدوس (iframe lazy / video preload=none).
+    # مش بنلمس `media` القديم: لو موجود هو اللي بيحكم.
+    _vfield = a.get('video') or {}
+    if _vfield and not (_m.get('video') or _m.get('file') or _m.get('mp4')):
+        if _vfield.get('youtube_id'):
+            _m = {'video': 'https://www.youtube-nocookie.com/embed/%s' % _vfield['youtube_id'],
+                  'caption': _vfield.get('caption') or '',
+                  'credit': _vfield.get('credit') or '',
+                  '_kind': 'youtube', '_id': _vfield['youtube_id']}
+        elif _vfield.get('mp4'):
+            _m = {'mp4': _vfield['mp4'],
+                  'caption': _vfield.get('caption') or '',
+                  'credit': _vfield.get('credit') or '',
+                  'poster': _vfield.get('poster') or '',
+                  '_kind': 'mp4', '_id': _vfield['mp4']}
     if _m.get('video'):
         _vtitle = attr(_m.get("caption") or "فيديو")
-        body_media = ('<figure class="bodyvid"><div class="vbox">'
+        body_media = ('<figure class="bodyvid" data-video-kind="youtube" '
+                      f'data-video-id="{attr(_m.get("_id") or "")}"><div class="vbox">'
                       f'<iframe src="{attr(_m["video"])}" title="{_vtitle}" '
                       'loading="lazy" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; '
                       'gyroscope; picture-in-picture" allowfullscreen></iframe></div>'
+                      f'<figcaption>{esc(_m.get("caption") or "")}'
+                      + (f' · <span class="credit">{esc(_m.get("credit"))}</span>' if _m.get('credit') else '')
+                      + '</figcaption></figure>')
+    elif _m.get('mp4'):
+        # mp4 محلي: preload=none يعني مفيش بايت واحد بيتحمّل قبل الدوس. poster صورة
+        # عادية (نفس لوحة الصفحة) فالشكل ثابت قبل التشغيل.
+        _poster = (' poster="%s"' % attr(_m['poster'])) if _m.get('poster') else ''
+        body_media = ('<figure class="bodyvid" data-video-kind="mp4" '
+                      f'data-video-id="{attr(_m["mp4"])}"><div class="vbox">'
+                      f'<video src="{attr(_m["mp4"])}" controls preload="none" playsinline{_poster}'
+                      f' style="width:100%;height:100%"></video></div>'
                       f'<figcaption>{esc(_m.get("caption") or "")}'
                       + (f' · <span class="credit">{esc(_m.get("credit"))}</span>' if _m.get('credit') else '')
                       + '</figcaption></figure>')
@@ -1155,7 +1184,11 @@ def article_page(site, a, stories):
                          if _m.get('source_page') else '')
                       + '</figcaption></figure>')
     if body_media:
-        _at = 3 if len(paras) > 4 else len(paras)
+        # 2027-01-01 (main 17:03): الفيديو تحت أول فقرة. الصورة التانية بتفضل زي ما هي.
+        if _m.get('video') or _m.get('mp4'):
+            _at = 1 if len(paras) > 1 else len(paras)
+        else:
+            _at = 3 if len(paras) > 4 else len(paras)
         _parts = []
         for _i, _p in enumerate(prose):
             _parts.append(_p)
