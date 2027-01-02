@@ -325,14 +325,20 @@ def _decode_page(raw):
     return raw.decode("utf-8", "replace")
 
 
-def _fetch_via_alt(url, lang=None):
+def _fetch_via_alt(url, lang=None, after_err=""):
     """جالب بديل للنطاقات اللي بترفض الجلب العادي. بيرجّع bytes أو b"".
 
-    قواعد (main 2026-12-30 20:40): نطاقات مسمّاة بس · سقف لكل دورة · الفشل ما بيتحوّلش
-    «مقروء» أبدًا · والنجاح بيتخزن في نفس كاش الصفحة بوقته.
+    قواعد (main 2026-12-30 20:40): سقف لكل دورة · الفشل ما بيتحوّلش «مقروء» أبدًا ·
+    والنجاح بيتخزن في نفس كاش الصفحة بوقته.
+    ٢/١ ١٥:٣١ (main): النطاقات المسمّاة كانت ٣ بس. القياس على ١٤ صفحة `body_source_unreachable`
+    (٣٧ مصدر): ١١ من ١٢ «مرفوض» بيفتح بمتصفح حقيقي — britishmuseum · historytoday · phys.org ·
+    iflscience · alkhaleej · nsa.gov · moe.gov.eg · daralmaref · marsad · mobtada · wikipedia.
+    فالحجب على هوية الجالب مش على المحتوى، والقايمة المسمّاة كانت بتسيب الحجب يتسجل «مصدر ميت».
+    القاعدة بقت: أي نطاق رجّع ٤٠١/٤٠٣/٤٢٩ على الجلب المباشر بياخد محاولة impersonate — بس
+    السقف واحد، والفشل يفضل فشل مسجّل.
     """
     host = (urllib.parse.urlparse(url).netloc or "").lower()
-    if host not in ALT_DOMAINS:
+    if host not in ALT_DOMAINS and after_err not in ("http_401", "http_403", "http_429"):
         return b""
     if _ALT_LEFT[0] <= 0:
         ALT_SKIPPED.append((url, "budget"))
@@ -454,7 +460,7 @@ def fetch_text(url, lang=None, allow_reader=True):
     # 2026-12-30 20:45 (main): قبل القارئ المحدود بحصة، جرّب الجالب البديل على النطاقات
     # المسمّاة بس. نجاحه = raw، وفشله بيسيب err زي ما هو فالنتيجة تفضل فشل مسجّل.
     if not raw and err:
-        _alt_raw = _fetch_via_alt(url, lang)
+        _alt_raw = _fetch_via_alt(url, lang, after_err=err)
         if _alt_raw:
             raw = _alt_raw
             err = ""
