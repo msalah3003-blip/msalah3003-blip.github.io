@@ -3233,6 +3233,7 @@ PREVIEW = False      # set by --preview: noindex every page (staging only, never
 
 
 _GATE_NOINDEX = None
+ROBOTS_NOINDEXED = 0   # عدد الصفحات اللي اتحوّلت noindex فعليًا في هذا البناء
 
 
 def _gate_noindex_slugs():
@@ -3282,12 +3283,20 @@ def write(path, text):
     # المخدومة بـ--outdir، الحارس بقى بيطفي الموقع كله من جوجل: 53 صفحة noindex.
     # اتشال. الـnoindex بقى بيتحط بس لما حد يطلبه بالاسم: --preview.
     # main 2/1: صفحة فاشلة في البوابة تاخد noindex,follow من المولّد — القرار في مكان واحد.
+    # ٢/١ (main 16:50): الاستبدال النصي كان بيدوّر على `content="index,follow,max-image-preview:large"`
+    # والقالب النهائي بيطلّع `…,max-image-preview:large,max-snippet:-1,max-video-preview:-1` —
+    # صفر مطابقة، واللوج كان بيقول ٥٧ والبناية بتعمل صفر. بقى ريجيكس على بداية القيمة، وبيعدّ
+    # الاستبدال الفعلي: صفحة فاشلة ما اتغيّرتش = البناء بيقف، مش سطر لوج كداب.
     _slug = (path or "").split("/")[0]
     if _slug and _slug in _gate_noindex_slugs():
-        text = text.replace('<meta name="robots" content="index,follow,max-image-preview:large">',
-                            '<meta name="robots" content="noindex,follow,max-image-preview:large">')
-        text = text.replace('<meta name="robots" content="index,follow">',
-                            '<meta name="robots" content="noindex,follow">')
+        _text_before = text
+        text = re.sub(r'content="index,follow', 'content="noindex,follow', text, count=1)
+        if text == _text_before:
+            raise SystemExit(
+                "[robots] %s سجل فاشل في البوابة، ومافيش <meta name=\"robots\" content=\"index,follow…\"> "
+                "اتغيّر — البناء واقف بدل ما ينشر صفحة مفهرسة غلط" % _slug)
+        global ROBOTS_NOINDEXED
+        ROBOTS_NOINDEXED += 1
     if PREVIEW:
         text = text.replace('<meta name="robots" content="index,follow,max-image-preview:large">',
                             '<meta name="robots" content="noindex,nofollow">')
