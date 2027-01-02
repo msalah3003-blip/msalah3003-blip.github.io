@@ -1044,7 +1044,10 @@ def page_html(it, brief, index_rows, article=None, para_cap=12, is_article=False
             '<li><a href="%s" target="_blank" rel="noopener">%s</a></li>'
             % (esc(_u), esc(re.sub(r"^https?://(www\.)?", "", _u).split("/")[0])) for _u in _srcs)
         # 2026-12-31 (main): «1 مصادر» غلط نحويًا، و«2 مصادر» غلط زيها. العربي فيه مثنى.
-        _n = len(_srcs)
+        # 2027-01-02 16:37 (main): the block counted links and the label counted domains, so two links
+        # on one domain printed «مصدران» above and «مصدر واحد» below. Both numbers now come from _doms -
+        # measured on 300 pages: 3 pages carried that contradiction (nature.com x2 and bbc.com x2).
+        _n = len(_doms)
         _num = ("مصدر واحد" if _n == 1 else
                 "مصدران" if _n == 2 else
                 "%d مصادر" % _n if _n <= 10 else "%d مصدرًا" % _n)
@@ -1084,7 +1087,11 @@ def page_html(it, brief, index_rows, article=None, para_cap=12, is_article=False
     # published the story - not how many sources this page holds. Measured live on
     # /trends/aldhka-alastnaay-...: the labels said «مؤكد من أكثر من مصدر» while the المصادر block on
     # the same page said «مصدر واحد», because outlet_count was 7 names and _doms was 1 link.
-    if len(_doms) < 2:
+    # 2027-01-02 16:38 (main): and a page holding no link at all was labelled «مصدر واحد» - the same
+    # overstatement one step further. Three states now: no source, one source, two or more.
+    if not _doms:
+        labels.append("مفيش مصدر مرفوع على الصفحة")
+    elif len(_doms) < 2:
         labels.append("مصدر واحد — الخبر لسه مش مؤكد من مصدر تاني")
     else:
         labels.append("مؤكد من أكثر من مصدر")
