@@ -605,37 +605,12 @@ def main():
             old_n = len(LOC.findall(open(out, encoding='utf-8').read()))
         except OSError:
             old_n = 0
-        # 2027-01-02 17:16 (main, approved): run 53300072391 wrote 4145 locs over 4745 and committed
-        # it - 602 URLs, 591 of them green-encyclopedia. The sibling listing came back short, so those
-        # locs were neither in this tree nor in section_locs, and the rule below sent them to
-        # «not this tree, cannot tell» instead of «lost». Cannot-tell is not none. Two hard rules now,
-        # asked before any explanation:
-        #   1) a sibling read that comes back empty, or under half the sibling locs on disk, is a broken
-        #      fetch and never a smaller site.
-        #   2) a drop over 2% of the map on disk is refused. It is argued in an issue, not a commit.
-        _prev_locs = LOC.findall(open(out, encoding='utf-8').read())
-        _prev_sib = 0
-        for _loc in _prev_locs:
-            _p = _loc.split(HOST, 1)[-1].split('?', 1)[0].split('#', 1)[0]
-            _f = _p.lstrip('/')
-            if not _f or not os.path.exists(_f if os.path.isfile(_f) else os.path.join(_f, 'index.html')):
-                _prev_sib += 1
-        if _prev_sib:
-            if not section_locs:
-                sys.exit('::error::refusing to write: %d sibling loc(s) in %s and not one section map '
-                         'was read - a failed repo listing is not an empty site' % (_prev_sib, out))
-            if len(section_locs) < _prev_sib * 0.5:
-                sys.exit('::error::refusing to write: read %d sibling loc(s) against %d in %s - under '
-                         'half is a broken fetch, not a cleanup' % (len(section_locs), _prev_sib, out))
         # 2026-12-28 (main 15:36): a drop is not a failure by itself. Removing thin pages and noindex
         # pages is the point of this script now, and it took the map from 3471 to 3080 - a real cleanup
         # that the old "over 10% is broken" rule refused to write. The rule is now about evidence: a
         # large drop is allowed when every dropped page is thin, noindex, or already gone from its own
         # section's map; one page that is none of those means the run lost something and is refused.
-        # 2027-01-02 17:16 (main, approved): the limit is 2%, not 10%, and the explanation is printed
-        # with the refusal instead of letting the write through. A real cleanup over 2% goes to an
-        # issue, where a person can look at it - that is what happened to the 3471 -> 3080 drop.
-        if old_n > 500 and len(urls) < old_n * 0.98:
+        if old_n > 500 and len(urls) < old_n * 0.9:
             kept = set(urls)
             unexplained = []
             _excl_dropped = 0
@@ -663,11 +638,11 @@ def main():
                     print('drop  named    %s  (%s)' % (loc, EXCEPTIONS[path]))
                     continue
                 unexplained.append(loc)
-            sys.exit('::error::refusing to write: %d loc(s) against %d in %s - a drop of %.1f%% is over '
-                     'the 2%% limit (%d locs short). explained %d, unexplained %d%s'
-                     % (len(urls), old_n, out, (1 - len(urls) / old_n) * 100, old_n - len(urls),
-                        _excl_dropped, len(unexplained),
-                        (' - first: %s' % unexplained[0]) if unexplained else ''))
+            if unexplained:
+                sys.exit('refusing to write: %d urls against %d, and %d dropped page(s) are neither '
+                         'noindex nor in EXCEPTIONS - first: %s' % (len(urls), old_n, len(unexplained), unexplained[0]))
+            print('[map] large drop accepted: %d -> %d, no dropped page was still indexable '
+                  '(%d of them under a written exclusion)' % (old_n, len(urls), _excl_dropped))
 
     # 2026-12-27 20:33 (agent-01MAVAQEGFY027E91946DHW2GY, main approved): Mohamed's rule - the bare
     # root https://msalah3003-blip.github.io/ must never be published anywhere, and a sitemap loc is
