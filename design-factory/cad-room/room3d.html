@@ -1,0 +1,124 @@
+<!doctype html><html dir="rtl" lang="ar"><head><meta name="robots" content="noindex,follow"><meta charset="utf-8">
+<title>غرفة الخدمة — عرض ثلاثي الأبعاد</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#eef1f5;font-family:"Noto Naskh Arabic",sans-serif}
+  #hud{position:fixed;top:12px;right:14px;background:#fff;padding:10px 14px;border-radius:10px;
+       box-shadow:0 2px 10px #0002;font-size:14px;line-height:1.7}
+  #hud b{font-size:15px}
+  #hint{position:fixed;bottom:12px;right:14px;background:#0008;color:#fff;padding:6px 10px;border-radius:8px;font-size:12px}
+</style></head><body>
+<div id="hud"><b>غرفة خدمة على السطح</b><br>٤٫١٠ × ٣٫٥٠ م خارجي • ارتفاع صافي ٢٫٧٠ م<br>
+<span style="color:#666">خزان شمسي ٢٠٠ لتر + ٢٠ أنبوبة على السطح</span></div>
+<div id="hint">اسحب بالماوس للدوران — عجلة الماوس للتقريب</div>
+<script type="importmap">{"imports":{"three":"./three.module.js","three/addons/":"./addons/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const M = 0.001;                       // mm -> m
+const W_out = 4100, D_out = 3500, t = 250, H = 2700, ts = 150;
+const par_h = 900, par_t = 250;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xeef1f5);
+const camera = new THREE.PerspectiveCamera(45, innerWidth/innerHeight, 0.1, 200);
+camera.position.set(9.4, 10.2, 10.6);
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(2.0, 1.6, 1.9);
+controls.enableDamping = true;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 1.15));
+const sun = new THREE.DirectionalLight(0xffffff, 1.5); sun.position.set(6, 11, 5); scene.add(sun);
+const fill = new THREE.DirectionalLight(0xffffff, 0.5); fill.position.set(-7, 5, -6); scene.add(fill);
+
+const matWall  = new THREE.MeshStandardMaterial({color:0xdfd7c8, roughness:0.9});
+const matSlab  = new THREE.MeshStandardMaterial({color:0xb9bcc2, roughness:0.95});
+const matGlass = new THREE.MeshStandardMaterial({color:0x8fc4dd, transparent:true, opacity:0.45, roughness:0.15});
+const matDoor  = new THREE.MeshStandardMaterial({color:0x8a5a3b, roughness:0.7});
+const matTank  = new THREE.MeshStandardMaterial({color:0xc8ccd2, metalness:0.65, roughness:0.3});
+const matTube  = new THREE.MeshStandardMaterial({color:0x2b3a4a, metalness:0.4, roughness:0.25});
+const matGround= new THREE.MeshStandardMaterial({color:0xd7dce2, roughness:1});
+
+function box(w,d,h,x,y,z,mat){ const m=new THREE.Mesh(new THREE.BoxGeometry(w*M,h*M,d*M),mat);
+  m.position.set(x*M,y*M,z*M); scene.add(m); return m; }
+
+// ground
+const g = new THREE.Mesh(new THREE.PlaneGeometry(30,30), matGround);
+g.rotation.x = -Math.PI/2; g.position.y = -0.16; scene.add(g);
+
+// floor slab + roof slab
+box(W_out, D_out, ts, W_out/2, -ts/2, D_out/2, matSlab);
+box(W_out, D_out, ts, W_out/2, H+ts/2, D_out/2, matSlab);
+
+// walls with openings: south wall has the door, east wall has the window
+const doorW = 900, doorH = 2100, doorX = t + 300;
+const winW = 600, winH = 600, winY0 = 900;
+// south (y=0)
+box(doorX, t, H, doorX/2, H/2, t/2, matWall);
+box(W_out-doorX-doorW, t, H, (doorX+doorW+W_out)/2, H/2, t/2, matWall);
+box(doorW, t, H-doorH, doorX+doorW/2, doorH+(H-doorH)/2, t/2, matWall);
+// north (y=D)
+box(W_out, t, H, W_out/2, H/2, D_out-t/2, matWall);
+// west (x=0)
+box(t, D_out-2*t, H, t/2, H/2, D_out/2, matWall);
+// east (x=W) split by window
+box(t, D_out-2*t, winY0, W_out-t/2, winY0/2, t+winY0/2, matWall);
+box(t, D_out-2*t, H-winY0-winH, W_out-t/2, winY0+winH+(H-winY0-winH)/2, t+winY0+winH/2, matWall);
+box(t, winW, winH, W_out-t/2, winY0+winH/2, t+winY0+winW/2, matWall);
+// glass + door leaf
+box(20, winW, winH, W_out-t/2, winY0+winH/2, t+winY0+winW/2, matGlass);
+box(doorW, 60, doorH, doorX+doorW/2, doorH/2, t/2, matDoor);
+
+// parapet
+box(W_out, par_t, par_h, W_out/2, H+ts+par_h/2, par_t/2, matSlab);
+box(W_out, par_t, par_h, W_out/2, H+ts+par_h/2, D_out-par_t/2, matSlab);
+box(par_t, D_out-2*par_t, par_h, par_t/2, H+ts+par_h/2, D_out/2, matSlab);
+box(par_t, D_out-2*par_t, par_h, W_out-par_t/2, H+ts+par_h/2, D_out/2, matSlab);
+
+// ---- solar water heater on the roof: horizontal tank + 20 evacuated tubes at 45 deg ----
+const Z0 = H + ts;                       // roof finished level
+const tubeN = 20, tubeD = 58, tubeL = 1800, tilt = Math.PI/4;
+const tankR = 235, tankL = 1300;
+const yBot = 1150, zBot = Z0 + 90;                      // low end of the tubes
+const yTop = yBot + tubeL*Math.cos(tilt);                // 2173
+const zTop = zBot + tubeL*Math.sin(tilt);                // high end
+for (let i=0;i<tubeN;i++){
+  const x = 700 + i*70;
+  const tb = new THREE.Mesh(new THREE.CylinderGeometry(tubeD/2*M, tubeD/2*M, tubeL*M, 14), matTube);
+  tb.rotation.x = tilt;                                   // slope down towards the south
+  tb.position.set(x*M, ((zBot+zTop)/2)*M, ((yBot+yTop)/2)*M);
+  scene.add(tb);
+}
+// tank sits on top of the tubes
+const tankY = yTop + 120, tankZ = zTop + tankR + 20;
+const tank = new THREE.Mesh(new THREE.CylinderGeometry(tankR*M, tankR*M, tankL*M, 32), matTank);
+tank.rotation.z = Math.PI/2;                              // axis along X
+tank.position.set((700 + 19*70)/2*M, tankZ*M, tankY*M);
+scene.add(tank);
+// frame: two inclined rails + legs
+const frameMat = new THREE.MeshStandardMaterial({color:0x8d99a6, metalness:0.5, roughness:0.5});
+for (const x of [640, 2100]){
+  const rail = new THREE.Mesh(new THREE.BoxGeometry(0.05, tubeL*M, 0.05), frameMat);
+  rail.rotation.x = tilt;
+  rail.position.set(x*M, ((zBot+zTop)/2)*M, ((yBot+yTop)/2)*M - 0.04);
+  scene.add(rail);
+  const legH = zTop - Z0;
+  const leg = new THREE.Mesh(new THREE.BoxGeometry(0.05, legH*M, 0.05), frameMat);
+  leg.position.set(x*M, (Z0 + legH/2)*M, yTop*M);
+  scene.add(leg);
+  const leg2 = new THREE.Mesh(new THREE.BoxGeometry(0.05, (zBot-Z0+80)*M, 0.05), frameMat);
+  leg2.position.set(x*M, (Z0 + (zBot-Z0+80)/2)*M, yBot*M);
+  scene.add(leg2);
+}
+addEventListener('resize', ()=>{ camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight); });
+let t0 = performance.now();
+function loop(){ requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); }
+loop();
+window.__ready = true;
+</script></body></html>

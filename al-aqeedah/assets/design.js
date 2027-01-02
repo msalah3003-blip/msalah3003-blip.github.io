@@ -34,8 +34,12 @@
   }, { passive: true });
   onScroll();
 
-  /* reveal */
+  /* reveal — 2027-01-02: الإخفاء بقى مربوط بـhtml.js، وفتيل أمان ١٢٠٠ms */
+  document.documentElement.classList.add('js');
   var els = document.querySelectorAll('.rv');
+  setTimeout(function () {
+    els.forEach(function (e) { e.classList.add('in'); });
+  }, 1200);
   if (reduce || !('IntersectionObserver' in window)) {
     els.forEach(function (e) { e.classList.add('in'); });
   } else {
