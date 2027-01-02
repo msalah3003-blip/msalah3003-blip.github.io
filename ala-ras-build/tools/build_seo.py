@@ -43,6 +43,19 @@ SECTION_BY_QISM = {
     "egypt": "مصر",
     "culture": "ثقافة",
     "sport": "رياضة",
+    # ٢/١ ٠٢:٣٢ (main): `qism/faith/` موجود على الموقع ومش في الخريطة — فكل صفحة قسمها
+    # «إيمان» كانت بتطلع من غير BreadcrumbList وهي index,follow.
+    "faith": "إيمان",
+}
+# ٢/١ (main): تسميات أقسام بتوصل من البيانات ومش أسماء qism — من غير الخريطة دي الصفحة
+# بتطلع بقسمها بلا breadcrumb. المداخل مكتوبة صريحة، مش تخمين من العنوان.
+SECTION_ALIAS = {
+    "ذكاء اصطناعي": "tech",
+    "تكنولوجيا": "tech",
+    "فضاء": "science",
+    "صحة": "science",
+    "kids": "culture",
+    "home": "egypt",
 }
 
 MANAGED = [
@@ -552,7 +565,8 @@ def build_head(page, cfg, base):
             article["isBasedOn"] = page.sources
         graph.append(article)
         if page.section:
-            qism = {v: k for k, v in SECTION_BY_QISM.items()}.get(page.section)
+            qism = ({v: k for k, v in SECTION_BY_QISM.items()}.get(page.section)
+                    or SECTION_ALIAS.get(page.section))
             if qism:
                 graph.append(
                     {
