@@ -59,28 +59,74 @@ body{{width:1200px;height:800px;background:#f5efe1}}
 </div></body></html>"""
 
 
-def alt_from(rec):
-    """الألت من المقال نفسه: العنوان + أول جملة من المتن.
+ALT_MAX = 125
+# علامات تنصيص بتتشال من الألت خالص. الاقتباس المزدوج بس — مش الأبوستروف،
+# لأن «L'interrupteur» و«Canva'nın» محتاجينها.
+_QUOTES = ("\u00ab", "\u00bb", "\u201c", "\u201d", '"', "\u00ab", "\u00bb")
 
-    ٢/١ (main): «لوحة مصممة للقسم: عالم» وصف للوحة مش للمقال — وكل مقالات القسم بتاخد نفس
-    الألت، يعني مفيش ألت. القالب بيكتب الألت من المقال، فكل بوست جديد بياخد وصف من غير ما حد يفتكر.
+
+def _clean_alt(s):
+    """نص واحد، بلا علامات تنصيص، وبيبدأ بحرف أو رقم.
+
+    main ٢/١: الألت كان بيبدأ بـ`»` مقفولة من غير فتح، لأن العنوان نفسه فيه «…»
+    والمولّد القديم كان بيحط العنوان في الأول. الحل: التنصيص بيتشال من **كل**
+    النص مش من أوله بس — `»` ملهاش `«` قبلها مش بتنضف لو شيلنا الأول بس.
+    """
+    s = re.sub(r"\s+", " ", (s or "")).strip()
+    for q in _QUOTES:
+        s = s.replace(q, "")
+    s = s.lstrip("\u2026\u2014\u2013-:\u060c,\u061b. \u2018\u2019'")
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _clip_alt(s):
+    """قص على ١٢٥ حرف على حد كلمة كاملة — وأقصر أحسن من مقطوع في نص جملة."""
+    if len(s) <= ALT_MAX:
+        return s
+    cut = s[:ALT_MAX]
+    m = max(cut.rfind("\u060c"), cut.rfind("\u061b"), cut.rfind(","), cut.rfind(": "))
+    if m >= 60:
+        return _clean_alt(cut[:m])
+    sp = cut.rfind(" ")
+    return _clean_alt(cut[:sp] if sp >= 60 else cut)
+
+
+def alt_from(rec):
+    """ألت الصورة من المقال نفسه — وصف، مش عنوان مكرر، وبحد ١٢٥ حرف.
+
+    main ٢/١: (١) العنوان بيتقرا في الـH1، فالألت يوصف الصورة. (٢) الألت الطويل
+    بيتقص على حد كلمة. (٣) التنصيص بيتشال كله. (٤) مفيش ألت بيبدأ بعنوان المقال.
     """
     ar = (rec.get("langs") or {}).get("ar") or {}
-    title = (ar.get("title") or rec.get("title") or "").strip().strip("«»").strip()
-    first = ""
-    for p in (ar.get("body") or []):
-        p = re.sub(r"\s+", " ", (p or "")).strip()
+    title = _clean_alt(ar.get("title") or rec.get("title") or "")
+    body = ar.get("body") or []
+    cand = ""
+    for para in body:
+        p = _clean_alt(para)
         if len(p) >= 60:
-            first = re.split(r"(?<=[.!؟])\s", p)[0].strip()
+            cand = p
             break
-    if title and first:
-        return (title + ": " + first)[:220].strip()
-    return (title or first or "").strip() or ("لوحة مصممة للقسم: %s" % AR.get(rec.get("field"), "عالم"))
+    if not cand:
+        cand = title
+    out = ""
+    for sen in re.split(r"(?<=[.!\u061f])\s+", cand)[:3]:
+        sen = _clean_alt(sen)
+        if title and sen.startswith(title):
+            sen = _clean_alt(sen[len(title):].lstrip(":\u060c \u2014-"))
+        if len(sen) >= 40:
+            out = sen
+            break
+        if not out:
+            out = sen
+    if not out or out == title:
+        for para in body[1:4]:
+            p = _clean_alt(para)
+            if len(p) >= 60 and not p.startswith(title):
+                out = _clean_alt(re.split(r"(?<=[.!\u061f])\s+", p)[0])
+                break
+    return _clip_alt(out) or title
 
 
-# ٢/١ (main): بصمة نسخة القالب. gen.py بيعيد استخدام ملف اللوحة الموجود، فاللوحة اللي
-# اتولدت بنسخة قديمة من القالب بتفضل شايلة تاريخها للأبد. البصمة بتتحفظ في credits.json
-# جنب اللوحة، ولو القالب اتغير اللوحة تترسم تاني لوحدها — من غير ما حد يفتكر يمسح حاجة.
 PLATE_VERSION = "v2"
 
 
