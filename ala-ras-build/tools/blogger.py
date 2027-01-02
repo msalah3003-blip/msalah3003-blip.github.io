@@ -33,7 +33,8 @@ AR_FIELD = {"tech": "تقنية", "money": "اقتصاد", "science": "علوم"
 
 
 def esc(s):
-    return (s or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    return ((s or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+            .replace('"', "&quot;").replace("'", "&#39;"))
 
 
 def payload(rec):
