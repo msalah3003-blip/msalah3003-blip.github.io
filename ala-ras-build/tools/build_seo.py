@@ -501,6 +501,11 @@ def build_head(page, cfg, base):
     _gate_failing = bool(_gate_slug) and _gate_slug in _gate_noindex_slugs()
     if _gate_failing:
         robots = "noindex,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+    # 2027-01-02 18:13 (main): قاعدة «بلا مصدر» بتتكتب في trends-pages.py، والطبقة دي آخر من
+    # بيكتب الوسم فبتمسحها. قياس 18:10: ٩ صفحات فيها العلامة و robots=index على main — العلامة
+    # موجودة والـnoindex مش. القاعدة بتتقرا من العلامة نفسها، فمصدر واحد وآخر كاتب واحد.
+    if "<!--trend-nosource-->" in page.html:
+        robots = "noindex,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
     # 2026-12-31 (A-119، main 01:17): شرط الـnoindex لصفحات trends بيتحسب هنا، لأن ده آخر مكان
     # بيكتب الوسم: apply_card_rules() في trends-pages.py بتحط noindex، والديبلوي بيكتب فوقه
     # index,follow من الافتراضي — فالحالة كانت بتتقلب كل تشغيل وكل الصفحات بقت index.
@@ -1383,6 +1388,21 @@ def main():
                 print("   - " + pr)
             sys.exit(1)
         print("  ✓ كل المقالات عدّت الفحص الصارم")
+
+    # 2027-01-02 18:13 (main): حارس على المخرج النهائي — أي صفحة عليها علامة «بلا مصدر» وطلعت
+    # index معناها إن كاتب تالت مسح القاعدة. البناء يفشل بدل ما ينجح وهو رجّع صفحة واحدة.
+    _bad = []
+    for _p in pages:
+        try:
+            _t = open(_p.path, encoding="utf-8", errors="ignore").read(4000)
+        except OSError:
+            continue
+        if "<!--trend-nosource-->" in _t and 'content="noindex' not in _t:
+            _bad.append(_p.rel)
+    if _bad:
+        sys.exit("::error::robots guard: %d page(s) carry the no-source marker and are still index - "
+                 "first: %s" % (len(_bad), _bad[0]))
+    print("· حارس robots: 0 صفحة عليها العلامة وطلعت index")
 
     # تقرير سريع
     print("\n· عيّنة:")
