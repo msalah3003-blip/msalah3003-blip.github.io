@@ -1,6 +1,5 @@
 /* حركة الموقع: شريط تقدّم · ظهور تدريجي · عدّادات تتحرك. بلا مكتبات. */
 (function(){
-  document.documentElement.classList.add('js');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* شريط تقدّم القراءة */
@@ -40,17 +39,20 @@
     reveal.forEach(function(el){ io.observe(el); });
   }
 
-  /* فتيل أمان: لو الأوبزرفر ما اشتغلش لأي سبب، كل حاجة تظهر بعد ١.٢ ثانية */
-  setTimeout(function(){
-    reveal.forEach(function(el){ el.classList.add('in'); });
-  }, 1200);
-
   /* العدّادات */
   var nums = document.querySelectorAll('.dash .d .n');
-  var fmt = function(n, dec){ return n.toFixed(dec).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+  /* 2027-01-02: الفاصلة كانت بتتحط في الجزء العشري كمان، فـ 5.4511 كانت تتطبع «5.4,258».
+     التنسيق بقى على الجزء الصحيح بس. */
+  var fmt = function(n, dec){
+    var s = n.toFixed(dec), p = s.split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return p.join('.');
+  };
   var run = function(el){
     var raw = (el.textContent || '').trim();
     if(!/^[0-9][0-9.,]*$/.test(raw)) return;
+    /* 2027-01-02: الأرقام العشرية ثوابت بمصدر (0.55891 · 5.4511) — مش بتتحرك، عشان مايتطبعش رقم غلط ولو لثانية. */
+    if(raw.indexOf('.') >= 0) return;
     var dec = raw.indexOf('.') >= 0 ? (raw.split('.')[1] || '').length : 0;
     var end = parseFloat(raw.replace(/,/g,''));
     if(!isFinite(end) || reduce){ return; }
