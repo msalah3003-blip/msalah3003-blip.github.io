@@ -743,13 +743,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TREND_WRITER_MODEL: gemini-3.8-flash
         run: |
-          # ٢/١ ١٥:٣٠ (main): القايمة المكتوبة بالنص هي العيب — أي خاصية جديدة مش بتتبني، وكل مرة
-          # حد لازم يفتكر يعدّلها. القايمة بتتولّد من `PROPERTY_SITES` نفسها (مصدر واحد)، واللي
-          # بيتنادى هو المسجّل بس. الموقع اللي مش بيرد 200 لسه بيتبني ومش بيتنشر — والفرق بين
-          # «مش مسجّل» و«مش شغّال» بقى في السجل مش في الوركفلو.
-          _props=$(python3 -c 'import re; s=open("empire-app/tools/trends-pages.py",encoding="utf-8").read(); m=re.search(r"PROPERTY_SITES\s*=\s*\{(.*?)\n\}", s, re.S); e=re.search(r"EXTERNALLY_BUILT\s*=\s*\{(.*?)\}", s, re.S); ex=set(re.findall(r"\"([A-Za-z0-9_-]+)\"", e.group(1))) if e else set(); print(" ".join(sorted(set(re.findall(r"\"([A-Za-z0-9_-]+)\"\s*:", m.group(1))) - ex))))')
-          echo "properties from PROPERTY_SITES: $_props"
-          for p in $_props; do
+          for p in architecture-engineer thikaa akhbar ashum; do
             echo "--- pages: $p"
             python3 empire-app/tools/trends-pages.py --property "$p" || echo "::warning::pages for $p failed"
           done
@@ -874,7 +868,7 @@ jobs:
           # 2027-01-01 04:35 (main): الكوميت كان بياخد ala-ras-kol-daqiqa/trends بس، وصفحات
           # akhbar وarchitecture-engineer وthikaa كانت بتتكتب وتضيع. القايمة بتتقرا من
           # PROPERTY_SITES نفسها (مصدر واحد) وبيتاخد منها الموجود على الديسك بس — مش glob.
-          _props=$(python3 -c 'import re; s=open("empire-app/tools/trends-pages.py",encoding="utf-8").read(); m=re.search(r"PROPERTY_SITES\s*=\s*\{(.*?)\n\}", s, re.S); e=re.search(r"EXTERNALLY_BUILT\s*=\s*\{(.*?)\}", s, re.S); ex=set(re.findall(r"\"([A-Za-z0-9_-]+)\"", e.group(1))) if e else set(); print(" ".join(sorted(set(re.findall(r"\"([A-Za-z0-9_-]+)\"\s*:", m.group(1))) - ex))))')
+          _props=$(python3 -c 'import re; s=open("empire-app/tools/trends-pages.py",encoding="utf-8").read(); m=re.search(r"PROPERTY_SITES\s*=\s*\{(.*?)\n\}", s, re.S); print(" ".join(sorted(set(re.findall(r"\"([A-Za-z0-9_-]+)\"\s*:", m.group(1))))) if m else "ala-ras-kol-daqiqa")') || _props=ala-ras-kol-daqiqa
           _prop_dirs=""; for _p in $_props; do if [ -d "$_p/trends" ]; then _prop_dirs="$_prop_dirs $_p/trends"; fi; done
           git add data/trends empire-app/data trends/index.html $_prop_dirs || { echo "::error::git add failed: $(git status --porcelain | head -5)"; exit 1; }
           if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
@@ -1076,7 +1070,7 @@ jobs:
             fi
             # 2027-01-01 04:35 (main): نفس القاعدة في مسار إعادة البناء — القايمة من
             # PROPERTY_SITES، والموجود على الديسك بس.
-            _props=$(python3 -c 'import re; s=open("empire-app/tools/trends-pages.py",encoding="utf-8").read(); m=re.search(r"PROPERTY_SITES\s*=\s*\{(.*?)\n\}", s, re.S); e=re.search(r"EXTERNALLY_BUILT\s*=\s*\{(.*?)\}", s, re.S); ex=set(re.findall(r"\"([A-Za-z0-9_-]+)\"", e.group(1))) if e else set(); print(" ".join(sorted(set(re.findall(r"\"([A-Za-z0-9_-]+)\"\s*:", m.group(1))) - ex))))')
+            _props=$(python3 -c 'import re; s=open("empire-app/tools/trends-pages.py",encoding="utf-8").read(); m=re.search(r"PROPERTY_SITES\s*=\s*\{(.*?)\n\}", s, re.S); print(" ".join(sorted(set(re.findall(r"\"([A-Za-z0-9_-]+)\"\s*:", m.group(1))))) if m else "ala-ras-kol-daqiqa")') || _props=ala-ras-kol-daqiqa
             _prop_dirs=""; for _p in $_props; do if [ -d "$_p/trends" ]; then _prop_dirs="$_prop_dirs $_p/trends"; fi; done
             git add data/trends empire-app/data trends/index.html $_prop_dirs || { echo "::error::git add failed after rebuild"; exit 1; }
             if git diff --cached --quiet; then echo "nothing to publish after rebuild"; exit 0; fi
