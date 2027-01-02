@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قدرة التحمل والهبوط: أين يبدأ قرار الأساس؟</title>
+<meta name="description" content="شرح عملي لقدرة تحمل التربة والهبوط المسموح: معادلة تيرزاجي، معامل الأمان، قيم SPT، وأثر المياه الجوفية على الإجهاد الفعال.">
+<link rel="canonical" href="https://msalah3003-blip.github.io/handasa/geotech-ar/bearing-capacity.html">
+<style>
+body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.9;max-width:760px;margin:0 auto;padding:24px;color:#1a1a1a}
+h1{font-size:1.7rem;line-height:1.4}h2{font-size:1.2rem;margin-top:2rem}
+code{background:#f4f4f4;padding:2px 6px;border-radius:4px}a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:1rem 0}td,th{border:1px solid #ddd;padding:6px 8px;text-align:right}
+</style>
+<nav class="ow-related" aria-label="صفحات ذات صلة" style="max-width:760px;margin:28px auto;padding:14px 18px;border:1px solid rgba(128,128,128,.35);border-radius:12px;font-size:.95em"><p style="margin:0 0 8px;font-weight:700">صفحات ذات صلة</p><ul style="margin:0;padding-inline-start:20px;line-height:1.9"><li><a href="../construction-management/index.html">إدارة مشاريع التشييد</a></li><li><a href="../surveying-gis/index.html">المساحة ونظم المعلومات الجغرافية</a></li><li><a href="../electrical-systems/index.html">الكهرباء والتيار الخفيف في المباني</a></li></ul></nav>
+
+
+
+<meta property="og:image" content="https://msalah3003-blip.github.io/assets/brand/og-geotech-ar-1200x630.png">
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3196295792867801"></script><link rel="stylesheet" href="../assets/handasa.css">
+<link rel="stylesheet" href="../assets/site-fixes.css">
+</head>
+<body>
+<header class="hs-top"><div class="wrap hs-bar"><a class="hs-brand" href="../index.html"><span class="hs-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M6 20V9l6-4 6 4v11"/><path d="M10 20v-5h4v5"/><path d="M9 9.5h6"/></svg></span><span class="hs-name"><b>هندسة</b><i>مرجع وأدوات الهندسة والبناء</i></span></a><nav class="hs-nav" aria-label="أقسام الموقع"><a href="../index.html">الرئيسية</a><a href="../sections.html">الأقسام</a><a href="../water-atlas/index.html">أطلس الماء</a><a href="../reference/index.html">المرجع</a><a href="../tools.html">الحاسبات</a></nav><button id="themeBtn" class="hs-theme" type="button" aria-label="الوضع الليلي" title="الوضع الليلي">☾</button></div></header>
+<p><a href="index.html">← هندسة الجيوتكنيك</a></p>
+<h1>قدرة التحمل والهبوط: أين يبدأ قرار الأساس؟</h1>
+
+<p>قرار نوع الأساس لا يُتخذ من مساحة المبنى ولا من عدد الأدوار. يُتخذ من رقمين: <strong>قدرة التحمل</strong> و<strong>الهبوط</strong>. والمشروع ينجح أو يفشل بحسب أيهما يتحكم أولًا.</p>
+<section data-ow-sub="intro" class="ow-subscribe" dir="rtl" style="margin:44px 0;padding:38px 26px 34px;background:#263238;border:1px solid rgba(255,255,255,.16);border-radius:20px;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.28)"><p style="margin:0 0 12px;font-size:15px;font-weight:800;letter-spacing:1px;color:#B0BEC5">قناة على يوتيوب</p><p style="margin:0 0 14px;font-size:34px;line-height:1.25;font-weight:900;color:#fff">هندسة وعمارة</p><p style="margin:0 0 26px;font-size:19px;line-height:1.75;color:#E8EEF2">الهندسة اللي وراء المباني والمنشآت.</p><p style="margin:0"><a href="https://www.youtube.com/channel/UCUljN7NrnkK9OjHUHhxjj5Q?sub_confirmation=1" target="_blank" rel="noopener" style="display:block;max-width:620px;margin:0 auto;background:#E02B20;color:#fff;font-size:21px;font-weight:900;padding:20px 26px;border-radius:14px;text-decoration:none;box-shadow:0 6px 18px rgba(224,43,32,.45)">اشترك في القناة على يوتيوب</a></p></section>
+
+<h2>١) الرقمان اللذان يحكمان القرار</h2>
+<p>لا يُختار نوع الأساس من مساحة المبنى ولا من عدد الأدوار ولا من عادة الموقع. يُختار من رقمين: <strong>قدرة تحمل التربة</strong> و<strong>الهبوط المتوقع</strong>. أحدهما يتحكم في التصميم، والآخر يُتحقق منه. وفي أغلب الأراضي الرملية والمختلطة يكون الهبوط هو المتحكم، لا القدرة، لأن التربة قد تتحمل الضغط وتتحرك في الوقت نفسه حركة تضرّ العناصر غير الإنشائية.</p>
+<p>والمشروع لا ينهار عادةً بسبب خطأ في معادلة، بل بسبب مدخلات خاطئة: تقرير تربة قديم، أو جسة واحدة عُمّمت على موقع كامل، أو منسوب مياه لم يُرصد. لذلك يبدأ الحساب الصحيح من قراءة التقرير الجيوتقني بحدوده الزمنية والمكانية قبل فتح أي جدول معاملات.</p>
+
+<h2>٢) قدرة التحمل: المعادلة وحدودها</h2>
+<p>قدرة التحمل القصوى للأساس السطحي تُحسب من صورة معادلة تيرزاجي:</p>
+<p><code>q_ult = c·Nc + q·Nq + 0.5·γ·B·Nγ</code></p>
+<p>حيث <code>c</code> تماسك التربة، و<code>q</code> الإجهاد الفعال عند منسوب التأسيس، و<code>γ</code> الوزن النوعي، و<code>B</code> عرض الأساس. ومعاملات <code>N</code> دوال في زاوية الاحتكاك الداخلي، وقيمها تختلف بين تيرزاجي وميرهوف وهانسن بحسب افتراضات شكل انهيار التربة. الفرق بين المراجع في هذه المعاملات ليس خطأً في أي منها، لكنه يعني أن الرقم النهائي يعتمد على المرجع المختار، ويجب أن يُذكر المرجع مع الرقم.</p>
+<p>ويُقسم الناتج على معامل أمان:</p>
+<p><code>q_all = q_ult / FS</code></p>
+<p>والمتعارف عليه للأساسات السطحية <strong>٣</strong>، ويُخفض إلى نحو ٢٫٥ في حالات تُتحقق فيها مقاومة القص بدرجة أعلى ويُحسب فيها الهبوط بحساب مستقل. ومعامل الأمان ليس بديلًا عن حساب الهبوط، بل غطاءً لعدم اليقين في معاملات التربة.</p>
+<p>وللتربة الرملية المفككة تُستخدم صورة «الانهيار المحلي» بمعاملات مخفضة، لأن الانهيار لا يحدث على سطح واحد واضح كما في الطمي الصلب. وإغفال هذا التمييز هو أشهر سبب للمبالغة في قدرة تحمل رمل مفكوك.</p>
+
+<h2>٣) الضغط الصافي: الرقم الذي يجب أن يُقارن</h2>
+<p>الخطأ المتكرر هو مقارنة حمل المبنى الكلي بقدرة التحمل. الصحيح أن تُقارن <strong>الزيادة الصافية</strong> في الضغط:</p>
+<p><code>q_net = q_gross − γ·D</code></p>
+<p>حيث <code>D</code> عمق التأسيس، و<code>γ·D</code> وزن التربة المزالة. فالأرض كانت تحمل وزن التربة قبل الحفر، والحمل الجديد هو الفرق فقط. وإغفال الطرح يضاعف الحمل المحسوب في الأساسات العميقة نسبيًا، ويؤدي إلى مبالغة في الأبعاد أو إلى رفض موقع سليم.</p>
+<p>وفي المقابل، عند وجود بدروم، يعمل وزن التربة المزالة لصالح المنشأ، لكن يُضاف إليه ضغط الماء إذا ارتفع منسوبه، ويجب التحقق من <strong>الطفو</strong> في حالة البدروم الفارغ قبل التشغيل: قوة الرفع تساوي وزن الماء المزاح، ويجب أن يكون وزن المنشأ مع أرضيته أكبر منها بمعامل أمان مناسب، وإلا احتاج الأمر إلى خوازيق شد أو زيادة وزن.</p>
+
+<!-- AD SLOT 1 (بعد أول تلت المحتوى) — فاضي لحد ما zone id يجي من محمد -->
+<h2>٤) الهبوط: الذي يتحكم في أغلب الحالات</h2>
+<p>الهبوط ثلاثة أنواع تجمع معًا:</p>
+<ul>
+<li><strong>هبوط فوري:</strong> تشوه في التربة عند تحميلها، ويحدث أثناء التنفيذ تقريبًا.</li>
+<li><strong>هبوط انضغاطي:</strong> في التربة الطينية المشبعة، نتيجة خروج الماء من الفراغات مع الزمن، وقد يستمر سنوات.</li>
+<li><strong>هبوط ثانوي:</strong> زحف بطيء في الطين اللدن بعد انتهاء الانضغاط الأساسي.</li>
+</ul>
+<p>والخطر الأكبر ليس الهبوط المطلق بل <strong>الهبوط التفاضلي</strong>: عمود يهبط ١٥ مم وعمود مجاور يهبط ٤٠ مم يفتح شروخًا في الكمرات والأسقف، ويؤذي الواجهات والفواصل، مهما كانت الخرسانة جيدة. لذلك تُقارن دائمًا قيم الهبوط بين الأساسات، لا قيمة واحدة متوسطة.</p>
+<table>
+<tr><th>الحالة</th><th>قيمة إرشادية للهبوط المسموح</th><th>ما يتحكم عادةً</th></tr>
+<tr><td>أساسات منفصلة على رمل</td><td>٢٥ مم</td><td>الهبوط</td></tr>
+<tr><td>أساسات منفصلة على طمي صلب</td><td>٤٠ مم</td><td>الهبوط</td></tr>
+<tr><td>لبشة على تربة مختلطة</td><td>٥٠–٧٥ مم مع التحقق من الفرق</td><td>الفرق بين الأعمدة</td></tr>
+<tr><td>ميل نسبي بين أساسين</td><td>في حدود ١ إلى ٥٠٠ للهياكل الحساسة</td><td>تشوه العناصر</td></tr>
+</table>
+<p>وهذه القيم إرشادية من المراجع الكلاسيكية، والكود المحلي ونوع المنشأ هما الحاكم. منشأ يحمل رافعة أو ماكينة دقيقة يقبل ميلًا أقل بكثير من مستودع.</p>
+
+<h2>٥) اختبار الاختراق القياسي: مؤشر لا تصميم</h2>
+<p>عدد الضربات <code>N</code> من الاختراق القياسي مقياس غير مباشر لكثافة التربة، ويُصحَّح لعمق الحفرة ولطاقة المطرقة وقطر البئر ووجود البطانة. الرقم المصحح <code>N60</code> هو الذي تُبنى عليه العلاقات التجريبية، لا الرقم المسجل في الحقل كما هو.</p>
+<p>والخطر في ثلاث نقاط: أن يُقرأ <code>N</code> من طبقة واحدة ويُعمَّم على الموقع؛ أن يُقرأ من تقرير عمره سنوات على أرض تغيّر منسوبها أو رُدمت؛ وأن يُفهم كقيمة تصميمية مباشرة، وهو في الحقيقة مؤشر تُستخرج منه زاوية احتكاك تقريبية ثم تُستخدم في المعادلة. العلاقات التجريبية بين <code>N</code> وزاوية الاحتكاك متعددة وتتباين نتائجها، ولذلك تُقرأ مع تقرير معملية أو اختبار مخروط إذا كان الحمل كبيرًا.</p>
+
+<h2>٦) المياه الجوفية والانتفاخ</h2>
+<p>عند ارتفاع منسوب المياه يقل الإجهاد الفعال:</p>
+<p><code>σ' = σ − u</code></p>
+<p>فينخفضت مقاومة القص، ويزيد الضغط الخارجي على الحوائط والخزانات، ويتغيّر وزن التربة الفعلي. وفي الرمل المفكوك المشبع يظهر خطر <strong>الإسالة</strong> عند الزلازل أو الاهتزازات القوية، وهو خطر يُقاس بقيمة <code>N</code> المنخفضة وعمق المنسوب معًا، لا بعمر المبنى.</p>
+<p>وفي التربة الطينية المنتفخة يتغير الحجم مع تغير الرطوبة، فيرفع الأساس أو يميل، ويُحل ذلك بمعالجة تحت الأساس أو بتأسيس أعمق من منطقة التغير الموسمي، لا بزيادة التسليح. ومنسوب المياه المذكور في تقرير قديم لا يُعتمد؛ يُرصد في الموقع قبل التصميم وفي موسمين مختلفين إن أمكن.</p>
+
+<h2>٧) الاختبارات التي تغيّر القرار فعلًا</h2>
+<ul>
+<li><strong>الجسات والاختراق القياسي:</strong> صورة أولية عن الطبقات والمناسيب.</li>
+<li><strong>اختبار المخروط (CPT):</strong> استمرارية عالية مع العمق، ويكشف الطبقات الضعيفة بين جسات متباعدة.</li>
+<li><strong>اختبار تحميل البلاطة:</strong> قياس مباشر للهبوط تحت ضغط معروف، ويُستخدم للتحقق لا للتصميم الكامل.</li>
+<li><strong>اختبارات المعمل:</strong> قص مباشر وثلاثي المحاور لمقاومة القص، وأوديوميتر للانضغاط، وتحليل كيميائي للكبريتات والكلوريدات لاختيار رتبة الخرسانة ودرجة مقاومة الكبريتات.</li>
+</ul>
+<p>وكثرة الاختبارات ليست هدفًا؛ الهدف أن يُغيّر كل اختبار رقمًا في التصميم. الاختبار الذي لا يدخل في الحساب كلفة بلا مقابل.</p>
+
+<h2>٨) أخطاء متكررة في الموقع</h2>
+<ul>
+<li>تأسيس جزء من المبنى على طبقة وجزء على طبقة أخرى دون حساب الفرق بينهما.</li>
+<li>حفر أعمق من منسوب التصميم ثم الردم دون دمك مضبوط، فتتحول التربة تحت الأساس إلى تربة مقلوبة.</li>
+<li>إهمال أثر الحفر المجاور أو المباني الملاصقة على الإجهاد الجانبي.</li>
+<li>تسليم تقرير تربة بلا مناسيب مطلقة ولا منسوب مياه موثق.</li>
+<li>الاعتماد على معامل أمان مرتفع لتعويض نقص البيانات بدل استكمال البيانات.</li>
+</ul>
+
+<h2>٩) كيف تُقرأ صفحة تقرير التربة قبل التصميم</h2>
+<p>قبل فتح جداول المعاملات، تُقرأ خمس نقاط في التقرير تحدد إن كان يصلح للتصميم أصلًا:</p>
+<ul>
+<li>تاريخ الجسات ومناسيبها المطلقة: هل الموقع تغيّر بعده، وهل رُدم أو حُفر فيه؟</li>
+<li>منسوب المياه الجوفية وتاريخ رصده، لا رقم بلا تاريخ.</li>
+<li>عدد الجسات والمسافة بينها، وهل تغطي حدود المبنى كلها أم نقطة واحدة.</li>
+<li>قيم مقاومة القص والانضغاط مع طريقة القياس والعمق.</li>
+<li>التحليل الكيميائي للتربة والمياه: الكبريتات والكلوريدات تحدد رتبة الخرسانة ونوع الأسمنت قبل أي حساب.</li>
+</ul>
+<p>تقرير يفقد أي بند من هذه الخمسة لا يُرفض كله، لكن يُقرأ كناقص، ويُكتب النقص صريحًا في تقرير التصميم بدل تعويضه بافتراض صامت.</p>
+
+<h2>الخلاصة</h2>
+<ul>
+<li>ابدأ بالضغط الصافي، لا بالضغط الكلي.</li>
+<li>احسب الهبوط والفرق بين الأساسات حتى لو كانت القدرة كافية.</li>
+<li>لا تُعمّم قراءة اختبار واحدة على موقع كامل.</li>
+<li>منسوب المياه الجوفية والانتفاخ جزء من الحساب، لا معلومة هامشية.</li>
+<li>اذكر المرجع مع كل معامل: الرقم بلا مرجع لا يُراجع.</li>
+</ul>
+<p><small>المحتوى تعليمي. التصميم الفعلي يحتاج تقرير تربة معتمدًا ومراجعة مهندس مسؤول، والكود المحلي هو المرجع الحاكم.</small></p>
+
+<h2>المصادر</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Bearing_capacity" target="_blank" rel="noopener">Bearing capacity — Wikipedia</a> (معادلة تيرزاجي وأنماط الانهيار).</li>
+<li><a href="https://en.wikipedia.org/wiki/Standard_penetration_test" target="_blank" rel="noopener">Standard penetration test — Wikipedia</a> (التصحيحات وحدود الاستخدام).</li>
+<li><a href="https://en.wikipedia.org/wiki/Karl_von_Terzaghi" target="_blank" rel="noopener">Karl von Terzaghi — Wikipedia</a> (أصل نظرية ميكانيكا التربة).</li>
+</ul>
+<p><a href="index.html">← رجوع للصفحة الرئيسية</a></p>
+
+
+<section data-ow-sub="end" class="ow-subscribe" dir="rtl" style="margin:44px 0;padding:38px 26px 34px;background:#263238;border:1px solid rgba(255,255,255,.16);border-radius:20px;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.28)"><p style="margin:0 0 12px;font-size:15px;font-weight:800;letter-spacing:1px;color:#B0BEC5">قناة على يوتيوب</p><p style="margin:0 0 14px;font-size:34px;line-height:1.25;font-weight:900;color:#fff">هندسة وعمارة</p><p style="margin:0 0 26px;font-size:19px;line-height:1.75;color:#E8EEF2">الهندسة اللي وراء المباني والمنشآت.</p><p style="margin:0"><a href="https://www.youtube.com/channel/UCUljN7NrnkK9OjHUHhxjj5Q?sub_confirmation=1" target="_blank" rel="noopener" style="display:block;max-width:620px;margin:0 auto;background:#E02B20;color:#fff;font-size:21px;font-weight:900;padding:20px 26px;border-radius:14px;text-decoration:none;box-shadow:0 6px 18px rgba(224,43,32,.45)">اشترك في القناة على يوتيوب</a></p></section>
+<!-- AD SLOT 2 (قبل آخر المحتوى) — فاضي لحد ما zone id يجي من محمد -->
+<!-- AD SLOT 3 (الفوتر — ديسكتوب بس) — فاضي لحد ما zone id يجي من محمد -->
+
+
+<script src="/assets/search.js?v=2" defer></script>
+<script data-goatcounter="https://alasrkol-daqiqa.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+
+<footer class="hs-foot"><div class="wrap hs-fcols"><div><b>هندسة</b><p>موقع واحد لعشرة تخصصات هندسية كانت مواقع منفصلة. تصميم واحد ونافيجيشن واحد، وكل رابط قديم لسه شغال بتحويلة.</p></div><div><b>الأقسام</b><ul><li><a href="../water-atlas/index.html">أطلس الماء</a></li><li><a href="../reference/index.html">المرجع · الموسوعة</a></li><li><a href="https://msalah3003-blip.github.io/construction-management/" target="_blank" rel="noopener">الإنشاءات وإدارة المشروعات</a></li><li><a href="https://msalah3003-blip.github.io/technical-office/" target="_blank" rel="noopener">المكتب الفني</a></li><li><a href="https://msalah3003-blip.github.io/surveying-gis/" target="_blank" rel="noopener">المساحة ونظم المعلومات الجغرافية</a></li><li><a href="https://msalah3003-blip.github.io/geotech-ar/" target="_blank" rel="noopener">الجيوتكنيك</a></li><li><a href="https://msalah3003-blip.github.io/electrical-systems/" target="_blank" rel="noopener">الكهرباء والأنظمة</a></li><li><a href="https://msalah3003-blip.github.io/water-drainage/" target="_blank" rel="noopener">المياه والصرف</a></li><li><a href="https://msalah3003-blip.github.io/architecture-engineer/" target="_blank" rel="noopener">الهندسة المعمارية</a></li></ul></div><div><b>المرجع</b><ul><li><a href="../reference/methodology.html">المنهجية</a></li><li><a href="../reference/sources.html">المصادر</a></li><li><a href="../reference/gaps.html">الفجوات البحثية</a></li><li><a href="../reference/plan.html">خطة التغطية</a></li></ul></div><div><b>الحاسبات</b><ul><li><a href="../reference/calculators/energy.html">حاسبة الطاقة</a></li><li><a href="../reference/calculators/pollution.html">حاسبة الانبعاثات</a></li><li><a href="../reference/calculators/u-value.html">حاسبة العزل</a></li></ul></div></div><div class="wrap hs-fbot"><span>© 2027 هندسة · عالم واحد</span><span>كل رقم بمصدره وتاريخه، وما لم يُتحقق مكتوب «مش متحقق».</span></div></footer>
+<script src="../assets/handasa.js" defer></script>
+</body>
+</html>

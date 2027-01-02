@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ميول شبكات الصرف: الحساب الذي يحمي المبنى</title>
+<meta name="description" content="شرح عملي لميول مواسير الصرف: السرعة الذاتية للتنظيف، معادلة مانينج، مناسيب الأحواض والغطاء، وأثر منسوب المياه الجوفية على التصميم.">
+<link rel="canonical" href="https://msalah3003-blip.github.io/handasa/water-drainage/pipe-slopes.html">
+<style>
+body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.9;max-width:760px;margin:0 auto;padding:24px;color:#1a1a1a}
+h1{font-size:1.7rem;line-height:1.4}h2{font-size:1.2rem;margin-top:2rem}
+code{background:#f4f4f4;padding:2px 6px;border-radius:4px}a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:1rem 0}td,th{border:1px solid #ddd;padding:6px 8px;text-align:right}
+</style>
+<nav class="ow-related" aria-label="صفحات ذات صلة" style="max-width:760px;margin:28px auto;padding:14px 18px;border:1px solid rgba(128,128,128,.35);border-radius:12px;font-size:.95em"><p style="margin:0 0 8px;font-weight:700">صفحات ذات صلة</p><ul style="margin:0;padding-inline-start:20px;line-height:1.9"><li><a href="../water-atlas/index.html">أطلس الماء العربي</a></li><li><a href="../construction-management/index.html">إدارة مشاريع التشييد</a></li><li><a href="../geotech-ar/index.html">هندسة الجيوتكنيك</a></li></ul></nav>
+
+
+
+<meta property="og:image" content="https://msalah3003-blip.github.io/assets/brand/og-water-drainage-1200x630.png">
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3196295792867801"></script><link rel="stylesheet" href="../assets/handasa.css">
+<link rel="stylesheet" href="../assets/site-fixes.css">
+</head>
+<body>
+<header class="hs-top"><div class="wrap hs-bar"><a class="hs-brand" href="../index.html"><span class="hs-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M6 20V9l6-4 6 4v11"/><path d="M10 20v-5h4v5"/><path d="M9 9.5h6"/></svg></span><span class="hs-name"><b>هندسة</b><i>مرجع وأدوات الهندسة والبناء</i></span></a><nav class="hs-nav" aria-label="أقسام الموقع"><a href="../index.html">الرئيسية</a><a href="../sections.html">الأقسام</a><a href="../water-atlas/index.html">أطلس الماء</a><a href="../reference/index.html">المرجع</a><a href="../tools.html">الحاسبات</a></nav><button id="themeBtn" class="hs-theme" type="button" aria-label="الوضع الليلي" title="الوضع الليلي">☾</button></div></header>
+<p><a href="index.html">← المياه والصرف</a></p>
+<h1>ميول شبكات الصرف: الحساب الذي يحمي المبنى</h1>
+
+<p>أغلب مشاكل الصرف في المباني لا تأتي من قطر الماسورة الصغير، بل من <strong>ميل خاطئ</strong>: قليل جدًا فيترسب، أو كثير جدًا فينفصل الماء عن المواد الصلبة. الميل يُحسب، لا يُقدَّر بـ«طوبة تحت الماسورة».</p>
+<section data-ow-sub="intro" class="ow-subscribe" dir="rtl" style="margin:44px 0;padding:38px 26px 34px;background:#263238;border:1px solid rgba(255,255,255,.16);border-radius:20px;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.28)"><p style="margin:0 0 12px;font-size:15px;font-weight:800;letter-spacing:1px;color:#B0BEC5">قناة على يوتيوب</p><p style="margin:0 0 14px;font-size:34px;line-height:1.25;font-weight:900;color:#fff">هندسة وعمارة</p><p style="margin:0 0 26px;font-size:19px;line-height:1.75;color:#E8EEF2">الهندسة اللي وراء المباني والمنشآت.</p><p style="margin:0"><a href="https://www.youtube.com/channel/UCUljN7NrnkK9OjHUHhxjj5Q?sub_confirmation=1" target="_blank" rel="noopener" style="display:block;max-width:620px;margin:0 auto;background:#E02B20;color:#fff;font-size:21px;font-weight:900;padding:20px 26px;border-radius:14px;text-decoration:none;box-shadow:0 6px 18px rgba(224,43,32,.45)">اشترك في القناة على يوتيوب</a></p>
+</section>
+
+<h2>١) السرعة هي المعيار، لا الميل وحده</h2>
+<p>الشبكة لا تحتاج ميلًا كبيرًا، بل تحتاج <strong>سرعة تمنع الترسب</strong> وتُبقي المواد الصلبة معلّقة حتى تصل إلى الشبكة العامة. هذه السرعة تُسمى السرعة الذاتية للتنظيف، والمتعارف عليه في شبكات المباني أن تكون عند التصرف التصميمي <strong>٠٫٦ م/ث على الأقل</strong>، وألا تتجاوز نحو <strong>٣ م/ث</strong> لتجنب التآكل والضجيج وارتداد الماء في الأكواع.</p>
+<p>ونفس الميل لا يعطي السرعة نفسها في كل قطر. ماسورة ١١٠ مم بميل ١٪ لا تتحرك كـ١٦٠ مم بنفس الميل، لأن السرعة تعتمد على نصف القطر الهيدروليكي، وهو دالة في القطر ومقدار الامتلاء. لذلك يُحسب الميل مع القطر معًا، لا يُختار الميل أولًا ثم يُختار القطر.</p>
+<p>والميل المحسوب لا يُنفّذ بالعين. «طوبة تحت الماسورة» ليست وحدة قياس، والانحراف الصغير في منسوب عشر وصلات يتراكم إلى فرق ملحوظ عند آخر الخط. الميل يُثبَّت بمنسوب ليزر أو ميزان، ويُراجع قبل الردم.</p>
+
+<h2>٢) من الميل إلى السرعة: معادلة مانينج</h2>
+<p>العلاقة المستخدمة في شبكات الصرف بالجاذبية:</p>
+<p><code>V = (1/n) · R^(2/3) · S^(1/2)</code></p>
+<p>حيث <code>n</code> معامل خشونة المادة، و<code>R</code> نصف القطر الهيدروليكي (مساحة المقطع المبلل مقسومة على المحيط المبلل)، و<code>S</code> الميل. والبلاستيك (PVC) أقل خشونة من الخرسانة، فمعامله في حدود ٠٫٠١ إلى ٠٫٠١٣ بحسب المرجع وحالة السطح.</p>
+<p>ومن المعادلة يظهر أمران يخطئ فيهما المنفذ كثيرًا:</p>
+<ul>
+<li>السرعة تتناسب مع <strong>جذر</strong> الميل، لا مع الميل. مضاعفة الميل لا تضاعف السرعة، بل تزيدها نحو ٤١٪.</li>
+<li>زيادة القطر تزيد السرعة عند نفس الميل، لكنها تزيد أيضًا التصرف. الميل الكبير لا يعوّض قطرًا صغيرًا، والقطر الكبير لا يعوّض ميلًا صغيرًا.</li>
+</ul>
+
+<h2>٣) الأرقام العملية للميول والأقطار</h2>
+<table>
+<tr><th>البند</th><th>القيمة العملية الشائعة</th><th>ملاحظة</th></tr>
+<tr><td>فرعي ١١٠ مم (٤ بوصة)</td><td>١٪ إلى ٢٪</td><td>أقل من ١٪ يزيد الترسب في الاستخدام المنزلي</td></tr>
+<tr><td>خط رئيسي ١٦٠ مم (٦ بوصة)</td><td>٠٫٧٪ إلى ١٪</td><td>يُحسب على التصرف التصميمي</td></tr>
+<tr><td>خط ٢٠٠ مم وأكثر</td><td>٠٫٥٪ وأقل</td><td>السرعة هي الحاكمة، لا النسبة</td></tr>
+<tr><td>سرعة التنظيف الذاتي</td><td>٠٫٦ م/ث عند التصرف التصميمي</td><td>تُتحقق عند أقل تصرف متوقع أيضًا</td></tr>
+<tr><td>السرعة القصوى</td><td>نحو ٣ م/ث</td><td>فوقها تآكل وضجيج</td></tr>
+</table>
+<p>وهذه أرقام ممارسة شائعة، والكود المحلي والجهة المالكة للشبكة العامة هما الحاكمان، خصوصًا في الميل الأدنى الذي تقبله الشبكة عند نقطة الوصول.</p>
+
+<!-- AD SLOT 1 (بعد أول تلت المحتوى) — فاضي لحد ما zone id يجي من محمد -->
+<h2>٤) المناسيب: من أبعد حوض إلى الشبكة العامة</h2>
+<p>الحساب يبدأ من أبعد حوض وأقل منسوب، ثم يصعد في اتجاه الشبكة العامة، لا العكس. البدء من الشبكة العامة ثم توزيع الميول تصاعديًا هو ما يجعل الخط الأخير بميل سالب أو بغطاء غير كافٍ.</p>
+<table>
+<tr><th>البند</th><th>القيمة العملية</th></tr>
+<tr><td>منسوب خروج الحوض</td><td>يُحدد من التصريف المطلوب والقطر والميل</td></tr>
+<tr><td>غطاء الماسورة تحت الأرضيات</td><td>لا يقل عن ٣٠–٤٥ سم داخل المبنى</td></tr>
+<tr><td>الغطاء تحت الطريق</td><td>٦٠–٩٠ سم حسب الأحمال ونوع الرصف</td></tr>
+<tr><td>منسوب الوصول للشبكة العامة</td><td>يبقى أعلى من منسوب الشبكة، والفرق يُوثّق</td></tr>
+</table>
+<p>ولو خرج الحساب بمنسوب أدنى من الشبكة العامة، فالحل ليس زيادة الميل عشوائيًا، بل أحد ثلاثة: رفع منسوب البدرومات، أو تركيب طلمبة رفع مع غرفة تجميع، أو تعديل مسار الخط. والقرار يُتخذ قبل الصب، لأن تعديله بعده يعني تكسيرًا وحفرًا جديدًا.</p>
+
+<h2>٥) الدفن والحماية والغرف</h2>
+<p>الماسورة المدفونة تتحمل حمل التربة والرصف فوقها، فتُختار من رتبة تتحمل ذلك، وتُدفن في فرشة رملية خالية من الحصى والكتل، وتُردم على مراحل مع دمك. والردم الخشن المباشر على الماسورة سبب متكرر لكسرها قبل التسليم.</p>
+<p>وغرف التفتيش تُوضع عند كل تغيير في الاتجاه أو القطر أو المنسوب، وعند المسافات الطويلة بحسب الكود. ومنسوب قاع الغرفة يجب أن يسمح بمرور الماء دون تراكم، والغطاء يجب أن يكون قابلًا للفتح والصيانة، لا مغطى بالبلاط النهائي بلا علامة.</p>
+
+<h2>٦) التهوية وقفل الماء: ما يجعل الشبكة تعمل بلا روائح</h2>
+<p>شبكة الصرف ليست أنابيب فقط، بل نظام ضغط متوازن. كل مصرف له قفل ماء (سيفون) يحجز عمودًا مائيًا يمنع مرور الغازات. وارتفاع الضغط في الخط يدفع هذا العمود إلى أعلى، فتمر الرائحة. ولذلك تُمد شبكة تهوية تصل إلى أعلى المبنى، ويُحافظ على عمود ماء القفل في الحدود المتعارف عليها (نحو ٥٠–٧٥ مم)، ويُمنع تركيب سيفون مزدوج على نفس الخط.</p>
+<p>وأخطاء التهوية لا تظهر في اختبار التسريب، بل تظهر بعد السكن: روائح، وبطء تصريف، وصوت شفط في الأحواض. إصلاحها بعد التشطيب أصعب من تنفيذها صحيحة من البداية.</p>
+
+<h2>٧) الاختبار قبل الردم</h2>
+<p>اختبار الضغط والتسريب يُنفذ <strong>قبل</strong> الردم وبعد تثبيت الوصلات، بالماء أو بالهواء بحسب ما يحدده الكود ونوع الشبكة. بعده يصبح كل خطأ حفرًا جديدًا وترميمًا للأرضيات. ويُوثّق الاختبار بمحضر يحمل التاريخ والمقاول والمنسوب الذي صُبّ عليه الاختبار.</p>
+
+<h2>٨) المياه الجوفية والطفو</h2>
+<p>عند ارتفاع المنسوب تصبح الشبكة تحت ضغط خارجي، فتُختار مواسير ووصلات تتحمل الضغط، وتُحسب غرف التفتيش والخزانات ضد الطفو: قوة الرفع تساوي وزن الماء المزاح، ويجب أن يقاومها وزن المنشأ أو خوازيق شد. وهذا يُحسب مع تقرير التربة، لا بشكل منفصل عنه.</p>
+
+<h2>٩) أخطاء متكررة في الموقع</h2>
+<ul>
+<li>ميل معاكس في جزء من الخط بسبب «تعديل» في التنفيذ.</li>
+<li>وصل أقطار مختلفة دون تعديل الميل عند الوصلة.</li>
+<li>غرفة تفتيش بمنسوب قاع أعلى من الماسورة الداخلة إليها.</li>
+<li>تأجيل اختبار الضغط والتسريب إلى ما بعد الردم.</li>
+<li>توصيل مياه الأمطار بشبكة الصرف الصحي، أو العكس، فتتحول الشبكة إلى طلمبة في الشتاء.</li>
+<li>إهمال أثر الحركة المرورية فوق مسار قريب من السطح.</li>
+</ul>
+
+<h2>١٠) خطوات حساب الشبكة بالترتيب</h2>
+<p>الحساب يمشي في اتجاه واحد، وأي خطوة تُسبق غيرها تُنتج أرقامًا تُعاد كلها:</p>
+<ul>
+<li><strong>اجمع التصريفات:</strong> عدد الوحدات الصحية في كل حوض بحسب نوع التركيب، ومنها التصرف التصميمي للخط.</li>
+<li><strong>اختر القطر:</strong> على أساس التصرف مع حد أقصى للامتلاء، لا على أساس القطر المتاح في المخزن.</li>
+<li><strong>احسب الميل:</strong> من معادلة مانينج عند السرعة المطلوبة، ثم قرّبه إلى قيمة قابلة للتنفيذ.</li>
+<li><strong>وزّع المناسيب:</strong> من أبعد نقطة صاعدة، مع التحقق من الغطاء عند كل تغيير اتجاه.</li>
+<li><strong>تحقق أخيرًا:</strong> السرعة عند التصرف الكامل وعند أقل تصرف متوقع، والامتلاء، ومنسوب الوصول للشبكة العامة.</li>
+</ul>
+<p>وإذا فشل التحقق الأخير، يُعاد النظر في القطر أو المسار أو منسوب البدروم، لا في الميل وحده.</p>
+
+<h2>١١) ما يُطلب قبل التسليم</h2>
+<p>التسليم ليس خطًا يعمل، بل ملف يُراجع: مخططات تنفيذية بمناسيب مطلقة، وجدول لكل خط بالقطر والميل والطول والتصرف، ومحاضر اختبار الضغط والتسريب، وصور لمواسير قبل الردم، وتقرير بأي انحراف عن التصميم وأثره. الملف الناقص يجعل أي إصلاح لاحق تخمينًا، لأن أحدًا لا يعرف أين يمر الخط فعلًا.</p>
+<p>وكل انحراف في الموقع عن التصميم يُوثّق بمنسوبه الجديد ويُراجع أثره على الخط كله، لا على الوصلة المعدلة وحدها. تعديل منسوب في منتصف الخط يغيّر الميل في الوصلة السابقة واللاحقة معًا.</p>
+
+<h2>الخلاصة</h2>
+<ul>
+<li>احسب السرعة، لا الميل فقط، وتحقق منها عند أقل تصرف متوقع.</li>
+<li>ابدأ من أبعد حوض واعمل المناسيب صاعدة.</li>
+<li>الغطاء والمنسوب العام قيود تصميم، لا تفاصيل تنفيذ.</li>
+<li>التهوية جزء من الشبكة، وإهمالها يظهر بعد السكن.</li>
+<li>اختبر قبل الردم: بعده يصبح كل خطأ حفرًا جديدًا.</li>
+</ul>
+<p><small>المحتوى تعليمي، والتصميم الفعلي يخضع للكود المحلي واعتماد الجهة المختصة.</small></p>
+
+<h2>المصادر</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Manning_formula" target="_blank" rel="noopener">Manning formula — Wikipedia</a> (المعادلة ومعامل الخشونة).</li>
+<li><a href="https://en.wikipedia.org/wiki/Sanitary_sewer" target="_blank" rel="noopener">Sanitary sewer — Wikipedia</a> (السرعة الذاتية للتنظيف وميول الشبكات).</li>
+<li><a href="https://en.wikipedia.org/wiki/Trap_(plumbing)" target="_blank" rel="noopener">Trap (plumbing) — Wikipedia</a> (قفل الماء والتهوية).</li>
+<li><a href="https://en.wikipedia.org/wiki/Storm_drain" target="_blank" rel="noopener">Storm drain — Wikipedia</a> (فصل شبكة الأمطار عن الصرف الصحي).</li>
+</ul>
+<p><a href="index.html">← رجوع للصفحة الرئيسية</a></p>
+
+
+<section data-ow-sub="end" class="ow-subscribe" dir="rtl" style="margin:44px 0;padding:38px 26px 34px;background:#263238;border:1px solid rgba(255,255,255,.16);border-radius:20px;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.28)"><p style="margin:0 0 12px;font-size:15px;font-weight:800;letter-spacing:1px;color:#B0BEC5">قناة على يوتيوب</p><p style="margin:0 0 14px;font-size:34px;line-height:1.25;font-weight:900;color:#fff">هندسة وعمارة</p><p style="margin:0 0 26px;font-size:19px;line-height:1.75;color:#E8EEF2">الهندسة اللي وراء المباني والمنشآت.</p><p style="margin:0"><a href="https://www.youtube.com/channel/UCUljN7NrnkK9OjHUHhxjj5Q?sub_confirmation=1" target="_blank" rel="noopener" style="display:block;max-width:620px;margin:0 auto;background:#E02B20;color:#fff;font-size:21px;font-weight:900;padding:20px 26px;border-radius:14px;text-decoration:none;box-shadow:0 6px 18px rgba(224,43,32,.45)">اشترك في القناة على يوتيوب</a></p></section>
+<!-- AD SLOT 2 (قبل آخر المحتوى) — فاضي لحد ما zone id يجي من محمد -->
+<!-- AD SLOT 3 (الفوتر — ديسكتوب بس) — فاضي لحد ما zone id يجي من محمد -->
+
+
+<script src="/assets/search.js?v=2" defer></script>
+<script data-goatcounter="https://alasrkol-daqiqa.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+
+<footer class="hs-foot"><div class="wrap hs-fcols"><div><b>هندسة</b><p>موقع واحد لعشرة تخصصات هندسية كانت مواقع منفصلة. تصميم واحد ونافيجيشن واحد، وكل رابط قديم لسه شغال بتحويلة.</p></div><div><b>الأقسام</b><ul><li><a href="../water-atlas/index.html">أطلس الماء</a></li><li><a href="../reference/index.html">المرجع · الموسوعة</a></li><li><a href="https://msalah3003-blip.github.io/construction-management/" target="_blank" rel="noopener">الإنشاءات وإدارة المشروعات</a></li><li><a href="https://msalah3003-blip.github.io/technical-office/" target="_blank" rel="noopener">المكتب الفني</a></li><li><a href="https://msalah3003-blip.github.io/surveying-gis/" target="_blank" rel="noopener">المساحة ونظم المعلومات الجغرافية</a></li><li><a href="https://msalah3003-blip.github.io/geotech-ar/" target="_blank" rel="noopener">الجيوتكنيك</a></li><li><a href="https://msalah3003-blip.github.io/electrical-systems/" target="_blank" rel="noopener">الكهرباء والأنظمة</a></li><li><a href="https://msalah3003-blip.github.io/water-drainage/" target="_blank" rel="noopener">المياه والصرف</a></li><li><a href="https://msalah3003-blip.github.io/architecture-engineer/" target="_blank" rel="noopener">الهندسة المعمارية</a></li></ul></div><div><b>المرجع</b><ul><li><a href="../reference/methodology.html">المنهجية</a></li><li><a href="../reference/sources.html">المصادر</a></li><li><a href="../reference/gaps.html">الفجوات البحثية</a></li><li><a href="../reference/plan.html">خطة التغطية</a></li></ul></div><div><b>الحاسبات</b><ul><li><a href="../reference/calculators/energy.html">حاسبة الطاقة</a></li><li><a href="../reference/calculators/pollution.html">حاسبة الانبعاثات</a></li><li><a href="../reference/calculators/u-value.html">حاسبة العزل</a></li></ul></div></div><div class="wrap hs-fbot"><span>© 2027 هندسة · عالم واحد</span><span>كل رقم بمصدره وتاريخه، وما لم يُتحقق مكتوب «مش متحقق».</span></div></footer>
+<script src="../assets/handasa.js" defer></script>
+</body>
+</html>

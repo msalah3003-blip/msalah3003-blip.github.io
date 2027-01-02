@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نقاط التحكم: لماذا يبدأ كل مشروع بخطأ في الإحداثيات؟</title>
+<meta name="description" content="شرح عملي لشبكات نقاط التحكم المساحية: أنواعها، دقة القياس، فرق المراجع WGS84 والمحلي، وأثر خطأ الإحداثيات على المحاور والمناسيب والكميات.">
+<link rel="canonical" href="https://msalah3003-blip.github.io/handasa/surveying-gis/control-points.html">
+<style>
+body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.9;max-width:760px;margin:0 auto;padding:24px;color:#1a1a1a}
+h1{font-size:1.7rem;line-height:1.4}h2{font-size:1.2rem;margin-top:2rem}
+code{background:#f4f4f4;padding:2px 6px;border-radius:4px}a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:1rem 0}td,th{border:1px solid #ddd;padding:6px 8px;text-align:right}
+</style>
+<nav class="ow-related" aria-label="صفحات ذات صلة" style="max-width:760px;margin:28px auto;padding:14px 18px;border:1px solid rgba(128,128,128,.35);border-radius:12px;font-size:.95em"><p style="margin:0 0 8px;font-weight:700">صفحات ذات صلة</p><ul style="margin:0;padding-inline-start:20px;line-height:1.9"><li><a href="../geotech-ar/index.html">هندسة الجيوتكنيك</a></li><li><a href="../water-drainage/index.html">المياه والصرف</a></li><li><a href="../construction-management/index.html">إدارة مشاريع التشييد</a></li></ul></nav>
+
+
+
+<meta property="og:image" content="https://msalah3003-blip.github.io/assets/brand/og-surveying-gis-1200x630.png">
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3196295792867801"></script><link rel="stylesheet" href="../assets/handasa.css">
+<link rel="stylesheet" href="../assets/site-fixes.css">
+</head>
+<body>
+<header class="hs-top"><div class="wrap hs-bar"><a class="hs-brand" href="../index.html"><span class="hs-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M6 20V9l6-4 6 4v11"/><path d="M10 20v-5h4v5"/><path d="M9 9.5h6"/></svg></span><span class="hs-name"><b>هندسة</b><i>مرجع وأدوات الهندسة والبناء</i></span></a><nav class="hs-nav" aria-label="أقسام الموقع"><a href="../index.html">الرئيسية</a><a href="../sections.html">الأقسام</a><a href="../water-atlas/index.html">أطلس الماء</a><a href="../reference/index.html">المرجع</a><a href="../tools.html">الحاسبات</a></nav><button id="themeBtn" class="hs-theme" type="button" aria-label="الوضع الليلي" title="الوضع الليلي">☾</button></div></header>
+<p><a href="index.html">← المساحة ونظم المعلومات الجغرافية</a></p>
+<h1>نقاط التحكم: لماذا يبدأ كل مشروع بخطأ في الإحداثيات؟</h1>
+
+<p>في أغلب المشاريع التي «تزحف» فيها المحاور، لا يكون السبب في الرسم ولا في الشد، بل في <strong>نقطة البداية</strong>. المساحة ليست قياسًا للأطوال، بل بناء شبكة يمكن الرجوع إليها في أي يوم من أيام المشروع.</p>
+<section data-ow-sub="intro" class="ow-subscribe" dir="rtl" style="margin:44px 0;padding:38px 26px 34px;background:#263238;border:1px solid rgba(255,255,255,.16);border-radius:20px;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.28)"><p style="margin:0 0 12px;font-size:15px;font-weight:800;letter-spacing:1px;color:#B0BEC5">قناة على يوتيوب</p><p style="margin:0 0 14px;font-size:34px;line-height:1.25;font-weight:900;color:#fff">هندسة وعمارة</p><p style="margin:0 0 26px;font-size:19px;line-height:1.75;color:#E8EEF2">الهندسة اللي وراء المباني والمنشآت.</p>
+<p style="margin:0"><a href="https://www.youtube.com/channel/UCUljN7NrnkK9OjHUHhxjj5Q?sub_confirmation=1" target="_blank" rel="noopener" style="display:block;max-width:620px;margin:0 auto;background:#E02B20;color:#fff;font-size:21px;font-weight:900;padding:20px 26px;border-radius:14px;text-decoration:none;box-shadow:0 6px 18px rgba(224,43,32,.45)">اشترك في القناة على يوتيوب</a></p></section>
+
+<h2>١) الشبكة لا النقطة</h2>
+<p>المشروع لا يحتاج نقطة بداية، بل يحتاج <strong>شبكة</strong> يمكن الرجوع إليها في أي يوم من أيام التنفيذ. نقطة واحدة تعني أن أي خطأ فيها لا يُكتشف، لأن لا شيء يقارَن به. والحد الأدنى العملي ثلاث نقاط للتحقق المتبادل، وأربع لضبط الدوران وحساب البواقي.</p>
+<p>وعلامة التحكم ليست أي علامة: مسمار في خرسانة قائمة، أو علامة محفورة على جدار ثابت، أو نقطة مدفونة بمظلة حماية. العلامة التي تُثبّت على حديد تسليح مؤقت أو على عمود سيُصبّ بعد أسبوع ليست نقطة تحكم، بل نقطة مؤقتة تُستهلك في يومها.</p>
+
+<h2>٢) ما الذي يجعل النقطة «نقطة تحكم»</h2>
+<ul>
+<li><strong>إحداثيات معلنة</strong> في نظام مرجعي مذكور بالاسم.</li>
+<li><strong>منسوب معلن</strong> بأساس واضح: بحرًا أم منسوبًا محليًا، وبأي تعريف.</li>
+<li><strong>دقة معلنة</strong> للرصد، لا كلمة «دقيق».</li>
+<li><strong>ثبات فيزيائي</strong> بعيدًا عن مسار الحفر والمعدات.</li>
+<li><strong>وصف وصول</strong> يمكن لأي مساح جديد أن يصل به إلى النقطة بعد شهور.</li>
+</ul>
+<p>والنقطة التي لا تحمل هذه الخمسة تُقرأ وتُستخدم وتُبنى عليها أخطاء لا تظهر إلا في الموقع، بعد أن تصبح الحوائط قائمة.</p>
+
+<h2>٣) الدقة تُعلن، لا تُفترض</h2>
+<table>
+<tr><th>الطريقة</th><th>دقة أفقية نموذجية</th><th>متى تُستخدم</th></tr>
+<tr><td>شبكة بوليجون بمحطة كلية</td><td>٥–١٠ مم للنقطة القريبة</td><td>مباني ومحاور دقيقة</td></tr>
+<tr><td>GNSS بتردد حركي فوري (RTK)</td><td>١–٢ سم</td><td>مواقع مفتوحة، أعمال عامة وطرق</td></tr>
+<tr><td>GNSS ثابت (Static)</td><td>٥–١٠ مم بعد المعالجة</td><td>نقاط تحكم رئيسية وشبكات</td></tr>
+<tr><td>ميزان القامة (Levelling)</td><td>دقة المنسوب تُذكر لكل كيلومتر</td><td>المناسيب المرجعية والتشطيبات</td></tr>
+</table>
+<p>والرقم في الجدول ليس وعدًا: هو دقة الجهاز والطريقة في ظروف جيدة. في موقع فيه مبانٍ عالية وحرارة مرتفعة وتعدد مسارات، تكون الدقة الفعلية أقل، ويجب أن يُذكر ذلك في التقرير لا أن يُخفى.</p>
+
+<!-- AD SLOT 1 (بعد أول تلت المحتوى) — فاضي لحد ما zone id يجي من محمد -->
+<h2>٤) الخطأ الزاوي يكبر بالمسافة، والخطأ الموضعي لا</h2>
+<p>فرق كبير بين نوعي الخطأ. خطأ في موضع نقطة بمقدار ١ سم يبقى ١ سم عند كل نقطة تُشتق منها مباشرة. أما الخطأ الزاوي فيكبر مع المسافة: انحراف ٢٠ ثانية قوسية يعطي نحو ١ سم على مسافة ١٠٠ متر، ونحو ٥ سم على ٥٠٠ متر، ويصبح نصف متر على ٥ كيلومترات. لذلك تمديد خط من نقطة ضعيفة إلى مسافة بعيدة هو الذي يفتح المحاور، لا الخطأ في النقطة نفسها.</p>
+
+<h2>٥) المراجع: أخطر سطر في تقرير المساحة</h2>
+<p>الإحداثيات بلا مرجع لا معنى لها. الفرق بين النظام العالمي WGS84 ونظام محلي قديم قد يصل إلى عشرات الأمتار، والفرق بين المنسوب الجيوديتي والمنسوب المحلي قد يصل إلى أمتار. ولذلك يجب أن يقول كل تقرير صراحةً:</p>
+<ul>
+<li><strong>نظام الإحداثيات</strong> (Datum) و<strong>المسقط</strong> (Projection) بالاسم، لا «إحداثيات الموقع».</li>
+<li><strong>منسوب الصفر:</strong> بحرًا أم منسوبًا محليًا، وبأي تعريف، وبأي تصحيح.</li>
+<li><strong>تاريخ الرصد والأجهزة والمعايرة</strong> ورقم شهادة المعايرة.</li>
+</ul>
+<p>وسطر واحد ناقص من الثلاثة يجعل الملف يُقرأ ويُستخدم ويُبنى عليه خطأ لا يظهر إلا في الموقع.</p>
+
+<h2>٦) التحقق قبل التسليم</h2>
+<ul>
+<li>قِس مسافة معلومة بين نقطتين وقارنها بالمحسوبة.</li>
+<li>أعد رصد نقطة سابقة وقارن الفرق مع الدقة المعلنة.</li>
+<li>اضبط الشبكة بطريقة المربعات الصغرى واقرأ البواقي، لا النتيجة النهائية فقط.</li>
+<li>ثبّت نقاطًا خارج منطقة العمل: البناء يزيل العلامات، والمرجع يجب أن يبقى.</li>
+<li>ارصد نقطتين على الأقل من نقطة تحكم للتحقق من اتجاهها، لا مسافة واحدة.</li>
+</ul>
+<p>والشبكة التي لا تُظهر بواقيها ليست شبكة مضبوطة، بل شبكة لم تُراجع. البواقي الكبيرة إشارة إلى خطأ رصد أو إلى نقطة تحركت، وكلاهما يُصلح قبل التسليم لا بعده.</p>
+
+<h2>٧) أين تدخل نظم المعلومات الجغرافية</h2>
+<p>نظم المعلومات الجغرافية ليست خريطة جميلة، بل طبقات مترابطة على نظام إحداثيات واحد: شبكة المياه، والصرف، والكهرباء والاتصالات، والطرق، والمناسيب. وقيمتها أنها تمنع تعارضًا قبل حدوثه: خط صرف يقطع كابلًا، أو منسوب طريق يغلق مصرفًا، أو حفرية تصطدم بخط قائم لم يُرسم.</p>
+<p>وشرطها الأول أن تكون كل الطبقات على مرجع واحد. دمج طبقة بنظام WGS84 مع طبقة محلية بلا تحويل صحيح يُنتج خريطة تبدو سليمة وتعطي موقعًا خاطئًا، وهو أسوأ من عدم وجود خريطة، لأن أحدًا لن يشك في الرقم.</p>
+
+<h2>٨) أخطاء متكررة في الموقع</h2>
+<ul>
+<li>بدء العمل من نقطة واحدة بلا شبكة تحقق.</li>
+<li>استخدام نقطة تحكم تحركت بعد أعمال حفر مجاورة دون إعادة رصد.</li>
+<li>تسليم إحداثيات بلا نظام مرجعي أو بلا منسوب صفر.</li>
+<li>الاعتماد على جهاز بلا شهادة معايرة سارية.</li>
+<li>خلط منسوب التصميم بمنسوب الموقع في مخطط واحد.</li>
+<li>رصد المحاور من نقطة ضعيفة ثم تمديدها إلى أطراف المبنى.</li>
+</ul>
+
+<h2>٩) ضبط المحاور: من الشبكة إلى الدور</h2>
+<p>بعد تثبيت الشبكة تُشتق منها محاور المبنى، وتُنقل إلى الموقع بعلامات محفوظة خارج حدود الحفر. وكل دور يُضبط من الشبكة نفسها أو من محاور مسقطة رأسيًا بجهاز، لا من الدور الذي تحته بالتسلسل، لأن الخطأ الرأسي يتراكم دورًا بعد دور.</p>
+<p>والضبط الرأسي (Plumb) يُراجع كل ثلاثة أدوار على الأقل في المباني العالية، لأن انحرافًا صغيرًا في الدور الأول يصبح إزاحة ملحوظة عند السطح، ويظهر في الواجهة قبل أن يظهر في أي تقرير. وتُسجَّل نتائج الضبط في محضر مع تاريخه، لأن السؤال بعد سنة سيكون: بأي رقم ضُبط الدور الخامس؟</p>
+
+<h2>١٠) أثر خطأ المساحة على الكميات والعقود</h2>
+<p>خطأ المساحة لا يبقى مساحيًا. محور مُزاح ٥ سم على مبنى ٤٠ مترًا يغيّر أطوال البلاطات والكمرات، ويظهر في الحصر فرقًا يُطالب به المقاول، ويظهر في الواجهات فواصل غير متساوية. وفي مشاريع الطرق يتحول خطأ المنسوب إلى فرق في طبقات الرصف، أي إلى كميات مواد واعتمادات دفع.</p>
+<p>ولذلك تُربط الكميات دائمًا بمخططات تنفيذية معتمدة من شبكة مساحية معلنة، لا بمخططات تصميم غير محدثة. المخطط الذي لا يحمل نظامًا مرجعيًا هو مصدر نزاع مؤجل.</p>
+
+<h2>١١) ملف المساحة قبل التسليم</h2>
+<ul>
+<li>جدول نقاط التحكم: الإحداثي والمنسوب والوصف والدقة وتاريخ الرصد.</li>
+<li>تقرير ضبط الشبكة بالبواقي وقيم الانحراف المعياري.</li>
+<li>شهادات معايرة الأجهزة سارية الصلاحية.</li>
+<li>مخطط المحاور بمناسيب مطلقة، ومحاضر ضبط الأدوار.</li>
+<li>ملف رقمي (DXF أو CSV) بنفس المرجع، لا صورة فقط.</li>
+</ul>
+
+<h2>١٢) الظروف التي تفسد الرصد الجيد</h2>
+<p>الجهاز المعاير لا يعطي دقة معايرته في كل الظروف. الحرارة تغيّر انكسار الضوء وتؤثر على قراءة المسافات الطويلة، والفرق الحراري بين سطح الأرض والهواء فوقه يجعل خط النظر ينحني قليلًا، فيقرأ الجهاز منسوبًا غير حقيقي. ولذلك تُرصد المناسيب الدقيقة في الصباح الباكر أو بعد العصر، لا في ذروة الظهيرة، وتُقصّر مسافات النظر بدل الاعتماد على نظرة طويلة واحدة.</p>
+<p>والاهتزاز عامل ثانٍ: رصد قريب من معدات حفر أو حركة مرور يعطي قراءات متذبذبة تُقرأ كخطأ بشري وهي ليست كذلك. والرياح القوية تمنع ضبط الجهاز على القامة. والرصد في هذه الظروف لا يُرفض كله، لكن يُعاد، أو تُذكر ظروفه في التقرير حتى يعرف من يقرأ الرقم لاحقًا أنه رُصد في ظرف غير مثالي.</p>
+
+<h2>الخلاصة</h2>
+<ul>
+<li>ابدأ بشبكة نقاط، لا بنقطة.</li>
+<li>أعلن الدقة والمرجع والمنسوب، ولا تفترضها.</li>
+<li>تذكّر أن الخطأ الزاوي يكبر بالمسافة.</li>
+<li>تحقق من نقطة قديمة قبل الاعتماد على جديدة.</li>
+<li>ثبّت نقاطًا بعيدة عن منطقة التنفيذ تبقى بعد انتهاء المشروع.</li>
+</ul>
+<p><small>المحتوى تعليمي، والأعمال المساحية تحتاج فريقًا مرخصًا وأجهزة معايرة، والكود المحلي هو المرجع الحاكم.</small></p>
+
+<h2>المصادر</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Geodetic_datum" target="_blank" rel="noopener">Geodetic datum — Wikipedia</a> (المراجع وأنظمة الإحداثيات).</li>
+<li><a href="https://en.wikipedia.org/wiki/Real-time_kinematic_positioning" target="_blank" rel="noopener">Real-time kinematic positioning — Wikipedia</a> (دقة RTK وحدودها).</li>
+<li><a href="https://en.wikipedia.org/wiki/Geographic_information_system" target="_blank" rel="noopener">Geographic information system — Wikipedia</a> (الطبقات والمرجع الواحد).</li>
+</ul>
+<p><a href="index.html">← رجوع للصفحة الرئيسية</a></p>
+
+
+<section data-ow-sub="end" class="ow-subscribe" dir="rtl" style="margin:44px 0;padding:38px 26px 34px;background:#263238;border:1px solid rgba(255,255,255,.16);border-radius:20px;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.28)"><p style="margin:0 0 12px;font-size:15px;font-weight:800;letter-spacing:1px;color:#B0BEC5">قناة على يوتيوب</p><p style="margin:0 0 14px;font-size:34px;line-height:1.25;font-weight:900;color:#fff">هندسة وعمارة</p><p style="margin:0 0 26px;font-size:19px;line-height:1.75;color:#E8EEF2">الهندسة اللي وراء المباني والمنشآت.</p><p style="margin:0"><a href="https://www.youtube.com/channel/UCUljN7NrnkK9OjHUHhxjj5Q?sub_confirmation=1" target="_blank" rel="noopener" style="display:block;max-width:620px;margin:0 auto;background:#E02B20;color:#fff;font-size:21px;font-weight:900;padding:20px 26px;border-radius:14px;text-decoration:none;box-shadow:0 6px 18px rgba(224,43,32,.45)">اشترك في القناة على يوتيوب</a></p></section>
+<!-- AD SLOT 2 (قبل آخر المحتوى) — فاضي لحد ما zone id يجي من محمد -->
+<!-- AD SLOT 3 (الفوتر — ديسكتوب بس) — فاضي لحد ما zone id يجي من محمد -->
+
+
+<script src="/assets/search.js?v=2" defer></script>
+<script data-goatcounter="https://alasrkol-daqiqa.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+
+<footer class="hs-foot"><div class="wrap hs-fcols"><div><b>هندسة</b><p>موقع واحد لعشرة تخصصات هندسية كانت مواقع منفصلة. تصميم واحد ونافيجيشن واحد، وكل رابط قديم لسه شغال بتحويلة.</p></div><div><b>الأقسام</b><ul><li><a href="../water-atlas/index.html">أطلس الماء</a></li><li><a href="../reference/index.html">المرجع · الموسوعة</a></li><li><a href="https://msalah3003-blip.github.io/construction-management/" target="_blank" rel="noopener">الإنشاءات وإدارة المشروعات</a></li><li><a href="https://msalah3003-blip.github.io/technical-office/" target="_blank" rel="noopener">المكتب الفني</a></li><li><a href="https://msalah3003-blip.github.io/surveying-gis/" target="_blank" rel="noopener">المساحة ونظم المعلومات الجغرافية</a></li><li><a href="https://msalah3003-blip.github.io/geotech-ar/" target="_blank" rel="noopener">الجيوتكنيك</a></li><li><a href="https://msalah3003-blip.github.io/electrical-systems/" target="_blank" rel="noopener">الكهرباء والأنظمة</a></li><li><a href="https://msalah3003-blip.github.io/water-drainage/" target="_blank" rel="noopener">المياه والصرف</a></li><li><a href="https://msalah3003-blip.github.io/architecture-engineer/" target="_blank" rel="noopener">الهندسة المعمارية</a></li></ul></div><div><b>المرجع</b><ul><li><a href="../reference/methodology.html">المنهجية</a></li><li><a href="../reference/sources.html">المصادر</a></li><li><a href="../reference/gaps.html">الفجوات البحثية</a></li><li><a href="../reference/plan.html">خطة التغطية</a></li></ul></div><div><b>الحاسبات</b><ul><li><a href="../reference/calculators/energy.html">حاسبة الطاقة</a></li><li><a href="../reference/calculators/pollution.html">حاسبة الانبعاثات</a></li><li><a href="../reference/calculators/u-value.html">حاسبة العزل</a></li></ul></div></div><div class="wrap hs-fbot"><span>© 2027 هندسة · عالم واحد</span><span>كل رقم بمصدره وتاريخه، وما لم يُتحقق مكتوب «مش متحقق».</span></div></footer>
+<script src="../assets/handasa.js" defer></script>
+</body>
+</html>
