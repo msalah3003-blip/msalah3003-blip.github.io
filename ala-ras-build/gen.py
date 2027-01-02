@@ -5131,6 +5131,8 @@ def cmd_status(args):
         duplicate_pairs_handled = 0
         duplicate_pairs_unhandled = None
         duplicate_pairs_handled_list = []
+        pairs_open = None
+        pairs_resolved_by_canonical = None
         try:
             _excl_keys = {tuple(sorted(str(_x) for _x in (_e.get("pair") or [])))
                           for _e in duplicate_pairs_excluded}
@@ -5159,13 +5161,25 @@ def cmd_status(args):
                 if _k in _excl_keys:
                     continue
                 _ca, _cb = _canon_target(_k[0]), _canon_target(_k[1])
+                # ٢/١ ٠٢:٢٣ (main): «متحلول» = فيه **أي** مسار canonical — واحد بيشاور على
+                # التاني، أو الاتنين بيشاوروا على صفحة تالتة. الزوج اللي الاتنين فيه self-canonical
+                # هو المفتوح بس. العدّاد القديم كان بيعدّ التالتة مفتوحة، فحاجة متحلولة كانت
+                # بتبان عطل — نفس غلطة الأسماء اللي اتكررت.
+                _why = None
                 if _cb == str(_k[0]).strip("/") or _ca == str(_k[1]).strip("/"):
+                    _why = "canonical الطرف التاني بيشاور على الأول — متعالج"
+                elif _ca and _ca != str(_k[0]).strip("/"):
+                    _why = "canonical بيشاور على صفحة تالتة (%s) — متحلول" % _ca
+                elif _cb and _cb != str(_k[1]).strip("/"):
+                    _why = "canonical بيشاور على صفحة تالتة (%s) — متحلول" % _cb
+                if _why:
                     duplicate_pairs_handled += 1
-                    duplicate_pairs_handled_list.append(
-                        {"pair": [_k[0], _k[1]],
-                         "why": "canonical الطرف التاني بيشاور على الأول — متعالج"})
-            duplicate_pairs_unhandled = (len(_dp_keys) - len(duplicate_pairs_excluded)
-                                         - duplicate_pairs_handled)
+                    duplicate_pairs_handled_list.append({"pair": [_k[0], _k[1]], "why": _why})
+            pairs_resolved_by_canonical = duplicate_pairs_handled
+            pairs_open = (len(_dp_keys) - len(duplicate_pairs_excluded)
+                          - pairs_resolved_by_canonical)
+            # الاسم القديم بيفضل كـalias للتوافق — بس الرقم اللي بيتقال في التقرير هو pairs_open.
+            duplicate_pairs_unhandled = pairs_open
         except Exception as _dpe:  # noqa: BLE001
             print("::warning::duplicate_pairs handled/unhandled ما اتحسبوش: %s" % type(_dpe).__name__)
             duplicate_pairs_handled = 0
@@ -5983,7 +5997,9 @@ def cmd_status(args):
             "duplicate_pairs_excluded": "أزواج اتأكد إنها مش تكرار (قايمة الاستثناءات في gen.py) — طولها هو الرقم",
             "duplicate_pairs_confirmed": "duplicate_pairs_live − طول duplicate_pairs_excluded — الرقم اللي يتصرف عليه، وnull لما live ما اتقاسش",
             "duplicate_pairs_handled": "أزواج حيّة مش في قايمة الاستثناءات، وcanonical طرف منها بيشاور على التاني — متعالجة، مش تكرار مفتوح",
-            "duplicate_pairs_unhandled": "duplicate_pairs_live − excluded − handled — التكرار المفتوح اللي البوابة بتتحاسب عليه",
+            "pairs_open": "زوج حيّ الاتنين فيه self-canonical — مفيش أي مسار canonical بيحله. ده الوحيد اللي عيب",
+            "pairs_resolved_by_canonical": "زوج حيّ فيه مسار canonical — واحد بيشاور على التاني أو الاتنين على صفحة تالتة. مش عيب",
+            "duplicate_pairs_unhandled": "alias لـpairs_open — الاسم القديم، والرقم اللي بيتقال في التقرير هو pairs_open",
         },
         "stage_seconds": _stage_seconds(),
         "pages_in_editorial": len(pages),
@@ -6003,6 +6019,8 @@ def cmd_status(args):
         "duplicate_pairs_confirmed": duplicate_pairs_confirmed,
         "duplicate_pairs_handled": duplicate_pairs_handled,
         "duplicate_pairs_handled_list": duplicate_pairs_handled_list,
+        "pairs_open": pairs_open,
+        "pairs_resolved_by_canonical": pairs_resolved_by_canonical,
         "duplicate_pairs_unhandled": duplicate_pairs_unhandled,
         "duplicate_pairs_excluded": duplicate_pairs_excluded,
         "duplicate_pairs_excluded_retracted": duplicate_pairs_excluded_retracted,
