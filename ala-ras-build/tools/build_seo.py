@@ -293,6 +293,25 @@ def _published_from_body(body):
     return _v
 
 
+def _record_published_at(slug):
+    """تاريخ النشر من سجل التحرير — مصدر مستقل عن ناتج البيلد.
+
+    2027-01-02 19:15 (main، إعادة): اتمسح في `34270e1122` وبسببه رجع البناء أحمر على
+    `al-ahly-heylab-emta` (NewsArticle ناقصه datePublished). التاريخ موجود في
+    `editorial/<slug>.json` (`published_at`) — منشور ومكتوب، ومش اختراع.
+    """
+    if not slug:
+        return None
+    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # ala-ras-build/
+    try:
+        with open(os.path.join(here, "editorial", slug + ".json"), encoding="utf-8") as fh:
+            d = json.load(fh)
+    except Exception:  # noqa: BLE001
+        return None
+    v = d.get("published_at") or d.get("published") or d.get("date")
+    return v.strip() if isinstance(v, str) and v.strip() else None
+
+
 class Page:
     def __init__(self, site, rel, base):
         self.rel = rel
@@ -357,16 +376,28 @@ class Page:
             # الهيد اتفقد عقده في بناء سابق (noindex ← WebPage). بنعيد بناء العقدة من
             # المتن (العنوان والتاريخ) ومن السجل (القسم)، مش من الهيد اللي البيلد كتبه.
             _slug_ = rel[:-len("/index.html")].strip("/") if rel.endswith("/index.html") else ""
-            _pub = _published_from_body(self.body)
-            self.article = {
-                "@type": "NewsArticle",
-                "headline": self.h1,
-                "datePublished": _pub,
-                "dateModified": _pub,
-                "articleSection": _section_map().get(_slug_, ""),
-            }
+            # 2027-01-02 19:15 (main، إعادة): التاريخ من المتن، ولو مفيش فمن سجل التحرير.
+            # ولو الاتنين مش موجودين: **مفيش عقدة** — عقدة بتاريخ فاضي بتفشل البناء كله.
+            _pub = _published_from_body(self.body) or _record_published_at(_slug_)
+            if _pub:
+                self.article = {
+                    "@type": "NewsArticle",
+                    "headline": self.h1,
+                    "datePublished": _pub,
+                    "dateModified": _pub,
+                    "articleSection": _section_map().get(_slug_, ""),
+                }
         if self.article:
             self.headline = (self.article.get("headline") or self.h1).strip()
+            # 2027-01-02 19:15 (main، إعادة): عقدة في الهيد من غير تاريخ = NewsArticle بـ`null`.
+            if not self.article.get("datePublished"):
+                _fill = (_published_from_body(self.body)
+                         or _record_published_at(rel[:-len("/index.html")].strip("/")
+                                                 if rel.endswith("/index.html") else ""))
+                if _fill:
+                    self.article["datePublished"] = _fill
+                    if not self.article.get("dateModified"):
+                        self.article["dateModified"] = _fill
             self.date_published = self.article.get("datePublished")
             self.date_modified = self.article.get("dateModified") or self.date_published
             self.section = self.article.get("articleSection") or ""
@@ -692,7 +723,11 @@ def build_head(page, cfg, base):
     # 2027-01-02 (main 18:41): نوع العقدة بيحكمه السجل مش وسم robots. مقال في السجل وطلع
     # `noindex` (فشل بوابة مثلًا) لازم يفضل NewsArticle — وإلا أول noindex بيمسح الـschema
     # نهائيًا. استثناء واحد: صفحات trends، ودي كانت شكوى ١/١ (كارت مش خبر).
-    _article_node = page.is_article and (not _noindex_page or not _is_trend)
+    # 2027-01-02 19:15 (main، إعادة): قاعدتان مع بعض — `Product` مش مقال (من `34270e1122`)،
+    # **وعقدة بتاريخ فاضي مش عقدة**. عقدة `NewsArticle` بـ`datePublished: null` أوقفت النشر
+    # مرتين النهاردة (16:52Z و17:13:40Z).
+    _article_node = (page.is_article and (not _noindex_page or not _is_trend)
+                     and bool(page.date_published))
     if _article_node:
         article = {
             "@type": "NewsArticle",
