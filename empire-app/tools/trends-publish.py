@@ -1493,6 +1493,7 @@ def _corroborate_from(raw, title, out, seen, limit):
                     "article_url": real, "article_url_reason": why})
         _remember_outlet(name, dom)
         added += 1
+    return added
 
 
 _MONTHS = {"jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6,
