@@ -273,9 +273,13 @@ def main():
                 files[e["path"]] = e["sha"]
         # الملفات اللي كانت مطابقة على الفرع: بنسجّل بصمتها البعيدة برضه، عشان الـdrift ما يعدّهاش
         # «شغل حد تاني» وهي أصلًا بتاعتنا وما اتغيرتش.
+        # ٢/١ ١١:٣٧: كان بيسجّل بصمة الملفات المطابقة على الفرع كأنها «بتاعتنا». ملف عمرنا ما
+        # كتبناهوش بيتسجل باسمنا، وأول كوميت حد تاني عليه بيرجّع their_edit على ملف إحنا مالكناهوش
+        # (ده اللي وقف push_and_verify.sh النهاردة وهو ملفي أنا). القاعدة: بصمة الملف المطابق
+        # بتتسجل بس لو إحنا مالكينه قبل كده.
         for pair in pairs:
             remote = pair.split("=", 1)[1]
-            if remote not in files and remote in remote_sha:
+            if remote not in files and remote in remote_sha and remote in mine:
                 files[remote] = remote_sha[remote]
         state["last_commit"] = new["sha"]
         state["updated_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
