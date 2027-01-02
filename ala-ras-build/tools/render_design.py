@@ -233,6 +233,40 @@ def top(prefix, today):
             f'<a href="{prefix}feed.xml">RSS</a></nav></div></div>')
 
 
+_STAMP = None
+
+
+def content_stamp():
+    """ختم «آخر بناء» من المحتوى مش من الساعة (main، ٢/١ ٠٤:٤٦).
+    المشكلة: `datetime.now()` جوه كل صفحة كان بيخلّي كل بناء يغيّر ٥٣٧ صفحة بسطر واحد،
+    فـgit وIndexNow وlastmod يقولوا «الموقع اتغيّر كله» والصح «صفر».
+    الحل: أحدث `published_at` في editorial/ — البناء بلا تغيير محتوى = نفس الختم = صفر diff.
+    الاختبار: بناءين ورا بعض من غير تغيير → المرة التانية ٠ ملف متغيّر."""
+    global _STAMP
+    if _STAMP is None:
+        import glob
+        best = ""
+        ed = os.path.join(os.path.dirname(HERE), "editorial")
+        for f in glob.glob(os.path.join(ed, "*.json")):
+            try:
+                r = json.load(open(f, encoding="utf-8"))
+            except Exception:
+                continue
+            if not isinstance(r, dict):
+                continue
+            v = r.get("published_at") or ""
+            if v and v > best:
+                best = v
+        d = None
+        if best:
+            try:
+                d = datetime.fromisoformat(best)
+            except Exception:
+                d = None
+        _STAMP = time_ar(d.astimezone(CAIRO)) if d else time_ar(datetime.now(CAIRO))
+    return _STAMP
+
+
 def mast(prefix, today, count, small=False):
     words = ''.join(
         f'<span class="w" style="--w:{i}"><span class="wi">{w}</span></span>' + (' ' if i < 3 else '')
@@ -243,7 +277,7 @@ def mast(prefix, today, count, small=False):
             f'<a aria-label="{SITE_NAME} — الصفحة الرئيسية" class="brand" href="{prefix}index.html">'
             f'{MARK}<span class="word">{words}<span aria-hidden="true" class="dot"></span></span></a>'
             f'<div class="side l"><b>عدد {day_ar(today).split()[0]}</b>'
-            f'آخر بناء {time_ar(datetime.now(CAIRO))}</div>'
+            f'آخر بناء {content_stamp()}</div>'
             f'<p class="tag">كل حدث يستاهل صفحة: الخبر بالعربي، بمصادره، وزاويتنا</p>'
             f'<p class="edition">{MARK}<span><b>{count} صفحة</b> في هذا العدد</span>'
             f'<span>القاهرة</span><span>يوميّاً</span></p>'
@@ -584,7 +618,7 @@ def log_block(stories, prefix):
         html.append(f'<div class="logcol"><ul>{"".join(items)}</ul></div>')
     return ('<section class="log"><div class="wrap">'
             + sechead('السجل — كل ما نشرناه', f'{prefix}search.html', 'بحث في الصفحات')
-            + f'<div class="stamp"><span class="pulse"></span>آخر بناء {time_ar(datetime.now(CAIRO))} '
+            + f'<div class="stamp"><span class="pulse"></span>آخر بناء {content_stamp()} '
               f'بتوقيت القاهرة · الصفحة بتتحدّث كل ساعة</div>'
             + f'<div class="loggrid">{"".join(html)}</div></div></section>')
 
