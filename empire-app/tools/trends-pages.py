@@ -1057,7 +1057,10 @@ def page_html(it, brief, index_rows, article=None, para_cap=12, is_article=False
     (_known if (brief and brief.get("paragraphs")) else _unknown).append("ملخص مكتوب من المصدر")
     (_known if quote else _unknown).append("اقتباس منسوب")
     if len(_doms) >= 2:
-        _known.append("مصدرين مستقلين")
+        # 2027-01-02 16:53 (main): the dual was hardcoded for every count of two or more, so three
+        # domains printed «3 مصادر» above and «مصدرين مستقلين» below - the same one-question-two-answers
+        # pattern the heading and the label were fixed for in 162e951f. One answer, from _doms.
+        _known.append("مصدرين مستقلين" if len(_doms) == 2 else "%d مصادر مستقلة" % len(_doms))
     elif len(_doms) == 1:
         _known.append("مصدر واحد (%d روابط)" % len(_srcs) if len(_srcs) > 1 else "مصدر واحد")
     else:
@@ -1297,6 +1300,14 @@ def page_html(it, brief, index_rows, article=None, para_cap=12, is_article=False
     # مش الصفحة الأصلية للقصة، فلازم يطلع noindex,follow **من المولّد**. الإصلاح على HTML
     # منشور اتمسح في أول بناء (الأزواج الحية ٩ ← ٢٩ في ساعة ونص). القاعدة هنا، مش في sweep.
     if canon and canon_self and canon.rstrip("/") != canon_self.rstrip("/"):
+        out = out.replace('<meta name="robots" content="index,follow',
+                          '<meta name="robots" content="noindex,follow', 1)
+    # 2027-01-02 16:52 (main): a page holding no source link has no place in the index. Measured on
+    # the tree: 9 of 307 pages carried the «مفيش مصدر» line and every one of them was index,follow,
+    # 3 of them listed in the root sitemap. The page stays at 200 for anyone who reaches it; it leaves
+    # the index, like the articleless card. The count is _doms - the same number the sources block and
+    # the label print - so a page cannot say «مفيش مصدر» and stay indexed.
+    if not _doms:
         out = out.replace('<meta name="robots" content="index,follow',
                           '<meta name="robots" content="noindex,follow', 1)
     # 2026-12-30 18:32 (A-132): الستايلين الزيادة بتوع ala-ras مش موجودين على الخصائص التانية
@@ -1844,6 +1855,7 @@ def _git_date(slug):
 # ٣) كارت بيودّي لصفحة «سحب» بيتشال خالص: زائر بيوصل لصفحة «اتسحب الخبر» أسوأ من مفيش كارت.
 _RETRACT_WORD = "سحب صفحة"
 _ARTLESS_MARK = "<!--trend-articleless-->"
+_NOSOURCE_MARK = "<!--trend-nosource-->"
 
 
 def _card_article(slug):
@@ -1947,7 +1959,11 @@ def apply_card_rules():
     """القواعد التلاتة على الكروت اللي على الديسك، مش على صفوف الفيد."""
     if not os.path.isdir(OUTDIR):
         return {"removed": 0, "noindex": 0, "restored": 0, "redirect": 0}
-    removed = noindexed = restored = fixed = 0
+    removed = noindexed = restored = fixed = nosrc = 0
+    # 2027-01-02 16:56 (main): --no-source-only runs this rule alone. Running the whole function
+    # today also flips 17 thin pages that the word floor had never been applied to - correct policy,
+    # but not what was asked for, and a change nobody asked for is a change nobody checked.
+    _nosrc_only = "--no-source-only" in sys.argv
     for name in sorted(os.listdir(OUTDIR)):
         d = os.path.join(OUTDIR, name)
         p = os.path.join(d, "index.html")
@@ -1984,23 +2000,40 @@ def apply_card_rules():
         # متنها ٦٠٩–٦٧٤ كلمة اتخدت noindex لأن مفيش ملف مقال منفصل بنفس الـslug. الشرط بقى
         # على المتن نفسه وقت الرندر: أقل من MIN_ARTICLE_WORDS = صفحة رقيقة.
         thin = article_words(h) < MIN_ARTICLE_WORDS
-        if not art and thin:
+        if not art and thin and not _nosrc_only:
             if 'content="index,follow' in h:
                 new = h.replace('<meta name="robots" content="index,follow',
                                 _ARTLESS_MARK + '<meta name="robots" content="noindex,follow', 1)
                 open(p, "w", encoding="utf-8").write(new)
                 noindexed += 1
-        elif _ARTLESS_MARK in h:
+        elif _ARTLESS_MARK in h and not _nosrc_only:
             # العلامة بتتراكم لو الكارت دخل الدورة أكتر من مرة (٣ ثم ٤) — الاسترجاع بيمسحها كلها
             new = h.replace(_ARTLESS_MARK, "").replace(
                 'content="noindex,follow', 'content="index,follow', 1)
             if new != h:
                 open(p, "w", encoding="utf-8").write(new)
                 restored += 1
+        # 2027-01-02 16:52 (main): a page holding no source link leaves the index, like the
+        # articleless card. The signal is the page's own markup - a page with no link off this site
+        # carries none - and the marker makes it reversible: a page that gains a source goes back to
+        # index on the next run with no list to maintain. Measured on the tree: 9 of 307 pages.
+        _ext = [u for u in re.findall(r'href="(https?://[^"]+)"', h) if ORIGIN not in u]
+        if not _ext and 'content="index,follow' in h:
+            new = h.replace('<meta name="robots" content="index,follow',
+                            _NOSOURCE_MARK + '<meta name="robots" content="noindex,follow', 1)
+            open(p, "w", encoding="utf-8").write(new)
+            nosrc += 1
+        elif _ext and _NOSOURCE_MARK in h:
+            new = h.replace(_NOSOURCE_MARK, "").replace(
+                'content="noindex,follow', 'content="index,follow', 1)
+            if new != h:
+                open(p, "w", encoding="utf-8").write(new)
+                restored += 1
     print("trends-pages: قواعد الكروت — %d اتشال (صفحة سحب) · %d noindex (بلا مقال) · "
-          "%d رجع index (بقى له مقال) · %d redirect اتصلّح canonical"
-          % (removed, noindexed, restored, fixed))
-    return {"removed": removed, "noindex": noindexed, "restored": restored, "redirect": fixed}
+          "%d noindex (بلا مصدر) · %d رجع index (بقى له مقال) · %d redirect اتصلّح canonical"
+          % (removed, noindexed, nosrc, restored, fixed))
+    return {"removed": removed, "noindex": noindexed, "no_source": nosrc,
+            "restored": restored, "redirect": fixed}
 
 
 def _noindex_in_seo(slug):
