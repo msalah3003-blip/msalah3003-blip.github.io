@@ -117,6 +117,30 @@ def sources_of(r):
 def page_shell(title, desc, slug, main_html, updated, extra_head=''):
     t = SHELL.read_text(encoding='utf-8')
     t = re.sub(r'(<span class="date"><b>)[^<]*(</b>)', lambda m: m.group(1) + human(now_cairo().date()) + m.group(2), t, count=1)
+    # 2027-01-02 16:13 (main): the side block next to that date was a literal in the shell - «عدد الأحد»
+    # and «آخر تحديث 04:08» were captured on Sunday 27 Dec 2026 and never moved, while the date span beside
+    # them was rewritten on every build. Measured at 16:06 on 2 Jan on all four query pages: «عدد الأحد» on
+    # a Saturday, and «04:08» twelve hours before the page's own build stamp. The home page computes the
+    # same two fields (render_design: عدد {day_ar(today)} + آخر بناء {content_stamp()}), so this is the same
+    # rewrite the date span already gets - one line, this file's own human()/stamp(), no new function.
+    _built = now_cairo()
+    t, _edition_hits = re.subn(r'(<div class="side l"><b>)عدد [^<]*(</b>)آخر تحديث [0-9:]+',
+                               lambda m: '%sعدد %s%sآخر بناء %s' % (m.group(1), human(_built.date()).split()[0],
+                                                                    m.group(2), stamp(_built)),
+                               t, count=1)
+    # 2027-01-02 16:16 (main): the rewrite above is silent when it stops matching - a shell whose block
+    # changes shape would leave the frozen «عدد الأحد / آخر تحديث 04:08» on the page and every check would
+    # pass, which is exactly how the first one survived six days. Two ways it can go quiet, both fatal:
+    # the pattern matched nothing, or a second frozen stamp is still in the shell. A page built with the
+    # old text is worse than a build that fails: the failure is visible, the wrong page is not.
+    if _edition_hits != 1:
+        raise SystemExit('gen_today_pages: the edition block in shell-ala-ras.html did not match the '
+                         'rewrite (%d matches), so the page would ship a frozen edition and build time. '
+                         'Update the re.subn above to the block\'s new shape.' % _edition_hits)
+    _frozen = re.search(r'آخر تحديث \d{1,2}:\d{2}', t)
+    if _frozen:
+        raise SystemExit('gen_today_pages: a second frozen build stamp is still in shell-ala-ras.html: '
+                         '%r. The rewrite covers one block; this one is not covered.' % _frozen.group(0))
     head, tail = t.split('<!--MAIN-->')
     head = head.replace('<!--HEAD-->\n', '')
     tail = tail.split('<!--TAIL-->\n', 1)[1]
