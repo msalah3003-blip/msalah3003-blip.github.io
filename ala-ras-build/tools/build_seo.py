@@ -530,6 +530,23 @@ def _gate_noindex_slugs():
     return _GATE_NOINDEX
 
 
+def _gate_slug_of(rel):
+    """الـslug اللي سجل البوابة بيتكلم عنه، من مسار الصفحة على القرص.
+
+    ٢/١ ١٨:٤٢ (main): كان `(rel or "").split("/")[0]`. المسارات على القرص أربع أشكال:
+    `<slug>/index.html` · `trends/<slug>/index.html` · `trends/trend-<slug>/index.html` ·
+    `trend-<slug>/index.html` · و`en/<slug>/index.html`. الشكل الأول بس كان بيرجّع الـslug،
+    والباقي كان بيرجّع اسم المجلد الأول (`trends` · `en`) — فحكم البوابة ما وصلش ولا صفحة
+    تحت trends/ أو en/. قياس ٢/١ ١٨:٤٣ على الشجرة: ٥٨ صفحة مسارها بيطابق سجل فاشل،
+    ٣ منهم بس كانوا لسه index (الحمل · en/nature-ai · en/korea-customs).
+    الـslug دايمًا آخر مجلد قبل index.html — الشكل ده مش بيعتمد على مكان الجذر.
+    """
+    parts = [x for x in (rel or "").split("/") if x]
+    if parts and parts[-1] == "index.html":
+        parts = parts[:-1]
+    return parts[-1] if parts else ""
+
+
 def build_head(page, cfg, base):
     site = cfg["site"]
     name = site["name"]
@@ -563,7 +580,7 @@ def build_head(page, cfg, base):
         robots = "noindex,nofollow"
     # main 2/1: صفحة فاشلة في البوابة = noindex,follow. والغياب مش موافقة — index بس لو
     # الصفحة عدّت البوابة أو السجل فيه force_index: true. الوسم بيتحسب هنا لأن أي كتابة قبله بتتمسح.
-    _gate_slug = (page.rel or "").split("/")[0]
+    _gate_slug = _gate_slug_of(page.rel)
     _gate_failing = bool(_gate_slug) and _gate_slug in _gate_noindex_slugs()
     if _gate_failing:
         robots = "noindex,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
@@ -1441,6 +1458,34 @@ def ensure_og_images(site):
 
 # ---------------------------------------------------------------- main
 
+def gate_guard(pages):
+    """كل صفحة سجلها في gate-failures.json لازم تطلع noindex على المخرج النهائي.
+
+    ٢/١ ١٨:٤٢ (main): «صفحة قديمة معروفة، البناء يشيلها، وبعد البناء نتأكد إنها بقت noindex
+    أو ٤٠٤. مش تم.» الحارس بيقيس الملفات مش النية: البسط = صفحات فاشلة طلعت noindex،
+    والمقام = كل الصفحات اللي مسارها بيطابق سجل فاشل. المقام لو كبر عن البسط يبقى فيه
+    مسار تاني حكم البوابة مش واصلاله — وده بالظبط اللي كان بيحصل تحت trends/ وen/.
+    """
+    bad = set(_gate_noindex_slugs())
+    ok, miss = 0, []
+    for p in pages:
+        if _gate_slug_of(getattr(p, "rel", "")) not in bad:
+            continue
+        try:
+            t = open(p.path, encoding="utf-8", errors="ignore").read(4000)
+        except OSError:
+            continue
+        if 'content="noindex' in t:
+            ok += 1
+        else:
+            miss.append(p.rel)
+    return {"ok": ok, "tot": ok + len(miss), "miss": miss}
+
+
+def gate_guard_line(g):
+    return "· حارس البوابة: %d/%d صفحة فاشلة طلعت noindex" % (g["ok"], g["tot"])
+
+
 def marker_guard(pages):
     """يعدّ العلامتين على المخرج النهائي. بيرجّع أعداد ومجموع من مصدرين مختلفين.
 
@@ -1616,6 +1661,13 @@ def main():
                  % (len(_g["bad_src"]), _g["tot_src"], _g["bad_src"][0] if _g["bad_src"] else "-",
                     len(_g["bad_dup"]), _g["tot_dup"], _g["bad_dup"][0] if _g["bad_dup"] else "-"))
     print(marker_guard_line(_g))
+
+    # ٢/١ ١٨:٤٢ (main): حارس تاني على نفس المخرج — حكم البوابة لازم يوصل لكل مسار.
+    _gg = gate_guard(pages)
+    if _gg["miss"]:
+        sys.exit("::error::robots guard: %d من %d صفحة فاشلة لسه index (أول: %s)"
+                 % (len(_gg["miss"]), _gg["tot"], _gg["miss"][0]))
+    print(gate_guard_line(_gg))
 
     # تقرير سريع
     print("\n· عيّنة:")
