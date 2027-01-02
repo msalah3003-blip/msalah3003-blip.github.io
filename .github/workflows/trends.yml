@@ -755,6 +755,15 @@ jobs:
         continue-on-error: true
         run: python3 empire-app/tools/trends-pages.py --backfill
 
+      # 2027-01-02 (A-115): --backfill-ld was added to trends-pages.py and committed, but no step
+      # ever called it, so articleSection stayed on 8 pages and BreadcrumbList on 8 while the
+      # generator could write both. Measured live 02:41 EET: 8 and 8 of 301. It writes only what the
+      # page does not already carry, reads the section from the record or the keyword table, and
+      # never touches a page without a NewsArticle node.
+      - name: Give every article page its section and its breadcrumb
+        continue-on-error: true
+        run: python3 empire-app/tools/trends-pages.py --backfill-ld
+
       # main, 2026-12-29 00:20: the generator is idempotent by slug, so a card whose row has left the
       # feed is never rendered again and a template change reaches only the pages the current feed
       # still carries - measured tonight: 18 of 230 had the timeline and known-unknown blocks. The
