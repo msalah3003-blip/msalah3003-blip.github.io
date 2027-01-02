@@ -260,10 +260,17 @@ def _fetch_via_reader(url):
 
 
 def unread_class(reason):
-    """كود واحد لكل مصدر ما اتقرأش: http_404 · paywall · thin · unmeasured · dead.
+    """كود واحد لكل مصدر ما اتقرأش: http_404 · blocked_403 · thin · unmeasured · dead.
+
+    ٢/١ ١٨:٤٢ (main): الاسم كان `paywall` وهو غلط — الـ١١ مصدر المتسجلين بيه مش paywall،
+    دول ٤٠٣ من مواقع مقالاتها مجانية (youm7 · bleepingcomputer · iflscience · britishmuseum ·
+    mobtada · daralmaref · spa.gov.sa · moe.gov.eg). اللي يقرا «paywall» بيدوّر في مكان غلط:
+    «خلّي الناس تشترك» بدل «غيّر الوكيل أو هات مصدر تاني». الاسم الغلط في البيانات أغلى من
+    الفلتر الغلط، لأن كل واحد بيقرا الملف بيبني عليه قرار.
 
     ٣٠/١٢ ٠٤:٣٩ (main): «فشل شبكة أو مهلة» ≠ «محجوب» ≠ «ميت». التلاتة كانوا بيرجعوا
     `dead`/`paywall` فسؤال «ده حجب ولا بطء؟» كان بيتجاوب غلط. `unmeasured` معناها
+    (الاسم القديم `paywall` لسه مقروء في الصفوف المخزّنة قبل ٢/١ ١٨:٤٢ — بيتقبل ومابيتكتبش).
     «ما قسناش»، مش «الموقع رافض».
     """
     r = (reason or "").lower()
@@ -273,7 +280,8 @@ def unread_class(reason):
     if "http_404" in r or "404" in r:
         return "http_404"
     if "http_403" in r or "http_401" in r or "http_429" in r or "forbidden" in r:
-        return "paywall"
+        # ٢/١ ١٨:٤٢ (main): `blocked_403` — ٤٠٣/٤٠١/٤٢٩ من موقع حيّ. مش paywall.
+        return "blocked_403"
     if "thin" in r or "under 2500" in r:
         return "thin"
     if any(x in r for x in ("timeout", "net", "dns", "empty", "other", "ssl", "reset")):
@@ -1313,3 +1321,19 @@ def main():
 if __name__ == "__main__":
     main()
 
+
+def selftest_unread_class():
+    """حارس على خريطة الأكواد — بيرجّع قايمة فاشلة، وفاضية معناها سليم.
+
+    ٢/١ ١٨:٤٢ (main): «مش تغيير فلتر — تغيير اسم. بس الاسم الغلط في البيانات أغلى من الفلتر
+    الغلط.» الاختبار بيفشل البناء لو حد رجّع `paywall` أو غيّر الخريطة من غير ما يعلن.
+    """
+    want = {"http_403": "blocked_403",
+            "http_401": "blocked_403",
+            "http_429": "blocked_403",
+            "HTTP Error 403: Forbidden": "blocked_403",
+            "http_404": "http_404",
+            "text under 2500 chars": "thin",
+            "timeout": "unmeasured",
+            "": "dead"}
+    return [(k, unread_class(k), v) for k, v in want.items() if unread_class(k) != v]
