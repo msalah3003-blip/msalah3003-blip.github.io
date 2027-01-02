@@ -25,7 +25,7 @@ def main():
     added, already, skipped = 0, 0, 0
     for p in sorted(site.rglob('*.html')):
         rel = p.relative_to(site).as_posix()
-        if rel.startswith(('_design/', 'print/', '_src/', 'android/')):   # android/ = the app's own assets, not site pages
+        if rel.startswith(('_design/', 'print/', '_src/')):
             skipped += 1
             continue
         s = p.read_text(encoding='utf-8', errors='surrogateescape')
