@@ -3138,7 +3138,9 @@ def ensure_read_also(site_dir):
     _RA_IDF_MAX = round(math.log(_N / 1.0), 3)
     targets = [(slug, rel, h, True) for slug, rel, h in arts]
     if _RA_INCLUDE_CARDS:
-        # كروت trends/ مستنية قرار main (عمق ولا noindex) — متتلمسش قبل القرار.
+        # 2027-01-02 (coordination#2130, قرار main): كروت trends/ تفضل noindex لحد ما يبقى
+        # للكارت محتوى حقيقي — ساعتها ياخد index بقاعدة البوابة. والخريطة ما تعلنش كارت بلا
+        # عمق: sitemap_noindex_guard بيشيل أي loc صفحته noindex، فالكارت مش بيدخل الخريطة.
         targets += [(slug, rel, h, False) for slug, rel, h in cards]
     done = 0
     for slug, rel, html, _is_article in targets:
