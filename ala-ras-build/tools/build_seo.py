@@ -506,6 +506,11 @@ def build_head(page, cfg, base):
     # موجودة والـnoindex مش. القاعدة بتتقرا من العلامة نفسها، فمصدر واحد وآخر كاتب واحد.
     if "<!--trend-nosource-->" in page.html:
         robots = "noindex,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+    # 2027-01-02 18:19 (main): القاعدة التانية من نفس العقد — الكارت المكرر. وكيل الترندات
+    # بيكتب العلامة في المولّد (8c22b97)، والطبقة دي بتنفّذها. قبل العلامة كانت الإشارة الوحيدة
+    # canonical بيشاور على غير الصفحة، وbuild_head مكانش بيقرا canonical خالص.
+    if "<!--trend-duplicate-->" in page.html:
+        robots = "noindex,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
     # 2026-12-31 (A-119، main 01:17): شرط الـnoindex لصفحات trends بيتحسب هنا، لأن ده آخر مكان
     # بيكتب الوسم: apply_card_rules() في trends-pages.py بتحط noindex، والديبلوي بيكتب فوقه
     # index,follow من الافتراضي — فالحالة كانت بتتقلب كل تشغيل وكل الصفحات بقت index.
@@ -1391,18 +1396,29 @@ def main():
 
     # 2027-01-02 18:13 (main): حارس على المخرج النهائي — أي صفحة عليها علامة «بلا مصدر» وطلعت
     # index معناها إن كاتب تالت مسح القاعدة. البناء يفشل بدل ما ينجح وهو رجّع صفحة واحدة.
-    _bad = []
+    # 2027-01-02 18:19 (main): رقمين منفصلين، مش رقم مجمّع. رقم واحد بيخفي اللي رجع.
+    _bad_src, _bad_dup, _ok_src, _ok_dup = [], [], 0, 0
     for _p in pages:
         try:
             _t = open(_p.path, encoding="utf-8", errors="ignore").read(4000)
         except OSError:
             continue
-        if "<!--trend-nosource-->" in _t and 'content="noindex' not in _t:
-            _bad.append(_p.rel)
-    if _bad:
-        sys.exit("::error::robots guard: %d page(s) carry the no-source marker and are still index - "
-                 "first: %s" % (len(_bad), _bad[0]))
-    print("· حارس robots: 0 صفحة عليها العلامة وطلعت index")
+        _is_ni = 'content="noindex' in _t
+        if "<!--trend-nosource-->" in _t:
+            if _is_ni:
+                _ok_src += 1
+            else:
+                _bad_src.append(_p.rel)
+        if "<!--trend-duplicate-->" in _t:
+            if _is_ni:
+                _ok_dup += 1
+            else:
+                _bad_dup.append(_p.rel)
+    if _bad_src or _bad_dup:
+        sys.exit("::error::robots guard: بلا مصدر %d/%d رجع index (أول: %s) · مكرر %d/%d رجع index (أول: %s)"
+                 % (len(_bad_src), _ok_src + len(_bad_src), _bad_src[0] if _bad_src else "-",
+                    len(_bad_dup), _ok_dup + len(_bad_dup), _bad_dup[0] if _bad_dup else "-"))
+    print("· حارس robots: بلا مصدر %d/%d noindex · مكرر %d/%d noindex" % (_ok_src, _ok_src, _ok_dup, _ok_dup))
 
     # تقرير سريع
     print("\n· عيّنة:")
