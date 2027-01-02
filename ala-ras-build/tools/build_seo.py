@@ -1321,4 +1321,3 @@ def main():
 if __name__ == "__main__":
     main()
 
-# build-trigger 2027-01-02: verify generator paths
