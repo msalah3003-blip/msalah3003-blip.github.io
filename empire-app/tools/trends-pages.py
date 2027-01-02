@@ -274,8 +274,24 @@ def write_gate(counter):
         "already": counter.get("already", 0),
         "thin_born": counter.get("thin_born", 0),
         "skipped": counter.get("skipped", 0),
+        # 2027-01-02 09:10 (main): العدّاد اللي بيتحسب ومش بيتكتب في الملف مش موجود. `not_publishable`
+        # اتحسب في اللوب واتطبع في اللوج، و`write_gate` بتبني قايمة مفاتيح ثابتة فماوصلش الملف —
+        # نفس عيب `publishable` اللي الربط جاي يعالجه.
+        "not_publishable": counter.get("not_publishable", 0),
+        "duplicate_row": counter.get("duplicate_row", 0),
+        # 2027-01-02 09:10 (main): `made` كان بيجمع مسارين مختلفين: صفحات من صفوف الفيد، وصفحات من
+        # مقالات مكتوبة بإيد في `data/trends/written/`. الاتنين اتحادوا في رقم واحد، فـ`made: 10`
+        # و`written: 0` كانا بيقروا كتناقض. الاتنين بقوا مفصولين.
         "made": counter.get("made", 0),
-        "written": counter.get("written", 0),
+        "made_from_feed": counter.get("made_from_feed", 0),
+        "made_from_written": counter.get("made_from_written", 0),
+        # 2027-01-02 09:10 (main): `written` اسمه بيقول «صفحات اتكتبت» وبيعدّ «صفوف عندها مقال مكتوب».
+        # الاسم الصح `rows_with_written_article`، وبيتضاف جنبه مش بدله: أي قارئ بيقرا `written` وكان
+        # هيلاقي المفتاح مش موجود ويفهمها صفر - والغياب اللي بيتقري كصفر هو نفس العيب اللي بنصلحه.
+        # `written` بيتشال بعد دورة كاملة، في تغيير لوحده.
+        "written": counter.get("rows_with_written_article", counter.get("written", 0)),
+        "rows_with_written_article": counter.get("rows_with_written_article",
+                                                 counter.get("written", 0)),
         "queued": counter.get("queued", 0),
         "unclean": counter.get("unclean", 0),
         "feed_items": counter.get("feed_items", 0),
@@ -2191,6 +2207,8 @@ def main():
     if _marked:
         print("trends-pages: %d صفحة رقيقة على الديسك — من غير تعديل" % _marked)
     rows, made, skipped, queued = [], 0, 0, 0
+    made_from_feed = 0
+    made_from_written = 0
     skipped_thin = 0
     noquote = 0
     unclean = 0
@@ -2218,6 +2236,7 @@ def main():
     thin_born = 0
     _noroute = 0
     _not_publishable = 0
+    _duplicate_row = 0
     _today_iso = datetime.date.today().isoformat()
     # 2027-01-01 10:57 (main): التشغيل لخاصية واحدة بيرمي باقي الصفوف عند فلتر الخاصية بصمت —
     # ٢٢ من ٢٤ في تشغيل akhbar. عدّاد واحد بيخلّي كل صف في التشغيل له تفسير.
@@ -2242,6 +2261,12 @@ def main():
         _blk = _publish_blocked(it, _today_iso)
         if _blk:
             _not_publishable += 1
+            continue
+        # 2027-01-02 09:45 (main): the same story on two outlets is one page, not two. The feed marks
+        # the follower rows `duplicate_of`; the lead row carries both outlets, so the corroboration
+        # lands where the page is written.
+        if it.get("duplicate_of"):
+            _duplicate_row += 1
             continue
         if not (it.get("title_ar") or "").strip():
             continue
@@ -2353,7 +2378,9 @@ def main():
             except Exception as e:
                 print("trends-pages: card failed for %s (%s)" % (slug, e))
         made += 1
-    made += build_from_written(_prop)
+        made_from_feed += 1
+    made_from_written = build_from_written(_prop)
+    made += made_from_written
     # 2026-12-28 (main 10:46): the section index is generated from the pages on disk, not
     # from the rows of this run. A feed row goes stale in twenty minutes and the index
     # shrank with it - down to one link while 171 card pages existed - and the links a
@@ -2448,7 +2475,9 @@ def main():
     # 2027-01-01 10:09 (main): العدّادات اللي كانت في اللوج بس بتتكتب في الملف دلوقتي، قبل الكتابة
     # عشان `made` تبقى قيمة التشغيل مش صفر.
     _gate.update({"noquote": noquote, "noroute": _noroute, "other_property": _other_property,
-                  "not_publishable": _not_publishable,
+                  "made_from_feed": made_from_feed, "made_from_written": made_from_written,
+                  "rows_with_written_article": written,
+                  "not_publishable": _not_publishable, "duplicate_row": _duplicate_row,
                   "already": already,
                   "thin_born": thin_born, "skipped": skipped, "made": made, "written": written,
                   "queued": queued, "unclean": unclean, "feed_items": len(feed.get("items") or []),
@@ -2459,7 +2488,7 @@ def main():
         print("trends-pages: canonical المطابق لرابط المصدر — %d من %d كارت اتصلّح"
               % (len(_fc_changed), _fc_total))
     print("trends-pages: %s: %d eligible rows, %d pages written, %d already there, "
-          "%d single-source queued, %d under %d words refused, %d unclean source refused, %d written from facts, %d no route, cards %s -> %s"
+          "%d single-source queued, %d under %d words refused, %d unclean source refused, %d rows with a written article, %d no route, cards %s -> %s"
           % (_prop, len(rows), made, skipped, queued, thin_born, MIN_ARTICLE_WORDS, unclean, written,
              _noroute, "on" if draw_card else "OFF (no pillow)", os.path.relpath(OUTDIR, ROOT)))
     print("trends-pages: منشور بالفعل تحت slug تاني: %d · صفحات اتبنت من نص المصدر (مفيش برييف): %d"
