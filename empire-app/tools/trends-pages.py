@@ -2770,6 +2770,8 @@ def main():
     # 2026-12-31 (main): حارس الرجوع. أي كارت معاه مقال (canonical بيشاور على صفحة تانية)
     # وطلع index,follow = البناء يفشل ويقول عددهم. رقم في تقرير بيتقرا بعد ساعة مش حارس.
     _bad_cards = []
+    _scanned = 0
+    _diff = 0
     try:
         _names = sorted(os.listdir(OUTDIR))
     except OSError:
@@ -2793,8 +2795,16 @@ def main():
         # كان بيبني `.../trends/trends/<name>/` — مساويش أي canonical حقيقي، فالحارس كان بيعدّ
         # **كل** كارت عنده canonical وطلع index (٧٥). الحارس كان بيقيس الغلط مش الصفحة.
         _self_u = (SITE + _name + "/").rstrip("/")
+        _scanned += 1
+        if _canon_u and _canon_u != _self_u:
+            _diff += 1
         if _canon_u and _canon_u != _self_u and 'content="index,follow' in _h:
             _bad_cards.append(_name)
+    # 2027-01-02 18:40 (main): الحارس كان بيطبع **بس** لما يمسك. يعني صفر و«متشغّلش» كانوا
+    # نفس الشكل في اللوج — وده اللي ضيّع اليوم كله. السطر ده بيطبع دايمًا: كام كارت اتقرا،
+    # كام واحد canonical بتاعه مش على نفسه، وكام منهم طلع index,follow. **لوج بس، مفيش تغيير سلوك.**
+    print("trends-pages: حارس canonical: %d كارت مقروء · %d canonical≠self · %d منهم index,follow"
+          % (_scanned, _diff, len(_bad_cards)))
     if _bad_cards:
         print("::error::trends-pages: %d كارت معاه مقال وطلع index,follow — البناء مرفوض: %s"
               % (len(_bad_cards), ", ".join(_bad_cards[:10])))
