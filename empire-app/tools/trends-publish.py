@@ -355,11 +355,13 @@ def publishable_verdict(it, gates=None):
     # (ليه اترحّل). التقييم بيمسح القديم قبل ما يحكم، عشان حكم قديم ما يفضلش معلّق.
     it.pop("blocked_reason", None)
     it.pop("publishable_reason", None)
+    it["blockers"] = []
 
     def _block(_why):
         """سبب المنع. `publishable_reason` بيفضل مرآة للتوافق مع اللي بيقراه."""
         it["blocked_reason"] = _why
         it["publishable_reason"] = _why
+        it["blockers"] = [_why]
 
     _g = dict(gates if isinstance(gates, dict) else page_gates(it))
     _warns = []
@@ -421,9 +423,13 @@ def publishable_verdict(it, gates=None):
     # holding it". Everything that holds it is named here, once, in the order it takes effect.
     # Measured on the 19:51:59Z feed: all 3 rows called publishable carried held.rule=held_for_blog
     # with held_until 2027-01-06 - held for the Blogger freeze and counted as ready at the same time.
+    # 2027-01-02 03:15 (main): بوابة مستقلة باسمها. «صفر منافذ عندها رابط» مش مصدر واحد، ده
+    # مفيش تقوية أصلًا - فبيتحجز هنا، و`single_source` يفضل لافتة زي قرار ٢٦ ديسمبر.
+    if it.get("no_corroborating_link"):
+        _why = it.get("no_corroborating_link_reason") or "no corroborating link"
     # 2027-01-01 22:12 (main): single_source is a label, not a gate - the 26 Dec decision stands.
     # A one-source story with the label on the page is worth more than a story that never runs.
-    if it.get("why_not") != "ready":
+    elif it.get("why_not") != "ready":
         _why = "why_not=%s" % it.get("why_not")
     elif not str(it.get("route_to") or "").strip():
         _why = "no route"
@@ -2650,6 +2656,83 @@ def resolve_article_urls(items, budget=None):
     return ARTICLE_SEARCH_STATS
 
 
+def _final_source_truth(items):
+    """A source is a link on the row, not a name in a list.
+
+    2027-01-02 03:20 (main): measured on the 00:51:32Z feed, row
+    "كيف غيّر الذكاء الاصطناعي الصحافة في 2026؟" carried outlet_count 6, outlet_count_union 4,
+    outlet_count_engine 28 and single_source false - while source_urls held one link
+    (alaraby.co.uk) and all six outlets had an empty article_url. The six were names the map turned
+    into homepages, counted as six newsrooms that wrote the story. One link, six outlets: the row
+    would have published a single-source story with "6 outlets" written on it.
+
+    So the count is links, not names. An outlet counts when it carries an article_url; a name with
+    no link is kept in `outlets_named_only` and counts for nothing. An official document counts
+    only when its link is on the row - a rule that cites a document the row does not hold fails.
+    The engine's number and the window's union move into `outlet_count_diag` so no second field
+    competes with `outlet_count`.
+    """
+    for it in items:
+        urls = [str(u).strip() for u in (it.get("source_urls") or []) if str(u).strip()]
+        _lead = it.get("lead_source")
+        _lead_link = str((_lead or {}).get("link") or "").strip() if isinstance(_lead, dict) else ""
+        if _lead_link and _lead_link not in urls:
+            urls.append(_lead_link)
+        _src_domains = {_reg_domain(_outlet_domain(u)) for u in urls}
+        _src_domains.discard("")
+        _linked, _named = [], []
+        for o in it.get("outlets") or []:
+            if not isinstance(o, dict):
+                _named.append(str(o))
+                continue
+            _art = str(o.get("article_url") or "").strip()
+            _dom = _reg_domain(str(o.get("domain") or "") or _outlet_domain(str(o.get("url") or "")))
+            if not _art:
+                _named.append(o.get("name") or _dom or "")
+                continue
+            if _dom and _dom not in _linked:
+                _linked.append(_dom)
+        _primary = sorted({d for d in (list(_linked) + list(_src_domains)) if _is_primary_domain(d)})
+        _press = [d for d in _linked if d not in _primary]
+        _two_sources = (len(_press) >= MIN_OUTLETS) or (bool(_primary) and bool(_press))
+        it["outlet_count_diag"] = {
+            "engine": it.get("outlet_count_engine", it.get("outlet_count")),
+            "union": it.get("outlet_count_union"),
+            "cycle": it.get("outlet_count_cycle"),
+        }
+        for _k in ("outlet_count_engine", "outlet_count_union", "outlet_count_cycle"):
+            it.pop(_k, None)
+        it["outlet_count"] = len(_press)
+        it["outlets_named_only"] = _named
+        it["source_urls_n"] = len(set(urls))
+        it["source_urls_domains"] = sorted(_src_domains)
+        it["primary_documents"] = _primary
+        it["single_source"] = not _two_sources
+        # 2027-01-02 03:15 (main): صفر منافذ عندها رابط مش «مصدر واحد» - ده «مفيش تقوية أصلًا»،
+        # وحالة أوحش، ومستحقة بوابة مستقلة باسمها. اللي عنده منفذ واحد برابط بيفضل يعدّي
+        # واللافتة عليه، زي قرار ٢٦ ديسمبر.
+        it["no_corroborating_link"] = not _linked
+        if it["no_corroborating_link"]:
+            it["no_corroborating_link_reason"] = (
+                "%d outlets with an article link; %d source url%s (%s); %d name%s with no link"
+                % (len(_linked), len(set(urls)), "" if len(set(urls)) == 1 else "s",
+                   ", ".join(sorted(_src_domains)) or "none",
+                   len(_named), "" if len(_named) == 1 else "s"))
+        if it["single_source"]:
+            it["single_source_reason"] = (
+                "%d outlet%s with an article link%s; %d source url%s (%s); %d name%s with no link"
+                % (len(_press), "" if len(_press) == 1 else "s",
+                   (" (" + ", ".join(_press) + ")") if _press else "",
+                   len(set(urls)), "" if len(set(urls)) == 1 else "s",
+                   ", ".join(sorted(_src_domains)) or "none",
+                   len(_named), "" if len(_named) == 1 else "s"))
+        _g = it.get("page_gates")
+        if isinstance(_g, dict):
+            _g["outlets"] = _two_sources
+            it["page_gates"] = _g
+            it["publishable"] = publishable_verdict(it, _g)
+
+
 def enrich(payload):
     items = payload.get("items") or []
     # 2027-01-01 (main): an outlet can arrive as a bare name instead of a dict - a row with no source
@@ -4394,6 +4477,9 @@ def enrich(payload):
     _all_outlets = [o if isinstance(o, dict) else {"name": str(o)}
                     for it in items for o in (it.get("outlets") or [])]
     resolve_article_urls(items)
+    # 2027-01-02 03:20 (main): the count runs after the links are resolved, because before
+    # resolution every outlet is a name and every row looks corroborated.
+    _final_source_truth(items)
     summary = {
         "schema": "trends.feed-enrichment/1",
         "article_search": ARTICLE_SEARCH_STATS,
