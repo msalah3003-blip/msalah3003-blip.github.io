@@ -17,6 +17,7 @@
     خروج 0 = نضيف · خروج 1 = فيه مسار محجوز لوكيل تاني
 """
 import argparse
+import datetime
 import json
 import os
 import re
@@ -78,6 +79,35 @@ BUILD_OUTPUT = re.compile(r"^ala-ras-kol-daqiqa/(?!trends/|sitemap-trends\.xml)"
                           r"robots\.txt)")
 
 
+EXC_EXPIRY = re.compile(r"ينتهي\s*(\d{4}-\d{2}-\d{2})")
+
+
+def _live_exceptions(path):
+    """الاستثناءات السارية بس. المنتهي بيتسقط، والبلا تاريخ بيتسقط كخطأ صياغة."""
+    out = []
+    if not os.path.exists(path):
+        return out
+    today = datetime.date.today()
+    for line in open(path, encoding="utf-8"):
+        raw = line.split("#", 1)[0].strip()
+        if not raw:
+            continue
+        m = EXC_EXPIRY.search(line)
+        if not m:
+            print("grant_guard: استثناء بلا تاريخ انتهاء — اتسقط (خطأ صياغة): %s" % raw)
+            continue
+        try:
+            exp = datetime.date.fromisoformat(m.group(1))
+        except ValueError:
+            print("grant_guard: تاريخ انتهاء غير مقروء — اتسقط: %s" % raw)
+            continue
+        if exp < today:
+            print("grant_guard: استثناء منتهي: %s — اتسقط (انتهى %s)" % (raw, exp))
+            continue
+        out.append(raw)
+    return out
+
+
 def _match(path, pat):
     if pat in ("*", ""):
         return pat == "*"
@@ -100,13 +130,11 @@ def main():
             continue
         pairs.append(line.split("=", 1)[1])
     mine, owners = _patterns()
-    # استثناءات main المعلنة على اللوحة: ملف في tools/ بس، سطر لكل مسار + السبب
-    exc_path = os.path.join(HERE, "grant-exceptions.txt")
-    if os.path.exists(exc_path):
-        for line in open(exc_path, encoding="utf-8"):
-            line = line.split("#", 1)[0].strip()
-            if line:
-                mine.append(line)
+    # استثناءات main المعلنة على اللوحة: ملف في tools/ بس، سطر لكل مسار + السبب + تاريخ انتهاء.
+    # ٢/١ ٠٣:١٦ (main): «استثناء من غير إنفاذ = ثغرة دائمة» — السطر لازم يحمل «ينتهي YYYY-MM-DD»،
+    # والمنتهي أو اللي بلا تاريخ بيتسقط (البلا تاريخ = خطأ صياغة، مش استثناء).
+    exc_path = os.environ.get("GRANT_EXC_PATH") or os.path.join(HERE, "grant-exceptions.txt")
+    mine.extend(_live_exceptions(exc_path))
     # سجلات الدفعة: صفحة سلاج سجلها معايا في نفس الدفعة = مسموحة
     batch_slugs = set()
     for repo in pairs:
