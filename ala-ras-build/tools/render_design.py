@@ -1893,6 +1893,10 @@ def qism_page(site, name, key, stories):
     if not sec:
         return None  # قسم فاضي: مفيش صفحة، والمحرّك بيشيل المجلد القديم
     lead = sec[0]
+    # 2027-01-02 (main): صفحة القسم كانت بتاخد ألت أقدم مقال حرفيًا، فبقى على الموقع
+    # ألتين متطابقين (qism/science وjwst-red-eyes). صفحة القسم ليها وصفها هي.
+    _lead_shot = dict(lead)
+    _lead_shot["alt"] = "صفحة قسم %s — كل مقالات %s على %s" % (name, name, SITE_NAME)
     # 2026-12-31 (main 16:30): سجل بلا تاريخ نشر بيسقّط القسم كله في dt(). بنشيله من الصفوف
     # ونعدّه ونطبعه — البناء بيكمّل، ومفيش تاريخ بديل.
     rest = [a for a in sec[1:] if (a.get('first_published') or a.get('published'))]
@@ -1923,7 +1927,7 @@ def qism_page(site, name, key, stories):
               f'<div class="meta"><time datetime="{attr(lead["published"])}">{date_ar(dt(lead))}</time>'
               f'<span class="sep">·</span><span class="src">{n_src(lead)} مصادر</span></div></div>'
               f'<a class="shotlink" href="{prefix}{lead["slug"]}/index.html">'
-              f'{shot(lead, prefix, site, "r32", "(max-width:760px) 100vw, 560px", widths=(400, 800))}</a></div>'
+              f'{shot(_lead_shot, prefix, site, "r32", "(max-width:760px) 100vw, 560px", widths=(400, 800))}</a></div>'
               f'{_ad}<ul class="sec-list">{rows}</ul>'
             + _latest_block(prefix, sec[1:6])
             + trend_block(prefix, key, site)
