@@ -34,10 +34,22 @@ MAX_GUARD_DROPS = 200
 # ومصدرها مش في الشجرة دي — ريبو green-encyclopedia بيخدمها على نفس المضيف، والـguard بيقبلها من
 # باب الـsibling من غير ما يلاقي ملف هنا. عشان كده الاستبعاد لازم يقع على المسار، مش على وجود ملف.
 # لو المالك عايزها ترجع، السطرين دول بيتشالوا.
-EXCLUDED_PREFIXES = {
-    '/green-encyclopedia/entries/': 'card pages, ~20-word body (main, 2 Jan 2027)',
-    '/green-encyclopedia/domains/': 'card pages, ~20-word body (main, 2 Jan 2027)',
-}
+#
+# 2027-01-02 (A-03, main 16:30): السطرين اتشالوا. الحجة اللي اتضافوا بيها - «card pages, ~20-word
+# body» - مش صحيحة على الصفحات اللي تحتهم. قيسها على اللايف 14:30:04Z:
+#   /green-encyclopedia/entries/f-01.html 200 · 682 كلمة
+#   /green-encyclopedia/entries/f-02.html 200 · 593 كلمة
+#   /green-encyclopedia/entries/f-03.html 200 · 618 كلمة
+#   /green-encyclopedia/entries/f-04.html 200 · 737 كلمة
+#   /green-encyclopedia/entries/f-05.html 200 · 707 كلمة
+#   /green-encyclopedia/entries/f-06.html 200 · 729 كلمة
+#   /green-encyclopedia/domains/d1.html · d11.html · d15.html 200
+# دي صفحات الموسوعة نفسها، مش كروت. والاستبعاد كان بيسيب 575 صفحة لسه بتترد ٢٠٠ برة الخريطة.
+# اللي يترجع للاستبعاد لازم يتسمّى بسببه زي السطر اللي فوق، ومش على البادئة وخلاص.
+EXCLUDED_PREFIXES = {}
+# الاستبعاد فوق بيتطبق على الـloc. اللي تحت بيتطبق على الصفحة اللي صاحبها: مجلدات بتبدأ بـ`_`
+# (نسخة نموذج مش منشورة) و`.github/` (قوالب) مش صفحات موقع، وما تنضمش للخريطة أبدًا.
+UNPUBLISHED_PREFIXES = ('_', '.')
 
 
 def excluded(u):
@@ -265,6 +277,10 @@ def main():
     # contradictory signal to the crawler.
     noindex_paths = set()
     dup_canonical = set()
+    # 2027-01-02 (A-03, main 16:28): the target of each duplicate, kept so the page can be put back
+    # when the page its canonical names is not in the map at all. The set alone says "this page is a
+    # duplicate" without saying "of what", and without the target the check below cannot be made.
+    dup_target = {}
     for f in subprocess.run(['git', '-c', 'core.quotePath=false', 'ls-files', '-z', '*.html'],
                             capture_output=True, text=True).stdout.split('\0'):
         try:
@@ -302,6 +318,7 @@ def main():
             if (_target.startswith('https://msalah3003-blip.github.io')
                     and _cn(_target) != _cn('https://msalah3003-blip.github.io' + _own)):
                 dup_canonical.add(_own)
+                dup_target[_own.rstrip('/')] = _target
                 if f.endswith('/index.html'):
                     dup_canonical.add('/' + f)
 
@@ -436,6 +453,38 @@ def main():
     generated_paths = ({u.split(HOST, 1)[-1] for u in made}
                        | {'/all-articles.html'}
                        | {u.split(HOST, 1)[-1] for u in ALWAYS})
+    # 2027-01-02 (A-03, main 16:28): dup_canonical drops a page the moment its canonical names a
+    # different URL - it never asks whether that URL is in the map at all. Measured on the restored
+    # handasa/reference/ pages (main 16:26Z): 603 real pages (assess.html answers 200 with 654 words
+    # of body) were dropped in favour of /green-encyclopedia/entries/... targets that answer 404 and
+    # sit under EXCLUDED_PREFIXES, so neither URL reached the map and 565 pages went missing from it.
+    # This is the rule the seo.json filter further down already carries - "a page leaves the map only
+    # when the page its canonical names is itself in this map" - applied to the set that did not have
+    # it. It is not a second rule, and it does not widen the map: a page is kept only when dropping it
+    # would leave no URL for it anywhere.
+    def _path_of(u):
+        return norm(u).split(HOST, 1)[-1].rstrip('/')
+    _present0 = {_path_of(u) for u in urls}
+    _rescued = []
+    _extra = []
+    for _own, _tgt in sorted(dup_target.items()):
+        if _own in _present0 or _path_of(_tgt) in _present0:
+            continue
+        # Only when the page its canonical names is not in the map at all, and never for a page under
+        # an unpublished prefix. The map carries one URL per page, so a duplicate is dropped only when
+        # the URL it duplicates is there to take its place; otherwise the page itself is the only URL
+        # left that can carry the content, and dropping it leaves the content unlisted under any path.
+        # A template ({{URL}}) or an unpublished model copy (/_model-handasa/...) is not content: those
+        # live under a `_`/`.` prefix and stay out.
+        if _own.lstrip('/').split('/')[0].startswith(UNPUBLISHED_PREFIXES):
+            continue
+        _extra.append(norm(HOST + _own))
+        _present0.add(_own)
+        _rescued.append('%s -> %s' % (_own, _tgt))
+    if _extra:
+        urls = list(urls) + _extra
+        print('[map] %d page(s) kept because the page their canonical names is not in the map '
+              '(first: %s)' % (len(_extra), _rescued[0]))
     urls, rejected, src = guard_locs(urls, repos, generated_paths, tree_page_paths())
     # 2026-12-29 (A-03): a page whose canonical names another page is a duplicate; the map carries
     # the page it points at, not both. The list comes from seo.json, the same file build_seo reads,
@@ -468,6 +517,7 @@ def main():
             else:
                 _defects.append('%s -> %s' % (_p, _t))
         urls = [u for u in urls if _path(u) not in _drop]
+        _defects = list(_rescued) + _defects
         if _defects:
             _dp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'canonical_defects.txt')
             try:
@@ -604,6 +654,41 @@ def main():
     # خريطة بالقصد، و`loc` في خريطة = نشر. أي وكيل بيلاقي `/` برة الخريطة **ما يبلّغش عنها
     # كفجوة وما يطلبش إضافتها**. اتطلب عكس القاعدة مرتين في ليلة واحدة، والسبب إن السطر
     # ده مش مقروء من بره. القاعدة تتغير بأمر محمد بس.
+    # 2027-01-02 (A-03, main 16:29): the whole-map guard above only fires under 90%, and a section
+    # can vanish while the total still grows - /handasa/reference/ went 591 -> 52 today and the total
+    # went up, so nothing fired. A map is only trustworthy if its sections are in it, so the same rule
+    # is applied per section: a section that carried 20 locs and loses more than 10% refuses to write.
+    if os.path.exists(out):
+        try:
+            _old_locs = LOC.findall(open(out, encoding='utf-8').read())
+        except OSError:
+            _old_locs = []
+
+        def _sec(u):
+            _p = u.split(HOST, 1)[-1].strip('/')
+            return _p.split('/')[0] if _p else ''
+
+        _old_sec, _new_sec = {}, {}
+        for _u in _old_locs:
+            _old_sec[_sec(_u)] = _old_sec.get(_sec(_u), 0) + 1
+        for _u in urls:
+            _new_sec[_sec(_u)] = _new_sec.get(_sec(_u), 0) + 1
+        _broken = []
+        _checked = 0
+        for _s, _n in sorted(_old_sec.items()):
+            if _n < 20:
+                continue
+            _checked += 1
+            _m = _new_sec.get(_s, 0)
+            if _m < _n * 0.9:
+                _broken.append('%s/ %d -> %d' % (_s, _n, _m))
+        if _broken:
+            sys.exit('refusing to write: %d section(s) lost more than 10%% of their locs - %s'
+                     % (len(_broken), '; '.join(_broken[:6])))
+        if _checked:
+            print('[map] per-section guard: %d section(s) with 20+ locs checked, none lost over 10%%'
+                  % _checked)
+
     urls = [u for u in urls if u.rstrip('/') != HOST]
 
     def entry(u):
