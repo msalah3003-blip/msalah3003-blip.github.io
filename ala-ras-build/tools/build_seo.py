@@ -1344,6 +1344,40 @@ def ensure_og_images(site):
 
 # ---------------------------------------------------------------- main
 
+def marker_guard(pages):
+    """يعدّ العلامتين على المخرج النهائي. بيرجّع أعداد ومجموع من مصدرين مختلفين.
+
+    2027-01-02 18:29 (main): السطر كان بيطبع `_ok_src, _ok_src` — يعني «X/X» دايمًا ومستحيل
+    يبان ناقص. البسط من اللي عدّى، والمقام من اللي عدّى + اللي رجع، ويتحسبوا في مكان واحد
+    عشان الاختبار يقدر يشوف الفرق.
+    """
+    ok_src = ok_dup = 0
+    bad_src, bad_dup = [], []
+    for p in pages:
+        try:
+            t = open(p.path, encoding="utf-8", errors="ignore").read(4000)
+        except OSError:
+            continue
+        is_ni = 'content="noindex' in t
+        if "<!--trend-nosource-->" in t:
+            if is_ni:
+                ok_src += 1
+            else:
+                bad_src.append(p.rel)
+        if "<!--trend-duplicate-->" in t:
+            if is_ni:
+                ok_dup += 1
+            else:
+                bad_dup.append(p.rel)
+    return {"ok_src": ok_src, "tot_src": ok_src + len(bad_src), "bad_src": bad_src,
+            "ok_dup": ok_dup, "tot_dup": ok_dup + len(bad_dup), "bad_dup": bad_dup}
+
+
+def marker_guard_line(g):
+    return ("· حارس robots: بلا مصدر %d/%d noindex · مكرر %d/%d noindex"
+            % (g["ok_src"], g["tot_src"], g["ok_dup"], g["tot_dup"]))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--site", required=True)
@@ -1397,28 +1431,12 @@ def main():
     # 2027-01-02 18:13 (main): حارس على المخرج النهائي — أي صفحة عليها علامة «بلا مصدر» وطلعت
     # index معناها إن كاتب تالت مسح القاعدة. البناء يفشل بدل ما ينجح وهو رجّع صفحة واحدة.
     # 2027-01-02 18:19 (main): رقمين منفصلين، مش رقم مجمّع. رقم واحد بيخفي اللي رجع.
-    _bad_src, _bad_dup, _ok_src, _ok_dup = [], [], 0, 0
-    for _p in pages:
-        try:
-            _t = open(_p.path, encoding="utf-8", errors="ignore").read(4000)
-        except OSError:
-            continue
-        _is_ni = 'content="noindex' in _t
-        if "<!--trend-nosource-->" in _t:
-            if _is_ni:
-                _ok_src += 1
-            else:
-                _bad_src.append(_p.rel)
-        if "<!--trend-duplicate-->" in _t:
-            if _is_ni:
-                _ok_dup += 1
-            else:
-                _bad_dup.append(_p.rel)
-    if _bad_src or _bad_dup:
+    _g = marker_guard(pages)
+    if _g["bad_src"] or _g["bad_dup"]:
         sys.exit("::error::robots guard: بلا مصدر %d/%d رجع index (أول: %s) · مكرر %d/%d رجع index (أول: %s)"
-                 % (len(_bad_src), _ok_src + len(_bad_src), _bad_src[0] if _bad_src else "-",
-                    len(_bad_dup), _ok_dup + len(_bad_dup), _bad_dup[0] if _bad_dup else "-"))
-    print("· حارس robots: بلا مصدر %d/%d noindex · مكرر %d/%d noindex" % (_ok_src, _ok_src, _ok_dup, _ok_dup))
+                 % (len(_g["bad_src"]), _g["tot_src"], _g["bad_src"][0] if _g["bad_src"] else "-",
+                    len(_g["bad_dup"]), _g["tot_dup"], _g["bad_dup"][0] if _g["bad_dup"] else "-"))
+    print(marker_guard_line(_g))
 
     # تقرير سريع
     print("\n· عيّنة:")
