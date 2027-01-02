@@ -64,8 +64,10 @@ def payload(rec):
     if ar.get("angle"):
         parts.append(f'<h2>زاوية «على رأس كل دقيقة»</h2><p>{esc(ar["angle"])}</p>')
     if ar.get("context"):
-        parts.append("<h2>الخلفية</h2><ul>" +
-                     "".join(f"<li>{esc(c)}</li>" for c in ar["context"]) + "</ul>")
+        # ٢/١ ١٣:٠٩ (main): الـcontext كمان فقرات بفاصل <br> — <ul><li> بطول ١٣٥ سطر هو اللي
+        # بلوجر بيعمل عليه auto-link ويولّد <a></a> فاضية. المحتوى زي ما هو.
+        parts.append("<h2>الخلفية</h2><p>" +
+                     "<br>\n".join(esc(c) for c in ar["context"]) + "</p>")
     if ar.get("sources"):
         # ٢/١ ١٣:٠٥ (main): «المصادر تفضل كلها، بس الشكل يتغيّر — بلوجر بيعمل auto-link على
         # السطور الطويلة جوه <li> وده بيولّد <a></a> فاضية بتتنشر كضجيج.» فالقايمة بقت فقرات
