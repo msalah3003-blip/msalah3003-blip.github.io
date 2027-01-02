@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://msalah3003-blip.github.io/handasa/green-building/renewables.html">
+<meta property="og:url" content="https://msalah3003-blip.github.io/green-building/renewables.html">
+<title>الطاقة المتجددة على المبنى: أسعار وحساب محطة شمسية</title>
+<meta name="description" content="عناصر توليد الطاقة على المبنى بأسعارها المعلنة في مصر 2026: الألواح بالجنيه للوات، الانفرتر، البطاريات، مع حاسبة محطة شمسية تحسب التكلفة والإنتاج والاسترداد من إشعاع موقعك.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../assets/handasa.css">
+<link rel="stylesheet" href="../assets/reveal-guard.css">
+<link rel="stylesheet" href="../assets/site-fixes.css">
+</head>
+<body>
+
+<header class="hs-top"><div class="wrap hs-bar"><a class="hs-brand" href="../index.html"><span class="hs-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M6 20V9l6-4 6 4v11"/><path d="M10 20v-5h4v5"/><path d="M9 9.5h6"/></svg></span><span class="hs-name"><b>هندسة</b><i>مرجع وأدوات الهندسة والبناء</i></span></a><nav class="hs-nav" aria-label="أقسام الموقع"><a href="../index.html">الرئيسية</a><a href="../sections.html">الأقسام</a><a href="../water-atlas/index.html">أطلس الماء</a><a href="../reference/index.html">المرجع</a><a href="../tools.html">الحاسبات</a></nav><button id="themeBtn" class="hs-theme" type="button" aria-label="الوضع الليلي" title="الوضع الليلي">☾</button></div></header>
+
+<section class="calc-hero">
+  <div class="wrap">
+    <h1>الطاقة المتجددة على المبنى</h1>
+    <p>عناصر التوليد لها أسعار معلنة بالجنيه، وقاعدة واحدة تحكم الجدوى: سعر الوات المركّب مقابل إنتاج موقعك الفعلي. هنا الأسعار بمصادرها، وحاسبة تحوّل القدرة إلى تكلفة وإنتاج واسترداد، بمصادر منفصلة للأرقام الرسمية عن أرقام السوق.</p>
+    <div class="dash" style="margin-top:18px">
+      <div class="d"><div class="n">8.30 ← 8.90</div><div class="l">جنيه لكل وات</div><div class="s">سعر توزيع الألواح · منشور 2026</div></div>
+      <div class="d"><div class="n">23,500</div><div class="l">جنيه إنفرتر 5 ك.و.</div><div class="s">سعر معلن من متجر مصري</div></div>
+      <div class="d"><div class="n">1,989.7</div><div class="l">ك.و.س/م²·سنة</div><div class="s">إشعاع الإسكندرية · NASA POWER</div></div>
+      <div class="d"><div class="n">0.55891</div><div class="l">كجم CO₂e/ك.و.س</div><div class="s">شبكة مصر · Ember 2025</div></div>
+    </div>
+  </div>
+</section>
+<div class="wrap">
+  <figure class="photo">
+    <img src="img/ren-solar.jpg" alt="ألواح شمسية على سطح مبنى مكتبي" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>ألواح شمسية على سطح مبنى مجلس الشيوخ الأمريكي — Architect of the Capitol، ملك عام · <a href="https://commons.wikimedia.org/wiki/File:Solar_panels_-_Hart_Senate_Office_Building_-_2015.jpg" target="_blank" rel="noopener">الصورة على ويكيميديا كومنز ↗</a></figcaption>
+  </figure>
+</div>
+
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><div><h2>مسار الطاقة: من اللوح إلى الحمل</h2><p>كل سهم في المسار نقطة فقد. معرفة أين تفقد الطاقة أهم من معرفة سعر اللوح.</p></div></div>
+    <figure class="fig">
+      <svg viewBox="0 0 880 250" role="img" aria-labelledby="flowTitle flowDesc" xmlns="http://www.w3.org/2000/svg">
+        <title id="flowTitle">مسار الطاقة الشمسية على المبنى</title>
+        <desc id="flowDesc">المصفوفة الشمسية تنتج تيارًا مستمرًا، والانفرتر يحوله إلى تيار متردد للحمل، والبطارية تخزن الفائض، والعداد يقيس المتبادل مع الشبكة. الفقد يحدث في التظليل والكابلات والانفرتر والبطارية.</desc>
+        <rect x="0" y="0" width="880" height="250" fill="#fbfaf6"/>
+
+        <g font-family="Tajawal" font-size="12.5">
+          <rect x="700" y="20" width="140" height="76" rx="11" fill="#f5e6c8" stroke="#d8b45f"/>
+          <text x="770" y="50" text-anchor="middle" font-weight="700" fill="#6b5217">المصفوفة</text>
+          <text x="770" y="70" text-anchor="middle" font-size="11.5" fill="#5b6b64">تيار مستمر DC</text>
+          <text x="770" y="86" text-anchor="middle" font-size="11" fill="#8a6a1e">فقد تظليل وغبار</text>
+
+          <rect x="490" y="20" width="150" height="76" rx="11" fill="#e8f3d6" stroke="#9bb87a"/>
+          <text x="565" y="50" text-anchor="middle" font-weight="700" fill="#3f6b2f">الانفرتر</text>
+          <text x="565" y="70" text-anchor="middle" font-size="11.5" fill="#5b6b64">DC ← AC</text>
+          <text x="565" y="86" text-anchor="middle" font-size="11" fill="#4d6b2c">فقد تحويل وحرارة</text>
+
+          <rect x="270" y="20" width="160" height="76" rx="11" fill="#e6eef5" stroke="#8fb3c9"/>
+          <text x="350" y="50" text-anchor="middle" font-weight="700" fill="#2f5f85">الحمل</text>
+          <text x="350" y="70" text-anchor="middle" font-size="11.5" fill="#5b6b64">مبنى · مضخات · تكييف</text>
+          <text x="350" y="86" text-anchor="middle" font-size="11" fill="#3f6b85">أولوية الاستهلاك المباشر</text>
+
+          <rect x="270" y="140" width="160" height="66" rx="11" fill="#0c3a2c"/>
+          <text x="350" y="166" text-anchor="middle" font-weight="700" fill="#b8f178">البطارية</text>
+          <text x="350" y="186" text-anchor="middle" font-size="11" fill="#a9c8b8">فقد شحن وتفريغ</text>
+
+          <rect x="60" y="20" width="150" height="76" rx="11" fill="#f0eee6" stroke="#b9b5a8"/>
+          <text x="135" y="50" text-anchor="middle" font-weight="700" fill="#3a3a34">العداد والشبكة</text>
+          <text x="135" y="70" text-anchor="middle" font-size="11.5" fill="#5b6b64">الفائض أو السحب</text>
+          <text x="135" y="86" text-anchor="middle" font-size="11" fill="#6b6b60">حسب نظام التبادل</text>
+        </g>
+
+        <g stroke="#17a34a" stroke-width="2.4" fill="none">
+          <line x1="698" y1="58" x2="644" y2="58" marker-end="url(#ar)"/>
+          <line x1="488" y1="58" x2="434" y2="58" marker-end="url(#ar)"/>
+          <line x1="268" y1="58" x2="214" y2="58" marker-end="url(#ar)"/>
+        </g>
+        <line x1="350" y1="98" x2="350" y2="136" stroke="#b4462f" stroke-width="2" stroke-dasharray="5 4"/>
+        <defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#17a34a"/></marker></defs>
+        <text x="850" y="232" text-anchor="start" font-family="Tajawal" font-size="11.5" fill="#5b6b64">كل سهم أخضر انتقال، والخط الأحمر المتقطع تخزين. الفواقد لا تُلغى، بل تُقدَّر في معامل الأداء.</text>
+      </svg>
+      <figcaption>المسار مبسط لمعرفة أين تُفقد الطاقة. معامل الأداء 0.8 المستخدم في حاسبة المحطة أدناه افتراض معلن يغطي مجمل الفواقد، ويُستبدل بمعامل أداء النظام من تصميعه التفصيلي.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="station" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>حاسبة محطة شمسية: تكلفة وإنتاج واسترداد</h2><p>القدرة منك، والأسعار المعلنة كمدخلات قابلة للتعديل، والإشعاع من مصدر رسمي، والاسترداد من سعر الكهرباء عندك.</p></div></div>
+    <div class="calc-shell">
+      <div class="panel">
+        <h3>المدخلات</h3>
+        <div class="field"><label>قدرة المحطة (كيلوواط ذروي)</label><input id="kwp" type="number" value="60" min="0.5" step="0.5"></div>
+        <div class="field"><label>سعر الوات للألواح (جنيه/وات)</label><input id="pw" type="number" value="8.90" min="1" step="0.1">
+          <div class="hint">النطاق المنشور 8.30–8.90 جنيه/وات (2026). الافتراضي أعلى السعر، سيناريو متحفظ.</div></div>
+        <div class="field"><label>سعر الانفرتر لكل كيلوواط (جنيه)</label><input id="inv" type="number" value="4700" min="500" step="100">
+          <div class="hint">مشتق من سعر معلن: إنفرتر 5 ك.و. = 23,500 جنيه → 4,700 جنيه/ك.و.</div></div>
+        <div class="field"><label>ملحقات وتركيب (% من تكلفة المعدات)</label><input id="bos" type="number" value="20" min="0" step="5">
+          <div class="hint">تقديري: هيكل وكابلات وحمايات وتركيب. عدّله بعرض سعر مقاول.</div></div>
+        <div class="field"><label>إشعاع الموقع (ك.و.س/م²/يوم)</label><input id="ghi" type="number" value="5.4511" min="2" max="8" step="0.0001">
+          <div class="hint">5.4511 = الإسكندرية (NASA POWER). لموقع آخر استخرج القيمة منه لنفس الإحداثيات.</div></div>
+        <div class="field"><label>معامل أداء النظام</label><input id="pr" type="number" value="0.8" min="0.5" max="1" step="0.01"></div>
+        <div class="field"><label>سعر الكهرباء المُتجنَّب (جنيه/ك.و.س)</label><input id="tar" type="number" value="2.352" min="0" step="0.001">
+          <div class="hint">2.184 / 2.352 / 2.89 = شرائح فاتورة أغسطس 2026 كما نشرها مصدر متخصص. أدخل شريحتك من فاتورتك.</div></div>
+      </div>
+      <div>
+        <div class="out"><div class="k">تكلفة المحطة التقديرية</div><div><span class="v" id="cost">—</span> <span class="u">جنيه</span></div><div class="u" id="costDetail">—</div></div>
+        <div class="out"><div class="k">الإنتاج السنوي</div><div><span class="v" id="gen">—</span> <span class="u">ك.و.س/سنة</span></div><div class="u" id="yieldUnit">—</div></div>
+        <div class="out"><div class="k">الكربون المتجنب سنويًا</div><div><span class="v" id="co2">—</span> <span class="u">طن CO₂e/سنة</span></div><div class="u">بمعامل شبكة مصر 0.55891 (Ember 2025)</div></div>
+        <div class="out"><div class="k">الاسترداد</div><div><span class="v" id="pb">—</span> <span class="u">سنة</span></div><div class="u" id="saving">—</div></div>
+        <div class="panel" style="margin-top:12px">
+          <h3>المعادلة والمصادر</h3>
+          <div class="formula">E_year = kWp × (GHI × 365) × PR<br>Cost = kWp×1000×price_W + kWp×inv + BOS%<br>Payback = Cost ÷ (E_year × tariff)</div>
+          <ul class="small" style="padding-inline-start:18px;margin-top:10px">
+            <li>إشعاع الإسكندرية: 5.4511 ك.و.س/م²/يوم (NASA POWER، 31.20 شمالًا 29.92 شرقًا).</li>
+            <li>سعر الوات والانفرتر: أسعار معلنة على صفحات موردين مصريين 2026، والنطاق الكامل في جدول الأسعار.</li>
+            <li>معامل الكربون: 0.55891 كجم CO₂e/ك.و.س (Ember، تقدير 2025 لمصر).</li>
+          </ul>
+          <div class="note" style="margin-top:10px">النتيجة تقدير استثماري مبدئي. لا تشمل رسوم التوصيل أو موافقة شركة التوزيع أو تكلفة الأرض/السطح أو الاستهلاك الليلي إن لم تكن هناك بطارية.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="videos">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>فيديو: أساسيات الطاقة الشمسية</h2><p>فيديو من الجهة المُصدِرة للمعيار، بلا وسيط.</p></div></div>
+    <div class="vids">
+<figure class="vid"><div class="frame"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/0elhIcPVtKE" title="Energy 101: Solar PV" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><figcaption><b>Energy 101: Solar PV</b> — U.S. Department of Energy</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<footer class="hs-foot"><div class="wrap hs-fcols"><div><b>هندسة</b><p>موقع واحد لعشرة تخصصات هندسية كانت مواقع منفصلة. تصميم واحد ونافيجيشن واحد، وكل رابط قديم لسه شغال بتحويلة.</p></div><div><b>الأقسام</b><ul><li><a href="../water-atlas/index.html">أطلس الماء</a></li><li><a href="../reference/index.html">المرجع · الموسوعة</a></li><li><a href="https://msalah3003-blip.github.io/construction-management/" target="_blank" rel="noopener">الإنشاءات وإدارة المشروعات</a></li><li><a href="https://msalah3003-blip.github.io/technical-office/" target="_blank" rel="noopener">المكتب الفني</a></li><li><a href="https://msalah3003-blip.github.io/surveying-gis/" target="_blank" rel="noopener">المساحة ونظم المعلومات الجغرافية</a></li><li><a href="https://msalah3003-blip.github.io/geotech-ar/" target="_blank" rel="noopener">الجيوتكنيك</a></li><li><a href="https://msalah3003-blip.github.io/electrical-systems/" target="_blank" rel="noopener">الكهرباء والأنظمة</a></li><li><a href="https://msalah3003-blip.github.io/water-drainage/" target="_blank" rel="noopener">المياه والصرف</a></li><li><a href="https://msalah3003-blip.github.io/architecture-engineer/" target="_blank" rel="noopener">الهندسة المعمارية</a></li></ul></div><div><b>المرجع</b><ul><li><a href="../reference/methodology.html">المنهجية</a></li><li><a href="../reference/sources.html">المصادر</a></li><li><a href="../reference/gaps.html">الفجوات البحثية</a></li><li><a href="../reference/plan.html">خطة التغطية</a></li></ul></div><div><b>الحاسبات</b><ul><li><a href="../reference/calculators/energy.html">حاسبة الطاقة</a></li><li><a href="../reference/calculators/pollution.html">حاسبة الانبعاثات</a></li><li><a href="../reference/calculators/u-value.html">حاسبة العزل</a></li></ul></div></div><div class="wrap hs-fbot"><span>© 2027 هندسة · عالم واحد</span><span>كل رقم بمصدره وتاريخه، وما لم يُتحقق مكتوب «مش متحقق».</span></div></footer>
+
+<script>
+const EF=0.55891;
+function n(id){return parseFloat(document.getElementById(id).value)||0}
+function f(x,d=0){return isFinite(x)?x.toLocaleString('en-US',{maximumFractionDigits:d}):'—'}
+function calc(){
+  const kwp=n('kwp'), pw=n('pw'), inv=n('inv'), bos=n('bos')/100, ghi=n('ghi'), pr=n('pr'), tar=n('tar');
+  const panels=kwp*1000*pw, invc=kwp*inv, equip=panels+invc, total=equip*(1+bos);
+  const gen=kwp*(ghi*365)*pr;
+  const co2=gen*EF/1000;
+  const save=gen*tar;
+  document.getElementById('cost').textContent=f(total);
+  document.getElementById('costDetail').textContent='ألواح '+f(panels)+' + انفرتر '+f(invc)+' + ملحقات '+f(total-equip);
+  document.getElementById('gen').textContent=f(gen);
+  document.getElementById('yieldUnit').textContent=(kwp>0?('≈ '+f(gen/kwp)+' ك.و.س لكل كيلوواط مركّب سنويًا'):'');
+  document.getElementById('co2').textContent=f(co2,1);
+  document.getElementById('pb').textContent=(save>0?f(total/save,1):'—');
+  document.getElementById('saving').textContent=(save>0?('وفر سنوي ≈ '+f(save)+' جنيه بسعر '+tar+' جنيه/ك.و.س'):'أدخل سعر الكهرباء');
+}
+['kwp','pw','inv','bos','ghi','pr','tar'].forEach(id=>{
+  const el=document.getElementById(id); if(el) el.addEventListener('input',calc);
+});
+calc();
+</script>
+<script src="site.js" defer></script>
+<script src="../assets/handasa.js" defer></script>
+<script src="../assets/reveal-guard.js" defer></script>
+</body>
+</html>

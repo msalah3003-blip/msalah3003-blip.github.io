@@ -1,0 +1,9 @@
+/* site-fixes v1 · 2027-01-02 — سكرول أفقي وعناصر برة الشاشة */
+html,body{overflow-x:clip}
+@supports not (overflow: clip){html,body{overflow-x:hidden}}
+img,svg,video,iframe,table{max-width:100%}
+.wrap,.container,main,section{max-width:100%}
+/* water-atlas: عنصر بيخرج ٢٣px */
+.water-atlas-page,.siblings,.allpages,.ow-more,.ow-related{max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+/* architecture-engineer: عناصر عند -٤٢px وصورة أوسع من الشاشة */
+a[aria-hidden="true"],.skip,.skip-link{left:auto !important;right:auto !important;inset-inline-start:auto !important}
