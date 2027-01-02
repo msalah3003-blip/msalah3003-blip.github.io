@@ -93,6 +93,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--message")
     ap.add_argument("--agent", default=None, help="agent-01… (or set AGENT_ID); required")
+    ap.add_argument("--take", action="store_true",
+                    help="اكتب فوق ملف اتغيّر من وكيل تاني (الافتراضي: بنسيبه)")
     ap.add_argument("--map", action="append", default=[], help="localpath=repopath")
     ap.add_argument("--map-file", default=None, help="one localpath=repopath per line")
     ap.add_argument("--delete", action="append", default=[], help="repo path to delete")
@@ -129,14 +131,36 @@ def main():
         h.update(data)
         return h.hexdigest()
 
-    entries, todo = [], []
+    # ٢/١: ملف اتغيّر على الفرع ومش إحنا اللي غيّرناه = شغل وكيل تاني. بنسيبه.
+    # قبل كده `--drift` كان بيبلّغ بس، والدفع كان بيكتب فوقه — ١١٠ ملف ترند اتلمسوا
+    # من أكتر من وكيل في أسبوع واحد.
+    mine = {}
+    _state_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                               "data", "push-state.json")
+    if os.path.exists(_state_path):
+        try:
+            mine = (json.load(open(_state_path, encoding="utf-8")) or {}).get("files") or {}
+        except Exception:  # noqa: BLE001
+            mine = {}
+    entries, todo, left = [], [], []
     for pair in pairs:
         local, remote = pair.split("=", 1)
         blob = open(local, "rb").read()
         sha = git_blob_sha(blob)
         if remote_sha.get(remote) == sha:
             continue                      # نفس المحتوى على الشجرة: مفيش رفع
+        was_mine = mine.get(remote)
+        if was_mine and remote_sha.get(remote) and remote_sha.get(remote) != was_mine and not args.take:
+            left.append(remote)
+            continue
         todo.append((remote, blob, sha))
+    if left:
+        print("their_edit=%d — ملفات اتغيّرت من وكيل تاني، ومش بدفع فوقها:" % len(left))
+        for _p in left[:20]:
+            print("   ", _p)
+        if len(left) > 20:
+            print("    ... و%d كمان" % (len(left) - 20))
+        print("   (لو الملف بتاعك فعلًا وعايز تكتب فوقه: زوّد --take)")
 
     def upload(item):
         remote, blob, sha = item
