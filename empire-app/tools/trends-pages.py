@@ -431,6 +431,27 @@ except Exception:  # the .github tools are not importable here; same rule, same 
         return _up.urlunsplit((parts.scheme, parts.netloc,
                                _up.quote(_up.unquote(parts.path), safe="/!$&'()*+,;=:@-._~"),
                                parts.query, parts.fragment))
+def _publish_blocked(it, today):
+    """2027-01-02 08:10 (main): a flag nobody reads is a comment, not a gate.
+
+    The feed has called rows unpublishable for a day while this writer kept making pages from them
+    (measured: `aldhka-alastnaay-lys-sdyqk-tdhkr-hdhh-alnsaeh-alarba` went live at 05:10:04Z while its
+    row said publishable false, held_for_blog and one corroborating link). The row is now refused here.
+
+    One exception, and it is a date, not a judgement: `held_for_blog` holds a row until its date. On
+    or after that date the hold stops blocking and the row is judged by the gates it carries - a hold
+    that blocks for ever starves both paths.
+    """
+    if it.get("publishable"):
+        return None
+    _held = it.get("held") if isinstance(it.get("held"), dict) else {}
+    _until = str(_held.get("held_until") or "")[:10]
+    _reason = str(it.get("publishable_reason") or it.get("blocked_reason") or "")
+    if _until and _until <= today and _reason.startswith("held_for_blog"):
+        return None
+    return _reason or "publishable false"
+
+
 MAX_AGE_HOURS = float(os.environ.get("FEED_SHORTLIST_MAX_AGE_HOURS") or 12)
 FOLLOWUP_MAX_HOURS = float(os.environ.get("FEED_FOLLOWUP_MAX_AGE_HOURS") or 24)
 LIMIT = int(os.environ.get("FEED_PAGES_MAX") or 40)
@@ -2196,6 +2217,8 @@ def main():
         and _route(_i) not in BLOG_PROPERTIES)
     thin_born = 0
     _noroute = 0
+    _not_publishable = 0
+    _today_iso = datetime.date.today().isoformat()
     # 2027-01-01 10:57 (main): التشغيل لخاصية واحدة بيرمي باقي الصفوف عند فلتر الخاصية بصمت —
     # ٢٢ من ٢٤ في تشغيل akhbar. عدّاد واحد بيخلّي كل صف في التشغيل له تفسير.
     _other_property = 0
@@ -2213,6 +2236,12 @@ def main():
             continue
         fr = it.get("freshness")
         if it.get("why_not") != "ready" or fr not in ("new", "followup"):
+            continue
+        # 2027-01-02 08:10 (main): الفلاج اللي بيتحسب ومحدش بيقراه = تعليق. الصف اللي الفيد
+        # بيقول عليه مش قابل للنشر مبيتعملوش صفحة، والحجز بينتهي بتاريخه.
+        _blk = _publish_blocked(it, _today_iso)
+        if _blk:
+            _not_publishable += 1
             continue
         if not (it.get("title_ar") or "").strip():
             continue
@@ -2419,6 +2448,7 @@ def main():
     # 2027-01-01 10:09 (main): العدّادات اللي كانت في اللوج بس بتتكتب في الملف دلوقتي، قبل الكتابة
     # عشان `made` تبقى قيمة التشغيل مش صفر.
     _gate.update({"noquote": noquote, "noroute": _noroute, "other_property": _other_property,
+                  "not_publishable": _not_publishable,
                   "already": already,
                   "thin_born": thin_born, "skipped": skipped, "made": made, "written": written,
                   "queued": queued, "unclean": unclean, "feed_items": len(feed.get("items") or []),
@@ -2434,6 +2464,8 @@ def main():
              _noroute, "on" if draw_card else "OFF (no pillow)", os.path.relpath(OUTDIR, ROOT)))
     print("trends-pages: منشور بالفعل تحت slug تاني: %d · صفحات اتبنت من نص المصدر (مفيش برييف): %d"
           % (already, fb))
+    if _not_publishable:
+        print("trends-pages: الفيد بيقول مش قابل للنشر - %d صف اتخطى" % _not_publishable)
     # 2026-12-31 15:58 (A-132): مقال من غير صورة صار له عدّاد.
     print("trends-pages: مقالات بلا صورة: %d%s"
           % (len(MISSING_IMAGE), (" — " + ", ".join(sorted(MISSING_IMAGE)[:8])) if MISSING_IMAGE else ""))
