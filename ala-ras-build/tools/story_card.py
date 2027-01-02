@@ -78,6 +78,38 @@ def alt_from(rec):
     return (title or first or "").strip() or ("لوحة مصممة للقسم: %s" % AR.get(rec.get("field"), "عالم"))
 
 
+# ٢/١ (main): بصمة نسخة القالب. gen.py بيعيد استخدام ملف اللوحة الموجود، فاللوحة اللي
+# اتولدت بنسخة قديمة من القالب بتفضل شايلة تاريخها للأبد. البصمة بتتحفظ في credits.json
+# جنب اللوحة، ولو القالب اتغير اللوحة تترسم تاني لوحدها — من غير ما حد يفتكر يمسح حاجة.
+PLATE_VERSION = "v2"
+
+
+def template_fingerprint():
+    import hashlib
+    h = hashlib.sha1()
+    h.update(PLATE_VERSION.encode("utf-8"))
+    h.update(HTML.encode("utf-8"))
+    return h.hexdigest()[:12]
+
+
+def needs_redraw(rec, site):
+    """True لو اللوحة على القرص اتولدت بنسخة قالب غير الحالية."""
+    slug = (rec or {}).get("slug") or ""
+    if not slug:
+        return False
+    try:
+        c = json.load(open(os.path.join(site, "img", "credits.json"), encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return False
+    e = c.get(slug) or {}
+    # ٢/١: «designed» لوحده مش دليل — ١٠ سجلات شايلة designed:true وصورتها الحقيقية
+    # من ويكيميديا (license CC + page commons). الدليل هو تعليق اللوحة نفسها.
+    if not ((e.get("credit") or "").startswith("لوحة مصممة")
+            or (e.get("license") or "") == "لوحة مصممة من الموقع"):
+        return False
+    return e.get("plate_fp") != template_fingerprint()
+
+
 def human(iso):
     try:
         d = datetime.fromisoformat(iso)
@@ -122,6 +154,7 @@ def build(rec, site, binary):
     credits_path = os.path.join(imgdir, "credits.json")
     credits = json.load(open(credits_path, encoding="utf-8")) if os.path.exists(credits_path) else {}
     credits[slug] = {"license": "لوحة مصممة من الموقع", "page": "",
+                     "plate_fp": template_fingerprint(), "plate_version": PLATE_VERSION,
                      "artist": "على رأس كل دقيقة",
                      "credit": "لوحة مصممة — بدون صورة مرخّصة",
                      "widths": [1200, 800, 400], "files": files, "designed": True}

@@ -1870,9 +1870,24 @@ def _ensure_local_plate(rec):
     src = img.get("src") or ""
     if not src or src.startswith("http"):
         return True
-    if os.path.exists(os.path.join(HERE, OUTDIR, src.lstrip("/"))):
-        PLATE_STATS["reused"] += 1
-        return True
+    _plate_on_disk = os.path.join(HERE, OUTDIR, src.lstrip("/"))
+    # ٢/١ (main): البصمة. اللوحة الموجودة على القرص بتتعاد بس لو القالب اتغير —
+    # وإلا تفضل بنسخة قديمة (كانت شايلة «31 ديسمبر 2026» على ٤٤ لوحة) للأبد.
+    _stale = False
+    if os.path.exists(_plate_on_disk):
+        try:
+            import importlib.util as _ilu
+            _s2 = _ilu.spec_from_file_location("story_card", os.path.join(HERE, "tools", "story_card.py"))
+            _m2 = _ilu.module_from_spec(_s2)
+            _s2.loader.exec_module(_m2)
+            _stale = bool(_m2.needs_redraw(rec, os.path.join(HERE, OUTDIR) or HERE))
+        except Exception as _e2:  # noqa: BLE001
+            print("[plate] fingerprint check failed for %s: %s" % (rec.get("slug") or "", str(_e2)[:80]))
+            _stale = False
+        if not _stale:
+            PLATE_STATS["reused"] += 1
+            return True
+        print("[plate] %s -> redraw (template %s)" % (rec.get("slug") or "", "changed"))
     try:
         import importlib.util
         _spec = importlib.util.spec_from_file_location(
