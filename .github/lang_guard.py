@@ -151,8 +151,11 @@ def bar(lang, twin, base):
             % (STYLE, right))
 
 
-def alternates(path, lang, twin, base):
-    self_url = base + path
+def alternates(path, lang, twin, base, canonical=None):
+    # 2027-01-02: لو الصفحة بتعلن canonical على مسار غير مسارها (صفحة قديمة اتدمجت في موقع
+    # جديد، والكانونيكال بيشاور على النسخة المدموجة)، فالـhreflang لازم يعلن نفس المسار.
+    # إشارتين مختلفتين عن نفس الصفحة بيلغوا بعض، والزاحف بياخد ولا واحدة.
+    self_url = (canonical or '').strip() or (base + path)
     out = []
     if twin:
         other = 'en' if lang != 'en' else 'ar'
@@ -206,7 +209,9 @@ def patch(text, path, twin, base):
         m = head_anchor(text)
         if not m:
             return text, changed
-        text = text[:m.end()] + alternates(path, lang, twin, base) + '\n' + text[m.end():]
+        _can = re.search(r'<link rel="canonical" href="([^"]*)"', text, re.I)
+        text = text[:m.end()] + alternates(path, lang, twin, base,
+                                           _can.group(1) if _can else None) + '\n' + text[m.end():]
         changed.append('tags')
     return text, changed
 
