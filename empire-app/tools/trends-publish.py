@@ -2693,8 +2693,115 @@ def _link_ok(status):
     return status in _LINK_REFUSED
 
 
+def _root_of(url):
+    """The publisher's front door for one article url: scheme + host."""
+    try:
+        u = urllib.parse.urlsplit(url)
+        if not u.scheme or not u.netloc:
+            return ""
+        return "%s://%s/" % (u.scheme, u.netloc)
+    except Exception:
+        return ""
+
+
+def _link_state(url, status=None):
+    """What a failed link means: the page, or the publisher.
+
+    2027-01-02 09:25 (main): a 503 on youm7's article turned out to be a 503 on youm7's front page too
+    («الموقع تحت الصيانة»), and a 404 on parlmany's article was a 404 on the whole domain. One is a
+    maintenance window that ends by itself, the other is a publisher that is gone. Counting both as a
+    dead link closes sound rows during somebody else's outage and never reopens them, so the root is
+    asked before the verdict:
+
+      ok                     - the server answered for this url
+      publisher_unreachable  - the front page failed the same way: temporary, the row waits
+      publisher_gone         - the front page is 404/410: the domain is not there any more
+      link_dead              - the front page answered and this url did not: the link itself
+    """
+    st = _link_status(url) if status is None else status
+    if _link_ok(st):
+        return "ok", st
+    root = _root_of(url)
+    rst = _link_status(root) if root and root != url else 0
+    if _link_ok(rst):
+        return "link_dead", st
+    if rst in (404, 410):
+        return "publisher_gone", st
+    if not rst or 500 <= rst < 600 or rst == 400:
+        return "publisher_unreachable", st
+    return "link_dead", st
+
+
+STORY_MATCH_RATIO = float(os.environ.get("FEED_STORY_MATCH_RATIO") or 0.62)
+
+
+def _story_key(title):
+    t = re.sub(r"[^\w\u0600-\u06FF ]+", " ", (title or "").lower())
+    return " ".join(t.split())
+
+
+def _pool_corroborating_rows(items):
+    """Two cards, one story, two outlets: the second outlet is the corroboration.
+
+    2027-01-02 09:45 (main): measured on the 230 article-less cards, 18 of them are the same story on
+    two different domains («اقتران القمر والمشتري» on akhbaar24 + sabq + fananews, «ماسي وسبيس إكس» on
+    cnbcarabia + annahar). Each row counted itself single-source while the story had two independent
+    outlets, and the two cards would have been two pages for one event. The rows are matched here, the
+    sibling's article urls are pooled into the lead row, and every other row of the group is marked
+    `duplicate_of` so the page writer makes one page, not two.
+    """
+    import difflib
+    keys = [(it, _story_key(it.get("title_ar") or it.get("title") or "")) for it in items]
+    groups, used = [], set()
+    for i, (it, k) in enumerate(keys):
+        if i in used or not k:
+            continue
+        group = [i]
+        for j in range(i + 1, len(keys)):
+            if j in used:
+                continue
+            other, ok = keys[j]
+            if not ok:
+                continue
+            if difflib.SequenceMatcher(None, k, ok).ratio() >= STORY_MATCH_RATIO:
+                group.append(j)
+        if len(group) > 1:
+            groups.append(group)
+            used.update(group)
+    pooled = 0
+    for group in groups:
+        rows = [items[i] for i in group]
+        # the lead is the row that already has the most article links, then the newest
+        rows.sort(key=lambda r: (-len([o for o in (r.get("outlets") or [])
+                                       if isinstance(o, dict) and str(o.get("article_url") or "").strip()]),
+                                 str(r.get("first_published") or "")))
+        lead = rows[0]
+        have = {(o.get("domain") or "").lower() for o in (lead.get("outlets") or []) if isinstance(o, dict)}
+        for r in rows[1:]:
+            for o in (r.get("outlets") or []):
+                if not isinstance(o, dict):
+                    continue
+                u = str(o.get("article_url") or "").strip()
+                d = str(o.get("domain") or "").strip().lower()
+                if not u or (d and d in have):
+                    continue
+                lead.setdefault("outlets", []).append({"name": o.get("name") or d, "url": o.get("url") or u,
+                                                       "domain": d, "article_url": u,
+                                                       "same_story_from": (r.get("slug") or r.get("title_ar"))})
+                if d:
+                    have.add(d)
+                pooled += 1
+            r["duplicate_of"] = lead.get("slug") or lead.get("title_ar")
+            r["duplicate_note"] = "same story as %s, matched on the headline; its outlets count for that row" % (
+                lead.get("slug") or (lead.get("title_ar") or "")[:60])
+        lead["same_story_rows"] = [r.get("slug") or (r.get("title_ar") or "")[:60] for r in rows[1:]]
+    if groups:
+        print("trends-publish: %d story groups matched, %d outlet links pooled" % (len(groups), pooled))
+    return groups
+
+
 def _check_article_links(items, budget=None):
-    """Write `article_url_status` and `article_url_ok` on every outlet that has an article_url."""
+    """Write `article_url_status`, `article_url_state` and `article_url_ok` on every outlet that has one."""
     limit = LINK_CHECK_BUDGET if budget is None else budget
     todo = []
     for it in items:
@@ -2706,9 +2813,14 @@ def _check_article_links(items, budget=None):
         return 0
     with ThreadPoolExecutor(max_workers=8) as ex:
         codes = list(ex.map(lambda o: _link_status(str(o["article_url"]).strip()), todo))
-    for o, c in zip(todo, codes):
+    states = []
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        states = list(ex.map(lambda p: _link_state(str(p[0]["article_url"]).strip(), p[1]),
+                             zip(todo, codes)))
+    for o, c, (state, _st) in zip(todo, codes, states):
         o["article_url_status"] = c
-        o["article_url_ok"] = _link_ok(c)
+        o["article_url_state"] = state
+        o["article_url_ok"] = (state == "ok")
     return len(todo)
 
 
@@ -2736,7 +2848,7 @@ def _final_source_truth(items):
             urls.append(_lead_link)
         _src_domains = {_reg_domain(_outlet_domain(u)) for u in urls}
         _src_domains.discard("")
-        _linked, _named, _refused, _dead = [], [], [], []
+        _linked, _named, _refused, _dead, _gone, _unreachable = [], [], [], [], [], []
         for o in it.get("outlets") or []:
             if not isinstance(o, dict):
                 _named.append(str(o))
@@ -2749,7 +2861,16 @@ def _final_source_truth(items):
             # 2027-01-02 03:45 (main): المنفذ بيقوّي الصف بس لما رابطه شغال. الرابط اللي
             # السيرفر رد عليه بـ٤٠٣/٤٠٦/٤٢٩ شغال (الصفحة موجودة)، واللي ٤٠٤/٥xx/مفيش اتصال مش شغال.
             if not o.get("article_url_ok"):
-                (_refused if o.get("article_url_status") in _LINK_REFUSED else _dead).append(_dom or _art)
+                _state = o.get("article_url_state") or (
+                    "refused" if o.get("article_url_status") in _LINK_REFUSED else "link_dead")
+                if _state == "refused":
+                    _refused.append(_dom or _art)
+                elif _state == "publisher_unreachable":
+                    _unreachable.append(_dom or _art)
+                elif _state == "publisher_gone":
+                    _gone.append(_dom or _art)
+                else:
+                    _dead.append(_dom or _art)
                 continue
             if _dom and _dom not in _linked:
                 _linked.append(_dom)
@@ -2777,14 +2898,20 @@ def _final_source_truth(items):
         it["corroborating_outlets"] = _linked
         it["article_links_refused"] = _refused
         it["article_links_dead"] = _dead
+        it["article_links_gone"] = _gone
+        it["article_links_unreachable"] = _unreachable
+        # 2027-01-02 09:25 (main): a row whose only sources are unreachable is not refused - it is
+        # waiting for a publisher to come back. The state is written so a reader can tell the two apart.
+        it["waiting_on_publisher"] = bool(_unreachable) and not _linked and not _dead and not _gone
         if it["insufficient_corroboration"]:
             it["insufficient_corroboration_reason"] = (
                 "%d outlet%s with a working article link%s; %d refused the automated client%s; "
-                "%d dead; %d source url%s (%s); %d name%s with no link"
+                "%d dead; %d gone; %d unreachable (publisher down); %d source url%s (%s); "
+                "%d name%s with no link"
                 % (len(_linked), "" if len(_linked) == 1 else "s",
                    (" (" + ", ".join(_linked) + ")") if _linked else "",
                    len(_refused), (" (" + ", ".join(_refused) + ")") if _refused else "",
-                   len(_dead),
+                   len(_dead), len(_gone), len(_unreachable),
                    len(set(urls)), "" if len(set(urls)) == 1 else "s",
                    ", ".join(sorted(_src_domains)) or "none",
                    len(_named), "" if len(_named) == 1 else "s"))
@@ -4553,6 +4680,8 @@ def enrich(payload):
     _all_outlets = [o if isinstance(o, dict) else {"name": str(o)}
                     for it in items for o in (it.get("outlets") or [])]
     resolve_article_urls(items)
+    # 2027-01-02 09:45 (main): the same story on two outlets is one story with two sources.
+    _matched = _pool_corroborating_rows(items)
     # 2027-01-02 03:45 (main): a link is checked before it is allowed to corroborate.
     _checked = _check_article_links(items)
     if _checked:
