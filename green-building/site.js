@@ -1,5 +1,6 @@
 /* حركة الموقع: شريط تقدّم · ظهور تدريجي · عدّادات تتحرك. بلا مكتبات. */
 (function(){
+  document.documentElement.classList.add('js');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* شريط تقدّم القراءة */
@@ -38,6 +39,11 @@
     }, {rootMargin:'0px 0px -8% 0px', threshold:.05});
     reveal.forEach(function(el){ io.observe(el); });
   }
+
+  /* فتيل أمان: لو الأوبزرفر ما اشتغلش لأي سبب، كل حاجة تظهر بعد ١.٢ ثانية */
+  setTimeout(function(){
+    reveal.forEach(function(el){ el.classList.add('in'); });
+  }, 1200);
 
   /* العدّادات */
   var nums = document.querySelectorAll('.dash .d .n');
