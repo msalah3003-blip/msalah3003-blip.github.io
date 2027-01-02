@@ -1929,6 +1929,31 @@ def _ld_sections():
     return _m
 
 
+def _section_keywords():
+    """٢/١ ٠٢:٣٣ (main): جدول كلمات صريح للاستنتاج — كل صف: كلمة -> قسم. مفيش استنتاج من
+    غير صف، والقايمة بيانات في `data/trends/section-keywords.json` عشان أي توسيع يبان."""
+    _p = os.path.join(ROOT, "data", "trends", "section-keywords.json")
+    try:
+        with open(_p, encoding="utf-8") as _f:
+            _rows = json.load(_f)
+    except Exception:  # noqa: BLE001
+        return []
+    return [(_r["keyword"], _r["section"]) for _r in _rows
+            if isinstance(_r, dict) and _r.get("keyword") and _r.get("section")]
+
+
+def _infer_section(title, rows):
+    """قسم واحد بس لو العنوان لمَس قسم واحد. صفر أو أكتر من قسم -> None (زي ما main طلب)."""
+    hits = {}
+    for _kw, _sec in rows:
+        if _kw in title:
+            hits.setdefault(_sec, []).append(_kw)
+    if len(hits) != 1:
+        return None
+    _sec, _kws = next(iter(hits.items()))
+    return _sec, _kws[0]
+
+
 def backfill_ld(dry=True, limit=None):
     """٢/١ ٠٢:٣٠ (main): الصفحات الموجودة على الديسك اتبنت قبل `articleSection`، والمولّد
     بيتخطى المنشور — فمش هتتصلح لوحدها. الباكفِل بيعيد كتابة الـld (القسم + canonical من
@@ -1936,6 +1961,8 @@ def backfill_ld(dry=True, limit=None):
     بيحسب قبل/بعد وبيقول الرقم، و`dry=True` بيقيس من غير كتابة."""
     _sec = _ld_sections()
     _ovr = _canon_overrides()
+    _krows = _section_keywords()
+    _inferred = []
     _pages = sorted(glob.glob(os.path.join(OUTDIR, "*", "index.html")))
     if limit:
         _pages = _pages[:limit]
@@ -1958,6 +1985,15 @@ def backfill_ld(dry=True, limit=None):
         if _want_canon and _cur != _want_canon.rstrip("/"):
             _new = re.sub(r'(rel="canonical" href=")[^"]+(")',
                           lambda mm: mm.group(1) + _want_canon + mm.group(2), _new, count=1)
+        if not _want_sec:
+            # ٢/١ (main): استنتاج من جدول كلمات صريح، بيتسجل في `inferred-sections.json`.
+            _tt = re.search(r"(?is)<title>(.*?)</title>", _h)
+            _title = re.sub(r"\s+", " ", _tt.group(1)).strip() if _tt else ""
+            _inf = _infer_section(_title, _krows) if _title else None
+            if _inf:
+                _want_sec = _inf[0]
+                _inferred.append({"slug": _slug, "section": _inf[0], "keyword": _inf[1],
+                                  "title": _title[:120]})
         if _want_sec:
             _new = _add_article_section(_new, _want_sec)
         else:
@@ -1967,9 +2003,16 @@ def backfill_ld(dry=True, limit=None):
             if not dry:
                 with open(_p, "w", encoding="utf-8") as _f:
                     _f.write(_new)
+    if _inferred and not dry:
+        try:
+            _rp = os.path.join(ROOT, "data", "trends", "inferred-sections.json")
+            with open(_rp, "w", encoding="utf-8") as _rf:
+                json.dump(_inferred, _rf, ensure_ascii=False, indent=1)
+        except Exception as _ie:  # noqa: BLE001
+            print("backfill-ld: سجل الاستنتاج ما اتكتبش (%s)" % type(_ie).__name__)
     print("backfill-ld: %d صفحة · فيها BreadcrumbList قبل: %d · فيها articleSection قبل: %d · "
-          "اتغيرت: %d · من غير قسم معروف: %d%s"
-          % (len(_pages), _before_bc, _before_sec, _changed, _no_section,
+          "اتغيرت: %d · قسم مستنتج: %d · من غير قسم معروف: %d%s"
+          % (len(_pages), _before_bc, _before_sec, _changed, len(_inferred), _no_section,
              " (dry)" if dry else ""))
     return _changed
 
