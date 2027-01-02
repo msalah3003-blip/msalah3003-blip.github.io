@@ -48,28 +48,6 @@ except OSError:
     MIRRORED = set()
 
 
-# 2027-01-02: a mirrored section has no files in the staged site, so title_of() finds nothing and
-# the home page printed the raw slug - an English folder name in an Arabic list. The five that were
-# already mirrored never showed this because they were reached through the section walk; the ones
-# added today are only ever listed from MIRRORED. Labels live here, one line each, no network call
-# at build time.
-MIRRORED_LABELS = {
-    'qasas-al-anbiya': 'قصص الأنبياء بالدليل',
-    'arabic-animal-world': 'عالم الحيوان بالعربي',
-    'brands': 'كل المواقع والقنوات',
-    'fb-groups': 'بوستات جروبات فيسبوك',
-    'fiqh-bebasata': 'فقه ببساطة',
-    'khatawat-alsafha': 'حلول كتب التقييمات',
-    'laab': 'لعب — ألعاب قديمة',
-    'lisan': 'لسان — امتحانات اللغات',
-    'mokhtar-uloom': 'مختبر العلوم',
-    'sharh-bebasata': 'شروحات ببساطة — حاسبات وتجارب',
-    'simple-explainers': 'شروحات ببساطة — فيزياء وقراءة',
-    'trend-engine': 'نبض الترند',
-    'waraqat-nahw': 'أوراق عمل نحو',
-}
-
-
 def is_section(base, name):
     if name in SKIP or name.startswith('.'):
         return False
@@ -229,8 +207,7 @@ def section_list_block(sections, base):
     seen = {n for n, _ in sections}
     extra = sorted(MIRRORED - seen)
     for name in extra:
-        label = MIRRORED_LABELS.get(name, name)
-        rows.append('<li><a href="/%s/">%s</a></li>' % (html.escape(name), html.escape(label)))
+        rows.append('<li><a href="/%s/">%s</a></li>' % (html.escape(name), html.escape(name)))
     return (ROOT_MARK[0] + '\n<nav class="all-sections" aria-label="كل الأقسام">'
             '<h2>كل الأقسام (%d)</h2><ul>\n' % (len(sections) + len(extra))
             + '\n'.join(rows) + '\n</ul></nav>\n' + ROOT_MARK[1])
