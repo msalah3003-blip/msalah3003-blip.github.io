@@ -61,6 +61,15 @@ def _as_list(v):
     return list(v)
 
 
+def _paras_with_note(ar):
+    """المتن + سطر تغطية عربية واحدة لو السجل فيه `coverage_note` (main، ٢/١)."""
+    ps = _as_list(ar.get("body"))
+    note = (ar.get("coverage_note") or "").strip()
+    if note and note not in ps:
+        ps = ps + [note]
+    return ps
+
+
 def to_story(rec):
     ar = (rec.get("langs") or {}).get("ar") or {}
     img = rec.get("image") or {}
@@ -79,7 +88,7 @@ def to_story(rec):
         "caption_url": img.get("source_page", ""),
         "license": img.get("license", ""),
         "alt": img.get("alt", ""),
-        "paras": _as_list(ar.get("body")),
+        "paras": _paras_with_note(ar),
         "update_of": ar.get("update_of") or None,
         "numbers": [[n.get("label", ""), n.get("value", "")] for n in (ar.get("numbers") or [])],
         "quote": ({"qlead": q.get("lead", ""), "text": q.get("text", ""),
