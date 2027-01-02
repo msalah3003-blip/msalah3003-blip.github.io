@@ -1931,18 +1931,11 @@ def gate_record(rec, queue):
         # خبر زي كوسبي مش موجود بالعربي = سبق مش عيب. الشرط: مصدرين مقروءين بأي لغة
         # + سطر في المتن يقول إن التغطية العربية ما تناولتش الخبر (الحقيقة تتقال مش تتخفي).
         if not any(is_arabic_source(s) for s in srcs):
-            # ٢/١ ١٠:٠٠ (main): `no_arabic_source` بقت شرط على حقل مش سبب رفض.
-            # موقع عربي بيرفض موضوع لأنه مالوش تغطية عربية بيمنع نفسه من أكتر حاجة بيتميز بيها.
-            # الرفض بقى على **الصمت** مش على الواقع: `coverage_note` موجود → السجل بيعدي
-            # والسطر بيتطبع في المتن (render_new.to_story). غايب → `missing_coverage_note`.
             _body_txt = " ".join(body.get("body") or [])
-            _note = (body.get("coverage_note") or "").strip()
-            _disclosed = bool(_note) or bool(re.search(r"لم يصدر تعليق عربي|التغطية العربية لم تتناول|"
-                                                       r"لم تتناول التغطية العربية|لم تنشر تغطية عربية", _body_txt))
-            if len(pubs) < 2:
-                bad.append("single_accessible_source")
-            elif not _disclosed:
-                bad.append("missing_coverage_note")
+            _disclosed = bool(re.search(r"لم يصدر تعليق عربي|التغطية العربية لم تتناول|"
+                                        r"لم تتناول التغطية العربية|لم تنشر تغطية عربية", _body_txt))
+            if not (_disclosed and len(pubs) >= 2):
+                bad.append("single_accessible_source" if len(pubs) < 2 else "no_arabic_source")
         # 2026-12-27 (main): an official statement carried by two outlets is normal newsroom
         # sourcing, and refusing it would block most Egyptian news. What the gate refuses is the
         # same statement dressed as independent verification. So two outlets count when the record
