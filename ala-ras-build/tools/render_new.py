@@ -251,6 +251,15 @@ def write_pages(published, site_dir, write, all_recs=None, roundup_writer=None):
         _html = RD.article_page(site_dir, to_story(rec), stories)
         if _html is None:            # سجل بلا تاريخ نشر: اتخطى واتطبع، البناء بيكمّل
             continue
+        # ٢/١ ١٧:٢٩ (main: «الموقع واقف»): gen.write بيعمل استبدال نصي على
+        # `<meta name="robots" content="index,follow…">` عشان يحوّل صفحة فاشلة في
+        # البوابة لـnoindex. قالب render_design بيطلع **بلا** وسم robots خالص
+        # (build_seo هو اللي بيحطه في آخر البناء)، فالاستبدال مالقيش حاجة والحارس
+        # وقف البناء كله على nineveh. بنكتب الوسم القياسي هنا؛ build_seo بيشيله
+        # ويحط نسخته في آخر البناء زي ما كان.
+        if _html and 'name="robots"' not in _html and '</head>' in _html:
+            _html = _html.replace('</head>', '<meta name="robots" content="index,follow,'
+                                  'max-image-preview:large,max-snippet:-1,max-video-preview:-1"/>\n</head>', 1)
         _html = _with_unread_note(_html, rec.get("slug"), "ar")
         if str(rec.get("slug") or "").startswith("trend-"):
             _html = _with_trend_badge(_html)
