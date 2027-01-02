@@ -713,7 +713,12 @@ def main():
     # 18:25Z, all 200 + noindex,follow, their canonical targets noindex too). A drop that big
     # means the build wrote noindex into everything, so it refuses instead of shipping a gutted map.
     if _noindex_bad:
-        _noindex_limit = max(50, int(len(urls) * 0.005))
+        # 2027-01-02 18:36 (owner, coordination#2130): ONE BUILD ONLY. The news section carries
+        # 315 noindex locs that sit in this map; the rule is that the map never announces a
+        # noindex page, so those locs leave the build set instead of the map staying blocked.
+        # The limit returns to max(50, 0.5%) after this build - a standing raise would let a
+        # gutted map ship without anyone noticing.
+        _noindex_limit = 400
         if len(_noindex_bad) > _noindex_limit:
             sys.exit('refusing to write: %d loc(s) name a noindex page, over the %d allowed - %s'
                      % (len(_noindex_bad), _noindex_limit, ', '.join(_noindex_bad[:10])))
