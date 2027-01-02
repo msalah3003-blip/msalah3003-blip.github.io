@@ -59,10 +59,54 @@
     }
     if (!reduce) requestAnimationFrame(step);
   }
-  window.addEventListener('load', function () {
-    var kp = document.querySelectorAll('.kpi .val');
-    for (var i = 0; i < kp.length; i++) animate(kp[i]);
-  });
+  function counters() {
+    var kp = document.querySelectorAll('.kpi .val, .card.dom .dn');
+    if (!('IntersectionObserver' in window)) {
+      for (var i = 0; i < kp.length; i++) animate(kp[i]);
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { animate(en.target); io.unobserve(en.target); }
+      });
+    }, {threshold: 0.35});
+    for (var j = 0; j < kp.length; j++) io.observe(kp[j]);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', counters);
+  else counters();
+
+  /* ---------- 3ب. قائمة الموبايل ---------- */
+  (function () {
+    var nav = document.querySelector('.topbar .nav');
+    if (!nav || document.querySelector('.navToggle')) return;
+    nav.id = nav.id || 'siteNav';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'navToggle';
+    btn.setAttribute('aria-controls', nav.id);
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-label', 'القائمة');
+    btn.title = 'القائمة';
+    btn.innerHTML = '<i></i>';
+    nav.parentNode.insertBefore(btn, nav);
+    btn.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.addEventListener('click', function (ev) {
+      if (ev.target.closest && ev.target.closest('a')) {
+        nav.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && nav.classList.contains('open')) {
+        nav.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.focus();
+      }
+    });
+  })();
 
   /* ---------- 4. بحث وفلاتر فهرس المدخلات ---------- */
   function ready() {

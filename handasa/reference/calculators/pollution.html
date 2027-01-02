@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head>
+<head><meta name="robots" content="noindex,follow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>حاسبة التلوث والانبعاثات — موسوعة المباني الخضراء</title>
@@ -57,258 +57,40 @@
   .btn.ghost{background:#fff;color:var(--green);border:1px solid var(--line)}
   .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
   .src{font-size:12px;color:var(--muted)}
+  .chartbox{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fbfdfc}
+  .chartcap{font-size:12.5px;font-weight:700;color:var(--green-d);margin-bottom:6px}
+  .chartbox svg{width:100%;height:auto;display:block}
   .src a{color:var(--green);word-break:break-all}
   .flag{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:20px;background:#fdecea;color:var(--red);border:1px solid #f5c6c0}
   .ok{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:20px;background:#e7f4ec;color:var(--green);border:1px solid #c6e2d2}
   .part{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:20px;background:#fdf3e3;color:var(--amber);border:1px solid #f0dcb6}
   .bar{height:8px;border-radius:6px;background:#e6ede9;overflow:hidden;margin-top:8px;display:flex}
+  @media(max-width:760px){
+    .chartbox{overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .chartbox svg{min-width:560px;width:560px;max-width:none}
+    .chartbox::before{content:"اسحب الرسم أفقيًا";display:block;font-size:11.5px;color:#5b6b63;padding-bottom:6px;text-align:center}
+  }
   @media print{ body{background:#fff;padding:0} .card{box-shadow:none;break-inside:avoid} .actions{display:none} }
 </style>
-<link rel="canonical" href="https://msalah3003-blip.github.io/handasa/reference/calculators/pollution.html">
-<link rel="stylesheet" href="../../assets/handasa.css">
-<link rel="stylesheet" href="../../assets/reveal-guard.css">
-<link rel="stylesheet" href="../../assets/site-fixes.css">
 </head>
 <body>
-<div class="wrap">
-
-<header class="top">
-  <div class="kicker">موسوعة هندسة المباني الخضراء · أداة 2 من 2</div>
-  <h1>حاسبة التلوث والانبعاثات والموارد</h1>
-  <p class="sub">انبعاثات غازات الدفيئة (نطاق 1 و2)، تسرب المبردات، ثاني أكسيد الكبريت، المياه، والمخلفات — مع كثافاتها لكل متر مربع.</p>
-</header>
-
-<section class="card">
-  <h2><span class="n">1</span> بيانات المبنى</h2>
-  <div class="grid g3">
-    <div>
-      <label>المساحة <span class="u">(m²)</span></label>
-      <input type="number" id="area" value="1440" min="1" step="10">
-    </div>
-    <div>
-      <label>عدد المستخدمين <span class="u">(فرد)</span></label>
-      <input type="number" id="users" value="120" min="1" step="1">
-    </div>
-    <div>
-      <label>سنة الحساب</label>
-      <input type="number" id="year" value="2026" min="2000" max="2100" step="1">
-    </div>
-  </div>
-</section>
-
-<section class="card">
-  <h2><span class="n">2</span> الطاقة (نطاق 2 و1)</h2>
-  <div class="grid g4">
-    <div>
-      <label>كهرباء <span class="u">(kWh/yr)</span></label>
-      <input type="number" id="elec" value="180000" min="0" step="1000">
-    </div>
-    <div>
-      <label>ديزل <span class="u">(L/yr)</span></label>
-      <input type="number" id="diesel" value="0" min="0" step="50">
-    </div>
-    <div>
-      <label>غاز طبيعي <span class="u">(m³/yr)</span></label>
-      <input type="number" id="gas" value="0" min="0" step="100">
-    </div>
-    <div>
-      <label>LPG <span class="u">(kg/yr)</span></label>
-      <input type="number" id="lpg" value="0" min="0" step="10">
-    </div>
-  </div>
-  <div class="grid g2" style="margin-top:14px">
-    <div>
-      <label>معامل انبعاث الشبكة <span class="u">(kgCO₂e/kWh)</span></label>
-      <select id="ef">
-        <option value="0.3803" selected>0.3803 — EEHC 2023/24 (مؤشر المحطات الحرارية، من تقرير 2024/25)</option>
-        <option value="0.55891">0.55891 — Ember 2025 (CO₂e، مزيج التوليد)</option>
-        <option value="0.411">0.411 — IFI v3.0 (Operating Margin)</option>
-        <option value="0.483">0.483 — IFI v3.0 (Build Margin)</option>
-        <option value="0">0 — إدخال يدوي</option>
-      </select>
-      <div style="font-size:.8rem;opacity:.8;margin-top:6px;line-height:1.7">الرسمي (EEHC): CO₂ فقط · حدود التوليد · سنة مالية يوليو–يونيو. Ember: CO₂e · محسوب من مزيج التوليد · سنة ميلادية. الفرق بينهما حدود ومنهجية، لا خطأ في أحدهما.</div>
-    </div>
-    <div>
-      <label>نسبة كبريت الديزل <span class="u">(% بالكتلة)</span></label>
-      <input type="number" id="sulfur" value="0.005" min="0" max="5" step="0.001">
-      <div class="hint">القيمة الافتراضية <b>مش متحقق</b> لمصر — استبدلها بمواصفة السولار عندك.</div>
-    </div>
-  </div>
-</section>
-
-<section class="card">
-  <h2><span class="n">3</span> مركبات التبريد</h2>
-  <div class="grid g3">
-    <div>
-      <label>نوع المبرد</label>
-      <select id="refType">
-        <option value="2088" selected>R-410A — GWP 2,088</option>
-        <option value="1774">R-407C — GWP 1,774</option>
-        <option value="1430">R-134a — GWP 1,430</option>
-        <option value="1810">R-22 — GWP 1,810</option>
-        <option value="675">R-32 — GWP 675</option>
-        <option value="3">R-290 (بروبان) — GWP 3</option>
-        <option value="1">R-744 (CO₂) — GWP 1</option>
-        <option value="0">لا يوجد / لا يُحسب</option>
-      </select>
-    </div>
-    <div>
-      <label>إجمالي الشحنة <span class="u">(kg)</span></label>
-      <input type="number" id="refCharge" value="40" min="0" step="1">
-    </div>
-    <div>
-      <label>نسبة التسرب السنوي <span class="u">(%/yr)</span></label>
-      <input type="number" id="refLeak" value="5" min="0" max="100" step="0.5">
-      <div class="hint">5–10% شائع للأنظمة الصغيرة. استخدم قيمة الصيانة عندك.</div>
-    </div>
-  </div>
-</section>
-
-<section class="card">
-  <h2><span class="n">4</span> المياه والمخلفات</h2>
-  <div class="grid g4">
-    <div>
-      <label>استهلاك المياه <span class="u">(m³/yr)</span></label>
-      <input type="number" id="water" value="2400" min="0" step="50">
-    </div>
-    <div>
-      <label>مخلفات بناء وهدم <span class="u">(طن/yr)</span></label>
-      <input type="number" id="waste" value="0" min="0" step="5">
-    </div>
-    <div>
-      <label>نسبة التدوير <span class="u">(%)</span></label>
-      <input type="number" id="diversion" value="0" min="0" max="100" step="5">
-    </div>
-    <div>
-      <label>معامل NOx <span class="u">(g/kWh) اختياري</span></label>
-      <input type="number" id="nox" value="0" min="0" step="0.01">
-      <div class="hint">بلا افتراضي — يحتاج مصدرًا موثقًا.</div>
-    </div>
-  </div>
-</section>
-
-<section class="card">
-  <h2><span class="n">5</span> النتائج</h2>
-  <div class="stats">
-    <div class="stat">
-      <div class="k">إجمالي الانبعاثات</div>
-      <div class="v" id="total">—<small> tCO₂e/yr</small></div>
-    </div>
-    <div class="stat">
-      <div class="k">كثافة الانبعاث</div>
-      <div class="v" id="intensity">—<small> kgCO₂e/m²·yr</small></div>
-    </div>
-    <div class="stat">
-      <div class="k">نصيب الفرد</div>
-      <div class="v" id="perCap">—<small> kgCO₂e/فرد·yr</small></div>
-    </div>
-    <div class="stat">
-      <div class="k">مياه لكل فرد</div>
-      <div class="v" id="waterPer">—<small> L/فرد·يوم</small></div>
-    </div>
-  </div>
-
-  <table style="margin-top:18px">
-    <thead><tr><th>المصدر</th><th>الكمية</th><th>المعامل</th><th>kgCO₂e/yr</th><th>الحصة</th></tr></thead>
-    <tbody id="breakdown"></tbody>
-    <tfoot>
-      <tr style="font-weight:800;background:#fafcfb">
-        <td>الإجمالي</td><td></td><td></td><td id="sumKg" class="mono">—</td><td>100%</td>
-      </tr>
-    </tfoot>
-  </table>
-  <div class="bar" id="shareBar"></div>
-
-  <div class="grid g3" style="margin-top:18px">
-    <div class="stat"><div class="k">ثاني أكسيد الكبريت SO₂</div><div class="v" id="so2">—<small> kg/yr</small></div></div>
-    <div class="stat"><div class="k">أكاسيد النيتروجين NOx</div><div class="v" id="noxOut">—<small> kg/yr</small></div></div>
-    <div class="stat"><div class="k">جسيمات PM (تقديري)</div><div class="v" id="pmOut">—<small> kg/yr</small></div></div>
-  </div>
-
-  <div class="grid g3" style="margin-top:14px">
-    <div class="stat"><div class="k">مخلفات معاد تدويرها</div><div class="v" id="diverted">—<small> طن</small></div></div>
-    <div class="stat"><div class="k">مخلفات إلى المدفن</div><div class="v" id="landfill">—<small> طن</small></div></div>
-    <div class="stat"><div class="k">نسبة التحويل</div><div class="v" id="divRate">—<small> %</small></div></div>
-  </div>
-
-  <div class="note" id="compareNote" style="display:none"></div>
-</section>
-
-<section class="card">
-  <h2><span class="n">6</span> مقارنة بخط الأساس (اختياري)</h2>
-  <div class="grid g2">
-    <div>
-      <label>إجمالي انبعاثات خط الأساس <span class="u">(tCO₂e/yr)</span></label>
-      <input type="number" id="baseline" value="0" min="0" step="1">
-    </div>
-    <div>
-      <label>&nbsp;</label>
-      <div class="hint" style="margin-top:8px">اتركه صفرًا لو لا تريد المقارنة. عند الإدخال تُحسب نسبة الخفض وقيمة الكربون المتفادي.</div>
-    </div>
-  </div>
-</section>
-
-<section class="card">
-  <h2><span class="n">7</span> المعادلات</h2>
+<div class="wrap"> <header class="top"> <div class="kicker">موسوعة هندسة المباني الخضراء · أداة 2 من 2</div> <h1>حاسبة التلوث والانبعاثات والموارد</h1> <p class="sub">انبعاثات غازات الدفيئة (نطاق 1 و2)، تسرب المبردات، ثاني أكسيد الكبريت، المياه، والمخلفات — مع كثافاتها لكل متر مربع.</p>
+</header> <section class="card"> <h2><span class="n">1</span> بيانات المبنى</h2> <div class="grid g3"> <div> <label>المساحة <span class="u">(m²)</span></label> <input type="number" id="area" value="1440" min="1" step="10"> </div> <div> <label>عدد المستخدمين <span class="u">(فرد)</span></label> <input type="number" id="users" value="120" min="1" step="1"> </div> <div> <label>سنة الحساب</label> <input type="number" id="year" value="2026" min="2000" max="2100" step="1"> </div> </div>
+</section> <section class="card"> <h2><span class="n">2</span> الطاقة (نطاق 2 و1)</h2> <div class="grid g4"> <div> <label>كهرباء <span class="u">(kWh/yr)</span></label> <input type="number" id="elec" value="180000" min="0" step="1000"> </div> <div> <label>ديزل <span class="u">(L/yr)</span></label> <input type="number" id="diesel" value="0" min="0" step="50"> </div> <div> <label>غاز طبيعي <span class="u">(m³/yr)</span></label> <input type="number" id="gas" value="0" min="0" step="100"> </div> <div> <label>LPG <span class="u">(kg/yr)</span></label> <input type="number" id="lpg" value="0" min="0" step="10"> </div> </div> <div class="grid g2" style="margin-top:14px"> <div> <label>معامل انبعاث الشبكة <span class="u">(kgCO₂e/kWh)</span></label> <select id="ef"> <option value="0.3803" selected>0.3803 — EEHC 2023/24 (مؤشر المحطات الحرارية، من تقرير 2024/25)</option> <option value="0.55891">0.55891 — Ember 2025 (CO₂e، مزيج التوليد)</option> <option value="0.411">0.411 — IFI v3.0 (Operating Margin)</option> <option value="0.483">0.483 — IFI v3.0 (Build Margin)</option> <option value="0">0 — إدخال يدوي</option> </select> <div style="font-size:.8rem;opacity:.8;margin-top:6px;line-height:1.7">الرسمي (EEHC): CO₂ فقط · حدود التوليد · سنة مالية يوليو–يونيو. Ember: CO₂e · محسوب من مزيج التوليد · سنة ميلادية. الفرق بينهما حدود ومنهجية، لا خطأ في أحدهما.</div> </div> <div> <label>نسبة كبريت الديزل <span class="u">(% بالكتلة)</span></label> <input type="number" id="sulfur" value="0.005" min="0" max="5" step="0.001"> <div class="hint">القيمة الافتراضية <b>مش متحقق</b> لمصر — استبدلها بمواصفة السولار عندك.</div> </div> </div>
+</section> <section class="card"> <h2><span class="n">3</span> مركبات التبريد</h2> <div class="grid g3"> <div> <label>نوع المبرد</label> <select id="refType"> <option value="2088" selected>R-410A — GWP 2,088</option> <option value="1774">R-407C — GWP 1,774</option> <option value="1430">R-134a — GWP 1,430</option> <option value="1810">R-22 — GWP 1,810</option> <option value="675">R-32 — GWP 675</option> <option value="3">R-290 (بروبان) — GWP 3</option> <option value="1">R-744 (CO₂) — GWP 1</option> <option value="0">لا يوجد / لا يُحسب</option> </select> </div> <div> <label>إجمالي الشحنة <span class="u">(kg)</span></label> <input type="number" id="refCharge" value="40" min="0" step="1"> </div> <div> <label>نسبة التسرب السنوي <span class="u">(%/yr)</span></label> <input type="number" id="refLeak" value="5" min="0" max="100" step="0.5"> <div class="hint">5–10% شائع للأنظمة الصغيرة. استخدم قيمة الصيانة عندك.</div> </div> </div>
+</section> <section class="card"> <h2><span class="n">4</span> المياه والمخلفات</h2> <div class="grid g4"> <div> <label>استهلاك المياه <span class="u">(m³/yr)</span></label> <input type="number" id="water" value="2400" min="0" step="50"> </div> <div> <label>مخلفات بناء وهدم <span class="u">(طن/yr)</span></label> <input type="number" id="waste" value="0" min="0" step="5"> </div> <div> <label>نسبة التدوير <span class="u">(%)</span></label> <input type="number" id="diversion" value="0" min="0" max="100" step="5"> </div> <div> <label>معامل NOx <span class="u">(g/kWh) اختياري</span></label> <input type="number" id="nox" value="0" min="0" step="0.01"> <div class="hint">بلا افتراضي — يحتاج مصدرًا موثقًا.</div> </div> </div>
+</section> <section class="card"> <h2><span class="n">5</span> النتائج</h2> <div class="stats"> <div class="stat"> <div class="k">إجمالي الانبعاثات</div> <div class="v" id="total">—<small> tCO₂e/yr</small></div> </div> <div class="stat"> <div class="k">كثافة الانبعاث</div> <div class="v" id="intensity">—<small> kgCO₂e/m²·yr</small></div> </div> <div class="stat"> <div class="k">نصيب الفرد</div> <div class="v" id="perCap">—<small> kgCO₂e/فرد·yr</small></div> </div> <div class="stat"> <div class="k">مياه لكل فرد</div> <div class="v" id="waterPer">—<small> L/فرد·يوم</small></div> </div> </div> <table style="margin-top:18px"> <thead><tr><th>المصدر</th><th>الكمية</th><th>المعامل</th><th>kgCO₂e/yr</th><th>الحصة</th></tr></thead> <tbody id="breakdown"></tbody> <tfoot> <tr style="font-weight:800;background:#fafcfb"> <td>الإجمالي</td><td></td><td></td><td id="sumKg" class="mono">—</td><td>100%</td> </tr> </tfoot> </table> <div class="bar" id="shareBar"></div> <div class="chartbox"> <div class="chartcap">توزيع الانبعاثات على المصادر (kgCO₂e/yr)</div> <svg id="chartCo2" viewBox="0 0 640 250" role="img" aria-label="مخطط دائري لتوزيع الانبعاثات على المصادر"></svg> </div> <div class="grid g3" style="margin-top:18px"> <div class="stat"><div class="k">ثاني أكسيد الكبريت SO₂</div><div class="v" id="so2">—<small> kg/yr</small></div></div> <div class="stat"><div class="k">أكاسيد النيتروجين NOx</div><div class="v" id="noxOut">—<small> kg/yr</small></div></div> <div class="stat"><div class="k">جسيمات PM (تقديري)</div><div class="v" id="pmOut">—<small> kg/yr</small></div></div> </div> <div class="grid g3" style="margin-top:14px"> <div class="stat"><div class="k">مخلفات معاد تدويرها</div><div class="v" id="diverted">—<small> طن</small></div></div> <div class="stat"><div class="k">مخلفات إلى المدفن</div><div class="v" id="landfill">—<small> طن</small></div></div> <div class="stat"><div class="k">نسبة التحويل</div><div class="v" id="divRate">—<small> %</small></div></div> </div> <div class="note" id="compareNote" style="display:none"></div>
+</section> <section class="card"> <h2><span class="n">6</span> مقارنة بخط الأساس (اختياري)</h2> <div class="grid g2"> <div> <label>إجمالي انبعاثات خط الأساس <span class="u">(tCO₂e/yr)</span></label> <input type="number" id="baseline" value="0" min="0" step="1"> </div> <div> <label>&nbsp;</label> <div class="hint" style="margin-top:8px">اتركه صفرًا لو لا تريد المقارنة. عند الإدخال تُحسب نسبة الخفض وقيمة الكربون المتفادي.</div> </div> </div>
+</section> <section class="card"> <h2><span class="n">7</span> المعادلات</h2>
 <pre>CO2_fuel      = Q_fuel × EF_fuel                       [kgCO2/yr]
 CO2e_elect    = E_kWh × EF_grid                        [kgCO2e/yr]
 CO2e_refrig   = Charge_kg × Leak_%/100 × GWP           [kgCO2e/yr]
 SO2           = m_fuel_kg × S_% × (64/32)              [kg/yr]
 Water_per_cap = (m3 × 1000) / (users × 365)            [L/person·day]
 Intensity     = Total_CO2e / Area                      [kgCO2e/m²·yr]
-Diversion     = Recycled / Total_waste × 100           [%]</pre>
-  <div class="hint">64/32 = نسبة الكتلة الجزيئية لـ SO₂ إلى الكبريت. كل ذرة كبريت تعطي جزيئًا واحدًا من SO₂.</div>
-</section>
-
-<section class="card">
-  <h2><span class="n">8</span> المعاملات ومصادرها</h2>
-  <table>
-    <thead><tr><th>المعامل</th><th>القيمة</th><th>المصدر</th><th>الحالة</th></tr></thead>
-    <tbody>
-      <tr>
-        <td>شدة كربون الشبكة (مصر)</td><td class="mono">0.55891 kgCO₂e/kWh</td>
-        <td class="src">Ember / Our World in Data — Egypt 2025<br><a href="https://ourworldindata.org/grapher/carbon-intensity-electricity">ourworldindata.org/grapher/carbon-intensity-electricity</a></td>
-        <td><span class="ok">متحقق</span></td>
-      </tr>
-      <tr>
-        <td>ديزل / غاز / LPG</td><td class="mono">2.68 kg/L · 1.94 kg/m³ · 2.98 kg/kg</td>
-        <td class="src">IPCC 2006 Vol.2 Table 2.2 (74,100 · 56,100 · 63,100 kgCO₂/TJ) مع Table 1.2 (43.0 · 48.0 · 47.3 TJ/Gg)<br><a href="https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf">ipcc-nggip.iges.or.jp — Vol.2 Ch.2</a></td>
-        <td><span class="ok">متحقق</span></td>
-      </tr>
-      <tr>
-        <td>GWP للمبردات</td><td class="mono">R-410A 2,088 · R-32 675 · R-134a 1,430</td>
-        <td class="src">IPCC AR4 (100 سنة) كما في لائحة الاتحاد الأوروبي F-Gas 517/2014<br><a href="https://eur-lex.europa.eu/eli/reg/2014/517/oj/eng">eur-lex.europa.eu — Regulation 517/2014</a></td>
-        <td><span class="ok">متحقق</span></td>
-      </tr>
-      <tr>
-        <td>نسبة كبريت الديزل</td><td class="mono">0.005 %</td>
-        <td class="src">لم أتحقق من مواصفة السولار المصري — عدّلها</td>
-        <td><span class="flag">مش متحقق</span></td>
-      </tr>
-      <tr>
-        <td>معامل NOx وPM</td><td class="mono">بلا افتراضي</td>
-        <td class="src">يعتمد على تكنولوجيا الاحتراق. المرجع: EMEP/EEA Guidebook 2023<br><a href="https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023">eea.europa.eu — EMEP/EEA Guidebook 2023</a></td>
-        <td><span class="flag">مش متحقق</span></td>
-      </tr>
-      <tr>
-        <td>حدود جودة الهواء (للمقارنة)</td><td class="mono">PM2.5 · NO₂ · SO₂</td>
-        <td class="src">WHO Global Air Quality Guidelines 2021 — حدود تركيز، لا تُقارن مباشرة بالانبعاثات الكتلية<br><a href="https://www.who.int/publications/i/item/9789240034228">who.int — AQG 2021</a></td>
-        <td><span class="ok">متحقق</span></td>
-      </tr>
-    </tbody>
-  </table>
-  <div class="note">
-    <b>حدود الحاسبة:</b> لا تحسب الكربون المتجسد للمواد، ولا انبعاثات النقل، ولا الميثان من المدفن. الحصص المئوية للنطاق 1 و2 فقط. مقارنة الانبعاثات الكتلية بحدود WHO تحتاج تحويلًا إلى تركيز عبر نموذج تشتت — وهو خارج نطاق هذه الأداة.
-  </div>
-  <div class="actions">
-    <button class="btn ghost" id="reset">إعادة الضبط</button>
-    <button class="btn" id="print">طباعة / PDF</button>
-  </div>
-</section>
-
-</div>
-
-<script>
+Diversion     = Recycled / Total_waste × 100           [%]</pre> <div class="hint">64/32 = نسبة الكتلة الجزيئية لـ SO₂ إلى الكبريت. كل ذرة كبريت تعطي جزيئًا واحدًا من SO₂.</div>
+</section> <section class="card"> <h2><span class="n">8</span> المعاملات ومصادرها</h2> <table> <thead><tr><th>المعامل</th><th>القيمة</th><th>المصدر</th><th>الحالة</th></tr></thead> <tbody> <tr> <td>شدة كربون الشبكة (مصر)</td><td class="mono">0.55891 kgCO₂e/kWh</td> <td class="src">Ember / Our World in Data — Egypt 2025<br><a href="https://ourworldindata.org/grapher/carbon-intensity-electricity">ourworldindata.org/grapher/carbon-intensity-electricity</a></td> <td><span class="ok">متحقق</span></td> </tr> <tr> <td>ديزل / غاز / LPG</td><td class="mono">2.68 kg/L · 1.94 kg/m³ · 2.98 kg/kg</td> <td class="src">IPCC 2006 Vol.2 Table 2.2 (74,100 · 56,100 · 63,100 kgCO₂/TJ) مع Table 1.2 (43.0 · 48.0 · 47.3 TJ/Gg)<br><a href="https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf">ipcc-nggip.iges.or.jp — Vol.2 Ch.2</a></td> <td><span class="ok">متحقق</span></td> </tr> <tr> <td>GWP للمبردات</td><td class="mono">R-410A 2,088 · R-32 675 · R-134a 1,430</td> <td class="src">IPCC AR4 (100 سنة) كما في لائحة الاتحاد الأوروبي F-Gas 517/2014<br><a href="https://eur-lex.europa.eu/eli/reg/2014/517/oj/eng">eur-lex.europa.eu — Regulation 517/2014</a></td> <td><span class="ok">متحقق</span></td> </tr> <tr> <td>نسبة كبريت الديزل</td><td class="mono">0.005 %</td> <td class="src">لم أتحقق من مواصفة السولار المصري — عدّلها</td> <td><span class="flag">مش متحقق</span></td> </tr> <tr> <td>معامل NOx وPM</td><td class="mono">بلا افتراضي</td> <td class="src">يعتمد على تكنولوجيا الاحتراق. المرجع: EMEP/EEA Guidebook 2023<br><a href="https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023">eea.europa.eu — EMEP/EEA Guidebook 2023</a></td> <td><span class="flag">مش متحقق</span></td> </tr> <tr> <td>حدود جودة الهواء (للمقارنة)</td><td class="mono">PM2.5 · NO₂ · SO₂</td> <td class="src">WHO Global Air Quality Guidelines 2021 — حدود تركيز، لا تُقارن مباشرة بالانبعاثات الكتلية<br><a href="https://www.who.int/publications/i/item/9789240034228">who.int — AQG 2021</a></td> <td><span class="ok">متحقق</span></td> </tr> </tbody> </table> <div class="note"> <b>حدود الحاسبة:</b> لا تحسب الكربون المتجسد للمواد، ولا انبعاثات النقل، ولا الميثان من المدفن. الحصص المئوية للنطاق 1 و2 فقط. مقارنة الانبعاثات الكتلية بحدود WHO تحتاج تحويلًا إلى تركيز عبر نموذج تشتت — وهو خارج نطاق هذه الأداة. </div> <div class="actions"> <button class="btn ghost" id="reset">إعادة الضبط</button> <button class="btn" id="print">طباعة / PDF</button> </div>
+</section> </div> <script>
 (function(){
   "use strict";
 
@@ -320,6 +102,34 @@ Diversion     = Recycled / Total_waste × 100           [%]</pre>
     if(!isFinite(v)) return "—";
     d = (d === undefined) ? 0 : d;
     return v.toLocaleString("en-US", {minimumFractionDigits:d, maximumFractionDigits:d});
+  }
+
+  function drawDonut(parts, totalKg){
+    var s = document.getElementById("chartCo2"); if(!s) return;
+    var colors = ["#1f6b4a","#3d8a66","#6aa98a","#a8631b","#c98b4b"];
+    var r = 74, cx = 150, cy = 120, circ = 2*Math.PI*r, off = 0;
+    var g = '<rect x="0" y="0" width="640" height="250" rx="12" fill="#fbfdfc"/><g direction="ltr">';
+    g += '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#e6ede9" stroke-width="28"/>';
+    if(totalKg > 0){
+      parts.forEach(function(p,i){
+        var sh = p.kg/totalKg;
+        g += '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+colors[i%colors.length]+'" stroke-width="28" ' +
+             'stroke-dasharray="'+(sh*circ).toFixed(1)+' '+(circ-sh*circ).toFixed(1)+'" stroke-dashoffset="'+(-off).toFixed(1)+'" ' +
+             'transform="rotate(-90 '+cx+' '+cy+')"/>';
+        off += sh*circ;
+      });
+    }
+    g += '<text x="'+cx+'" y="'+(cy-4)+'" text-anchor="middle" font-size="20" font-weight="800" fill="#134732">'+fmt(totalKg/1000,1)+'</text>';
+    g += '<text x="'+cx+'" y="'+(cy+20)+'" text-anchor="middle" font-size="12" fill="#5b6b63">tCO₂e/yr</text>';
+    var ly = 40;
+    parts.forEach(function(p,i){
+      var sh = totalKg>0 ? p.kg/totalKg*100 : 0;
+      g += '<rect x="330" y="'+(ly-12)+'" width="14" height="14" rx="3" fill="'+colors[i%colors.length]+'"/>';
+      g += '<text x="620" y="'+(ly+1)+'" text-anchor="end" font-size="13" fill="#14261f">'+p.name+'</text>';
+      g += '<text x="352" y="'+(ly+1)+'" font-size="13" font-weight="700" fill="#134732">'+fmt(sh,1)+'%</text>';
+      ly += 30;
+    });
+    s.innerHTML = g + '</g></svg>';
   }
 
   function compute(){
@@ -378,6 +188,8 @@ Diversion     = Recycled / Total_waste × 100           [%]</pre>
       bar.appendChild(seg);
     });
 
+    drawDonut(parts, totalKg);
+
     // SO2
     var dieselKg = d * DIESEL_DENSITY;
     var so2 = dieselKg * (S/100) * (64/32);
@@ -419,7 +231,5 @@ Diversion     = Recycled / Total_waste × 100           [%]</pre>
   compute();
 })();
 </script>
-<script src="../../assets/handasa.js" defer></script>
-<script src="../../assets/reveal-guard.js" defer></script>
 </body>
 </html>
