@@ -542,6 +542,14 @@ def build_head(page, cfg, base):
             and not _is_retraction and not _gate_failing):
         print('robots: %s مقال مبيتعلّمش noindex — اتساب index,follow' % page.rel)
         robots = 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'
+    # 2027-01-02 18:30 (main): الطبقة دي بتضيف noindex ومش بتشيله. لو حسابها طلع index,follow
+    # والصفحة على الديسك شايلة noindex (من المولّد أو من _noindex_page أو _demote_to)، اللي على
+    # الديسك بيفضل. الاستثناء الوحيد: المقال — شرطه بيتغيّر (بيبقى سميك، بيلاقي مصدر)، ومقال
+    # عالق في noindex للأبد أسوأ من كارت عالق. التمن المقبول: كارت خرج من الفيد وشرطه اتحل بيفضل
+    # noindex — مقبول للكروت، مرفوض للمقالات.
+    if (not str(robots).startswith('noindex') and not page.is_article
+            and 'content="noindex' in (page.head or "")):
+        robots = 'noindex,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'
 
 
     org = {

@@ -2789,7 +2789,10 @@ def main():
         if not _hm:
             continue
         _canon_u = _hm.group(1).rstrip("/")
-        _self_u = (SITE + "trends/" + _name + "/").rstrip("/")
+        # 2027-01-02 18:30 (main): SITE أصلاً بينتهي بـ`trends/` (سطر ٥٠)، فـ`SITE + "trends/" + name`
+        # كان بيبني `.../trends/trends/<name>/` — مساويش أي canonical حقيقي، فالحارس كان بيعدّ
+        # **كل** كارت عنده canonical وطلع index (٧٥). الحارس كان بيقيس الغلط مش الصفحة.
+        _self_u = (SITE + _name + "/").rstrip("/")
         if _canon_u and _canon_u != _self_u and 'content="index,follow' in _h:
             _bad_cards.append(_name)
     if _bad_cards:
