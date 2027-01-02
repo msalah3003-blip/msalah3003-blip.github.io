@@ -99,6 +99,10 @@ FETCH_UA_WON = {}
 # دليل الفشل: كود HTTP + بايتات + كلمات. من غيره كل حاجة بتتسمى `body_partial`،
 # واللي بيقرا الملف بيدوّر في المكان الغلط.
 FETCH_EVIDENCE = {}
+# ٢/١ ١٨:٤٨ (main): الأكواد اللي «بترجع» — بتتعاد كل جولة، مش بعد نافذة الـ٦ ساعات.
+# ٥٠٣ تحدي مؤقت، وcloudflare challenge بيعدّي لما البصمة تتغيّر. ٤٠٣ مش هنا: ده محتاج
+# مصدر بديل، مش محاولة تانية.
+RETRY_CLASSES = {"server_refused", "cloudflare_challenge"}
 
 
 def evidence_text(slug, url):
@@ -309,6 +313,11 @@ def unread_class(reason, evidence=None, url=""):
     # القارئ مقفول بالحصة: مفيش حكم على المصدر، مش ميت.
     if "reader_off" in r:
         return "unverified_blocked"
+    # ٢/١ ١٨:٤٨ (main): صف مخزّن نصّه `paywall` (قبل c364f119f) كان بيعدّي على الدالة
+    # ويرجع `dead` — و«ميت» معناها متحاولش تاني، و«محجوب» معناها جرّب هوية تانية أو مصدر بديل.
+    # التصنيف الغلط كان بيقفل الباب على ١١ صفحة قابلة للإصلاح. الاسم القديم بيتترجم للجديد.
+    if "paywall" in r:
+        return "blocked_403"
     if "http_404" in r or "http_410" in r or "404" in r:
         return "dead_404"
     if "http_403" in r or "http_401" in r or "http_429" in r or "forbidden" in r:
@@ -324,11 +333,11 @@ def unread_class(reason, evidence=None, url=""):
         return "source_too_short"
     if any(x in r for x in ("timeout", "net", "dns", "empty", "other", "ssl", "reset")):
         return "unmeasured"
-    # ٢/١ ١٨:٤٥: ٥٠٣/٥٠٠/٥٢٠ = الموقع بيرفض الخدمة (youm7 بيرد ٥٠٣ على الفاحص).
-    # `dead` كانت بتقول «المصدر مش موجود» وهو موجود — والفعل المطلوب زي ٤٠٣ بالظبط:
-    # جرّب هوية تانية أو هات مصدر بديل. التسمية الدقيقة محتاجة اسم سابع، وده قرار main.
+    # ٢/١ ١٨:٤٨ (main): ٥٠٣ ≠ ٤٠٣. «٤٠٣ = مش هتدخل» · «٥٠٣ = مش دلوقتي». الفرق هو اللي
+    # بيحدد: ندور على مصدر بديل (٤٠٣) ولا نعيد المحاولة بعدين (٥٠٣). لو خلطتهم هتدور على
+    # بديل لموقع كان هيرجع بعد ساعة. `dead` كانت بتقول «المصدر مش موجود» وهو موجود.
     if "http_5" in r:
-        return "blocked_403"
+        return "server_refused"
     return "dead"
 
 
@@ -1055,6 +1064,15 @@ def check_all():
                         _old_partial = _age_h >= float(os.environ.get("QUOTE_PARTIAL_RETRY_HOURS", "6"))
                     except Exception:
                         _old_partial = True
+                # ٢/١ ١٨:٤٨ (main): `server_refused` و`cloudflare_challenge` في قايمة إعادة
+                # المحاولة — بيتقاسوا كل جولة مهما كان عمر الصف، لأن ردهم بيتغيّر من نفسه.
+                try:
+                    _prev_cls = {str(_x.get("class") or "")
+                                 for _x in (_prev_row.get("unread_sources") or [])}
+                except Exception:
+                    _prev_cls = set()
+                if _prev_cls & RETRY_CLASSES:
+                    _old_partial = True
                 _must_recheck = (_prev_row.get("status") == "BODY_OVERLAP"
                                  or _prev_run0 >= NGRAM
                                  or not _prev_row.get("compared_chars")
@@ -1416,8 +1434,12 @@ def selftest_unread_class():
         ("thin", {"code": 200, "bytes": 14000, "words": 202}, "", "source_too_short"),
         ("thin", {"code": 200, "bytes": 9000, "words": 40},
          "https://www.bbc.com/arabic/watch/cw777jer7e4yo", "video_no_transcript"),
-        ("http_503", None, "", "blocked_403"),
-        ("http_520", None, "", "blocked_403"),
+        # ٢/١ ١٨:٤٨ (main): ٥٠٣ «مش دلوقتي» مش «مش هتدخل» — اسم سابع.
+        ("http_503", None, "", "server_refused"),
+        ("http_520", None, "", "server_refused"),
+        # الاسم القديم في صف مخزّن — لازم يترجم لـ`blocked_403` مش لـ`dead`.
+        ("paywall", None, "", "blocked_403"),
+        ("http_403 (paywall)", None, "", "blocked_403"),
         ("timeout", None, "", "unmeasured"),
         ("", None, "", "dead"),
     ]
